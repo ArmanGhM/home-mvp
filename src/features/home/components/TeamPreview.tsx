@@ -18,6 +18,7 @@ export function TeamPreview() {
         <SectionHeader
           id="team-title"
           caps
+          eyebrow={t.nav.team}
           title={t.team.title}
           description={t.team.description}
           action={

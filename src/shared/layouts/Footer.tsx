@@ -45,22 +45,21 @@ export function Footer() {
 
       {/* ───────────── Mobile Dedicated Layout (< md) ───────────── */}
       <Container className="relative pt-10 pb-32 md:hidden">
-        {/* Layered glass brand & collaboration spotlight card */}
-        <div className="glass-panel relative overflow-hidden rounded-2xl border p-6">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-8 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(255_128_0/0.65),transparent)]"
-          />
-          <Logo />
-          <p className="mt-4 text-sm leading-relaxed text-fg-muted">{t.footer.tagline}</p>
+        {/* Layered spectral glass brand & collaboration spotlight card */}
+        <div className="prism-frame rounded-2xl p-px">
+          <div className="glass-panel relative overflow-hidden rounded-[calc(1rem-1px)] p-6">
+            <span aria-hidden="true" className="prism-seam pointer-events-none absolute inset-x-8 top-0 h-px opacity-85" />
+            <Logo />
+            <p className="mt-4 text-sm leading-relaxed text-fg-muted">{t.footer.tagline}</p>
 
-          <div className="mt-6 border-t border-line/80 pt-5">
-            <h2 className="text-heading font-semibold text-fg">{t.footer.ctaTitle}</h2>
-            <p className="mt-1.5 text-sm text-fg-muted">{t.footer.ctaDescription}</p>
-            <div className="mt-5">
-              <Button to="/#contact" size="md" fullWidth withArrow>
-                {t.footer.ctaAction}
-              </Button>
+            <div className="mt-6 border-t border-line/80 pt-5">
+              <h2 className="text-heading font-semibold text-fg">{t.footer.ctaTitle}</h2>
+              <p className="mt-1.5 text-sm text-fg-muted">{t.footer.ctaDescription}</p>
+              <div className="mt-5">
+                <Button to="/#contact" size="md" fullWidth withArrow>
+                  {t.footer.ctaAction}
+                </Button>
+              </div>
             </div>
           </div>
         </div>
@@ -153,21 +152,20 @@ export function Footer() {
 
       {/* ───────────── Desktop Editorial Layout (md+) ───────────── */}
       <Container className="relative hidden pt-16 pb-10 md:block">
-        {/* Glass collaboration finale banner */}
-        <div className="glass-panel relative overflow-hidden rounded-panel border p-8 lg:p-10">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-14 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(255_128_0/0.65),transparent)]"
-          />
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-xl">
-              <h2 className="text-title font-semibold text-fg">{t.footer.ctaTitle}</h2>
-              <p className="mt-3 text-lead text-fg-muted">{t.footer.ctaDescription}</p>
-            </div>
-            <div className="shrink-0">
-              <Button to="/#contact" size="lg" withArrow>
-                {t.footer.ctaAction}
-              </Button>
+        {/* Spectral-framed glass collaboration finale banner */}
+        <div className="prism-frame rounded-panel p-px">
+          <div className="glass-panel relative overflow-hidden rounded-[calc(var(--radius-panel)-1px)] p-8 lg:p-10">
+            <span aria-hidden="true" className="prism-seam pointer-events-none absolute inset-x-14 top-0 h-px opacity-85" />
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+              <div className="max-w-xl">
+                <h2 className="text-title font-semibold text-fg">{t.footer.ctaTitle}</h2>
+                <p className="mt-3 text-lead text-fg-muted">{t.footer.ctaDescription}</p>
+              </div>
+              <div className="shrink-0">
+                <Button to="/#contact" size="lg" withArrow>
+                  {t.footer.ctaAction}
+                </Button>
+              </div>
             </div>
           </div>
         </div>

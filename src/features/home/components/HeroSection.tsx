@@ -14,8 +14,8 @@ import { TypewriterPhrase } from './TypewriterPhrase'
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
 
 /**
- * Hero section with immediate frame-1 LCP headline, zero-CLS real-time typewriter
- * identity phrases, two focused CTAs, and the interactive 4-member prism stage.
+ * Hero centerpiece with frame-1 LCP headline, zero-CLS real-time typewriter
+ * identity phrases, focused CTAs, architectural proof metrics, and the 4-member prism stage.
  */
 export function HeroSection() {
   const { t, locale } = useI18n()
@@ -40,7 +40,10 @@ export function HeroSection() {
         <div className="max-w-2xl lg:self-end">
           <div className="hero-in" style={delay(100)}>
             <p className="inline-flex items-center gap-3 text-sm font-medium text-accent-text">
-              <span aria-hidden="true" className="h-px w-7 bg-[linear-gradient(90deg,#ff5a00,#ffb000)]" />
+              <span
+                aria-hidden="true"
+                className="h-px w-8 bg-[linear-gradient(90deg,#ff5a00,#ffb000_65%,#6b7cff)] rtl:bg-[linear-gradient(270deg,#ff5a00,#ffb000_65%,#6b7cff)]"
+              />
               <span>{t.hero.badge}</span>
             </p>
           </div>

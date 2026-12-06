@@ -64,6 +64,24 @@
   backdrop-filter: blur(24px) saturate(175%);
 }
 
+/* Luminous 1px spectral border shell for feature panels (Contact, Footer finale) */
+@utility prism-frame {
+  background: var(--prism-frame-grad);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Refractive hairline bridge dividing major sections without flat hard cuts */
+.prism-seam {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(255 90 0 / 0.42) 26%,
+    rgb(255 176 0 / 0.48) 50%,
+    rgb(107 124 255 / 0.36) 74%,
+    transparent 100%
+  );
+}
+
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass-surface,
   .glass-nav,

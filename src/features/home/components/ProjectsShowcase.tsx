@@ -19,6 +19,7 @@ export function ProjectsShowcase() {
       <Reveal>
         <SectionHeader
           id="projects-title"
+          eyebrow={t.nav.projects}
           title={t.projects.title}
           description={t.projects.description}
           action={

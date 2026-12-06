@@ -3,10 +3,7 @@ import { HomePage } from '@/features/home/pages/HomePage'
 import { RootLayout } from '@/shared/layouts/RootLayout'
 import { NotFoundPage, PlaceholderPage } from './PlaceholderPage'
 
-/**
- * Package A owns `/`. The other routes are placeholders, so replace the
- * `element` of your route with your own feature page.
- */
+
 export const router = createBrowserRouter([
   {
     path: '/',

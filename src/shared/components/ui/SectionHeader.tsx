@@ -5,6 +5,8 @@ export interface SectionHeaderProps {
   id?: string
   title: ReactNode
   description?: ReactNode
+  /** Optional subtle editorial eyebrow line above the title. */
+  eyebrow?: ReactNode
   /** Right-aligned slot, typically a "View all" link. */
   action?: ReactNode
   as?: 'h1' | 'h2' | 'h3'
@@ -13,10 +15,25 @@ export interface SectionHeaderProps {
   className?: string
 }
 
-export function SectionHeader({ id, title, description, action, as: Heading = 'h2', caps = false, className }: SectionHeaderProps) {
+export function SectionHeader({
+  id,
+  title,
+  description,
+  eyebrow,
+  action,
+  as: Heading = 'h2',
+  caps = false,
+  className,
+}: SectionHeaderProps) {
   return (
     <div className={cn('mb-10 flex flex-col gap-5 sm:mb-14 sm:flex-row sm:items-end sm:justify-between', className)}>
       <div className="max-w-2xl">
+        {eyebrow ? (
+          <p className="mb-3 inline-flex items-center gap-3 text-xs font-semibold tracking-wide text-accent-text sm:text-sm">
+            <span aria-hidden="true" className="h-px w-6 bg-[linear-gradient(90deg,#ff5a00,#ffb000)]" />
+            <span>{eyebrow}</span>
+          </p>
+        ) : null}
         <Heading id={id} className={cn('text-title font-semibold text-fg', caps && 'caps-en')}>
           {title}
         </Heading>

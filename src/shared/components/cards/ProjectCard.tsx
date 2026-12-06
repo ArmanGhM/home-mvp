@@ -15,7 +15,12 @@ interface ProjectCardProps {
   className?: string
 }
 
-/** Architectural project showcase card with 16:10 media, editorial index, and unboxed tech stack metadata. */
+/**
+ * Architectural project showcase card:
+ * - Luminous top specular prism rim highlight
+ * - 16:10 high-impact media frame with measured contrast scrim & hover sheen
+ * - Tabular editorial numeral, bold typography, and clean unboxed tech stack footer
+ */
 export function ProjectCard({ project, index, featured = false, className }: ProjectCardProps) {
   const { t, locale } = useI18n()
 
@@ -23,11 +28,17 @@ export function ProjectCard({ project, index, featured = false, className }: Pro
     <article
       className={cn(
         'group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface shadow-card',
-        'transition-[border-color] duration-300 hover:border-accent/45',
+        'transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-accent/55',
         'has-[h3_a:focus-visible]:outline-2 has-[h3_a:focus-visible]:outline-offset-4 has-[h3_a:focus-visible]:outline-(--focus-ring)',
         className,
       )}
     >
+      {/* Top specular chromatic rim highlight */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-10 top-0 z-10 h-px bg-[linear-gradient(90deg,transparent,rgb(255_114_0/0.78),rgb(255_176_0/0.65),rgb(107_124_255/0.45),transparent)] opacity-45 transition-opacity duration-300 group-hover:opacity-100"
+      />
+
       <div className={cn('relative aspect-[16/10] overflow-hidden border-b border-line bg-surface-raised', featured && 'lg:aspect-[16/9]')}>
         <CoverImage
           src={project.image ? { src: project.image } : resolveImage('projects', project.id)}
@@ -38,7 +49,12 @@ export function ProjectCard({ project, index, featured = false, className }: Pro
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent"
+        />
+        {/* Subtle spectral corner tint on hover */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_15%_100%,rgb(255_90_0/0.24),transparent)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         />
       </div>
 
@@ -50,7 +66,7 @@ export function ProjectCard({ project, index, featured = false, className }: Pro
                 {formatNumber(index + 1, locale, 2)}
               </span>
             ) : null}
-            <h3 className="mt-1 text-heading font-semibold text-fg transition-colors group-hover:text-accent-text">
+            <h3 className="mt-1 text-heading font-semibold text-fg transition-colors duration-200 group-hover:text-accent-text">
               <SmartLink href={project.href} className="outline-none after:absolute after:inset-0 after:content-['']">
                 {project.title}
               </SmartLink>
@@ -58,7 +74,7 @@ export function ProjectCard({ project, index, featured = false, className }: Pro
           </div>
           <span
             aria-hidden="true"
-            className="grid size-10 shrink-0 place-items-center rounded-full border border-line-strong text-fg-muted transition-colors duration-200 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-fg"
+            className="grid size-10 shrink-0 place-items-center rounded-full border border-line-strong text-fg-muted transition duration-200 group-hover:border-transparent group-hover:bg-[linear-gradient(135deg,#ff5a00,#ffb000)] group-hover:text-accent-fg"
           >
             <ArrowUpRightIcon size={18} className="rtl:-scale-x-100" />
           </span>

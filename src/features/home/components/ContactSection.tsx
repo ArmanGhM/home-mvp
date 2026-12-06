@@ -53,7 +53,7 @@ export function ContactSection() {
           <div className="mt-12 border-t border-line pt-8">
             <ul className="grid gap-5 sm:grid-cols-2">
               <li className="flex items-center gap-3.5">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line-strong bg-surface/60 text-accent-text">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line-strong/80 bg-surface/75 text-accent-text shadow-[inset_0_1px_0_rgb(255_255_255/0.12)]">
                   <MailIcon size={18} />
                 </span>
                 <div className="min-w-0">
@@ -68,7 +68,7 @@ export function ContactSection() {
                 </div>
               </li>
               <li className="flex items-center gap-3.5">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line-strong bg-surface/60 text-accent-text">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line-strong/80 bg-surface/75 text-accent-text shadow-[inset_0_1px_0_rgb(255_255_255/0.12)]">
                   <MapPinIcon size={18} />
                 </span>
                 <div className="min-w-0">
@@ -90,16 +90,15 @@ export function ContactSection() {
           </div>
         </Reveal>
 
-        {/* Right glassmorphic interactive inquiry panel */}
+        {/* Right spectral-framed glassmorphic interactive inquiry panel */}
         <Reveal delay={120}>
-          <div className="glass-panel relative overflow-hidden rounded-panel border p-6 sm:p-9">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-10 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(255_128_0/0.65),transparent)]"
-            />
-            <Suspense fallback={<div aria-hidden="true" className="min-h-[26rem]" />}>
-              <ContactForm />
-            </Suspense>
+          <div className="prism-frame rounded-panel p-px">
+            <div className="glass-panel relative overflow-hidden rounded-[calc(var(--radius-panel)-1px)] p-6 sm:p-9">
+              <span aria-hidden="true" className="prism-seam pointer-events-none absolute inset-x-10 top-0 h-px opacity-85" />
+              <Suspense fallback={<div aria-hidden="true" className="min-h-[26rem]" />}>
+                <ContactForm />
+              </Suspense>
+            </div>
           </div>
         </Reveal>
       </div>

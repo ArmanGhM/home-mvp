@@ -91,7 +91,9 @@ export function Carousel<T>({ items, getKey, renderItem, label, columns = 3, cla
                     <span
                       className={cn(
                         'block h-1.5 rounded-full transition-[width,background-color] duration-300',
-                        active ? 'w-7 bg-accent' : 'w-2 bg-fg/20 group-hover/dot:bg-fg/40',
+                        active
+                          ? 'w-8 bg-[linear-gradient(90deg,#ff5a00,#ffb000)] shadow-[0_2px_10px_-2px_rgb(255_95_0/0.6)]'
+                          : 'w-2 bg-fg/20 group-hover/dot:bg-fg/40',
                       )}
                     />
                   </button>

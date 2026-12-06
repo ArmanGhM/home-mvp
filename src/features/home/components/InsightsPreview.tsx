@@ -19,6 +19,7 @@ export function InsightsPreview() {
         <SectionHeader
           id="insights-title"
           caps
+          eyebrow={t.nav.insights}
           title={t.insights.title}
           description={t.insights.description}
           action={
@@ -35,7 +36,7 @@ export function InsightsPreview() {
           getKey={(article) => article.id}
           label={t.insights.title}
           columns={3}
-          renderItem={(article) => <ArticleCard article={article} />}
+          renderItem={(article, index) => <ArticleCard article={article} index={index} />}
         />
       </Reveal>
     </Section>
