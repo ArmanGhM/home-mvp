@@ -1,26 +1,64 @@
-import { fireEvent, screen } from '@testing-library/react'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { act, fireEvent, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mockMatchMedia } from '@/test/setup'
 import { renderApp } from '@/test/render'
 import { HeroSection } from './HeroSection'
 
 describe('HeroSection', () => {
   beforeEach(() => mockMatchMedia())
+  afterEach(() => vi.useRealTimers())
 
-  it('renders the Persian headline first, with the highlighted phrase', () => {
+  it('renders the Persian typewriter headline and CTAs first', () => {
     renderApp(<HeroSection />)
     const h1 = screen.getByRole('heading', { level: 1 })
-    expect(h1).toHaveTextContent('ما تجربه‌های دیجیتال می‌سازیم که رو به جلو حرکت می‌کنند.')
-    expect(screen.getByText('رو به جلو حرکت می‌کنند.')).toBeInTheDocument()
+    expect(h1).toHaveTextContent('ما تیمی از')
+    expect(h1).toHaveTextContent('ذهن‌های خلاق هستیم.')
+    expect(h1.querySelector('.typewriter-caret')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'کاوش در کارهای ما' })).toHaveAttribute('href', '/projects')
+    expect(screen.getByRole('link', { name: 'گفتگو کنیم' })).toHaveAttribute('href', '/#contact')
     expect(screen.getByText('عضو تیم')).toBeInTheDocument()
   })
 
-  it('renders the English headline and CTAs', async () => {
+  it('renders the English typewriter headline and CTAs', async () => {
     renderApp(<HeroSection />, { locale: 'en' })
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('We build digital experiences that move forward.')
+    const h1 = screen.getByRole('heading', { level: 1 })
+    expect(h1).toHaveTextContent('We are a team of')
+    expect(h1).toHaveTextContent('Creative Minds.')
     expect(screen.getByRole('link', { name: 'Explore Our Work' })).toHaveAttribute('href', '/projects')
+    expect(screen.getByRole('link', { name: 'Let’s Talk' })).toHaveAttribute('href', '/#contact')
     expect(await screen.findAllByRole('button', { name: /^Show slide \d of 4/ })).toHaveLength(4)
+  })
+
+  it('types characters over time and preserves full accessible text', () => {
+    vi.useFakeTimers()
+    renderApp(<HeroSection />, { locale: 'en' })
+    const h1 = screen.getByRole('heading', { level: 1 })
+
+    // Screen reader text is always complete immediately
+    expect(h1).toHaveTextContent('Creative Minds.')
+
+    // Visual typed layer progresses character-by-character
+    act(() => {
+      vi.advanceTimersByTime(360)
+    })
+    const caret = h1.querySelector('.typewriter-caret')
+    const typedText = caret?.previousElementSibling?.textContent ?? ''
+    expect(typedText.length).toBeGreaterThan(0)
+    expect('Creative Minds.'.startsWith(typedText)).toBe(true)
+  })
+
+  it('keeps the typewriter static without cursor when prefers-reduced-motion is enabled', () => {
+    mockMatchMedia((query) => query.includes('prefers-reduced-motion'))
+    vi.useFakeTimers()
+    renderApp(<HeroSection />, { locale: 'en' })
+    const h1 = screen.getByRole('heading', { level: 1 })
+    expect(h1).toHaveTextContent('Creative Minds.')
+    expect(h1.querySelector('.typewriter-caret')).not.toBeInTheDocument()
+
+    act(() => {
+      vi.advanceTimersByTime(6000)
+    })
+    expect(h1).toHaveTextContent('Creative Minds.')
   })
 
   it('moves with next/previous buttons and updates the active pagination item', async () => {

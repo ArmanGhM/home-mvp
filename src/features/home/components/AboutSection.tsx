@@ -1,7 +1,7 @@
 import { CodeIcon, PenToolIcon, SparklesIcon } from '@/shared/components/icons'
-import { GlassPrism } from '@/shared/components/brand/GlassPrism'
 import { Reveal } from '@/shared/components/ui/Reveal'
 import { Section } from '@/shared/components/ui/Section'
+import { SectionBackdrop } from '@/shared/components/ui/SectionBackdrop'
 import { formatNumber } from '@/i18n'
 import { useI18n } from '@/shared/hooks/useI18n'
 import { cn } from '@/shared/utils/cn'
@@ -12,8 +12,8 @@ const ICONS = [PenToolIcon, CodeIcon, SparklesIcon] as const
 export function AboutSection() {
   const { t, locale } = useI18n()
   return (
-    <Section id="about" labelledBy="about-title" tone="alt" className="overflow-hidden">
-      <GlassPrism aria-hidden className="pointer-events-none absolute -bottom-24 -start-40 w-[34rem] opacity-25 max-lg:hidden" />
+    <Section id="about" labelledBy="about-title" tone="alt" className="cv-auto isolate overflow-hidden">
+      <SectionBackdrop variant="about" />
 
       <div className="relative grid gap-16 lg:grid-cols-12 lg:gap-10">
         <Reveal className="lg:col-span-7">

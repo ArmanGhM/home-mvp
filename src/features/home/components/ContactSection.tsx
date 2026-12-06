@@ -1,72 +1,106 @@
 import { lazy, Suspense } from 'react'
-import { GlassPrism } from '@/shared/components/brand/GlassPrism'
 import { MailIcon, MapPinIcon, SocialIcon } from '@/shared/components/icons'
+import { Button } from '@/shared/components/ui/Button'
 import { IconButton } from '@/shared/components/ui/IconButton'
 import { Reveal } from '@/shared/components/ui/Reveal'
 import { Section } from '@/shared/components/ui/Section'
+import { SectionBackdrop } from '@/shared/components/ui/SectionBackdrop'
 import { siteConfig } from '@/shared/data/site'
 import { useI18n } from '@/shared/hooks/useI18n'
+import { usePrefersReducedMotion } from '@/shared/hooks/useMediaQuery'
 
 // The form (and Framer Motion with it) loads as its own chunk when this section mounts.
 const ContactForm = lazy(() => import('./ContactForm'))
 
 export function ContactSection() {
   const { t } = useI18n()
+  const reducedMotion = usePrefersReducedMotion()
+
+  const focusContactForm = () => {
+    const input = document.getElementById('name')
+    if (input instanceof HTMLInputElement) {
+      input.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' })
+      input.focus({ preventScroll: true })
+    }
+  }
+
   return (
-    <Section id="contact" labelledBy="contact-title" className="overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -bottom-40 start-1/2 h-[36rem] w-[60rem] max-w-none -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--glow),transparent)] rtl:translate-x-1/2 max-md:w-[28rem]" />
-        <GlassPrism className="absolute -top-10 -end-24 w-[30rem] opacity-60 max-md:hidden" />
-      </div>
+    <Section id="contact" labelledBy="contact-title" className="cv-auto isolate overflow-hidden border-t border-line/70">
+      <SectionBackdrop variant="contact" />
 
-      <Reveal>
-        <h2 id="contact-title" className="text-headline font-semibold text-fg">
-          <span className="block">{t.contact.titleLine1}</span>
-          <span className="block text-gradient">{t.contact.titleLine2}</span>
-        </h2>
-        <p className="mt-6 max-w-xl text-lead text-fg-muted">{t.contact.description}</p>
-      </Reveal>
+      <div className="grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-16">
+        {/* Left editorial collaboration narrative */}
+        <Reveal>
+          <p className="inline-flex items-center gap-3 text-sm font-medium text-accent-text">
+            <span aria-hidden="true" className="h-px w-7 bg-[linear-gradient(90deg,#ff5a00,#ffb000)]" />
+            <span>{t.contact.eyebrow}</span>
+          </p>
 
-      <div className="mt-14 grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-24">
-        <Reveal delay={80}>
-          <ul className="grid gap-6">
-            <li className="flex items-center gap-4">
-              <span className="grid size-12 shrink-0 place-items-center rounded-full border border-line-strong text-accent-text">
-                <MailIcon size={20} />
-              </span>
-              <div>
-                <p className="text-sm text-fg-subtle">{t.contact.emailLabel}</p>
-                <a href={`mailto:${siteConfig.email}`} dir="ltr" className="inline-block min-h-11 py-2 text-lg font-medium text-fg transition-colors hover:text-accent-text">
-                  {siteConfig.email}
-                </a>
-              </div>
-            </li>
-            <li className="flex items-center gap-4">
-              <span className="grid size-12 shrink-0 place-items-center rounded-full border border-line-strong text-accent-text">
-                <MapPinIcon size={20} />
-              </span>
-              <div>
-                <p className="text-sm text-fg-subtle">{t.contact.locationLabel}</p>
-                <p className="text-lg font-medium text-fg">{t.site.location}</p>
-              </div>
-            </li>
-          </ul>
+          <h2 id="contact-title" className="mt-5 text-headline font-semibold text-fg">
+            <span className="block">{t.contact.titleLine1}</span>
+            <span className="mt-1 block text-gradient">{t.contact.titleLine2}</span>
+          </h2>
 
-          <ul className="mt-9 flex gap-2" aria-label={t.a11y.socialLinks}>
-            {siteConfig.socials.map((social) => (
-              <li key={social.platform}>
-                <IconButton href={social.href} label={social.label} variant="outline">
-                  <SocialIcon platform={social.platform} size={18} />
-                </IconButton>
+          <p className="mt-6 max-w-xl text-lead text-fg-muted">{t.contact.description}</p>
+          <p className="mt-3 text-sm font-medium text-fg-subtle">{t.contact.supportingNote}</p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Button size="lg" withArrow onClick={focusContactForm}>
+              {t.contact.cta}
+            </Button>
+          </div>
+
+          <div className="mt-12 border-t border-line pt-8">
+            <ul className="grid gap-5 sm:grid-cols-2">
+              <li className="flex items-center gap-3.5">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line-strong bg-surface/60 text-accent-text">
+                  <MailIcon size={18} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-fg-subtle">{t.contact.emailLabel}</p>
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    dir="ltr"
+                    className="inline-block min-h-11 py-2 text-base font-medium text-fg transition-colors hover:text-accent-text"
+                  >
+                    {siteConfig.email}
+                  </a>
+                </div>
               </li>
-            ))}
-          </ul>
+              <li className="flex items-center gap-3.5">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line-strong bg-surface/60 text-accent-text">
+                  <MapPinIcon size={18} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-fg-subtle">{t.contact.locationLabel}</p>
+                  <p className="py-1 text-base font-medium text-fg">{t.site.location}</p>
+                </div>
+              </li>
+            </ul>
+
+            <ul className="mt-7 flex gap-2" aria-label={t.a11y.socialLinks}>
+              {siteConfig.socials.map((social) => (
+                <li key={social.platform}>
+                  <IconButton href={social.href} label={social.label} variant="outline">
+                    <SocialIcon platform={social.platform} size={18} />
+                  </IconButton>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Reveal>
 
-        <Reveal delay={160}>
-          <Suspense fallback={<div aria-hidden="true" className="min-h-[26rem]" />}>
-            <ContactForm />
-          </Suspense>
+        {/* Right glassmorphic interactive inquiry panel */}
+        <Reveal delay={120}>
+          <div className="glass-panel relative overflow-hidden rounded-panel border p-6 sm:p-9">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-10 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(255_128_0/0.65),transparent)]"
+            />
+            <Suspense fallback={<div aria-hidden="true" className="min-h-[26rem]" />}>
+              <ContactForm />
+            </Suspense>
+          </div>
         </Reveal>
       </div>
     </Section>

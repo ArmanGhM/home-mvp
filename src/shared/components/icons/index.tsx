@@ -4,11 +4,16 @@ import type { SocialPlatform } from '@/shared/types'
 /** Interface icons: Lucide, imported by name so only these ship (tree-shaken). */
 export {
   ArrowRight as ArrowRightIcon,
+  ArrowUp as ArrowUpIcon,
   ArrowUpRight as ArrowUpRightIcon,
+  BookOpen as BookOpenIcon,
   Check as CheckIcon,
   ChevronLeft as ChevronLeftIcon,
   ChevronRight as ChevronRightIcon,
   CodeXml as CodeIcon,
+  Compass as CompassIcon,
+  Home as HomeIcon,
+  Layers as LayersIcon,
   Mail as MailIcon,
   MapPin as MapPinIcon,
   Menu as MenuIcon,
@@ -18,6 +23,7 @@ export {
   Play as PlayIcon,
   Sparkles as SparklesIcon,
   Sun as SunIcon,
+  Users as UsersIcon,
   X as CloseIcon,
 } from 'lucide-react'
 

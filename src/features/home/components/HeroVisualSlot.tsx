@@ -25,7 +25,7 @@ export function HeroVisualSlot({ items }: { items: HeroItem[] }) {
   return (
     <div aria-hidden="true" className="mx-auto w-full max-w-[36rem] lg:max-w-none">
       <div className="aspect-[1/0.86]" />
-      <div className="mt-5 min-h-[11.5rem] min-[360px]:min-h-[9.5rem] sm:min-h-[8.5rem]" />
+      <div className="mt-5 min-h-[10.5rem] min-[360px]:min-h-[9rem] sm:min-h-[8rem]" />
       <div className="mt-2 h-24 sm:h-11" />
     </div>
   )

@@ -16,6 +16,7 @@ export interface Dictionary {
   a11y: {
     skipToContent: string
     mainNav: string
+    mobileNav: string
     footerNav: string
     menu: string
     openMenu: string
@@ -30,14 +31,29 @@ export interface Dictionary {
     closeVideo: string
   }
   nav: { home: string; team: string; projects: string; insights: string; about: string; join: string }
+  carousel: {
+    previous: string
+    next: string
+    goTo: string
+    status: string
+    hint: string
+  }
   hero: {
     badge: string
+    headlineLead: string
+    headlinePhrases: readonly string[]
     titleLead: string
     titleConnector: string
     titleHighlight: string
     description: string
     ctaPrimary: string
     ctaSecondary: string
+    ctaTalk: string
+    visualLabels: {
+      studio: string
+      vision: string
+      craft: string
+    }
     stats: { members: string; projects: string; years: string }
     slider: {
       label: string
@@ -65,9 +81,12 @@ export interface Dictionary {
   projects: { title: string; description: string; viewAll: string; explore: string }
   insights: { title: string; description: string; viewAll: string; minRead: string; read: string }
   contact: {
+    eyebrow: string
     titleLine1: string
     titleLine2: string
     description: string
+    supportingNote: string
+    cta: string
     emailLabel: string
     locationLabel: string
     form: {
@@ -85,7 +104,18 @@ export interface Dictionary {
       errors: { nameRequired: string; emailRequired: string; emailInvalid: string; messageShort: string }
     }
   }
-  footer: { tagline: string; explore: string; contactTitle: string; rights: string; credit: string }
+  footer: {
+    tagline: string
+    ctaTitle: string
+    ctaDescription: string
+    ctaAction: string
+    explore: string
+    sections: string
+    contactTitle: string
+    backToTop: string
+    rights: string
+    credit: string
+  }
   site: { location: string }
   pages: { placeholder: string; notFoundTitle: string; notFoundDescription: string; backHome: string }
   content: {

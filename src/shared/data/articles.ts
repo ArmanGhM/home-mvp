@@ -1,6 +1,6 @@
 import type { ArticleBase } from '@/shared/types'
 
-/** Placeholder articles (structure only; titles, excerpts and categories live in `i18n/`). */
+/** Structural article catalog (titles, excerpts and categories live in `i18n/`). */
 export const articlesBase: ArticleBase[] = [
   {
     id: 'building-scalable-react-apps',
@@ -25,5 +25,21 @@ export const articlesBase: ArticleBase[] = [
     readingMinutes: 5,
     cover: 'pipeline',
     href: '/blog/ci-for-a-student-team',
+  },
+  {
+    id: 'rtl-persian-typography-at-scale',
+    publishedAt: '2026-10-14',
+    authorId: 'nika-farahani',
+    readingMinutes: 7,
+    cover: 'editorial',
+    href: '/blog/rtl-persian-typography-at-scale',
+  },
+  {
+    id: 'zero-shift-web-performance',
+    publishedAt: '2026-09-30',
+    authorId: 'arman-rahimi',
+    readingMinutes: 6,
+    cover: 'network',
+    href: '/blog/zero-shift-web-performance',
   },
 ]

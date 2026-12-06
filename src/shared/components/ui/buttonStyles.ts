@@ -4,8 +4,9 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-accent-fg shadow-cta hover:bg-accent-hover hover:shadow-glow',
-  secondary: 'border border-line-strong bg-surface/60 text-fg backdrop-blur hover:border-accent hover:text-accent-text',
+  primary:
+    'bg-[linear-gradient(135deg,#ff5a00_0%,#ff7600_52%,#ffa200_100%)] text-accent-fg shadow-cta hover:brightness-105 hover:shadow-glow',
+  secondary: 'border border-line-strong bg-surface/65 text-fg backdrop-blur hover:border-accent/70 hover:text-accent-text',
   ghost: 'text-fg-muted hover:bg-fg/5 hover:text-fg',
 }
 

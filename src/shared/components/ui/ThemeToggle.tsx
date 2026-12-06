@@ -1,21 +1,54 @@
 import { MoonIcon, SunIcon } from '@/shared/components/icons'
 import { useI18n } from '@/shared/hooks/useI18n'
 import { useTheme } from '@/shared/hooks/useTheme'
-import { IconButton } from './IconButton'
+import { cn } from '@/shared/utils/cn'
 
-/** Icon button that flips light/dark. Its name always says what a press will do. */
+/**
+ * Animated light/dark theme switch.
+ * Uses a single button whose accessible label always announces the target theme,
+ * with a GPU-composited icon rotation/scale swap between Sun and Moon.
+ */
 export function ThemeToggle({ className }: { className?: string }) {
   const { theme, toggleTheme } = useTheme()
   const { t } = useI18n()
   const isDark = theme === 'dark'
+  const label = isDark ? t.a11y.switchToLight : t.a11y.switchToDark
+
   return (
-    <IconButton
-      label={isDark ? t.a11y.switchToLight : t.a11y.switchToDark}
-      variant="outline"
+    <button
+      type="button"
       onClick={toggleTheme}
-      className={className}
+      aria-label={label}
+      title={label}
+      className={cn(
+        'group relative inline-flex size-11 shrink-0 items-center justify-center rounded-full md:size-9',
+        'border border-line-strong/75 bg-surface/65 text-fg-muted shadow-[inset_0_1px_0_rgb(255_255_255/0.12)]',
+        'transition-[color,border-color,background-color,box-shadow,transform] duration-200 active:scale-95',
+        'hover:border-accent/60 hover:bg-accent/10 hover:text-accent-text hover:shadow-[0_0_18px_-4px_rgb(255_114_0/0.45)]',
+        className,
+      )}
     >
-      {isDark ? <SunIcon size={18} /> : <MoonIcon size={18} />}
-    </IconButton>
+      {/* Subtle warm ambient hover ring */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_25%,rgb(255_176_0/0.2),transparent_65%)] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+      />
+      <span className="relative grid size-[18px] place-items-center" aria-hidden="true">
+        <SunIcon
+          size={17}
+          className={cn(
+            'col-start-1 row-start-1 transition-[transform,opacity] duration-300 ease-[var(--ease-out-expo)]',
+            isDark ? 'scale-100 rotate-0 opacity-100 text-prism-300 group-hover:text-prism-400' : 'scale-50 rotate-90 opacity-0',
+          )}
+        />
+        <MoonIcon
+          size={17}
+          className={cn(
+            'col-start-1 row-start-1 transition-[transform,opacity] duration-300 ease-[var(--ease-out-expo)]',
+            !isDark ? 'scale-100 rotate-0 opacity-100 text-fg group-hover:text-accent-text' : 'scale-50 -rotate-90 opacity-0',
+          )}
+        />
+      </span>
+    </button>
   )
 }

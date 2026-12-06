@@ -1,8 +1,9 @@
-import { ArticleRow } from '@/shared/components/cards/ArticleRow'
+import { ArticleCard } from '@/shared/components/cards/ArticleCard'
+import { Carousel } from '@/shared/components/carousel/Carousel'
 import { Button } from '@/shared/components/ui/Button'
 import { Reveal } from '@/shared/components/ui/Reveal'
-import { Deferred } from '@/shared/components/ui/Deferred'
 import { Section } from '@/shared/components/ui/Section'
+import { SectionBackdrop } from '@/shared/components/ui/SectionBackdrop'
 import { SectionHeader } from '@/shared/components/ui/SectionHeader'
 import { useArticles } from '@/shared/hooks/useContent'
 import { useI18n } from '@/shared/hooks/useI18n'
@@ -10,8 +11,10 @@ import { useI18n } from '@/shared/hooks/useI18n'
 export function InsightsPreview() {
   const { t } = useI18n()
   const articles = useArticles()
+
   return (
-    <Section id="insights" labelledBy="insights-title" size="content">
+    <Section id="insights" labelledBy="insights-title" className="cv-auto isolate overflow-hidden">
+      <SectionBackdrop variant="insights" />
       <Reveal>
         <SectionHeader
           id="insights-title"
@@ -19,23 +22,22 @@ export function InsightsPreview() {
           title={t.insights.title}
           description={t.insights.description}
           action={
-            <Button to="/blog" variant="ghost" size="sm" withArrow>
+            <Button to="/blog" variant="secondary" size="sm" withArrow>
               {t.insights.viewAll}
             </Button>
           }
         />
       </Reveal>
-      <ul className="border-t border-line">
-        {articles.slice(0, 3).map((article, i) => (
-          <li key={article.id}>
-            <Deferred className="min-h-[30rem] sm:min-h-[11rem]">
-              <Reveal delay={i * 70}>
-                <ArticleRow article={article} />
-              </Reveal>
-            </Deferred>
-          </li>
-        ))}
-      </ul>
+
+      <Reveal delay={80}>
+        <Carousel
+          items={articles}
+          getKey={(article) => article.id}
+          label={t.insights.title}
+          columns={3}
+          renderItem={(article) => <ArticleCard article={article} />}
+        />
+      </Reveal>
     </Section>
   )
 }

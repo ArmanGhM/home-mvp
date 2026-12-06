@@ -8,6 +8,7 @@ export const en: Dictionary = {
   a11y: {
     skipToContent: 'Skip to content',
     mainNav: 'Main',
+    mobileNav: 'Mobile bottom navigation',
     footerNav: 'Footer',
     menu: 'Menu',
     openMenu: 'Open menu',
@@ -29,14 +30,38 @@ export const en: Dictionary = {
     about: 'About',
     join: 'Join Our Team',
   },
+  carousel: {
+    previous: 'Previous item',
+    next: 'Next item',
+    goTo: 'Go to item {n}',
+    status: '{current} of {total}',
+    hint: 'Swipe or use arrow keys to browse',
+  },
   hero: {
     badge: 'Welcome to PRISM4',
+    headlineLead: 'We are a team of',
+    headlinePhrases: [
+      'Creative Minds.',
+      'Digital Innovators.',
+      'Future Builders.',
+      'Creative Developers.',
+      'Experience Designers.',
+      'Problem Solvers.',
+      'Passionate Creators.',
+      'Turning Ideas Into Experiences.',
+    ],
     titleLead: 'We build digital experiences',
     titleConnector: 'that ',
     titleHighlight: 'move forward.',
-    description: 'A passionate team of developers, designers, and problem solvers, building innovative web solutions.',
+    description: 'Four builders crafting modern web experiences that move forward — uniting design craft, reliable engineering, and thoughtful motion.',
     ctaPrimary: 'Explore Our Work',
     ctaSecondary: 'Watch Our Story',
+    ctaTalk: 'Let’s Talk',
+    visualLabels: {
+      studio: 'Creative Studio',
+      vision: 'Four Minds. One Vision.',
+      craft: 'Ideas Into Experiences',
+    },
     stats: { members: 'Team members', projects: 'Projects shipped', years: 'Years together' },
     slider: {
       label: 'Meet the PRISM4 team',
@@ -83,9 +108,13 @@ export const en: Dictionary = {
     read: 'Read article',
   },
   contact: {
-    titleLine1: 'Have an idea?',
-    titleLine2: 'Let’s build it.',
-    description: 'Tell us about your idea or the role you’re interested in. We reply within two working days.',
+    eyebrow: 'Have a project in mind?',
+    titleLine1: 'Have a Vision?',
+    titleLine2: 'Let’s Turn It Into Reality.',
+    description:
+      'Every great digital experience starts with an idea. We bring creativity, technology, and collaboration together to transform your vision into something meaningful.',
+    supportingNote: 'Let’s create something meaningful — we reply within two working days.',
+    cta: 'Start Your Project',
     emailLabel: 'Email',
     locationLabel: 'Location',
     form: {
@@ -109,9 +138,14 @@ export const en: Dictionary = {
     },
   },
   footer: {
-    tagline: 'Together, we build more.',
+    tagline: 'Together, we build more — a four-person studio crafting fast, accessible web products.',
+    ctaTitle: 'Ready to build what comes next?',
+    ctaDescription: 'Start a conversation with our team about your product, design system, or engineering roadmap.',
+    ctaAction: 'Start a conversation',
     explore: 'Explore',
+    sections: 'On this page',
     contactTitle: 'Get in touch',
+    backToTop: 'Back to top',
     rights: '© {year} PRISM4. All rights reserved.',
     credit: 'Designed and built by the PRISM4 team.',
   },
@@ -153,6 +187,10 @@ export const en: Dictionary = {
       devconnect: { title: 'DevConnect', summary: 'A developer community hub for sharing questions, snippets and ideas.' },
       taskflow: { title: 'TaskFlow', summary: 'A smart task management app that keeps small teams in sync.' },
       'ai-studio': { title: 'AI Studio', summary: 'An AI-powered creative tool for generating and refining visual ideas.' },
+      'prism-ui': {
+        title: 'PrismUI',
+        summary: 'A bilingual RTL/LTR token and component kit with dual-theme architecture for modern web apps.',
+      },
     },
     articles: {
       'building-scalable-react-apps': {
@@ -169,6 +207,16 @@ export const en: Dictionary = {
         title: 'CI that a small team can trust',
         excerpt: 'A pragmatic GitHub Actions and Docker setup: fast feedback, reproducible builds and no ceremony.',
         category: 'DevOps',
+      },
+      'rtl-persian-typography-at-scale': {
+        title: 'Bilingual RTL typography & logical layouts',
+        excerpt: 'Practical rules for building Persian and English interfaces with logical CSS, optical font pairing, and zero tracking bugs.',
+        category: 'Design',
+      },
+      'zero-shift-web-performance': {
+        title: 'Zero-shift web performance in practice',
+        excerpt: 'How progressive section mounting, preloaded variable fonts, and responsive AVIF/WebP imagery protect Core Web Vitals.',
+        category: 'Performance',
       },
     },
     slides: {

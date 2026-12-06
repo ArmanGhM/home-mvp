@@ -1,8 +1,7 @@
-import { type CSSProperties } from 'react'
+import { Fragment, type CSSProperties } from 'react'
 import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from '@/shared/components/icons'
 import { GlassPrism } from '@/shared/components/brand/GlassPrism'
 import { MemberPhoto } from '@/shared/components/media/MemberPhoto'
-import { Badge } from '@/shared/components/ui/Badge'
 import { IconButton } from '@/shared/components/ui/IconButton'
 import { fmt, formatNumber } from '@/i18n'
 import { useI18n } from '@/shared/hooks/useI18n'
@@ -18,7 +17,7 @@ const LIFT = ['1%', '-1%', '0%', '2%']
 /** Faint light trails crossing the composition. Static strokes, drawn once. */
 function Trails() {
   return (
-    <svg viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none" className="pointer-events-none absolute inset-0 size-full opacity-60">
+    <svg viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none" className="pointer-events-none absolute inset-0 size-full opacity-65">
       <defs>
         <linearGradient id="hv-trail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0">
           <stop offset="0" stopColor="#ffb000" stopOpacity="0" />
@@ -36,10 +35,9 @@ function Trails() {
 }
 
 /**
- * The hero cast: four members lit from behind and set directly on a glass prism,
- * with no card or frame. The active slide's member steps forward (transform + filter
- * only); the glow behind them takes that member's accent. Owns the slider state, so
- * slide changes re-render only this subtree.
+ * The hero cast: four members lit from behind and set directly on a layered glass prism,
+ * framed with floating glass studio panels. The active slide's member steps forward
+ * (transform + filter only); the glow behind them takes that member's accent.
  */
 export function HeroVisual({ items }: { items: HeroItem[] }) {
   const { t, dir, locale } = useI18n()
@@ -54,13 +52,11 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
   const s = t.hero.slider
 
   return (
-    // Arrow/Home/End keys are handled here because keydown bubbles up from whichever slider
-    // control (or member) currently has focus. The section itself is not a tab stop.
     // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <section
       aria-roledescription="carousel"
       aria-label={s.label}
-      style={{ '--slide-glow': `color-mix(in srgb, ${slide.accent} 56%, transparent)` } as CSSProperties}
+      style={{ '--slide-glow': `color-mix(in srgb, ${slide.accent} 58%, transparent)` } as CSSProperties}
       className="relative [transition:--slide-glow_900ms_ease]"
       onPointerEnter={handlers.onPointerEnter}
       onPointerLeave={handlers.onPointerLeave}
@@ -69,19 +65,38 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
       onKeyDown={handlers.onKeyDown}
     >
       {/* Stage */}
-      <div className="hero-scale-in relative mx-auto aspect-[1/0.86] w-full max-w-[36rem] touch-pan-y lg:max-w-none" style={{ '--d': '350ms' } as CSSProperties} {...swipe}>
-        {/* Ambient glow in the active member's accent */}
-        <div className="px-layer pointer-events-none absolute -inset-[28%] rounded-full bg-[radial-gradient(closest-side,var(--slide-glow),transparent_72%)] [--k:9px]" />
+      <div className="hero-scale-in relative mx-auto aspect-[1/0.86] w-full max-w-[36rem] touch-pan-y lg:max-w-none" style={{ '--d': '320ms' } as CSSProperties} {...swipe}>
+        <div className="px-layer pointer-events-none absolute -inset-[26%] rounded-full bg-[radial-gradient(closest-side,var(--slide-glow),transparent_72%)] [--k:9px]" />
 
         <div className="px-layer pointer-events-none absolute inset-x-[4%] bottom-0 top-[2%] [--k:5px]">
           <GlassPrism draw className="size-full" />
         </div>
         <Trails />
 
-        {/* Floating accents: desktop/tablet only */}
+        {/* Subtle geometric prism accents: desktop/tablet only */}
         <span aria-hidden="true" className="animate-float absolute start-[4%] top-[10%] size-4 rotate-45 border border-accent/60 will-change-transform max-md:hidden" />
-        <span aria-hidden="true" className="animate-float absolute end-[3%] top-[34%] size-2.5 rounded-full bg-accent-bright shadow-[0_0_14px_rgb(255_114_0/0.9)] will-change-transform [animation-delay:-3s] max-md:hidden" />
         <span aria-hidden="true" className="animate-float absolute start-[1%] bottom-[30%] size-7 rounded-full border border-prism-300/40 will-change-transform [animation-delay:-6s] max-md:hidden" />
+
+        {/* Floating glass studio panels (desktop/tablet perimeter accents, never obstructing faces) */}
+        <div
+          aria-hidden="true"
+          className="px-layer glass-panel pointer-events-none absolute start-1 top-2 z-30 hidden overflow-hidden rounded-2xl border px-4 py-2.5 [--k:-3px] md:block xl:-start-3 xl:top-5"
+        >
+          <span className="pointer-events-none absolute inset-x-3 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(255_128_0/0.65),transparent)]" />
+          <p className="text-[11px] font-medium text-accent-text">{t.hero.visualLabels.studio}</p>
+          <p className="mt-0.5 text-xs font-semibold text-fg">{t.hero.visualLabels.vision}</p>
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="px-layer glass-panel pointer-events-none absolute end-1 top-[14%] z-30 hidden overflow-hidden rounded-2xl border px-4 py-2.5 text-end [--k:4px] md:block xl:-end-2"
+        >
+          <span className="pointer-events-none absolute inset-x-3 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(255_176_0/0.65),transparent)]" />
+          <p className="text-[11px] font-medium text-fg-subtle tabular-nums">
+            {num(index + 1)} / {num(count)}
+          </p>
+          <p className="mt-0.5 text-xs font-semibold text-fg">{t.hero.visualLabels.craft}</p>
+        </div>
 
         <ul className="px-layer absolute inset-0 [--k:3px]">
           {items.map((item, i) => {
@@ -120,21 +135,21 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
         </ul>
       </div>
 
-      {/* Caption: swaps per slide (key restarts the entrance animation). Fixed min-height, so no layout shift. */}
-      <div key={slide.id} className="caption-in mx-auto mt-5 min-h-[11.5rem] max-w-md text-center min-[360px]:min-h-[9.5rem] sm:min-h-[8.5rem]">
+      {/* Caption: clean editorial metadata (unboxed text separators, fixed min-height for zero CLS) */}
+      <div key={slide.id} className="caption-in mx-auto mt-5 min-h-[10.5rem] max-w-md text-center min-[360px]:min-h-[9rem] sm:min-h-[8rem]">
         <p className="text-heading font-semibold text-fg">{member.name}</p>
         <p className="mt-0.5 text-sm font-medium text-accent-text">{member.role}</p>
-        <p className="mt-3 text-sm text-fg-muted">{slide.caption}</p>
-        <ul className="mt-3 flex flex-wrap justify-center gap-2" aria-label={t.a11y.focusAreas}>
-          {slide.focus.map((tag) => (
-            <li key={tag}>
-              <Badge variant="outline">{tag}</Badge>
-            </li>
+        <p className="mt-2.5 text-sm text-fg-muted">{slide.caption}</p>
+        <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium text-fg-subtle" aria-label={t.a11y.focusAreas}>
+          {slide.focus.map((tag, tagIdx) => (
+            <Fragment key={tag}>
+              {tagIdx > 0 ? <li aria-hidden="true">·</li> : null}
+              <li>{tag}</li>
+            </Fragment>
           ))}
         </ul>
       </div>
 
-      {/* Announces slide changes politely, but only when autoplay isn't driving them */}
       <p className="sr-only" aria-live={isPlaying ? 'off' : 'polite'} aria-atomic="true">
         {fmt(s.announce, { current: num(index + 1), total: num(count), name: member.name, role: member.role })}
       </p>

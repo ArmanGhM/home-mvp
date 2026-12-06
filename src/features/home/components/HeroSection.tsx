@@ -1,5 +1,4 @@
 import { useMemo, useRef, type CSSProperties } from 'react'
-import { Badge } from '@/shared/components/ui/Badge'
 import { Button } from '@/shared/components/ui/Button'
 import { Container } from '@/shared/components/ui/Container'
 import { useSlides, useTeam } from '@/shared/hooks/useContent'
@@ -10,17 +9,16 @@ import { buildHeroItems } from '../data/heroItems'
 import { HeroBackdrop } from './HeroBackdrop'
 import { HeroStats } from './HeroStats'
 import { HeroVisualSlot } from './HeroVisualSlot'
-import { StoryButton } from './StoryButton'
+import { TypewriterPhrase } from './TypewriterPhrase'
 
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
 
 /**
- * The hero's entrance is a pure-CSS sequence (backdrop → badge → heading → text → CTAs → stats → visual),
- * so the largest paint is the headline itself and never waits on a script.
- * Mobile order: headline, text, CTAs, visual, stats. Desktop: copy + stats on one side, visual on the other.
+ * Hero section with immediate frame-1 LCP headline, zero-CLS real-time typewriter
+ * identity phrases, two focused CTAs, and the interactive 4-member prism stage.
  */
 export function HeroSection() {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const rootRef = useRef<HTMLElement>(null)
   const team = useTeam()
   const slides = useSlides(slidesBase)
@@ -28,34 +26,47 @@ export function HeroSection() {
   useMouseParallax(rootRef)
 
   return (
-    <section id="top" ref={rootRef} aria-labelledby="hero-title" className="relative isolate overflow-hidden pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24">
+    <section
+      id="top"
+      ref={rootRef}
+      aria-labelledby="hero-title"
+      className="relative isolate overflow-hidden pt-8 pb-16 sm:pt-12 md:pt-28 lg:pt-32 lg:pb-24"
+    >
       <div className="hero-fade" style={delay(0)}>
         <HeroBackdrop />
       </div>
 
-      <Container className="grid items-center gap-x-12 gap-y-12 lg:grid-cols-[1.1fr_1fr] xl:gap-x-16">
+      <Container className="grid items-center gap-x-12 gap-y-10 lg:grid-cols-[1.08fr_1fr] xl:gap-x-16">
         <div className="max-w-2xl lg:self-end">
-          <div className="hero-in" style={delay(120)}>
-            <Badge dot>{t.hero.badge}</Badge>
+          <div className="hero-in" style={delay(100)}>
+            <p className="inline-flex items-center gap-3 text-sm font-medium text-accent-text">
+              <span aria-hidden="true" className="h-px w-7 bg-[linear-gradient(90deg,#ff5a00,#ffb000)]" />
+              <span>{t.hero.badge}</span>
+            </p>
           </div>
 
-          <h1 id="hero-title" className="hero-rise mt-6 text-display font-semibold text-fg md:max-lg:text-[3.75rem]">
-            <span className="block">{t.hero.titleLead}</span>{' '}
-            <span className="block">
-              {t.hero.titleConnector}
-              <span className="text-gradient">{t.hero.titleHighlight}</span>
-            </span>
+          <h1 id="hero-title" className="hero-rise mt-5 text-display font-semibold text-fg md:max-lg:text-[3.3rem]">
+            <span className="block">{t.hero.headlineLead}</span>
+            <TypewriterPhrase key={locale} phrases={t.hero.headlinePhrases} className="mt-1 text-gradient" />
           </h1>
 
-          <p className="hero-in mt-6 max-w-[34rem] text-lead text-fg-muted" style={delay(300)}>
+          <p className="hero-in mt-6 max-w-[35rem] text-lead text-fg-muted" style={delay(240)}>
             {t.hero.description}
           </p>
 
-          <div className="hero-in mt-9 flex flex-wrap items-center gap-x-6 gap-y-4" style={delay(400)}>
+          <div className="hero-in mt-9 flex flex-wrap items-center gap-4" style={delay(340)}>
             <Button to="/projects" size="lg" withArrow>
               {t.hero.ctaPrimary}
             </Button>
-            <StoryButton />
+            <Button
+              to="/#contact"
+              variant="secondary"
+              size="lg"
+              withArrow
+              className="glass-panel hover:shadow-card"
+            >
+              {t.hero.ctaTalk}
+            </Button>
           </div>
         </div>
 
@@ -63,7 +74,7 @@ export function HeroSection() {
           <HeroVisualSlot items={items} />
         </div>
 
-        <div className="hero-in lg:col-start-1 lg:row-start-2 lg:self-start" style={delay(500)}>
+        <div className="hero-in lg:col-start-1 lg:row-start-2 lg:self-start" style={delay(440)}>
           <HeroStats />
         </div>
       </Container>

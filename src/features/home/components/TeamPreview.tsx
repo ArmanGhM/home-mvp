@@ -3,6 +3,7 @@ import { Button } from '@/shared/components/ui/Button'
 import { Reveal } from '@/shared/components/ui/Reveal'
 import { Deferred } from '@/shared/components/ui/Deferred'
 import { Section } from '@/shared/components/ui/Section'
+import { SectionBackdrop } from '@/shared/components/ui/SectionBackdrop'
 import { SectionHeader } from '@/shared/components/ui/SectionHeader'
 import { useTeam } from '@/shared/hooks/useContent'
 import { useI18n } from '@/shared/hooks/useI18n'
@@ -11,7 +12,8 @@ export function TeamPreview() {
   const { t } = useI18n()
   const team = useTeam()
   return (
-    <Section id="team" labelledBy="team-title">
+    <Section id="team" labelledBy="team-title" className="cv-auto isolate overflow-hidden">
+      <SectionBackdrop variant="team" />
       <Reveal>
         <SectionHeader
           id="team-title"
@@ -19,7 +21,7 @@ export function TeamPreview() {
           title={t.team.title}
           description={t.team.description}
           action={
-            <Button to="/team" variant="ghost" size="sm" withArrow>
+            <Button to="/team" variant="secondary" size="sm" withArrow>
               {t.team.viewAll}
             </Button>
           }

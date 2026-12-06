@@ -22,7 +22,7 @@ export function MemberCard({ member, showBio = false, className }: MemberCardPro
     <article
       className={cn(
         'group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface shadow-card',
-        'transition duration-300 hover:border-accent/40 hover:shadow-[0_0_44px_-14px_rgb(255_90_0/0.55)]',
+        'transition-[border-color] duration-300 hover:border-accent/45',
         'has-[h3_a:focus-visible]:outline-2 has-[h3_a:focus-visible]:outline-offset-4 has-[h3_a:focus-visible]:outline-(--focus-ring)',
         className,
       )}

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { ImageSource } from '@/shared/types'
 
 interface ResponsiveImageProps {
@@ -12,10 +13,24 @@ interface ResponsiveImageProps {
   loading?: 'lazy' | 'eager'
   /** `high` for the LCP image only. */
   fetchPriority?: 'high' | 'low' | 'auto'
+  onError?: () => void
 }
 
-/** <picture> with AVIF/WebP sources when the build produced them; always with width/height. */
-export function ResponsiveImage({ image, alt, sizes, width, height, className, loading = 'lazy', fetchPriority }: ResponsiveImageProps) {
+/** <picture> with AVIF/WebP sources when the build produced them; always with width/height and no-referrer policy. */
+export function ResponsiveImage({
+  image,
+  alt,
+  sizes,
+  width,
+  height,
+  className,
+  loading = 'lazy',
+  fetchPriority,
+  onError,
+}: ResponsiveImageProps) {
+  const [failed, setFailed] = useState(false)
+  if (failed) return null
+
   const img = (
     <img
       src={image.src}
@@ -26,6 +41,11 @@ export function ResponsiveImage({ image, alt, sizes, width, height, className, l
       loading={loading}
       fetchPriority={fetchPriority}
       decoding="async"
+      referrerPolicy="no-referrer"
+      onError={() => {
+        setFailed(true)
+        onError?.()
+      }}
       className={className}
     />
   )

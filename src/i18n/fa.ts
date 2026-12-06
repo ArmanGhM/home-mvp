@@ -8,6 +8,7 @@ export const fa: Dictionary = {
   a11y: {
     skipToContent: 'پرش به محتوای اصلی',
     mainNav: 'منوی اصلی',
+    mobileNav: 'ناوبری سریع موبایل',
     footerNav: 'پیوندهای پایین صفحه',
     menu: 'منو',
     openMenu: 'باز کردن منو',
@@ -29,15 +30,39 @@ export const fa: Dictionary = {
     about: 'درباره ما',
     join: 'به تیم ما بپیوندید',
   },
+  carousel: {
+    previous: 'مورد قبلی',
+    next: 'مورد بعدی',
+    goTo: 'رفتن به مورد {n}',
+    status: '{current} از {total}',
+    hint: 'برای جابه‌جایی بکشید یا از کلیدهای جهت‌نما استفاده کنید',
+  },
   hero: {
     badge: 'به PRISM4 خوش آمدید',
+    headlineLead: 'ما تیمی از',
+    headlinePhrases: [
+      'ذهن‌های خلاق هستیم.',
+      'نوآوران دیجیتال هستیم.',
+      'معماران آینده هستیم.',
+      'توسعه‌دهندگان خلاق هستیم.',
+      'طراحان تجربه هستیم.',
+      'حل‌کنندگان مسئله هستیم.',
+      'خالقان پرشور هستیم.',
+      'تبدیل‌کنندگان ایده به تجربه هستیم.',
+    ],
     // NBSP (\u00A0) binds the last two words so a line never ends on an orphan, without text-wrap: balance
     titleLead: 'ما تجربه‌های دیجیتال\u00A0می‌سازیم',
     titleConnector: 'که ',
     titleHighlight: 'رو به جلو حرکت\u00A0می‌کنند.',
-    description: 'تیمی پرشور از توسعه‌دهندگان، طراحان و حل‌کنندگان مسئله که راهکارهای نوآورانهٔ وب می‌سازند.',
+    description: 'چهار سازنده که با پیوند طراحی دقیق، مهندسی قابل‌اتکا و حرکت هدفمند، تجربه‌های وب مدرن را رو به جلو می‌برند.',
     ctaPrimary: 'کاوش در کارهای ما',
     ctaSecondary: 'داستان ما را ببینید',
+    ctaTalk: 'گفتگو کنیم',
+    visualLabels: {
+      studio: 'استودیو خلاقیت',
+      vision: 'چهار ذهن. یک دیدگاه.',
+      craft: 'ایده‌ها به تجربه',
+    },
     stats: { members: 'عضو تیم', projects: 'پروژه تحویل‌شده', years: 'سال همکاری' },
     slider: {
       label: 'اعضای تیم PRISM4',
@@ -84,9 +109,13 @@ export const fa: Dictionary = {
     read: 'ادامهٔ مطلب',
   },
   contact: {
-    titleLine1: 'یک ایده دارید؟',
-    titleLine2: 'بیایید آن را\u00A0بسازیم.',
-    description: 'دربارهٔ ایده یا نقشی که به آن علاقه دارید برایمان بنویسید؛ ظرف دو روز کاری پاسخ می‌دهیم.',
+    eyebrow: 'پروژه‌ای در ذهن دارید؟',
+    titleLine1: 'رویایی در سر دارید؟',
+    titleLine2: 'بیایید آن را واقعی\u00A0کنیم.',
+    description:
+      'هر تجربهٔ دیجیتال ماندگار با یک ایده آغاز می‌شود. ما خلاقیت، فناوری و همکاری را کنار هم می‌گذاریم تا چشم‌انداز شما را به محصولی اثرگذار تبدیل کنیم.',
+    supportingNote: 'بیایید اثری ماندگار بسازیم — ظرف دو روز کاری پاسخ می‌دهیم.',
+    cta: 'شروع پروژه',
     emailLabel: 'ایمیل',
     locationLabel: 'موقعیت',
     form: {
@@ -110,9 +139,14 @@ export const fa: Dictionary = {
     },
   },
   footer: {
-    tagline: 'با هم، بیشتر می‌سازیم.',
+    tagline: 'با هم، بیشتر می‌سازیم — تیم چهارنفره طراحی و مهندسی وب مدرن.',
+    ctaTitle: 'آمادهٔ ساختن تجربهٔ بعدی هستید؟',
+    ctaDescription: 'دربارهٔ محصول، ایده یا همکاری بعدی با تیم ما گفتگو کنید.',
+    ctaAction: 'شروع گفتگو',
     explore: 'پیمایش',
+    sections: 'بخش‌های صفحه',
     contactTitle: 'ارتباط با ما',
+    backToTop: 'بازگشت به بالا',
     rights: '© {year} PRISM4. همهٔ حقوق محفوظ است.',
     credit: 'طراحی و توسعه توسط تیم PRISM4.',
   },
@@ -154,6 +188,10 @@ export const fa: Dictionary = {
       devconnect: { title: 'DevConnect', summary: 'کانون جامعهٔ توسعه‌دهندگان برای اشتراک پرسش، قطعه‌کد و ایده.' },
       taskflow: { title: 'TaskFlow', summary: 'اپلیکیشن هوشمند مدیریت وظایف که تیم‌های کوچک را همگام نگه می‌دارد.' },
       'ai-studio': { title: 'AI Studio', summary: 'ابزار خلاقانهٔ مبتنی بر هوش مصنوعی برای ساخت و پالایش ایده‌های بصری.' },
+      'prism-ui': {
+        title: 'PrismUI',
+        summary: 'کیت توکن‌ها و کامپوننت‌های دوزبانه (راست‌به‌چپ و چپ‌به‌راست) با تم دوگانه برای محصولات وب.',
+      },
     },
     articles: {
       'building-scalable-react-apps': {
@@ -170,6 +208,16 @@ export const fa: Dictionary = {
         title: 'CI که یک تیم کوچک بتواند به آن اعتماد کند',
         excerpt: 'راه‌اندازی عملی GitHub Actions و Docker: بازخورد سریع، بیلد قابل‌تکرار و بدون تشریفات اضافه.',
         category: 'دواپس',
+      },
+      'rtl-persian-typography-at-scale': {
+        title: 'تایپوگرافی فارسی و چیدمان منطقی در وب',
+        excerpt: 'نکاتی عملی برای طراحی رابط‌های دوزبانه با CSS منطقی، جفت‌سازی فونت و کنترل فاصلهٔ حروف.',
+        category: 'طراحی',
+      },
+      'zero-shift-web-performance': {
+        title: 'کارایی وب با جابه‌جایی چیدمان صفر',
+        excerpt: 'چگونه بارگذاری تنبل بخش‌های پایین صفحه، پیش‌بارگذاری فونت و تصاویر واکنش‌گرا Core Web Vitals را تضمین می‌کنند.',
+        category: 'عملکرد',
       },
     },
     slides: {

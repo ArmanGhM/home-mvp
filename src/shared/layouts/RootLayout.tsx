@@ -1,13 +1,16 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Outlet } from 'react-router-dom'
 import { scheduleScrollAnimations } from '@/shared/animations/scrollReveal'
 import { Deferred } from '@/shared/components/ui/Deferred'
+import { ScrollProgress } from '@/shared/components/ui/ScrollProgress'
 import { useI18n } from '@/shared/hooks/useI18n'
-import { Footer } from './Footer'
+import { MobileBottomNav } from './MobileBottomNav'
 import { Navbar } from './Navbar'
 import { ScrollManager } from './ScrollManager'
 
-/** App shell: skip link, navbar, routed content, footer. Every feature renders inside <Outlet/>. */
+const Footer = lazy(() => import('./Footer').then((m) => ({ default: m.Footer })))
+
+/** App shell: skip link, desktop header, routed content, lazy footer, and mobile floating bottom nav. */
 export function RootLayout() {
   const { t } = useI18n()
 
@@ -19,14 +22,21 @@ export function RootLayout() {
       <a href="#main" className="skip-link">
         {t.a11y.skipToContent}
       </a>
+      {/* Phone top reading progress bar (2px fixed) */}
+      <div className="fixed inset-x-0 top-0 z-50 h-0.5 md:hidden">
+        <ScrollProgress />
+      </div>
       <ScrollManager />
       <Navbar />
       <main id="main" tabIndex={-1} className="outline-none">
         <Outlet />
       </main>
-      <Deferred id="footer" className="min-h-[55rem] md:min-h-[27.5rem]">
-        <Footer />
+      <Deferred id="footer" className="min-h-[42rem] md:min-h-[30rem]">
+        <Suspense fallback={<div aria-hidden="true" className="min-h-[42rem] md:min-h-[30rem]" />}>
+          <Footer />
+        </Suspense>
       </Deferred>
+      <MobileBottomNav />
     </>
   )
 }
