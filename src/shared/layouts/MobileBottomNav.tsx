@@ -1,4 +1,6 @@
+import { m } from 'framer-motion'
 import { Link, useLocation } from 'react-router-dom'
+import { PRISM_SNAPPY_SPRING } from '@/shared/animations/presets'
 import { BookOpenIcon, CompassIcon, HomeIcon, LayersIcon, UsersIcon } from '@/shared/components/icons'
 import { getActiveNavTo, navItems } from '@/shared/data/navigation'
 import { useI18n } from '@/shared/hooks/useI18n'
@@ -15,9 +17,9 @@ const NAV_ICONS: Record<NavId, typeof HomeIcon> = {
 
 /**
  * Gradient-rich floating glass capsule Bottom Navigation Bar for phones (< md):
- * - 1.5px glowing orange-amber gradient border ring with soft bottom ambient glow
- * - Multi-layer dark/theme-aware gradient glass shell + backdrop-blur fallback
- * - Vibrant gradient-filled active pill highlight, >= 44px touch targets, and env(safe-area-inset-bottom)
+ * - Preserves existing 5-item bottom capsule design and >= 44px touch targets
+ * - Motion layoutId glides the vibrant orange-amber gradient indicator cleanly between active tabs
+ * - Crisp spring icon lift and tactile whileTap feedback tailored for touchscreen ergonomics
  */
 export function MobileBottomNav() {
   const { t } = useI18n()
@@ -50,26 +52,44 @@ export function MobileBottomNav() {
               const Icon = NAV_ICONS[item.id]
               return (
                 <li key={item.to} className="min-w-0">
-                  <Link
-                    to={item.to}
-                    aria-current={active ? 'page' : undefined}
-                    className={cn(
-                      'group relative flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5 transition-[color,background-color,box-shadow,transform] duration-200',
-                      active
-                        ? 'bg-[linear-gradient(135deg,#ff5a00_0%,#ff7a14_55%,#ffb000_100%)] text-accent-fg shadow-[0_6px_18px_-4px_rgb(255_95_0/0.6)] scale-[1.02]'
-                        : 'text-fg-muted hover:text-fg active:scale-95',
-                    )}
-                  >
-                    <Icon
-                      size={18}
-                      strokeWidth={active ? 2.3 : 1.75}
-                      aria-hidden="true"
-                      className={cn('transition-transform duration-200', !active && 'group-hover:scale-105')}
-                    />
-                    <span className={cn('max-w-full truncate text-[11px] leading-tight whitespace-nowrap', active ? 'font-semibold' : 'font-medium')}>
-                      {t.nav[item.id]}
-                    </span>
-                  </Link>
+                  <m.div whileTap={{ scale: 0.92 }} transition={PRISM_SNAPPY_SPRING}>
+                    <Link
+                      to={item.to}
+                      aria-current={active ? 'page' : undefined}
+                      className={cn(
+                        'group relative flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1 transition-colors duration-200',
+                        active ? 'text-accent-fg' : 'text-fg-muted hover:text-fg',
+                      )}
+                    >
+                      {active ? (
+                        <m.span
+                          layoutId="mobile-bottom-active-pill"
+                          aria-hidden="true"
+                          transition={PRISM_SNAPPY_SPRING}
+                          className="absolute inset-0 rounded-full bg-[linear-gradient(135deg,#ff5a00_0%,#ff7a14_55%,#ffb000_100%)] shadow-[0_6px_18px_-4px_rgb(255_95_0/0.6)]"
+                        />
+                      ) : null}
+                      <m.span
+                        animate={active ? { y: -0.5, scale: 1.08 } : { y: 0, scale: 1 }}
+                        transition={PRISM_SNAPPY_SPRING}
+                        className="relative z-10"
+                      >
+                        <Icon
+                          size={18}
+                          strokeWidth={active ? 2.3 : 1.75}
+                          aria-hidden="true"
+                        />
+                      </m.span>
+                      <span
+                        className={cn(
+                          'relative z-10 max-w-full truncate text-[11px] leading-tight whitespace-nowrap',
+                          active ? 'font-semibold' : 'font-medium',
+                        )}
+                      >
+                        {t.nav[item.id]}
+                      </span>
+                    </Link>
+                  </m.div>
                 </li>
               )
             })}

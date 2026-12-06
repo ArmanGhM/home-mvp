@@ -1,43 +1,82 @@
-import type { Variants } from 'framer-motion'
+import type { Transition, Variants } from 'framer-motion'
 
 /**
- * The whole motion vocabulary of the site. Every animation is one of these,
- * so the page moves with one voice. (`import type`: no Framer code in the main bundle.)
+ * PRISM4 Unified Motion Vocabulary
+ * ---------------------------------------------------------------------------
+ * - Typed with `import type` where possible so feature bundles stay minimal.
+ * - All variants animate compositor-safe properties (`opacity`, `transform`, `clipPath`).
+ * - Single viewport rule (`once: true, amount: 0.14`) so reveals play once cleanly.
  */
-export type RevealKind = 'fadeUp' | 'fadeIn' | 'scaleIn' | 'slideIn'
+export type RevealKind = 'fadeUp' | 'fadeIn' | 'scaleIn' | 'slideIn' | 'clipReveal' | 'prismRise'
 
-/** GSAP "from" states, used by scroll reveals. `dir` is 1 (LTR) or -1 (RTL) so slides enter from the inline end. */
-export function gsapFrom(kind: RevealKind, dir: 1 | -1): Record<string, number> {
+export const PRISM_EASE = [0.16, 1, 0.3, 1] as const
+export const PRISM_SPRING: Transition = { type: 'spring', stiffness: 390, damping: 32, mass: 0.85 }
+export const PRISM_SNAPPY_SPRING: Transition = { type: 'spring', stiffness: 480, damping: 34, mass: 0.72 }
+export const PRISM_VIEWPORT = { once: true, amount: 0.14 } as const
+
+/** Builds Framer Motion entrance variants parameterized cleanly by reading direction (`1` LTR, `-1` RTL) and delay. */
+export function buildRevealVariants(kind: RevealKind, dir: 1 | -1 = 1, delaySec = 0): Variants {
+  const duration = kind === 'clipReveal' || kind === 'prismRise' ? 0.68 : 0.56
+  const transition: Transition = { duration, delay: delaySec, ease: PRISM_EASE }
+
   switch (kind) {
-    case 'fadeUp':
-      return { opacity: 0, y: 28 }
     case 'fadeIn':
-      return { opacity: 0 }
+      return {
+        hidden: { opacity: 0 },
+        visible: { opacity: 1, transition: { duration: 0.4, delay: delaySec, ease: PRISM_EASE } },
+      }
     case 'scaleIn':
-      return { opacity: 0, scale: 0.94 }
+      return {
+        hidden: { opacity: 0, scale: 0.94, y: 14 },
+        visible: { opacity: 1, scale: 1, y: 0, transition },
+      }
     case 'slideIn':
-      return { opacity: 0, x: 40 * dir }
+      return {
+        hidden: { opacity: 0, x: 34 * dir },
+        visible: { opacity: 1, x: 0, transition },
+      }
+    case 'clipReveal':
+      return {
+        hidden: { opacity: 0, y: 26, clipPath: 'inset(0% 0% 16% 0%)' },
+        visible: { opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0%)', transition },
+      }
+    case 'prismRise':
+      return {
+        hidden: { opacity: 0, y: 30, scale: 0.965 },
+        visible: { opacity: 1, y: 0, scale: 1, transition },
+      }
+    case 'fadeUp':
+    default:
+      return {
+        hidden: { opacity: 0, y: 22 },
+        visible: { opacity: 1, y: 0, transition },
+      }
   }
 }
 
-/** Framer Motion variants for component-level transitions. */
+/** Tactile micro-interaction presets for interactive cards and navigation items. */
+export const TOUCH_TAP = { scale: 0.975 } as const
+export const BUTTON_TAP = { scale: 0.97 } as const
+export const CARD_HOVER_SPRING: Transition = { duration: 0.24, ease: PRISM_EASE }
+
+/** Shared Motion variants for menus, captions, and status overlays. */
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } },
+  hidden: { opacity: 0, y: 14 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.36, ease: PRISM_EASE } },
 }
 export const fadeIn: Variants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.3 } },
+  visible: { opacity: 1, transition: { duration: 0.28, ease: PRISM_EASE } },
 }
 export const scaleIn: Variants = {
-  hidden: { opacity: 0, scale: 0.96 },
-  visible: { opacity: 1, scale: 1, transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] } },
+  hidden: { opacity: 0, scale: 0.95 },
+  visible: { opacity: 1, scale: 1, transition: { duration: 0.34, ease: PRISM_EASE } },
 }
 export const slideIn: Variants = {
-  hidden: { opacity: 0, x: 24 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } },
+  hidden: { opacity: 0, x: 22 },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.38, ease: PRISM_EASE } },
 }
 export const stagger: Variants = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.06, delayChildren: 0.08 } },
+  visible: { transition: { staggerChildren: 0.055, delayChildren: 0.04 } },
 }

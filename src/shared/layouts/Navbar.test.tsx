@@ -1,6 +1,7 @@
+import { domAnimation, LazyMotion } from 'framer-motion'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { I18nProvider } from '@/app/providers/I18nProvider'
 import { ThemeProvider } from '@/app/providers/ThemeProvider'
 import { mockMatchMedia } from '@/test/setup'
@@ -11,7 +12,12 @@ const renderNavbar = (initialEntry = '/') =>
     <MemoryRouter initialEntries={[initialEntry]}>
       <I18nProvider>
         <ThemeProvider>
-          <Navbar />
+          <LazyMotion features={domAnimation}>
+            <Navbar />
+            <main id="main-content" tabIndex={-1}>
+              Main Content
+            </main>
+          </LazyMotion>
         </ThemeProvider>
       </I18nProvider>
     </MemoryRouter>,
@@ -23,10 +29,31 @@ describe('Navbar', () => {
     document.body.style.overflow = ''
   })
 
-  it('renders desktop navigation and marks the active route', () => {
-    renderNavbar('/projects')
+  it('keeps the header permanently fixed and renders desktop navigation with active route', () => {
+    const { container } = renderNavbar('/projects')
+    const header = container.querySelector('header')
+    expect(header).toHaveClass('fixed', 'inset-x-0', 'top-0')
+
     const activeLinks = screen.getAllByRole('link', { name: 'پروژه‌ها', hidden: true })
     expect(activeLinks.some((link) => link.getAttribute('aria-current') === 'page')).toBe(true)
+  })
+
+  it('integrates Skip to Main Content inside the header and focuses #main-content cleanly', () => {
+    renderNavbar('/')
+    const skipLink = screen.getByRole('link', { name: 'پرش به محتوای اصلی' })
+    expect(skipLink).toHaveAttribute('href', '#main-content')
+
+    const mainEl = document.getElementById('main-content')!
+    const scrollIntoViewMock = vi.fn()
+    mainEl.scrollIntoView = scrollIntoViewMock
+
+    fireEvent.click(skipLink)
+
+    expect(scrollIntoViewMock).toHaveBeenCalledWith({
+      behavior: 'smooth',
+      block: 'start',
+    })
+    expect(document.activeElement).toBe(mainEl)
   })
 
   it('toggles the tablet hamburger menu, locks body scroll, and closes on Escape', () => {

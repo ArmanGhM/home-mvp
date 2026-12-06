@@ -1,3 +1,4 @@
+import { domAnimation, LazyMotion, MotionConfig } from 'framer-motion'
 import { render } from '@testing-library/react'
 import type { ReactElement } from 'react'
 import { MemoryRouter } from 'react-router-dom'
@@ -10,7 +11,11 @@ export function renderApp(ui: ReactElement, { locale, route = '/' }: { locale?: 
   return render(
     <MemoryRouter initialEntries={[route]}>
       <I18nProvider>
-        <ThemeProvider>{ui}</ThemeProvider>
+        <ThemeProvider>
+          <MotionConfig reducedMotion="user">
+            <LazyMotion features={domAnimation}>{ui}</LazyMotion>
+          </MotionConfig>
+        </ThemeProvider>
       </I18nProvider>
     </MemoryRouter>,
   )

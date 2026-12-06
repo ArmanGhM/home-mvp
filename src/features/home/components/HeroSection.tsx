@@ -30,7 +30,7 @@ export function HeroSection() {
       id="top"
       ref={rootRef}
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden pt-8 pb-16 sm:pt-12 md:pt-28 lg:pt-32 lg:pb-24"
+      className="relative isolate pt-8 pb-16 sm:pt-12 md:pt-14 lg:pt-16 lg:pb-24"
     >
       <div className="hero-fade" style={delay(0)}>
         <HeroBackdrop />
@@ -48,17 +48,24 @@ export function HeroSection() {
             </p>
           </div>
 
-          <h1 id="hero-title" className="hero-rise mt-5 text-display font-semibold text-fg md:max-lg:text-[3.3rem]">
+          <h1
+            id="hero-title"
+            className="hero-rise mt-5 text-display font-semibold text-fg md:max-lg:text-[3.1rem]"
+          >
             <span className="block">{t.hero.headlineLead}</span>
-            <TypewriterPhrase key={locale} phrases={t.hero.headlinePhrases} className="mt-1 text-gradient" />
+            <TypewriterPhrase
+              key={locale}
+              phrases={t.hero.headlinePhrases}
+              className="mt-2.5 text-gradient sm:mt-3.5"
+            />
           </h1>
 
-          <p className="hero-in mt-6 max-w-[35rem] text-lead text-fg-muted" style={delay(240)}>
+          <p className="hero-in mt-7 max-w-[35rem] text-lead text-fg-muted" style={delay(240)}>
             {t.hero.description}
           </p>
 
-          <div className="hero-in mt-9 flex flex-wrap items-center gap-4" style={delay(340)}>
-            <Button to="/projects" size="lg" withArrow>
+          <div className="hero-in mt-8 flex flex-wrap items-center gap-3.5 sm:mt-9 sm:gap-4" style={delay(340)}>
+            <Button to="/projects" size="lg" withArrow className="max-[400px]:w-full">
               {t.hero.ctaPrimary}
             </Button>
             <Button
@@ -66,7 +73,7 @@ export function HeroSection() {
               variant="secondary"
               size="lg"
               withArrow
-              className="glass-panel hover:shadow-card"
+              className="glass-panel hover:shadow-card max-[400px]:w-full"
             >
               {t.hero.ctaTalk}
             </Button>

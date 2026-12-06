@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react'
+import { m } from 'framer-motion'
+import { useId, type ReactNode } from 'react'
+import { PRISM_SNAPPY_SPRING } from '@/shared/animations/presets'
 import { ChevronLeftIcon, ChevronRightIcon } from '@/shared/components/icons'
 import { IconButton } from '@/shared/components/ui/IconButton'
 import { fmt, formatNumber } from '@/i18n'
@@ -24,10 +26,12 @@ const SLIDE_WIDTHS: Record<2 | 3, string> = {
 /**
  * Reusable, accessible multi-item Carousel:
  * - Native CSS scroll-snap for mobile swipe + desktop pointer drag
- * - Previous / Next buttons, pagination dots, and tabular slide counter
+ * - Motion layoutId spring indicator gliding across active pagination markers
+ * - Previous / Next buttons, 44px touch pagination targets, and tabular slide counter
  * - Full RTL / LTR awareness and prefers-reduced-motion support
  */
 export function Carousel<T>({ items, getKey, renderItem, label, columns = 3, className }: CarouselProps<T>) {
+  const uid = useId()
   const { t, dir, locale } = useI18n()
   const rtl = dir === 'rtl'
   const count = items.length
@@ -43,12 +47,12 @@ export function Carousel<T>({ items, getKey, renderItem, label, columns = 3, cla
       onKeyDown={onKeyDown}
       className={cn('relative', className)}
     >
-      {/* Scroll-snap viewport */}
+      {/* Scroll-snap viewport (-mt-2 + pt-2 preserves card hover lift without vertical edge clipping) */}
       <div
         ref={trackRef}
         {...trackProps}
         className={cn(
-          'no-scrollbar flex gap-5 overflow-x-auto pb-2 lg:gap-6',
+          'no-scrollbar -mt-2 flex gap-5 overflow-x-auto pt-2 pb-3 lg:gap-6',
           isDragging ? 'cursor-grabbing select-none' : 'snap-x snap-mandatory cursor-grab',
         )}
       >
@@ -65,7 +69,7 @@ export function Carousel<T>({ items, getKey, renderItem, label, columns = 3, cla
         ))}
       </div>
 
-      {/* Controls bar: Status + Pagination + Prev/Next */}
+      {/* Controls bar: Status + Gliding Pagination + Prev/Next */}
       {count > 1 ? (
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
           <div className="flex items-center gap-4">
@@ -90,12 +94,19 @@ export function Carousel<T>({ items, getKey, renderItem, label, columns = 3, cla
                   >
                     <span
                       className={cn(
-                        'block h-1.5 rounded-full transition-[width,background-color] duration-300',
-                        active
-                          ? 'w-8 bg-[linear-gradient(90deg,#ff5a00,#ffb000)] shadow-[0_2px_10px_-2px_rgb(255_95_0/0.6)]'
-                          : 'w-2 bg-fg/20 group-hover/dot:bg-fg/40',
+                        'relative block h-1.5 rounded-full bg-fg/20 transition-[width,background-color] duration-300',
+                        active ? 'w-8' : 'w-2 group-hover/dot:bg-fg/40',
                       )}
-                    />
+                    >
+                      {active ? (
+                        <m.span
+                          layoutId={`${uid}-active-dot`}
+                          aria-hidden="true"
+                          transition={PRISM_SNAPPY_SPRING}
+                          className="absolute inset-0 rounded-full bg-[linear-gradient(90deg,#ff5a00,#ffb000)] shadow-[0_2px_10px_-2px_rgb(255_95_0/0.6)]"
+                        />
+                      ) : null}
+                    </span>
                   </button>
                 )
               })}

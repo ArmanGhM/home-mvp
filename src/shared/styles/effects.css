@@ -14,9 +14,11 @@
   color: transparent;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  /* background-clip:text only paints inside the line box; Arabic-script descenders reach past it */
-  padding-block: 0.14em;
-  margin-block: -0.14em;
+  /* background-clip:text only paints inside the line box; Persian ascenders/descenders and italic Latin edges reach past it */
+  padding-block: 0.28em;
+  margin-block: -0.28em;
+  padding-inline: 0.06em;
+  margin-inline: -0.06em;
 }
 
 /* Selective glassmorphism surfaces with Safari prefix and readable no-blur fallback */
@@ -82,6 +84,36 @@
   );
 }
 
+/* Specular diagonal light sheen on primary interactive actions (compositor transform only) */
+.btn-prism-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-prism-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -35%;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 20%, rgb(255 255 255 / 0.36) 50%, transparent 80%);
+  transform: translate3d(-140%, 0, 0) skewX(-18deg);
+  transition: transform 620ms var(--ease-out-expo);
+}
+.btn-prism-sheen:hover::after,
+.btn-prism-sheen:focus-visible::after {
+  transform: translate3d(420%, 0, 0) skewX(-18deg);
+}
+
+/* Slow orbital rotation for lightweight SVG ring accents */
+@keyframes prism-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.prism-orbit-slow {
+  animation: prism-orbit 46s linear infinite;
+}
+
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass-surface,
   .glass-nav,
@@ -137,20 +169,36 @@
   contain-intrinsic-size: auto 560px;
 }
 
-.skip-link {
-  position: fixed;
-  inset-inline-start: 1rem;
-  top: 0.75rem;
-  z-index: 100;
-  transform: translateY(-200%);
-  border-radius: var(--radius-control);
-  background: var(--accent);
-  color: var(--accent-fg);
-  padding: 0.6rem 1rem;
-  font-weight: 600;
-  transition: transform 150ms var(--ease-out-expo);
+/* Centered tabular numeric alignment for animated hero statistics */
+.stat-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
-.skip-link:focus { transform: translateY(0); }
+
+/* Header-integrated skip-to-main-content capsule: visually hidden until keyboard focus or scrolled, positioned after Logo via CSS order so Logo never shifts */
+.header-skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate3d(0, -4px, 0) scale(0.96);
+}
+.header-skip-link:focus-visible,
+.header-skip-link[data-visible="true"] {
+  position: relative;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
 
 /* One orchestrated page-load sequence for the hero (CSS only, so the LCP never waits on JS) */
 @keyframes hero-in {

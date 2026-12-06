@@ -1,3 +1,4 @@
+import { m } from 'framer-motion'
 import { Fragment, type CSSProperties } from 'react'
 import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from '@/shared/components/icons'
 import { GlassPrism } from '@/shared/components/brand/GlassPrism'
@@ -68,6 +69,17 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
       <div className="hero-scale-in relative mx-auto aspect-[1/0.86] w-full max-w-[36rem] touch-pan-y lg:max-w-none" style={{ '--d': '320ms' } as CSSProperties} {...swipe}>
         <div className="px-layer pointer-events-none absolute -inset-[26%] rounded-full bg-[radial-gradient(closest-side,var(--slide-glow),transparent_72%)] [--k:9px]" />
 
+        {/* Desktop-only slow orbital optical ring framing the prism stage */}
+        <svg
+          viewBox="0 0 520 520"
+          fill="none"
+          aria-hidden="true"
+          className="prism-orbit-slow pointer-events-none absolute inset-x-[6%] top-[-4%] hidden size-[88%] opacity-40 md:block"
+        >
+          <circle cx="260" cy="260" r="246" stroke="url(#hv-trail)" strokeWidth="0.9" strokeDasharray="6 14 28 14" />
+          <circle cx="260" cy="260" r="218" className="stroke-indigo-400/20" strokeDasharray="2 12" />
+        </svg>
+
         <div className="px-layer pointer-events-none absolute inset-x-[4%] bottom-0 top-[2%] [--k:5px]">
           <GlassPrism draw className="size-full" />
         </div>
@@ -135,19 +147,26 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
         </ul>
       </div>
 
-      {/* Caption: clean editorial metadata (unboxed text separators, fixed min-height for zero CLS) */}
-      <div key={slide.id} className="caption-in mx-auto mt-5 min-h-[10.5rem] max-w-md text-center min-[360px]:min-h-[9rem] sm:min-h-[8rem]">
-        <p className="text-heading font-semibold text-fg">{member.name}</p>
-        <p className="mt-0.5 text-sm font-medium text-accent-text">{member.role}</p>
-        <p className="mt-2.5 text-sm text-fg-muted">{slide.caption}</p>
-        <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium text-fg-subtle" aria-label={t.a11y.focusAreas}>
-          {slide.focus.map((tag, tagIdx) => (
-            <Fragment key={tag}>
-              {tagIdx > 0 ? <li aria-hidden="true">·</li> : null}
-              <li>{tag}</li>
-            </Fragment>
-          ))}
-        </ul>
+      {/* Caption: clean editorial metadata with immediate Motion reveal (fixed min-height prevents CLS) */}
+      <div className="mx-auto mt-5 min-h-[10.5rem] max-w-md text-center min-[360px]:min-h-[9rem] sm:min-h-[8rem]">
+        <m.div
+          key={slide.id}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <p className="text-heading font-semibold text-fg">{member.name}</p>
+          <p className="mt-0.5 text-sm font-medium text-accent-text">{member.role}</p>
+          <p className="mt-2.5 text-sm text-fg-muted">{slide.caption}</p>
+          <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium text-fg-subtle" aria-label={t.a11y.focusAreas}>
+            {slide.focus.map((tag, tagIdx) => (
+              <Fragment key={tag}>
+                {tagIdx > 0 ? <li aria-hidden="true">·</li> : null}
+                <li>{tag}</li>
+              </Fragment>
+            ))}
+          </ul>
+        </m.div>
       </div>
 
       <p className="sr-only" aria-live={isPlaying ? 'off' : 'polite'} aria-atomic="true">

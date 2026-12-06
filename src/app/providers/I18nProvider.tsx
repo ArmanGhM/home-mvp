@@ -1,7 +1,6 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { applyLocale, dictionaries, directionOf, persistLocale, readInitialLocale, type Locale } from '@/i18n'
 import { I18nContext } from '@/shared/hooks/useI18n'
-import { refreshScrollAnimations } from '@/shared/animations/scrollReveal'
 
 interface ScrollAnchor {
   id: string
@@ -41,7 +40,6 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       const section = document.getElementById(saved.id)
       if (section) window.scrollBy({ top: section.getBoundingClientRect().top - saved.top, behavior: 'instant' })
     }
-    refreshScrollAnimations()
   }, [locale])
 
   const setLocale = useCallback((next: Locale) => {

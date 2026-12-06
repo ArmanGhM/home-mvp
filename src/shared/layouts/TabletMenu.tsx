@@ -1,5 +1,7 @@
+import { m } from 'framer-motion'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { PRISM_EASE } from '@/shared/animations/presets'
 import {
   ArrowUpRightIcon,
   BookOpenIcon,
@@ -32,7 +34,8 @@ interface TabletMenuProps {
 
 /**
  * Glassmorphism + multi-stop gradient navigation drawer exclusively for Tablet viewports (768px–1023px).
- * Handles Escape key, outside backdrop click, focus trapping, and body scroll locking.
+ * Uses Motion for React for scrim fade, drawer spring entrance, staggered navigation links, and tactile press states,
+ * while preserving aria-hidden, Escape handling, outside click dismissal, focus trapping, and scroll lock.
  */
 export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
   const { t } = useI18n()
@@ -43,26 +46,30 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
 
   return (
     <div className="hidden md:block lg:hidden">
-      {/* Dimmed backdrop scrim — sits behind the z-10 header bar & panel, closes on outside click */}
-      <div
+      {/* Dimmed backdrop scrim */}
+      <m.div
         aria-hidden="true"
         onClick={onClose}
+        initial={false}
+        animate={open ? { opacity: 1 } : { opacity: 0 }}
+        transition={{ duration: 0.24, ease: PRISM_EASE }}
         className={cn(
-          'fixed inset-0 z-0 bg-canvas/55 backdrop-blur-[6px] transition-[opacity,visibility] duration-250',
-          open ? 'visible opacity-100' : 'invisible pointer-events-none opacity-0',
+          'fixed inset-0 z-0 bg-canvas/55 backdrop-blur-[6px]',
+          open ? 'visible pointer-events-auto' : 'invisible pointer-events-none',
         )}
       />
 
       {/* Floating gradient-framed tablet menu drawer */}
-      <div
+      <m.div
         id="tablet-nav-menu"
         ref={panelRef}
         aria-hidden={!open}
+        initial={false}
+        animate={open ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: -10, scale: 0.98 }}
+        transition={{ duration: 0.28, ease: PRISM_EASE }}
         className={cn(
-          'relative z-10 mx-auto mt-2.5 max-w-page origin-top transition-[opacity,transform,visibility] duration-250 ease-[var(--ease-out-expo)]',
-          open
-            ? 'visible pointer-events-auto translate-y-0 scale-100 opacity-100'
-            : 'invisible pointer-events-none -translate-y-2 scale-[0.985] opacity-0',
+          'relative z-10 mx-auto mt-2.5 max-w-page origin-top will-change-transform',
+          open ? 'visible pointer-events-auto' : 'invisible pointer-events-none',
         )}
       >
         <div className="header-gradient-frame rounded-2xl p-px">
@@ -75,17 +82,23 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
 
             <nav aria-label={t.a11y.mainNav}>
               <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-                {navItems.map((item) => {
+                {navItems.map((item, i) => {
                   const active = item.to === activeTo
                   const Icon = NAV_ICONS[item.id]
                   return (
-                    <li key={item.to}>
+                    <m.li
+                      key={item.to}
+                      initial={false}
+                      animate={open ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+                      transition={{ duration: 0.28, delay: open ? 0.04 + i * 0.035 : 0, ease: PRISM_EASE }}
+                      whileTap={{ scale: 0.985 }}
+                    >
                       <Link
                         to={item.to}
                         onClick={onClose}
                         aria-current={active ? 'page' : undefined}
                         className={cn(
-                          'group flex min-h-12 items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 transition-[color,background-color,box-shadow,transform] duration-200',
+                          'group flex min-h-12 items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 transition-[color,background-color,box-shadow] duration-200',
                           active
                             ? 'bg-[linear-gradient(135deg,#ff5a00_0%,#ff7a14_55%,#ffb000_100%)] text-accent-fg shadow-[0_8px_22px_-6px_rgb(255_95_0/0.6),inset_0_1px_0_rgb(255_255_255/0.32)]'
                             : 'border border-transparent bg-canvas/35 text-fg hover:border-line-strong/75 hover:bg-fg/[0.06]',
@@ -116,7 +129,7 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
                           )}
                         />
                       </Link>
-                    </li>
+                    </m.li>
                   )
                 })}
               </ul>
@@ -130,7 +143,7 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
             </div>
           </div>
         </div>
-      </div>
+      </m.div>
     </div>
   )
 }

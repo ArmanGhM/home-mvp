@@ -13,11 +13,22 @@ export function ScrollManager() {
     if (hash) {
       flushDeferred()
       let inner = 0
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       const outer = requestAnimationFrame(() => {
         inner = requestAnimationFrame(() => {
-          const target = document.getElementById(decodeURIComponent(hash.slice(1)))
-          if (target) target.scrollIntoView()
-          else window.scrollTo({ top: 0, behavior: 'instant' })
+          const targetId = decodeURIComponent(hash.slice(1))
+          const target = document.getElementById(targetId)
+          if (target) {
+            target.scrollIntoView({
+              behavior: reducedMotion ? 'auto' : 'smooth',
+              block: 'start',
+            })
+            if (targetId === 'main-content') {
+              target.focus({ preventScroll: true })
+            }
+          } else {
+            window.scrollTo({ top: 0, behavior: 'instant' })
+          }
         })
       })
       return () => {

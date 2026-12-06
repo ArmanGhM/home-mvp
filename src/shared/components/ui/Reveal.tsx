@@ -1,6 +1,7 @@
-import { useEffect, useRef, type ReactNode } from 'react'
-import { registerReveal } from '@/shared/animations/scrollReveal'
-import type { RevealKind } from '@/shared/animations/presets'
+import { m, useReducedMotion } from 'framer-motion'
+import { useMemo, type ReactNode } from 'react'
+import { buildRevealVariants, PRISM_VIEWPORT, type RevealKind } from '@/shared/animations/presets'
+import { useI18n } from '@/shared/hooks/useI18n'
 
 interface RevealProps {
   kind?: RevealKind
@@ -11,21 +12,29 @@ interface RevealProps {
 }
 
 /**
- * Scroll reveal powered by GSAP ScrollTrigger (loaded lazily after first interaction).
- * Content is visible by default: the element is only hidden once GSAP is ready and the
- * element is still below the fold, so nothing depends on a script loading.
+ * Viewport scroll reveal powered by Motion for React (`m.div` + `LazyMotion domAnimation`).
+ * Triggers once when entering the viewport (`viewport={{ once: true }}`) and stays immediately visible
+ * when `prefers-reduced-motion` is active.
  */
 export function Reveal({ kind = 'fadeUp', delay = 0, className, children }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null)
+  const reducedMotion = useReducedMotion()
+  const { dir } = useI18n()
+  const dirNum = dir === 'rtl' ? -1 : 1
+  const variants = useMemo(() => buildRevealVariants(kind, dirNum, delay / 1000), [kind, dirNum, delay])
 
-  useEffect(() => {
-    const el = ref.current
-    return el ? registerReveal(el, { kind, delay }) : undefined
-  }, [kind, delay])
+  if (reducedMotion) {
+    return <div className={className}>{children}</div>
+  }
 
   return (
-    <div ref={ref} className={className}>
+    <m.div
+      variants={variants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={PRISM_VIEWPORT}
+      className={className}
+    >
       {children}
-    </div>
+    </m.div>
   )
 }

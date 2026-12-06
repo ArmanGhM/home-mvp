@@ -30,19 +30,19 @@ export function ContactSection() {
 
       <div className="grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-16">
         {/* Left editorial collaboration narrative */}
-        <Reveal>
+        <Reveal kind="clipReveal">
           <p className="inline-flex items-center gap-3 text-sm font-medium text-accent-text">
-            <span aria-hidden="true" className="h-px w-7 bg-[linear-gradient(90deg,#ff5a00,#ffb000)]" />
+            <span aria-hidden="true" className="h-px w-7 bg-[linear-gradient(90deg,#ff5a00,#ffb000)] rtl:bg-[linear-gradient(270deg,#ff5a00,#ffb000)]" />
             <span>{t.contact.eyebrow}</span>
           </p>
 
-          <h2 id="contact-title" className="mt-5 text-headline font-semibold text-fg">
+          <h2 id="contact-title" className="mt-5 flex flex-col gap-1.5 text-headline font-semibold text-fg sm:gap-2">
             <span className="block">{t.contact.titleLine1}</span>
-            <span className="mt-1 block text-gradient">{t.contact.titleLine2}</span>
+            <span className="block text-gradient">{t.contact.titleLine2}</span>
           </h2>
 
-          <p className="mt-6 max-w-xl text-lead text-fg-muted">{t.contact.description}</p>
-          <p className="mt-3 text-sm font-medium text-fg-subtle">{t.contact.supportingNote}</p>
+          <p className="mt-7 max-w-xl text-lead text-fg-muted">{t.contact.description}</p>
+          <p className="mt-3.5 text-sm font-medium text-fg-subtle">{t.contact.supportingNote}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Button size="lg" withArrow onClick={focusContactForm}>
@@ -91,7 +91,7 @@ export function ContactSection() {
         </Reveal>
 
         {/* Right spectral-framed glassmorphic interactive inquiry panel */}
-        <Reveal delay={120}>
+        <Reveal delay={110} kind="prismRise">
           <div className="prism-frame rounded-panel p-px">
             <div className="glass-panel relative overflow-hidden rounded-[calc(var(--radius-panel)-1px)] p-6 sm:p-9">
               <span aria-hidden="true" className="prism-seam pointer-events-none absolute inset-x-10 top-0 h-px opacity-85" />

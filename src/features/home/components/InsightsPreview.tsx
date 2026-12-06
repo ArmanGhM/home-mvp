@@ -8,14 +8,20 @@ import { SectionHeader } from '@/shared/components/ui/SectionHeader'
 import { useArticles } from '@/shared/hooks/useContent'
 import { useI18n } from '@/shared/hooks/useI18n'
 
+/**
+ * Editorial Blog / Insights Showcase:
+ * - Top: Broadsheet-proportioned Lead Monograph (01) with two-column editorial split
+ * - Bottom: Responsive 3-column interactive carousel of dispatches (02–05) with alternating framing rhythm
+ */
 export function InsightsPreview() {
   const { t } = useI18n()
   const articles = useArticles()
+  const [lead, ...dispatches] = articles
 
   return (
     <Section id="insights" labelledBy="insights-title" className="cv-auto isolate overflow-hidden">
       <SectionBackdrop variant="insights" />
-      <Reveal>
+      <Reveal kind="clipReveal">
         <SectionHeader
           id="insights-title"
           caps
@@ -30,15 +36,29 @@ export function InsightsPreview() {
         />
       </Reveal>
 
-      <Reveal delay={80}>
-        <Carousel
-          items={articles}
-          getKey={(article) => article.id}
-          label={t.insights.title}
-          columns={3}
-          renderItem={(article, index) => <ArticleCard article={article} index={index} />}
-        />
-      </Reveal>
+      <div className="grid gap-8 lg:gap-10">
+        {lead ? (
+          <Reveal delay={60} kind="prismRise">
+            <div className="prism-frame rounded-[calc(var(--radius-card)+1px)] p-px">
+              <ArticleCard article={lead} index={0} featured className="border-0 shadow-none" />
+            </div>
+          </Reveal>
+        ) : null}
+
+        {dispatches.length > 0 ? (
+          <Reveal delay={110} kind="fadeUp">
+            <Carousel
+              items={dispatches}
+              columns={3}
+              label={t.insights.title}
+              getKey={(article) => article.id}
+              renderItem={(article, i) => (
+                <ArticleCard article={article} index={i + 1} framed={i % 2 === 1} />
+              )}
+            />
+          </Reveal>
+        ) : null}
+      </div>
     </Section>
   )
 }

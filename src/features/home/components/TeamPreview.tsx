@@ -8,13 +8,18 @@ import { SectionHeader } from '@/shared/components/ui/SectionHeader'
 import { useTeam } from '@/shared/hooks/useContent'
 import { useI18n } from '@/shared/hooks/useI18n'
 
+/**
+ * Team Showcase:
+ * - Mobile (< sm): Native thumb-friendly horizontal snap gallery so visitors peek effortlessly without a long vertical wall
+ * - Tablet/Desktop (sm+): 2-column -> staggered 4-column editorial portrait showcase with Motion prismRise choreography
+ */
 export function TeamPreview() {
   const { t } = useI18n()
   const team = useTeam()
   return (
     <Section id="team" labelledBy="team-title" className="cv-auto isolate overflow-hidden">
       <SectionBackdrop variant="team" />
-      <Reveal>
+      <Reveal kind="clipReveal">
         <SectionHeader
           id="team-title"
           caps
@@ -28,13 +33,12 @@ export function TeamPreview() {
           }
         />
       </Reveal>
-      {/* Even columns sit lower on desktop: a quiet stagger instead of a flat row of boxes */}
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="no-scrollbar max-sm:-mx-[var(--spacing-gutter)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-4 max-sm:overflow-x-auto max-sm:px-[var(--spacing-gutter)] max-sm:pt-2 max-sm:pb-3 sm:grid sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-6">
         {team.map((member, i) => (
-          <li key={member.id} className="lg:[&:nth-child(even)]:mt-12">
-            <Deferred className="min-h-[24rem] sm:min-h-[26rem]">
-              <Reveal delay={i * 70} kind="scaleIn" className="h-full">
-                <MemberCard member={member} />
+          <li key={member.id} className="max-sm:w-[78%] max-sm:shrink-0 max-sm:snap-start lg:[&:nth-child(even)]:mt-10">
+            <Deferred className="min-h-[25rem] sm:min-h-[27rem]">
+              <Reveal delay={i * 75} kind="prismRise" className="h-full">
+                <MemberCard member={member} index={i} />
               </Reveal>
             </Deferred>
           </li>

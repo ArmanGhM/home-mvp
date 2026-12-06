@@ -3,6 +3,7 @@ import type { SocialPlatform } from '@/shared/types'
 
 /** Interface icons: Lucide, imported by name so only these ship (tree-shaken). */
 export {
+  ArrowDown as ArrowDownIcon,
   ArrowRight as ArrowRightIcon,
   ArrowUp as ArrowUpIcon,
   ArrowUpRight as ArrowUpRightIcon,

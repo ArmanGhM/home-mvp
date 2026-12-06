@@ -1,11 +1,18 @@
+import { LazyMotion, MotionConfig } from 'framer-motion'
 import type { ReactNode } from 'react'
 import { I18nProvider } from './I18nProvider'
 import { ThemeProvider } from './ThemeProvider'
 
+const loadMotionFeatures = () => import('@/shared/animations/motionFeatures').then((module) => module.default)
+
 export function AppProviders({ children }: { children: ReactNode }) {
   return (
     <I18nProvider>
-      <ThemeProvider>{children}</ThemeProvider>
+      <ThemeProvider>
+        <MotionConfig reducedMotion="user">
+          <LazyMotion features={loadMotionFeatures}>{children}</LazyMotion>
+        </MotionConfig>
+      </ThemeProvider>
     </I18nProvider>
   )
 }

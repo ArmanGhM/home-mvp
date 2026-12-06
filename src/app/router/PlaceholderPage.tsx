@@ -13,7 +13,7 @@ export function PlaceholderPage({ section }: { section: NavId }) {
   const { t } = useI18n()
   const name = t.nav[section]
   return (
-    <Section className="pt-40 sm:pt-48" size="content">
+    <Section className="pt-16 sm:pt-24" size="content">
       <SectionHeader as="h1" title={name} description={fmt(t.pages.placeholder, { section: name })} />
       <Button to="/" variant="secondary" withArrow>
         {t.pages.backHome}
@@ -25,7 +25,7 @@ export function PlaceholderPage({ section }: { section: NavId }) {
 export function NotFoundPage() {
   const { t } = useI18n()
   return (
-    <Section className="pt-40 sm:pt-48" size="content">
+    <Section className="pt-16 sm:pt-24" size="content">
       <SectionHeader as="h1" title={t.pages.notFoundTitle} description={t.pages.notFoundDescription} />
       <Button to="/" withArrow>
         {t.pages.backHome}

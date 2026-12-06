@@ -21,18 +21,18 @@ export function HomePage() {
           <AboutSection />
         </Suspense>
       </Deferred>
-      <Deferred id="team" className="min-h-[120rem] sm:min-h-[74rem] lg:min-h-[48rem]">
-        <Suspense fallback={<div aria-hidden="true" className="min-h-[120rem] sm:min-h-[74rem] lg:min-h-[48rem]" />}>
+      <Deferred id="team" className="min-h-[44rem] sm:min-h-[72rem] lg:min-h-[48rem]">
+        <Suspense fallback={<div aria-hidden="true" className="min-h-[44rem] sm:min-h-[72rem] lg:min-h-[48rem]" />}>
           <TeamPreview />
         </Suspense>
       </Deferred>
-      <Deferred id="projects" className="min-h-[44rem] sm:min-h-[48rem] lg:min-h-[46rem]">
-        <Suspense fallback={<div aria-hidden="true" className="min-h-[44rem] sm:min-h-[48rem] lg:min-h-[46rem]" />}>
+      <Deferred id="projects" className="min-h-[78rem] md:min-h-[72rem] lg:min-h-[66rem]">
+        <Suspense fallback={<div aria-hidden="true" className="min-h-[78rem] md:min-h-[72rem] lg:min-h-[66rem]" />}>
           <ProjectsShowcase />
         </Suspense>
       </Deferred>
-      <Deferred id="insights" className="min-h-[44rem] sm:min-h-[46rem] lg:min-h-[44rem]">
-        <Suspense fallback={<div aria-hidden="true" className="min-h-[44rem] sm:min-h-[46rem] lg:min-h-[44rem]" />}>
+      <Deferred id="insights" className="min-h-[74rem] sm:min-h-[68rem] lg:min-h-[62rem]">
+        <Suspense fallback={<div aria-hidden="true" className="min-h-[74rem] sm:min-h-[68rem] lg:min-h-[62rem]" />}>
           <InsightsPreview />
         </Suspense>
       </Deferred>
