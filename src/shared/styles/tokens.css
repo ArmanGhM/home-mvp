@@ -1,0 +1,164 @@
+/*
+ * PRISM4 design tokens
+ * ---------------------------------------------------------------------------
+ * 1. Static tokens (brand palette, type scale, radii, spacing, containers,
+ *    motion) live in @theme and become Tailwind utilities.
+ * 2. Semantic colour tokens (canvas, surface, fg, line, accent…) are plain CSS
+ *    variables that change per theme, then are exposed to Tailwind with
+ *    `@theme inline` so `bg-surface`, `text-fg-muted`, `border-line`… follow
+ *    the active theme automatically.
+ *
+ * Feature code uses the semantic utilities, never raw hex values.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────── 1. Static tokens ───────────── */
+@theme {
+  /* Brand palette */
+  --color-prism-300: #ffb000; /* amber */
+  --color-prism-400: #ff9a00;
+  --color-prism-500: #ff7200;
+  --color-prism-600: #ff5a00; /* primary orange */
+  --color-prism-700: #b84400;
+  --color-ink-950: #050505;
+  --color-ink-900: #090909;
+  --color-ink-800: #111111;
+  --color-ink-700: #171717;
+
+  /* Typography. Geist for Latin, Vazirmatn picks up Persian glyphs. */
+  --font-sans: "Geist Variable", "Vazirmatn Variable", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Tahoma, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --text-display: clamp(2.75rem, 1rem + 3.4vw, 4.5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.045em;
+  --text-headline: clamp(2.5rem, 1.2rem + 4.4vw, 5.25rem);
+  --text-headline--line-height: 1;
+  --text-headline--letter-spacing: -0.045em;
+  --text-title: clamp(2rem, 1.35rem + 2.6vw, 3.5rem);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.035em;
+  --text-heading: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.02em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  /* Radii */
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
+
+  /* Spacing (on top of Tailwind's default scale) */
+  --spacing-section: clamp(5rem, 3rem + 7vw, 9rem);
+  --spacing-gutter: clamp(1.25rem, 0.75rem + 2.2vw, 2.5rem);
+
+  /* Container widths: max-w-page / max-w-content / max-w-narrow */
+  --container-page: 80rem;
+  --container-content: 68rem;
+  --container-narrow: 44rem;
+
+  /* Shadows (theme-independent). Card shadow is semantic, see below. */
+  --shadow-glow: 0 0 0 1px rgb(255 90 0 / 0.45), 0 18px 50px -12px rgb(255 90 0 / 0.4);
+  --shadow-cta: 0 10px 30px -10px rgb(255 90 0 / 0.65);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --default-transition-duration: 250ms;
+  --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-float: float 10s ease-in-out infinite;
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -14px, 0); }
+  }
+}
+
+/* ───────────── 2. Semantic tokens: light ───────────── */
+:root {
+  color-scheme: light;
+  --dir: 1;
+
+  --canvas: #f7f7f8;
+  --canvas-alt: #efeff1;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+
+  --fg: #111113;
+  --fg-muted: #55555c;
+  --fg-subtle: #6b6b73;
+
+  --line: rgb(17 17 19 / 0.1);
+  --line-strong: rgb(17 17 19 / 0.2);
+
+  --accent: #ff5a00;
+  --accent-hover: #e65100;
+  --accent-bright: #ff7200;
+  --accent-text: #b84400; /* accent used as text: AA on light surfaces */
+  --accent-fg: #140800; /* text placed on top of --accent */
+  --accent-soft: rgb(255 90 0 / 0.1);
+
+  --glass-bg: rgb(255 255 255 / 0.9);
+  --grid-line: rgb(17 17 19 / 0.055);
+  --glow: rgb(255 90 0 / 0.22);
+  --grad-brand: linear-gradient(135deg, #d94a00 0%, #e65c00 50%, #c96a00 100%);
+  --card-shadow: 0 1px 2px rgb(17 17 19 / 0.05), 0 22px 40px -26px rgb(17 17 19 / 0.28);
+  --focus-ring: #b84400;
+  --scroll-track: #efeff1;
+}
+
+/* ───────────── Semantic tokens: dark ───────────── */
+.dark {
+  color-scheme: dark;
+
+  --canvas: #050505;
+  --canvas-alt: #090909;
+  --surface: #111111;
+  --surface-raised: #171717;
+
+  --fg: #ffffff;
+  --fg-muted: #a1a1aa;
+  --fg-subtle: #8a8a93; /* AA (≥4.5:1) for small text on every dark surface */
+
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.16);
+
+  --accent: #ff5a00;
+  --accent-hover: #ff7200;
+  --accent-bright: #ff7200;
+  --accent-text: #ff7200;
+  --accent-fg: #140800;
+  --accent-soft: rgb(255 90 0 / 0.14);
+
+  --glass-bg: rgb(17 17 17 / 0.62);
+  --grid-line: rgb(255 255 255 / 0.045);
+  --glow: rgb(255 90 0 / 0.38);
+  --grad-brand: linear-gradient(135deg, #ff5a00 0%, #ff7200 50%, #ffb000 100%);
+  --card-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 44px -28px rgb(0 0 0 / 0.9);
+  --focus-ring: #ff9a00;
+  --scroll-track: #0a0a0a;
+}
+
+/* Writing direction drives logical offsets in JS-free layout maths */
+html[dir="rtl"] { --dir: -1; }
+
+/* ───────────── Expose semantic tokens to Tailwind ───────────── */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-canvas-alt: var(--canvas-alt);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-text: var(--accent-text);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --shadow-card: var(--card-shadow);
+}

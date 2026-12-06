@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>PRISM4 | ما تجربه‌های دیجیتال می‌سازیم</title>
+    <meta name="description" content="PRISM4 تیمی چهارنفره از توسعه‌دهندگان و طراحان است که تجربه‌های وب مدرن، سریع و در دسترس می‌سازد." />
+    <meta name="theme-color" content="#050505" />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PRISM4" />
+    <meta property="og:title" content="PRISM4 | ما تجربه‌های دیجیتال می‌سازیم" />
+    <meta property="og:description" content="PRISM4 تیمی چهارنفره از توسعه‌دهندگان و طراحان است که تجربه‌های وب مدرن، سریع و در دسترس می‌سازد." />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!--
+      Runs before first paint: applies the saved (or default Persian) language and the saved (or system)
+      theme, so there is never a flash of the wrong language, direction or colours.
+      ?lang=en|fa beats the saved language.
+    -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var lang = 'fa';
+        try {
+          var fromUrl = new URLSearchParams(location.search).get('lang');
+          var stored = localStorage.getItem('prism4-lang');
+          if (fromUrl === 'fa' || fromUrl === 'en') lang = fromUrl;
+          else if (stored === 'fa' || stored === 'en') lang = stored;
+        } catch (e) {}
+        root.lang = lang;
+        root.dir = lang === 'fa' ? 'rtl' : 'ltr';
+
+        var theme = null;
+        try {
+          var t = localStorage.getItem('prism4-theme');
+          if (t === 'light' || t === 'dark') theme = t;
+        } catch (e) {}
+        if (!theme) theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        if (theme === 'dark') root.classList.add('dark');
+        root.style.colorScheme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#050505' : '#f7f7f8');
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

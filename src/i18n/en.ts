@@ -1,0 +1,193 @@
+import type { Dictionary } from './types'
+
+export const en: Dictionary = {
+  meta: {
+    title: 'PRISM4 | We build digital experiences that move forward',
+    description: 'PRISM4 is a team of four developers and designers building modern, fast and accessible web experiences.',
+  },
+  a11y: {
+    skipToContent: 'Skip to content',
+    mainNav: 'Main',
+    footerNav: 'Footer',
+    menu: 'Menu',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    switchLanguage: 'Switch language to Persian',
+    switchToLight: 'Switch to light theme',
+    switchToDark: 'Switch to dark theme',
+    socialLinks: 'Social links',
+    focusAreas: 'Focus areas',
+    technologies: 'Technologies',
+    storyVideo: 'PRISM4 story video',
+    closeVideo: 'Close video',
+  },
+  nav: {
+    home: 'Home',
+    team: 'Team',
+    projects: 'Projects',
+    insights: 'Insights',
+    about: 'About',
+    join: 'Join Our Team',
+  },
+  hero: {
+    badge: 'Welcome to PRISM4',
+    titleLead: 'We build digital experiences',
+    titleConnector: 'that ',
+    titleHighlight: 'move forward.',
+    description: 'A passionate team of developers, designers, and problem solvers, building innovative web solutions.',
+    ctaPrimary: 'Explore Our Work',
+    ctaSecondary: 'Watch Our Story',
+    stats: { members: 'Team members', projects: 'Projects shipped', years: 'Years together' },
+    slider: {
+      label: 'Meet the PRISM4 team',
+      stageHint: 'Use the left and right arrow keys to change slide.',
+      previous: 'Previous slide',
+      next: 'Next slide',
+      pause: 'Pause autoplay',
+      play: 'Start autoplay',
+      choose: 'Choose a slide',
+      show: 'Show {name}, {role}',
+      slideLabel: 'Show slide {current} of {total}: {name}',
+      announce: 'Slide {current} of {total}: {name}, {role}',
+    },
+  },
+  about: {
+    lines: ['Four minds.', 'One vision.', 'Infinite possibilities.'],
+    intro:
+      'PRISM4 is a team of developers and designers who build modern digital experiences, learn together and solve complex problems. It started as a small idea among friends and grew into four people who love building, learning and sharing what they know.',
+    principles: [
+      { title: 'Design', description: 'Clear, distinctive interfaces that make the work easier before they catch the eye.' },
+      { title: 'Engineering', description: 'Clean, typed, dependable code that stays healthy as the product grows.' },
+      { title: 'Experience', description: 'From the first click to the last detail: fast, accessible and a pleasure to use.' },
+    ],
+  },
+  team: {
+    title: 'The people behind PRISM4',
+    description: 'Four people, four disciplines, one team.',
+    viewAll: 'View all members',
+    github: '{name} on GitHub',
+    linkedin: '{name} on LinkedIn',
+    profile: 'View {name}’s profile',
+  },
+  projects: {
+    title: 'Featured projects',
+    description: 'A few things we’ve built, from community platforms to AI tools.',
+    viewAll: 'View all projects',
+    explore: 'Explore project',
+  },
+  insights: {
+    title: 'Latest insights',
+    description: 'Ideas, tips and stories from our journey.',
+    viewAll: 'View all insights',
+    minRead: '{n} min read',
+    read: 'Read article',
+  },
+  contact: {
+    titleLine1: 'Have an idea?',
+    titleLine2: 'Let’s build it.',
+    description: 'Tell us about your idea or the role you’re interested in. We reply within two working days.',
+    emailLabel: 'Email',
+    locationLabel: 'Location',
+    form: {
+      label: 'Contact PRISM4',
+      name: 'Name',
+      email: 'Email',
+      message: 'Message',
+      namePlaceholder: 'Your name',
+      emailPlaceholder: 'you@example.com',
+      messagePlaceholder: 'Tell us about your idea or the role you’re interested in',
+      submit: 'Send message',
+      sending: 'Sending…',
+      success: 'Thanks. We’ll get back to you soon.',
+      error: 'Something went wrong. Please try again.',
+      errors: {
+        nameRequired: 'Enter your name.',
+        emailRequired: 'Enter your email address.',
+        emailInvalid: 'Enter a valid email address, like name@example.com.',
+        messageShort: 'Write at least 10 characters so we know how to help.',
+      },
+    },
+  },
+  footer: {
+    tagline: 'Together, we build more.',
+    explore: 'Explore',
+    contactTitle: 'Get in touch',
+    rights: '© {year} PRISM4. All rights reserved.',
+    credit: 'Designed and built by the PRISM4 team.',
+  },
+  site: { location: 'Tehran, Iran' },
+  pages: {
+    placeholder: 'This page is built in the “{section}” feature. It will render inside this shared layout and use the same design system.',
+    notFoundTitle: 'Page not found',
+    notFoundDescription: 'The page you’re looking for doesn’t exist or has moved.',
+    backHome: 'Back to Home',
+  },
+  content: {
+    team: {
+      'sara-ahmadi': {
+        name: 'Sara Ahmadi',
+        role: 'Frontend Developer',
+        bio: 'Turns design systems into fast, accessible interfaces and cares about every pixel and every keystroke.',
+      },
+      'arman-rahimi': {
+        name: 'Arman Rahimi',
+        role: 'Backend Developer',
+        bio: 'Designs APIs and data models that stay predictable under load and easy to change later.',
+      },
+      'nika-farahani': {
+        name: 'Nika Farahani',
+        role: 'UI/UX Designer',
+        bio: 'Shapes the visual language of PRISM4, from first sketches to the components developers ship.',
+      },
+      'ali-hosseini': {
+        name: 'Ali Hosseini',
+        role: 'DevOps Engineer',
+        bio: 'Keeps builds green and deploys boring, with pipelines the whole team can trust.',
+      },
+    },
+    projects: {
+      techsphere: {
+        title: 'TechSphere',
+        summary: 'A modern tech blog platform with fast search, clean reading and a writer-friendly editor.',
+      },
+      devconnect: { title: 'DevConnect', summary: 'A developer community hub for sharing questions, snippets and ideas.' },
+      taskflow: { title: 'TaskFlow', summary: 'A smart task management app that keeps small teams in sync.' },
+      'ai-studio': { title: 'AI Studio', summary: 'An AI-powered creative tool for generating and refining visual ideas.' },
+    },
+    articles: {
+      'building-scalable-react-apps': {
+        title: 'Building scalable React apps',
+        excerpt: 'Feature-based folders, strict TypeScript and the boundaries that keep a codebase calm as it grows.',
+        category: 'Engineering',
+      },
+      'one-design-system-four-people': {
+        title: 'One design system, four people',
+        excerpt: 'How we share tokens and components so Team, Projects and Blog still feel like one website.',
+        category: 'Design',
+      },
+      'ci-for-a-student-team': {
+        title: 'CI that a small team can trust',
+        excerpt: 'A pragmatic GitHub Actions and Docker setup: fast feedback, reproducible builds and no ceremony.',
+        category: 'DevOps',
+      },
+    },
+    slides: {
+      'slide-sara': {
+        caption: 'Interfaces that feel fast before they are fast.',
+        focus: ['React', 'TypeScript', 'Accessibility'],
+      },
+      'slide-arman': {
+        caption: 'APIs and data models that stay boring in production.',
+        focus: ['Node.js', 'PostgreSQL', 'Testing'],
+      },
+      'slide-nika': {
+        caption: 'Design systems that make a product feel like one thing.',
+        focus: ['Figma', 'Prototyping', 'Research'],
+      },
+      'slide-ali': {
+        caption: 'Pipelines that ship on a Friday without drama.',
+        focus: ['Docker', 'GitHub Actions', 'Monitoring'],
+      },
+    },
+  },
+}
