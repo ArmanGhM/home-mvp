@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Logo } from '@/shared/components/brand/Logo';
-import { ArrowUpIcon, MailIcon, MapPinIcon, SocialIcon } from '@/shared/components/icons';
+import { ArrowUpIcon, MailIcon, SocialIcon } from '@/shared/components/icons';
 import { Button } from '@/shared/components/ui/Button';
 import { Container } from '@/shared/components/ui/Container';
 import { IconButton } from '@/shared/components/ui/IconButton';
@@ -13,14 +13,6 @@ import { usePrefersReducedMotion } from '@/shared/hooks/useMediaQuery';
 
 const NOW = new Date();
 
-/**
- * Unified Architectural PRISM4 Footer:
- * - Single cohesive surface topped by a luminous spectral seam (zero disconnected floating cards)
- * - Integrated Collaboration Finale header band separated by hairline rules
- * - 4-zone editorial directory: Brand Area, Explore Navigation, Page Sections, Contact & Socials
- * - Responsive stacked flow on mobile with 44px touch targets and generous clearance above MobileBottomNav
- * - Bottom colophon bar with copyright, credit, and interactive Back to Top control
- */
 export function Footer() {
   const { t, locale } = useI18n();
   const reducedMotion = usePrefersReducedMotion();
@@ -34,7 +26,7 @@ export function Footer() {
     { to: '/#team', label: t.nav.team },
     { to: '/#projects', label: t.nav.projects },
     { to: '/#insights', label: t.nav.insights },
-    { to: '/#contact', label: t.footer.contactTitle },
+    { to: '/#contact', label: t.nav.join },
   ];
 
   const yearLabel = fmt(t.footer.rights, { year: formatYear(NOW, locale) });
@@ -43,20 +35,24 @@ export function Footer() {
     <footer className="border-line bg-canvas-alt relative isolate overflow-x-clip border-t">
       <SectionBackdrop variant="footer" />
 
-      <Container className="relative pt-12 pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pt-16 md:pb-12 lg:pt-20">
-        <div className="border-line flex flex-col justify-between gap-7 border-b pb-10 md:flex-row md:items-end md:pb-12">
+      <Container className="relative pt-11 pb-[calc(6.75rem+env(safe-area-inset-bottom))] md:pt-14 md:pb-12 lg:pt-18">
+        <div className="border-line flex flex-col justify-between gap-6 border-b pb-9 md:flex-row md:items-end md:pb-11">
           <div className="max-w-2xl min-w-0">
-            <p className="text-accent-text inline-flex items-center gap-3 text-xs font-semibold sm:text-sm">
+            <p className="text-accent-text inline-flex items-center gap-2.5 text-xs font-semibold sm:text-sm">
+              <span
+                aria-hidden="true"
+                className="border-accent/60 bg-accent/25 size-1.5 shrink-0 rotate-45 border"
+              />
               <span
                 aria-hidden="true"
                 className="h-px w-6 shrink-0 bg-[linear-gradient(90deg,#ff5a00,#ffb000)] rtl:bg-[linear-gradient(270deg,#ff5a00,#ffb000)]"
               />
               <span>{t.hero.visualLabels.studio}</span>
             </p>
-            <h2 className="text-title text-fg mt-4 font-semibold break-words">
+            <h2 className="text-title text-fg mt-3.5 font-semibold break-words sm:mt-4">
               {t.footer.ctaTitle}
             </h2>
-            <p className="text-lead text-fg-muted mt-3.5 max-w-xl">
+            <p className="text-lead text-fg-muted mt-3 max-w-xl sm:mt-3.5">
               {t.footer.ctaDescription}
             </p>
           </div>
@@ -67,8 +63,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="grid gap-8 py-9 md:grid-cols-12 md:gap-8 md:py-12 lg:gap-10">
-          <div className="min-w-0 md:col-span-12 lg:col-span-5">
+        <div className="grid gap-8 py-8 md:grid-cols-12 md:gap-7 md:py-11 lg:gap-10">
+          <div className="min-w-0 md:col-span-4 lg:col-span-5">
             <Logo />
             <p className="text-fg-muted mt-4 max-w-sm text-sm leading-[1.88] sm:text-[0.9375rem]">
               {t.footer.tagline}
@@ -77,21 +73,23 @@ export function Footer() {
               {t.hero.visualLabels.vision}
             </p>
 
-            <ul className="mt-6 flex flex-wrap gap-2.5" aria-label={t.a11y.socialLinks}>
-              {siteConfig.socials.map((social) => (
-                <li key={social.platform}>
-                  <IconButton href={social.href} label={social.label} variant="outline">
-                    <SocialIcon platform={social.platform} size={17} />
-                  </IconButton>
-                </li>
-              ))}
-            </ul>
+            {siteConfig.socials.length > 0 ? (
+              <ul className="mt-5 flex flex-wrap gap-2.5" aria-label={t.a11y.socialLinks}>
+                {siteConfig.socials.map((social) => (
+                  <li key={social.platform}>
+                    <IconButton href={social.href} label={social.label} variant="outline">
+                      <SocialIcon platform={social.platform} size={17} />
+                    </IconButton>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
 
-          <div className="border-line/70 lg:border-line/70 grid min-w-0 grid-cols-2 gap-6 border-t pt-8 md:col-span-7 md:gap-8 md:border-t-0 md:pt-0 lg:col-span-4 lg:border-s lg:ps-8">
+          <div className="border-line/70 grid min-w-0 grid-cols-2 gap-6 border-t pt-7 md:col-span-5 md:gap-6 md:border-s md:border-t-0 md:ps-6 md:pt-0 lg:col-span-4 lg:ps-8">
             <nav aria-label={t.a11y.footerNav} className="min-w-0">
               <h3 className="text-fg text-sm font-semibold">{t.footer.explore}</h3>
-              <ul className="mt-3.5 grid gap-0.5">
+              <ul className="mt-3 grid gap-0.5">
                 {navItems.map((item) => (
                   <li key={item.to}>
                     <Link
@@ -107,7 +105,7 @@ export function Footer() {
 
             <div className="min-w-0">
               <h3 className="text-fg text-sm font-semibold">{t.footer.sections}</h3>
-              <ul className="mt-3.5 grid gap-0.5">
+              <ul className="mt-3 grid gap-0.5">
                 {sectionLinks.map((link) => (
                   <li key={link.to}>
                     <Link
@@ -122,31 +120,33 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="border-line/70 lg:border-line/70 min-w-0 border-t pt-8 md:col-span-5 md:border-t-0 md:pt-0 lg:col-span-3 lg:border-s lg:ps-8">
+          <div className="border-line/70 min-w-0 border-t pt-7 md:col-span-3 md:border-s md:border-t-0 md:ps-6 md:pt-0 lg:ps-8">
             <h3 className="text-fg text-sm font-semibold">{t.footer.contactTitle}</h3>
-            <ul className="text-fg-muted mt-4 grid gap-3.5 text-sm">
-              <li className="min-w-0">
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  dir="ltr"
-                  className="text-fg hover:text-accent-text inline-flex min-h-11 max-w-full items-center gap-3 transition-colors md:min-h-9"
-                >
-                  <span className="border-line-strong text-accent-text grid size-9 shrink-0 place-items-center rounded-full border">
-                    <MailIcon size={16} />
-                  </span>
-                  <span className="truncate font-medium">{siteConfig.email}</span>
-                </a>
-              </li>
-              <li className="flex min-h-11 min-w-0 items-center gap-3 md:min-h-9">
-                <span className="border-line-strong text-accent-text grid size-9 shrink-0 place-items-center rounded-full border">
-                  <MapPinIcon size={16} />
-                </span>
-                <span className="break-words">{t.site.location}</span>
-              </li>
-            </ul>
-            <p className="text-fg-subtle mt-4 text-xs leading-relaxed">
+            {siteConfig.email ? (
+              <ul className="text-fg-muted mt-4 grid gap-3.5 text-sm">
+                <li className="min-w-0">
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    dir="ltr"
+                    className="text-fg hover:text-accent-text inline-flex min-h-11 max-w-full items-center gap-3 transition-colors md:min-h-9"
+                  >
+                    <span className="border-line-strong text-accent-text grid size-9 shrink-0 place-items-center rounded-full border">
+                      <MailIcon size={16} />
+                    </span>
+                    <span className="truncate font-medium">{siteConfig.email}</span>
+                  </a>
+                </li>
+              </ul>
+            ) : null}
+            <p className="text-fg-muted mt-3.5 text-xs leading-relaxed sm:text-sm">
               {t.contact.supportingNote}
             </p>
+            <Link
+              to="/team"
+              className="text-accent-text hover:text-fg mt-3 inline-flex min-h-11 items-center text-xs font-semibold transition-colors md:min-h-9"
+            >
+              {t.team.viewAll}
+            </Link>
           </div>
         </div>
 

@@ -17,10 +17,12 @@ function PlayBadge() {
 }
 
 export function StoryButton() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const src = siteConfig.storyVideoSrc;
+  const captionsSrc = siteConfig.storyCaptionsSrc;
 
   if (!src) {
     return (
@@ -34,6 +36,7 @@ export function StoryButton() {
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         className={LABEL_CLASS}
         onClick={() => dialogRef.current?.showModal()}
@@ -41,27 +44,34 @@ export function StoryButton() {
         <PlayBadge />
         {t.hero.ctaSecondary}
       </button>
-      {}
-      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/click-events-have-key-events */}
       <dialog
         ref={dialogRef}
         aria-label={t.a11y.storyVideo}
-        onClose={() => videoRef.current?.pause()}
-        onClick={(event) => {
+        onClose={() => {
+          videoRef.current?.pause();
+          triggerRef.current?.focus();
+        }}
+        onMouseDown={(event) => {
           if (event.target === dialogRef.current) dialogRef.current?.close();
         }}
         className="rounded-card border-line bg-canvas text-fg m-auto w-[min(92vw,64rem)] overflow-hidden border p-0 backdrop:bg-black/80"
       >
         <div className="relative">
-          {}
-          {/* oxlint-disable-next-line jsx-a11y/media-has-caption */}
           <video
             ref={videoRef}
             src={src}
             controls
             playsInline
             className="aspect-video w-full bg-black"
-          />
+          >
+            <track
+              kind="captions"
+              src={captionsSrc}
+              srcLang={locale}
+              label={t.a11y.storyVideo}
+              default
+            />
+          </video>
           <IconButton
             label={t.a11y.closeVideo}
             variant="solid"

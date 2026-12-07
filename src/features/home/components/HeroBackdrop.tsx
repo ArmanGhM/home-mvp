@@ -13,9 +13,15 @@ export const HeroBackdrop = memo(function HeroBackdrop({
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 -top-[var(--header-height)] bottom-0 -z-10 overflow-hidden [contain:strict]"
       >
-        <div className="absolute inset-x-0 top-0 h-96 bg-[radial-gradient(ellipse_85%_68%_at_50%_0%,rgb(255_105_0/0.16),transparent)]" />
+        <div
+          className="absolute inset-0 opacity-85 dark:opacity-100"
+          style={{
+            backgroundImage:
+              'radial-gradient(ellipse 88% 58% at 50% 0%, var(--section-glow-warm), transparent), radial-gradient(ellipse 70% 45% at 85% 32%, var(--section-glow-cool), transparent)',
+          }}
+        />
         <div className="to-canvas absolute inset-x-0 bottom-0 h-36 bg-linear-to-b from-transparent" />
-        <span className="prism-seam absolute inset-x-[12%] bottom-0 h-px opacity-45" />
+        <span className="prism-seam absolute inset-x-[12%] bottom-0 h-px opacity-50" />
       </div>
     );
   }
@@ -27,10 +33,10 @@ export const HeroBackdrop = memo(function HeroBackdrop({
         className="pointer-events-none absolute inset-x-0 -top-[var(--header-height)] bottom-0 -z-10 overflow-hidden [contain:strict]"
       >
         <div
-          className="absolute inset-0 opacity-65 dark:opacity-90"
+          className="absolute inset-0 opacity-80 dark:opacity-95"
           style={{
             backgroundImage:
-              'radial-gradient(ellipse 75% 58% at 50% 8%, rgb(255 105 0 / 0.16), transparent), radial-gradient(ellipse 52% 44% at 80% 24%, var(--prism-cool), transparent)',
+              'radial-gradient(ellipse 78% 58% at 48% 6%, var(--section-glow-warm), transparent), conic-gradient(from 210deg at 78% 24%, rgb(255 176 0 / 0.14), rgb(255 90 0 / 0.06) 24%, var(--section-glow-cool) 44%, transparent 64%)',
           }}
         />
         <svg
@@ -42,7 +48,7 @@ export const HeroBackdrop = memo(function HeroBackdrop({
           <path d="M210 92 342 332H78Z" className="stroke-indigo-400/20" />
         </svg>
         <div className="to-canvas absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent" />
-        <span className="prism-seam absolute inset-x-[12%] bottom-0 h-px opacity-50" />
+        <span className="prism-seam absolute inset-x-[12%] bottom-0 h-px opacity-55" />
       </div>
     );
   }

@@ -1,4 +1,4 @@
-import { m } from 'framer-motion';
+import { m } from 'motion/react';
 import { useCallback, useEffect, useState, type MouseEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { PRISM_SPRING } from '@/shared/animations/presets';
@@ -22,7 +22,8 @@ export function Navbar() {
   const { pathname, hash } = useLocation();
 
   const locationKey = `${pathname}${hash}`;
-  const activeTo = getActiveNavTo(navItems, pathname, hash);
+  const visibleNavItems = navItems.filter((item) => item.id !== 'about');
+  const activeTo = getActiveNavTo(visibleNavItems, pathname, hash);
 
   const [openKey, setOpenKey] = useState<string | null>(null);
   const menuOpen = openKey === locationKey;
@@ -83,18 +84,18 @@ export function Navbar() {
       >
         <div
           className={cn(
-            'relative flex h-14 min-h-14 w-full min-w-0 items-center justify-between gap-2 overflow-hidden sm:gap-4',
+            'relative flex h-12 min-h-12 w-full min-w-0 items-center justify-between gap-2 overflow-hidden sm:gap-4',
             'px-[var(--spacing-gutter)]',
             'transition-[background-image,box-shadow,border-color] duration-300',
             'max-md:border-b',
             scrolled
               ? 'max-md:header-gradient-shell-scrolled max-md:border-line-strong/80 max-md:shadow-[0_10px_30px_-14px_rgb(0_0_0/0.45)]'
               : 'max-md:header-gradient-shell max-md:border-line/70',
-            'md:h-[4.15rem] md:min-h-[4.15rem]',
+            'md:h-[4.1rem] md:min-h-[4.1rem]',
             'md:rounded-[calc(1rem-1px)] md:px-4',
-            'lg:grid lg:h-[4.35rem] lg:min-h-[4.35rem]',
+            'lg:grid lg:h-[4.25rem] lg:min-h-[4.25rem]',
             'lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]',
-            'lg:items-center lg:gap-3 lg:px-4 xl:gap-6 xl:px-5',
+            'lg:items-center lg:gap-4 lg:px-5 xl:gap-6',
             scrolled ? 'md:header-gradient-shell-scrolled' : 'md:header-gradient-shell',
           )}
         >
@@ -110,23 +111,14 @@ export function Navbar() {
             <a
               href="#main-content"
               onClick={handleSkipToMain}
-              data-visible={scrolled ? 'true' : 'false'}
               aria-label={t.a11y.skipToContent}
               className={cn(
-                'header-skip-link group/skip order-2 inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium whitespace-nowrap transition-[opacity,transform,color,background-color,border-color,box-shadow] duration-200 max-sm:px-2',
-                'border-accent/30 text-fg bg-[linear-gradient(135deg,rgb(255_90_0/0.12),rgb(255_176_0/0.08)_55%,rgb(107_124_255/0.09))] shadow-[inset_0_1px_0_rgb(255_255_255/0.14)]',
-                'hover:border-accent/70 hover:text-accent-text hover:bg-[linear-gradient(135deg,rgb(255_90_0/0.22),rgb(255_176_0/0.16))]',
-                'focus-visible:text-accent-fg focus-visible:shadow-cta focus-visible:border-transparent focus-visible:bg-[linear-gradient(135deg,#ff5a00_0%,#ff7a14_55%,#ffb000_100%)]',
+                'header-skip-link group/skip order-2 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-medium whitespace-nowrap',
+                'text-accent-fg shadow-cta border-transparent bg-[linear-gradient(135deg,#ff5a00_0%,#ff7a14_55%,#ffb000_100%)]',
               )}
             >
-              <ArrowDownIcon
-                size={13}
-                aria-hidden="true"
-                className="shrink-0 transition-transform duration-200 group-hover/skip:translate-y-0.5"
-              />
-              <span className="max-w-[9rem] truncate group-focus-visible/skip:max-w-none max-sm:sr-only max-sm:group-focus-visible/skip:not-sr-only lg:max-w-[8.25rem] xl:max-w-[11rem]">
-                {t.a11y.skipToContent}
-              </span>
+              <ArrowDownIcon size={13} aria-hidden="true" className="shrink-0" />
+              <span>{t.a11y.skipToContent}</span>
             </a>
 
             <div className="order-1 shrink-0">
@@ -138,8 +130,8 @@ export function Navbar() {
             aria-label={t.a11y.mainNav}
             className="hidden h-full items-center lg:flex lg:justify-self-center"
           >
-            <ul className="border-line/80 bg-canvas/50 flex items-center gap-0.5 rounded-xl border p-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_1px_2px_rgb(0_0_0/0.06)] xl:gap-1">
-              {navItems.map((item) => {
+            <ul className="flex items-center gap-1 xl:gap-2">
+              {visibleNavItems.map((item) => {
                 const active = item.to === activeTo;
 
                 return (
@@ -148,22 +140,21 @@ export function Navbar() {
                       to={item.to}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'relative inline-flex h-9 shrink-0 items-center rounded-lg whitespace-nowrap transition-colors duration-200',
-                        'lg:px-2.5 lg:text-[0.84rem] xl:px-3.5 xl:text-[0.9rem]',
+                        'relative inline-flex h-10 shrink-0 items-center rounded-lg px-3.5 text-[0.9rem] whitespace-nowrap transition-colors duration-200 xl:px-4',
                         active
-                          ? 'text-accent-fg font-semibold'
-                          : 'text-fg-muted hover:bg-fg/[0.06] hover:text-fg font-medium',
+                          ? 'text-fg font-semibold'
+                          : 'text-fg-muted hover:text-fg font-medium',
                       )}
                     >
+                      <span className="relative z-10">{t.nav[item.id]}</span>
                       {active ? (
                         <m.span
                           layoutId="desktop-nav-active-pill"
                           aria-hidden="true"
                           transition={PRISM_SPRING}
-                          className="absolute inset-0 rounded-lg bg-[linear-gradient(135deg,#ff5a00_0%,#ff7a14_55%,#ffb000_100%)] shadow-[0_6px_18px_-4px_rgb(255_95_0/0.55),inset_0_1px_0_rgb(255_255_255/0.3)]"
+                          className="absolute inset-x-2.5 bottom-1.5 h-[2px] rounded-full bg-[linear-gradient(90deg,#ff5a00_0%,#ff7a14_55%,#ffb000_100%)] shadow-[0_2px_10px_rgb(255_105_0/0.65)]"
                         />
                       ) : null}
-                      <span className="relative z-10">{t.nav[item.id]}</span>
                     </Link>
                   </li>
                 );

@@ -16,7 +16,7 @@ const MIME: Record<string, string> = {
 };
 
 const pictures = import.meta.glob<Picture>(
-  '/src/assets/{team,projects,articles,images}/*.{avif,webp,png,jpg,jpeg}',
+  '/src/assets/{team,projects,articles}/*.{avif,webp,png,jpg,jpeg}',
   {
     eager: true,
     query: { w: '480;960;1440', format: 'avif;webp;jpg', as: 'picture' },
@@ -24,27 +24,9 @@ const pictures = import.meta.glob<Picture>(
   },
 );
 
-const GENERATED_IMAGE_PREFIX: Partial<Record<AssetFolder, Record<string, string>>> = {
-  projects: {
-    techsphere: '/src/assets/images/project_techsphere_',
-    devconnect: '/src/assets/images/project_devconnect_',
-    taskflow: '/src/assets/images/project_taskflow_',
-    'ai-studio': '/src/assets/images/project_aistudio_',
-  },
-  articles: {
-    'building-scalable-react-apps': '/src/assets/images/article_engineering_',
-    'one-design-system-four-people': '/src/assets/images/article_design_system_',
-  },
-};
-
 export function resolveImage(folder: AssetFolder, id: string): ImageSource | undefined {
   const directPrefix = `/src/assets/${folder}/${id}.`;
-  const mappedPrefix = GENERATED_IMAGE_PREFIX[folder]?.[id];
-  const key = Object.keys(pictures).find(
-    (path) =>
-      path.startsWith(directPrefix) ||
-      (mappedPrefix ? path.startsWith(mappedPrefix) : false),
-  );
+  const key = Object.keys(pictures).find((path) => path.startsWith(directPrefix));
   const picture = key ? pictures[key] : undefined;
   if (!picture) return undefined;
   return {

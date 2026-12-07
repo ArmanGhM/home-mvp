@@ -73,10 +73,10 @@ One vocabulary (`shared/animations/presets.ts`): **fadeUp, fadeIn, scaleIn, slid
 | Scroll reveals, scroll-scrubbed parallax | **GSAP + ScrollTrigger** via `<Reveal kind>` / `<Parallax>` | Lazy chunk, loaded on first interaction; content is visible until then; `gsap.context()` per element, reverted on unmount |
 | Hero entrance | **CSS** (`.hero-in`, `.hero-rise`, `.hero-scale-in`) | Zero JS so the LCP never waits on a library |
 | Mouse parallax | `useMouseParallax` (rAF writes CSS vars) | Desktop + fine pointer + motion OK + not low-power; no React state |
-| Menus, mount/unmount transitions, form feedback | **Framer Motion** (`LazyMotion` + `m`) | Own chunks, fetched on first intent; never on an element GSAP also animates |
+| Menus, mount/unmount transitions, form feedback | **Motion (`motion/react`)** (`LazyMotion` + `m`) | Own chunks, fetched on first intent; never on an element GSAP also animates |
 | Hovers | CSS transitions | |
 
-Animate only `transform`/`opacity`. `prefers-reduced-motion` is honoured globally (CSS), by Framer (`MotionConfig`), and by GSAP/parallax (skipped).
+Animate only `transform`/`opacity`. `prefers-reduced-motion` is honoured globally (CSS), by Motion (`MotionConfig`), and by GSAP/parallax (skipped).
 
 ## Components (`shared/components`)
 
@@ -101,6 +101,6 @@ are feathered into the page by `.photo-blend`).
 ## Performance rules for contributors
 
 1. Anything below the fold on Home mounts through `<Deferred>` (time-sliced, per item for lists). Give it responsive `min-h-[…]` so nothing shifts.
-2. Don't import `gsap` or `framer-motion` at module top level in code that ships in the entry chunk; use `Reveal`/`Parallax` (GSAP) or a lazy component (Framer).
+2. Don't import `gsap` or `motion/react` at module top level in code that ships in the entry chunk; use `Reveal`/`Parallax` (GSAP) or a lazy component (Motion).
 3. Never animate layout properties; infinite animations live on `will-change-transform` layers inside clipped (`overflow-hidden`) parents.
 4. Format numbers/dates with `formatNumber` / `formatDate` (no `Intl.NumberFormat('fa-IR')`: its ICU load costs ~25 ms).

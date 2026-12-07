@@ -1,4 +1,4 @@
-import { m, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'motion/react';
 import { useMemo, type ReactNode } from 'react';
 import {
   buildRevealVariants,

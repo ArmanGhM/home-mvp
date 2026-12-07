@@ -1,4 +1,4 @@
-import { domAnimation, LazyMotion } from 'framer-motion';
+import { domAnimation, LazyMotion } from 'motion/react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -34,7 +34,7 @@ describe('Navbar', () => {
     const header = container.querySelector('header');
     expect(header).toHaveClass('fixed', 'inset-x-0', 'top-0');
 
-    const activeLinks = screen.getAllByRole('link', { name: 'پروژه‌ها', hidden: true });
+    const activeLinks = screen.getAllByRole('link', { name: 'پروژه ها', hidden: true });
     expect(activeLinks.some((link) => link.getAttribute('aria-current') === 'page')).toBe(
       true,
     );

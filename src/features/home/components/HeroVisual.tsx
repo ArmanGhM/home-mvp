@@ -103,44 +103,40 @@ export function HeroVisual({
     >
       <div
         className={cn(
-          'hero-scale-in max-md:border-line/75 max-md:shadow-card relative mx-auto aspect-[1/0.92] w-full max-w-[36rem] min-w-0 touch-pan-y overflow-hidden rounded-[1.75rem] max-md:border sm:aspect-[1/0.86] md:rounded-[2rem] lg:max-w-none',
+          'hero-scale-in max-md:border-line/75 max-md:shadow-card relative mx-auto aspect-[1/0.94] w-full max-w-[36rem] min-w-0 touch-pan-y overflow-hidden rounded-[1.6rem] max-md:border sm:aspect-[1/0.88] md:aspect-[1/0.92] md:rounded-[2rem] lg:max-w-none',
           isLite
-            ? 'max-md:bg-surface/92'
-            : 'max-md:bg-surface/45 max-md:backdrop-blur-md',
+            ? 'max-md:bg-surface/94'
+            : 'max-md:bg-surface/55 max-md:backdrop-blur-md',
         )}
-        style={{ '--d': '320ms' } as CSSProperties}
+        style={{ '--d': '220ms' } as CSSProperties}
         {...swipe}
       >
         <span
           aria-hidden="true"
-          className="prism-seam pointer-events-none absolute inset-x-8 top-0 z-30 h-px opacity-75 md:hidden"
+          className="prism-seam pointer-events-none absolute inset-x-8 top-0 z-30 h-px opacity-80 md:hidden"
         />
 
-        {/* Mobile showcase chrome — lightweight translucent pill surfaces without heavy backdrop blurs on lite tier */}
+        {/* Unboxed editorial top strip across viewports — no static pill overlays */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-3.5 top-3 z-30 flex items-center justify-between gap-2 md:hidden"
+          className="from-canvas/75 via-canvas/20 pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-3 bg-linear-to-b to-transparent px-4 pt-3.5 pb-6 md:px-5 md:pt-4"
         >
-          <span
-            className={cn(
-              'text-accent-text border-line/70 inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold',
-              isLite ? 'bg-surface/92' : 'bg-surface/75 backdrop-blur-sm',
-            )}
-          >
-            {t.hero.visualLabels.studio}
-          </span>
-          <span
-            className={cn(
-              'text-fg-muted border-line/70 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-medium tabular-nums',
-              isLite ? 'bg-surface/92' : 'bg-surface/75 backdrop-blur-sm',
-            )}
-          >
-            <span>{t.hero.visualLabels.craft}</span>
-            <span aria-hidden="true">·</span>
-            <span className="text-fg font-semibold">
+          <div className="border-accent/65 border-s-2 ps-2.5">
+            <p className="text-accent-text text-[10px] font-semibold tracking-wider uppercase sm:text-[11px]">
+              {t.hero.visualLabels.studio}
+            </p>
+            <p className="text-fg mt-0.5 text-xs font-semibold max-md:hidden">
+              {t.hero.visualLabels.vision}
+            </p>
+          </div>
+          <div className="border-line-strong/70 border-e-2 pe-2.5 text-end">
+            <p className="text-fg text-[11px] font-semibold tabular-nums sm:text-xs">
               {num(index + 1)} / {num(count)}
-            </span>
-          </span>
+            </p>
+            <p className="text-fg-muted mt-0.5 text-[10px] font-medium max-md:hidden">
+              {t.hero.visualLabels.craft}
+            </p>
+          </div>
         </div>
 
         <div
@@ -177,7 +173,7 @@ export function HeroVisual({
 
         <div
           className={cn(
-            'pointer-events-none absolute inset-x-[4%] top-[6%] bottom-0 md:top-[2%]',
+            'pointer-events-none absolute inset-x-[4%] top-[7%] bottom-0 md:top-[4%]',
             isHigh && 'px-layer [--k:5px]',
           )}
         >
@@ -190,7 +186,7 @@ export function HeroVisual({
           <>
             <span
               aria-hidden="true"
-              className="animate-float border-accent/60 absolute start-[6%] top-[12%] size-3.5 rotate-45 border will-change-transform"
+              className="animate-float border-accent/60 absolute start-[6%] top-[16%] size-3.5 rotate-45 border will-change-transform"
             />
             <span
               aria-hidden="true"
@@ -198,43 +194,6 @@ export function HeroVisual({
             />
           </>
         ) : null}
-
-        {/* Tablet & Desktop studio badges: use solid-glass on balanced/lite tablets to eliminate backdrop-filter stalls */}
-        <div
-          aria-hidden="true"
-          className={cn(
-            'pointer-events-none absolute start-2.5 top-3 z-30 hidden overflow-hidden rounded-2xl border px-3.5 py-2 md:block xl:start-4 xl:top-5 xl:px-4 xl:py-2.5',
-            isHigh
-              ? 'px-layer glass-panel [--k:-3px]'
-              : 'border-line bg-surface/92 shadow-card',
-          )}
-        >
-          <span className="pointer-events-none absolute inset-x-3 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(255_128_0/0.65),transparent)]" />
-          <p className="text-accent-text text-[11px] font-medium">
-            {t.hero.visualLabels.studio}
-          </p>
-          <p className="text-fg mt-0.5 text-xs font-semibold">
-            {t.hero.visualLabels.vision}
-          </p>
-        </div>
-
-        <div
-          aria-hidden="true"
-          className={cn(
-            'pointer-events-none absolute end-2.5 top-[14%] z-30 hidden overflow-hidden rounded-2xl border px-3.5 py-2 text-end md:block xl:end-4 xl:px-4 xl:py-2.5',
-            isHigh
-              ? 'px-layer glass-panel [--k:4px]'
-              : 'border-line bg-surface/92 shadow-card',
-          )}
-        >
-          <span className="pointer-events-none absolute inset-x-3 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(255_176_0/0.65),transparent)]" />
-          <p className="text-fg-subtle text-[11px] font-medium tabular-nums">
-            {num(index + 1)} / {num(count)}
-          </p>
-          <p className="text-fg mt-0.5 text-xs font-semibold">
-            {t.hero.visualLabels.craft}
-          </p>
-        </div>
 
         <ul className={cn('absolute inset-0', isHigh && 'px-layer [--k:3px]')}>
           {items.map((item, i) => {
@@ -259,7 +218,7 @@ export function HeroVisual({
                   aria-current={active ? 'true' : undefined}
                   style={style}
                   className={cn(
-                    'cast-member cast-fade absolute bottom-0 aspect-[4/5] w-[45%] sm:w-[46%]',
+                    'cast-member cast-fade absolute bottom-0 aspect-[4/5] w-[46%] sm:w-[45%]',
                     active ? 'cursor-default' : 'cursor-pointer',
                   )}
                 >
@@ -269,7 +228,7 @@ export function HeroVisual({
                     blend
                     loading="eager"
                     fetchPriority={i === 0 ? 'high' : 'low'}
-                    sizes="(min-width: 1024px) 24vw, 46vw"
+                    sizes="(min-width: 1024px) 24vw, (min-width: 768px) 30vw, 46vw"
                     className="size-full object-contain object-bottom"
                   />
                 </button>
@@ -277,10 +236,15 @@ export function HeroVisual({
             );
           })}
         </ul>
+
+        <div
+          aria-hidden="true"
+          className="from-canvas/45 pointer-events-none absolute inset-x-0 bottom-0 z-25 h-10 bg-linear-to-t to-transparent"
+        />
       </div>
 
       {/* Caption & semantic focus strip */}
-      <div className="mx-auto mt-4 min-h-[10rem] max-w-md min-w-0 text-center min-[360px]:min-h-[8.75rem] sm:mt-5 sm:min-h-[8rem]">
+      <div className="mx-auto mt-3.5 min-h-[9.25rem] max-w-md min-w-0 text-center min-[360px]:min-h-[8.5rem] sm:mt-4.5 sm:min-h-[7.75rem]">
         <div key={slide.id} className={isLite ? undefined : 'caption-in'}>
           <p className="text-heading text-fg font-semibold">{member.name}</p>
           <p className="text-accent-text mt-0.5 text-sm font-medium">{member.role}</p>
@@ -310,7 +274,7 @@ export function HeroVisual({
         })}
       </p>
 
-      <div className="mt-2 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-2 sm:gap-x-3">
+      <div className="mt-2 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-2 md:flex-nowrap md:gap-x-1.5 lg:gap-x-2.5">
         <IconButton label={s.previous} variant="outline" onClick={slider.prev}>
           <ChevronLeftIcon className="rtl:-scale-x-100" />
         </IconButton>
@@ -330,12 +294,14 @@ export function HeroVisual({
                   name: item.member.name,
                 })}
                 aria-current={isActive ? 'true' : undefined}
-                className="group/dot flex h-11 min-w-10 items-center justify-center px-1 sm:min-w-0"
+                className="group/dot flex h-11 min-w-9 items-center justify-center px-0.5 sm:min-w-0 sm:px-1 md:px-0.5 lg:px-1"
               >
                 <span
                   className={cn(
                     'bg-fg/15 relative block h-1 overflow-hidden rounded-full transition-[width,background-color] duration-300',
-                    isActive ? 'w-10 sm:w-14' : 'group-hover/dot:bg-fg/30 w-4 sm:w-6',
+                    isActive
+                      ? 'w-9 sm:w-10 lg:w-12'
+                      : 'group-hover/dot:bg-fg/30 w-3.5 sm:w-4 lg:w-5',
                   )}
                 >
                   {isActive ? (

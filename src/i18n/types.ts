@@ -75,7 +75,7 @@ export interface Dictionary {
       vision: string;
       craft: string;
     };
-    stats: { members: string; projects: string; years: string };
+    stats: { members: string; packages: string; languages: string };
     slider: {
       label: string;
       stageHint: string;
@@ -105,14 +105,24 @@ export interface Dictionary {
     github: string;
     linkedin: string;
     profile: string;
+    detailNote: string;
   };
-  projects: { title: string; description: string; viewAll: string; explore: string };
+  projects: {
+    title: string;
+    description: string;
+    viewAll: string;
+    explore: string;
+    emptyTitle: string;
+    emptyDescription: string;
+  };
   insights: {
     title: string;
     description: string;
     viewAll: string;
     minRead: string;
     read: string;
+    emptyTitle: string;
+    emptyDescription: string;
   };
   contact: {
     eyebrow: string;
@@ -120,11 +130,13 @@ export interface Dictionary {
     titleLine2: string;
     description: string;
     supportingNote: string;
+    scopeTitle: string;
+    scopeDescription: string;
     cta: string;
-    emailLabel: string;
-    locationLabel: string;
     form: {
       label: string;
+      demoTitle: string;
+      demoNote: string;
       name: string;
       email: string;
       message: string;
@@ -133,7 +145,7 @@ export interface Dictionary {
       messagePlaceholder: string;
       submit: string;
       sending: string;
-      success: string;
+      demoResult: string;
       error: string;
       errors: {
         nameRequired: string;
@@ -155,11 +167,15 @@ export interface Dictionary {
     rights: string;
     credit: string;
   };
-  site: { location: string };
   pages: {
     placeholder: string;
     notFoundTitle: string;
     notFoundDescription: string;
+    errorTitle: string;
+    errorDescription: string;
+    sectionError: string;
+    retry: string;
+    reload: string;
     backHome: string;
   };
   content: {

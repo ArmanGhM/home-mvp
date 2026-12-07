@@ -28,13 +28,13 @@ export function HeroStats({
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-6 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(255_105_0/0.75),rgb(255_176_0/0.65),rgb(107_124_255/0.45),transparent)] sm:inset-x-8"
+            className="pointer-events-none absolute inset-x-6 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(255_105_0/0.8),rgb(255_176_0/0.7),rgb(107_124_255/0.5),transparent)] sm:inset-x-8"
           />
 
           {siteConfig.stats.map((stat) => (
             <div
               key={stat.id}
-              className="hover:bg-fg/[0.025] flex min-h-[5.25rem] min-w-0 flex-col-reverse items-center justify-center gap-1.5 px-1.5 py-3.5 text-center transition-colors min-[390px]:px-2.5 sm:min-h-[6.5rem] sm:gap-2 sm:px-5 sm:py-5"
+              className="hover:bg-fg/[0.025] flex min-h-[4.85rem] min-w-0 flex-col-reverse items-center justify-center gap-1 px-1.5 py-3 text-center transition-colors min-[390px]:px-2.5 sm:min-h-[6rem] sm:gap-1.5 sm:px-5 sm:py-4.5"
             >
               <dt className="text-fg-muted w-full text-center text-[0.6875rem] leading-snug font-medium break-words min-[390px]:text-xs sm:text-[0.8125rem]">
                 {t.hero.stats[stat.id]}

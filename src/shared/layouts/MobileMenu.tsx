@@ -1,4 +1,4 @@
-import { AnimatePresence, LazyMotion, MotionConfig, m } from 'framer-motion';
+import { AnimatePresence, LazyMotion, MotionConfig, m } from 'motion/react';
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { fadeUp, stagger } from '@/shared/animations/presets';
@@ -82,36 +82,38 @@ export default function MobileMenu({
                 animate="visible"
               >
                 <ul className="flex flex-col">
-                  {items.map((item) => {
-                    const active = item.to === activeTo;
-                    return (
-                      <m.li
-                        key={item.to}
-                        variants={fadeUp}
-                        className="border-line border-b"
-                      >
-                        <Link
-                          to={item.to}
-                          onClick={onClose}
-                          aria-current={active ? 'page' : undefined}
-                          className={cn(
-                            'flex min-h-16 items-center justify-between py-3 text-3xl font-semibold tracking-tight transition-colors',
-                            active
-                              ? 'text-accent-text'
-                              : 'text-fg hover:text-accent-text',
-                          )}
+                  {items
+                    .filter((item) => item.id !== 'about')
+                    .map((item) => {
+                      const active = item.to === activeTo;
+                      return (
+                        <m.li
+                          key={item.to}
+                          variants={fadeUp}
+                          className="border-line border-b"
                         >
-                          {t.nav[item.id]}
-                          {active ? (
-                            <span
-                              aria-hidden="true"
-                              className="bg-accent size-2 rounded-full"
-                            />
-                          ) : null}
-                        </Link>
-                      </m.li>
-                    );
-                  })}
+                          <Link
+                            to={item.to}
+                            onClick={onClose}
+                            aria-current={active ? 'page' : undefined}
+                            className={cn(
+                              'flex min-h-16 items-center justify-between py-3 text-3xl font-semibold tracking-tight transition-colors',
+                              active
+                                ? 'text-accent-text'
+                                : 'text-fg hover:text-accent-text',
+                            )}
+                          >
+                            {t.nav[item.id]}
+                            {active ? (
+                              <span
+                                aria-hidden="true"
+                                className="bg-accent size-2 rounded-full"
+                              />
+                            ) : null}
+                          </Link>
+                        </m.li>
+                      );
+                    })}
                 </ul>
               </m.nav>
 
@@ -123,19 +125,21 @@ export default function MobileMenu({
                 <Button to="/#contact" onClick={onClose} fullWidth size="lg" withArrow>
                   {t.nav.join}
                 </Button>
-                <ul className="mt-6 flex gap-2" aria-label={t.a11y.socialLinks}>
-                  {siteConfig.socials.map((social) => (
-                    <li key={social.platform}>
-                      <IconButton
-                        href={social.href}
-                        label={social.label}
-                        variant="outline"
-                      >
-                        <SocialIcon platform={social.platform} size={18} />
-                      </IconButton>
-                    </li>
-                  ))}
-                </ul>
+                {siteConfig.socials.length > 0 ? (
+                  <ul className="mt-6 flex gap-2" aria-label={t.a11y.socialLinks}>
+                    {siteConfig.socials.map((social) => (
+                      <li key={social.platform}>
+                        <IconButton
+                          href={social.href}
+                          label={social.label}
+                          variant="outline"
+                        >
+                          <SocialIcon platform={social.platform} size={18} />
+                        </IconButton>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
             </m.div>
           ) : null}

@@ -1,11 +1,9 @@
-import { lazy, Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Deferred } from '@/shared/components/ui/Deferred';
+import { Footer } from './Footer';
 import { MobileBottomNav } from './MobileBottomNav';
 import { Navbar } from './Navbar';
 import { ScrollManager } from './ScrollManager';
-
-const Footer = lazy(() => import('./Footer').then((m) => ({ default: m.Footer })));
 
 export function RootLayout() {
   return (
@@ -20,11 +18,7 @@ export function RootLayout() {
         <Outlet />
       </main>
       <Deferred id="footer" className="min-h-[42rem] md:min-h-[30rem]">
-        <Suspense
-          fallback={<div aria-hidden="true" className="min-h-[42rem] md:min-h-[30rem]" />}
-        >
-          <Footer />
-        </Suspense>
+        <Footer />
       </Deferred>
       <MobileBottomNav />
     </>

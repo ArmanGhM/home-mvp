@@ -5,7 +5,6 @@ export const navItems: NavItem[] = [
   { id: 'team', to: '/team' },
   { id: 'projects', to: '/projects' },
   { id: 'insights', to: '/blog' },
-  { id: 'about', to: '/#about' },
 ];
 
 function splitTo(to: string): { path: string; hash: string } {

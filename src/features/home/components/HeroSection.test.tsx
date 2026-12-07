@@ -12,9 +12,9 @@ describe('HeroSection', () => {
     renderApp(<HeroSection />);
     const h1 = screen.getByRole('heading', { level: 1 });
     expect(h1).toHaveTextContent('ما تیمی از');
-    expect(h1).toHaveTextContent('ذهن‌های خلاق هستیم.');
+    expect(h1).toHaveTextContent('ذهن های خلاق هستیم.');
     expect(h1.querySelector('.typewriter-caret')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'کاوش در کارهای ما' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'مشاهده پروژه ها' })).toHaveAttribute(
       'href',
       '/projects',
     );
@@ -30,11 +30,11 @@ describe('HeroSection', () => {
     const h1 = screen.getByRole('heading', { level: 1 });
     expect(h1).toHaveTextContent('We are a team of');
     expect(h1).toHaveTextContent('Creative Minds.');
-    expect(screen.getByRole('link', { name: 'Explore Our Work' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Explore Projects' })).toHaveAttribute(
       'href',
       '/projects',
     );
-    expect(screen.getByRole('link', { name: 'Let’s Talk' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Try Contact Demo' })).toHaveAttribute(
       'href',
       '/#contact',
     );
@@ -73,20 +73,21 @@ describe('HeroSection', () => {
     expect(h1).toHaveTextContent('Creative Minds.');
   });
 
-  it('moves with next/previous buttons and updates the active pagination item', async () => {
+  it('moves with next/previous buttons and displays verified PRISM4 members', async () => {
     renderApp(<HeroSection />, { locale: 'en' });
     await screen.findByRole('button', { name: 'Next slide' });
     expect(screen.getByRole('button', { name: /Show slide 1 of 4/ })).toHaveAttribute(
       'aria-current',
       'true',
     );
+    expect(screen.getByText('Arman Gholamali')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Next slide' }));
     expect(screen.getByRole('button', { name: /Show slide 2 of 4/ })).toHaveAttribute(
       'aria-current',
       'true',
     );
-    expect(screen.getByText('Arman Rahimi')).toBeInTheDocument();
+    expect(screen.getByText('Armin Panahi')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Previous slide' }));
     fireEvent.click(screen.getByRole('button', { name: 'Previous slide' }));
@@ -94,17 +95,21 @@ describe('HeroSection', () => {
       'aria-current',
       'true',
     );
+    expect(screen.getByText('Amirhossein Feizi')).toBeInTheDocument();
   });
 
   it('selecting a member on the stage changes the slide', async () => {
     renderApp(<HeroSection />, { locale: 'en' });
     fireEvent.click(
-      await screen.findByRole('button', { name: 'Show Nika Farahani, UI/UX Designer' }),
+      await screen.findByRole('button', {
+        name: /Show Sam Ghorbani/,
+      }),
     );
     expect(screen.getByRole('button', { name: /Show slide 3 of 4/ })).toHaveAttribute(
       'aria-current',
       'true',
     );
+    expect(screen.getByText('Sam Ghorbani')).toBeInTheDocument();
   });
 
   it('arrow keys follow the reading direction (LTR)', async () => {

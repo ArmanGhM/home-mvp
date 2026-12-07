@@ -1,4 +1,4 @@
-import { m } from 'framer-motion';
+import { m } from 'motion/react';
 import { useId, type ReactNode } from 'react';
 import { PRISM_SNAPPY_SPRING } from '@/shared/animations/presets';
 import { ChevronLeftIcon, ChevronRightIcon } from '@/shared/components/icons';

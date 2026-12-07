@@ -1,4 +1,4 @@
-import { AnimatePresence, LazyMotion, m } from 'framer-motion';
+import { AnimatePresence, LazyMotion, m } from 'motion/react';
 import { fadeUp } from '@/shared/animations/presets';
 import { CheckIcon } from '@/shared/components/icons';
 

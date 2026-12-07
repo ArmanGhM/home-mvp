@@ -5,18 +5,18 @@ describe('validateContact', () => {
   it('accepts a complete, valid message', () => {
     expect(
       validateContact({
-        name: 'Sara',
-        email: 'sara@prism4.dev',
-        message: 'Hello, we would like to talk.',
+        name: 'Nima',
+        email: 'nima@example.com',
+        message: 'Hello, we would like to review the demo.',
       }),
     ).toEqual({});
   });
   it('accepts Persian text', () => {
     expect(
       validateContact({
-        name: 'سارا',
-        email: 'sara@prism4.dev',
-        message: 'سلام، می‌خواهیم با شما صحبت کنیم.',
+        name: 'نیما',
+        email: 'nima@example.com',
+        message: 'سلام، این یک پیام آزمایشی معتبر است.',
       }),
     ).toEqual({});
   });

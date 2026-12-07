@@ -2,9 +2,9 @@ import type { Dictionary } from './types';
 
 export const en: Dictionary = {
   meta: {
-    title: 'PRISM4 | We build digital experiences that move forward',
+    title: 'PRISM4 | Collaborative Digital Product Capstone',
     description:
-      'PRISM4 is a team of four developers and designers building modern, fast and accessible web experiences.',
+      'PRISM4 is a four-person frontend capstone building a shared design system and modern bilingual web experiences.',
   },
   a11y: {
     skipToContent: 'Skip to content',
@@ -29,7 +29,7 @@ export const en: Dictionary = {
     projects: 'Projects',
     insights: 'Insights',
     about: 'About',
-    join: 'Join Our Team',
+    join: 'Demo Form',
   },
   carousel: {
     previous: 'Previous item',
@@ -71,19 +71,19 @@ export const en: Dictionary = {
     titleConnector: 'that ',
     titleHighlight: 'move forward.',
     description:
-      'Four builders crafting modern web experiences that move forward — uniting design craft, reliable engineering, and thoughtful motion.',
-    ctaPrimary: 'Explore Our Work',
+      'Four capstone contributors uniting shared design tokens, strict TypeScript engineering, and responsive bilingual interfaces.',
+    ctaPrimary: 'Explore Projects',
     ctaSecondary: 'Watch Our Story',
-    ctaTalk: 'Let’s Talk',
+    ctaTalk: 'Try Contact Demo',
     visualLabels: {
-      studio: 'Creative Studio',
-      vision: 'Four Minds. One Vision.',
-      craft: 'Ideas Into Experiences',
+      studio: 'PRISM4 Capstone',
+      vision: 'Four Members. One System.',
+      craft: 'Shared Craft & Code',
     },
     stats: {
       members: 'Team members',
-      projects: 'Projects shipped',
-      years: 'Years together',
+      packages: 'Core packages',
+      languages: 'RTL & LTR locales',
     },
     slider: {
       label: 'Meet the PRISM4 team',
@@ -99,196 +99,164 @@ export const en: Dictionary = {
     },
   },
   about: {
-    lines: ['Four minds.', 'One vision.', 'Infinite possibilities.'],
+    lines: ['Four minds.', 'One vision.', 'Shared engineering.'],
     intro:
-      'PRISM4 is a team of developers and designers who build modern digital experiences, learn together and solve complex problems. It started as a small idea among friends and grew into four people who love building, learning and sharing what they know.',
+      'PRISM4 is a four-person frontend bootcamp capstone organized around clear package ownership across Home, Team, Projects, and Blog on top of a shared design system.',
     principles: [
       {
         title: 'Design',
         description:
-          'Clear, distinctive interfaces that make the work easier before they catch the eye.',
+          'Clear, distinctive interfaces built on shared semantic tokens and direction-agnostic logical layouts.',
       },
       {
         title: 'Engineering',
         description:
-          'Clean, typed, dependable code that stays healthy as the product grows.',
+          'Strict TypeScript, clean feature-to-shared boundaries, and typed shared content selectors.',
       },
       {
         title: 'Experience',
         description:
-          'From the first click to the last detail: fast, accessible and a pleasure to use.',
+          'Keyboard accessibility, bilingual RTL/LTR support, and responsive layouts verified across viewports.',
       },
     ],
   },
   team: {
     title: 'The people behind PRISM4',
-    description: 'Four people, four disciplines, one team.',
+    description: 'Four members, four package scopes, one shared architecture.',
     viewAll: 'View all members',
     github: '{name} on GitHub',
     linkedin: '{name} on LinkedIn',
     profile: 'View {name}’s profile',
+    detailNote:
+      'Rendered from shared team data. Full member resume details are owned by Package B.',
   },
   projects: {
     title: 'Featured projects',
-    description: 'A few things we’ve built, from community platforms to AI tools.',
+    description: 'Verified team projects appear here directly from the shared dataset.',
     viewAll: 'View all projects',
     explore: 'Explore project',
+    emptyTitle: 'No projects published yet',
+    emptyDescription:
+      'Verified project entries will appear here once teammates add them to the shared projects dataset.',
   },
   insights: {
     title: 'Latest insights',
-    description: 'Ideas, tips and stories from our journey.',
+    description: 'Engineering notes and articles published by PRISM4 members.',
     viewAll: 'View all insights',
     minRead: '{n} min read',
     read: 'Read article',
+    emptyTitle: 'No articles published yet',
+    emptyDescription:
+      'Verified member articles will appear here once added to the shared dataset and linked to team authors.',
   },
   contact: {
-    eyebrow: 'Have a project in mind?',
-    titleLine1: 'Have a Vision?',
-    titleLine2: 'Let’s Turn It Into Reality.',
+    eyebrow: 'Interactive Demo Form',
+    titleLine1: 'Test the Contact Flow',
+    titleLine2: 'Across Themes & Locales.',
     description:
-      'Every great digital experience starts with an idea. We bring creativity, technology, and collaboration together to transform your vision into something meaningful.',
+      'Explore accessible validation, focus management, and bilingual status feedback in this interactive preview form.',
     supportingNote:
-      'Let’s create something meaningful — we reply within two working days.',
-    cta: 'Start Your Project',
-    emailLabel: 'Email',
-    locationLabel: 'Location',
+      'Delivery is not configured in this build — submitting validates your input without sending an email.',
+    scopeTitle: 'PRISM4 Team Capstone',
+    scopeDescription:
+      'Four-package collaborative architecture covering Home, Team, Projects, and Blog.',
+    cta: 'Focus Demo Form',
     form: {
-      label: 'Contact PRISM4',
+      label: 'PRISM4 contact demo form',
+      demoTitle: 'Interactive Demo Mode',
+      demoNote:
+        'This form is not connected to an email backend. Submitting runs validation and preserves your entered text.',
       name: 'Name',
       email: 'Email',
       message: 'Message',
       namePlaceholder: 'Your name',
       emailPlaceholder: 'you@example.com',
-      messagePlaceholder: 'Tell us about your idea or the role you’re interested in',
-      submit: 'Send message',
-      sending: 'Sending…',
-      success: 'Thanks. We’ll get back to you soon.',
-      error: 'Something went wrong. Please try again.',
+      messagePlaceholder: 'Enter a sample message (at least 10 characters)',
+      submit: 'Validate in Demo Mode',
+      sending: 'Checking…',
+      demoResult:
+        'Demo mode only: validation passed, but backend delivery is not configured so no message was sent. Your text has been preserved.',
+      error: 'Could not complete the demo check. Please try again.',
       errors: {
         nameRequired: 'Enter your name.',
         emailRequired: 'Enter your email address.',
         emailInvalid: 'Enter a valid email address, like name@example.com.',
-        messageShort: 'Write at least 10 characters so we know how to help.',
+        messageShort: 'Write at least 10 characters so we can validate the message.',
       },
     },
   },
   footer: {
     tagline:
-      'Together, we build more — a four-person studio crafting fast, accessible web products.',
-    ctaTitle: 'Ready to build what comes next?',
+      'PRISM4 four-member capstone — shared design system, routing, and bilingual UI.',
+    ctaTitle: 'Home integrated with the shared architecture',
     ctaDescription:
-      'Start a conversation with our team about your product, design system, or engineering roadmap.',
-    ctaAction: 'Start a conversation',
+      'Explore the section scaffolds for Team, Projects, and Blog or test the bilingual contact demo.',
+    ctaAction: 'Try contact demo',
     explore: 'Explore',
     sections: 'On this page',
-    contactTitle: 'Get in touch',
+    contactTitle: 'Demo Notice',
     backToTop: 'Back to top',
-    rights: '© {year} PRISM4. All rights reserved.',
-    credit: 'Designed and built by the PRISM4 team.',
+    rights: '© {year} PRISM4. Collaborative capstone.',
+    credit: 'Built by the PRISM4 team.',
   },
-  site: { location: 'Tehran, Iran' },
   pages: {
     placeholder:
-      'This page is built in the “{section}” feature. It will render inside this shared layout and use the same design system.',
+      'This page is owned by the “{section}” feature package and renders inside the shared PRISM4 layout and design system.',
     notFoundTitle: 'Page not found',
-    notFoundDescription: 'The page you’re looking for doesn’t exist or has moved.',
+    notFoundDescription:
+      'The requested route or record does not exist in shared data or has moved.',
+    errorTitle: 'Something went wrong',
+    errorDescription:
+      'A page module could not be loaded right now. Try again or reload the page.',
+    sectionError: 'This section could not be loaded.',
+    retry: 'Try again',
+    reload: 'Reload page',
     backHome: 'Back to Home',
   },
   content: {
     team: {
-      'sara-ahmadi': {
-        name: 'Sara Ahmadi',
-        role: 'Frontend Developer',
-        bio: 'Turns design systems into fast, accessible interfaces and cares about every pixel and every keystroke.',
+      'arman-gholamali': {
+        name: 'Arman Gholamali',
+        role: 'Member 1 · Package A (Home & Design System)',
+        bio: 'Responsible for the Home experience, design tokens, shared layout architecture, and dual theme.',
       },
-      'arman-rahimi': {
-        name: 'Arman Rahimi',
-        role: 'Backend Developer',
-        bio: 'Designs APIs and data models that stay predictable under load and easy to change later.',
+      'armin-panahi': {
+        name: 'Armin Panahi',
+        role: 'Team Lead · Package B (Team & Routing)',
+        bio: 'Team lead responsible for the Team directory, shared resumes, React Router setup, and 404 handling.',
       },
-      'nika-farahani': {
-        name: 'Nika Farahani',
-        role: 'UI/UX Designer',
-        bio: 'Shapes the visual language of PRISM4, from first sketches to the components developers ship.',
+      'sam-ghorbani': {
+        name: 'Sam Ghorbani',
+        role: 'Member 3 · Package C (Projects & Testing)',
+        bio: 'Responsible for the Projects directory, URL-backed search/filters, and Vitest test infrastructure.',
       },
-      'ali-hosseini': {
-        name: 'Ali Hosseini',
-        role: 'DevOps Engineer',
-        bio: 'Keeps builds green and deploys boring, with pipelines the whole team can trust.',
-      },
-    },
-    projects: {
-      techsphere: {
-        title: 'TechSphere',
-        summary:
-          'A modern tech blog platform with fast search, clean reading and a writer-friendly editor.',
-      },
-      devconnect: {
-        title: 'DevConnect',
-        summary: 'A developer community hub for sharing questions, snippets and ideas.',
-      },
-      taskflow: {
-        title: 'TaskFlow',
-        summary: 'A smart task management app that keeps small teams in sync.',
-      },
-      'ai-studio': {
-        title: 'AI Studio',
-        summary: 'An AI-powered creative tool for generating and refining visual ideas.',
-      },
-      'prism-ui': {
-        title: 'PrismUI',
-        summary:
-          'A bilingual RTL/LTR token and component kit with dual-theme architecture for modern web apps.',
+      'amirhossein-feizi': {
+        name: 'Amirhossein Feizi',
+        role: 'Member 4 · Package D (Blog & Deployment)',
+        bio: 'Responsible for the Blog feature, Docker and CI workflows, deployment, and Lighthouse coordination.',
       },
     },
-    articles: {
-      'building-scalable-react-apps': {
-        title: 'Building scalable React apps',
-        excerpt:
-          'Feature-based folders, strict TypeScript and the boundaries that keep a codebase calm as it grows.',
-        category: 'Engineering',
-      },
-      'one-design-system-four-people': {
-        title: 'One design system, four people',
-        excerpt:
-          'How we share tokens and components so Team, Projects and Blog still feel like one website.',
-        category: 'Design',
-      },
-      'ci-for-a-student-team': {
-        title: 'CI that a small team can trust',
-        excerpt:
-          'A pragmatic GitHub Actions and Docker setup: fast feedback, reproducible builds and no ceremony.',
-        category: 'DevOps',
-      },
-      'rtl-persian-typography-at-scale': {
-        title: 'Bilingual RTL typography & logical layouts',
-        excerpt:
-          'Practical rules for building Persian and English interfaces with logical CSS, optical font pairing, and zero tracking bugs.',
-        category: 'Design',
-      },
-      'zero-shift-web-performance': {
-        title: 'Zero-shift web performance in practice',
-        excerpt:
-          'How progressive section mounting, preloaded variable fonts, and responsive AVIF/WebP imagery protect Core Web Vitals.',
-        category: 'Performance',
-      },
-    },
+    projects: {},
+    articles: {},
     slides: {
-      'slide-sara': {
-        caption: 'Interfaces that feel fast before they are fast.',
-        focus: ['React', 'TypeScript', 'Accessibility'],
-      },
       'slide-arman': {
-        caption: 'APIs and data models that stay boring in production.',
-        focus: ['Node.js', 'PostgreSQL', 'Testing'],
+        caption:
+          'Home experience, shared design tokens, and bilingual RTL/LTR layout craft.',
+        focus: ['Home', 'Design System', 'Layout & Theme'],
       },
-      'slide-nika': {
-        caption: 'Design systems that make a product feel like one thing.',
-        focus: ['Figma', 'Prototyping', 'Research'],
+      'slide-armin': {
+        caption:
+          'Team leadership, React Router infrastructure, member records, and 404 handling.',
+        focus: ['React Router', 'Team & Resumes', '404'],
       },
-      'slide-ali': {
-        caption: 'Pipelines that ship on a Friday without drama.',
-        focus: ['Docker', 'GitHub Actions', 'Monitoring'],
+      'slide-sam': {
+        caption:
+          'Projects showcase, shareable URL filters, and automated testing with Vitest.',
+        focus: ['Projects', 'URL Filters', 'Vitest'],
+      },
+      'slide-amirhossein': {
+        caption: 'Blog architecture, reproducible Docker/CI pipelines, and deployment.',
+        focus: ['Blog', 'Docker & CI', 'Deployment'],
       },
     },
   },

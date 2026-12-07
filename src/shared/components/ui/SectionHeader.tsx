@@ -25,13 +25,17 @@ export function SectionHeader({
   return (
     <div
       className={cn(
-        'mb-10 flex flex-col gap-5 sm:mb-14 sm:flex-row sm:items-end sm:justify-between',
+        'mb-8 flex flex-col gap-4 sm:mb-12 sm:flex-row sm:items-end sm:justify-between sm:gap-5',
         className,
       )}
     >
       <div className="max-w-2xl min-w-0">
         {eyebrow ? (
-          <p className="text-accent-text mb-3 inline-flex items-center gap-3 text-xs font-semibold sm:mb-3.5 sm:text-sm">
+          <p className="text-accent-text mb-2.5 inline-flex items-center gap-2.5 text-xs font-semibold sm:mb-3.5 sm:text-sm">
+            <span
+              aria-hidden="true"
+              className="border-accent/60 bg-accent/25 size-1.5 shrink-0 rotate-45 border"
+            />
             <span
               aria-hidden="true"
               className="h-px w-6 shrink-0 bg-[linear-gradient(90deg,#ff5a00,#ffb000)] rtl:bg-[linear-gradient(270deg,#ff5a00,#ffb000)]"

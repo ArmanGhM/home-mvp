@@ -1,4 +1,4 @@
-import type { Transition, Variants } from 'framer-motion';
+import type { Transition, Variants } from 'motion/react';
 
 export type RevealKind =
   'fadeUp' | 'fadeIn' | 'scaleIn' | 'slideIn' | 'clipReveal' | 'prismRise';
@@ -174,6 +174,10 @@ export const TOUCH_TAP = {
   scale: 0.975,
 } as const;
 
+export const TOUCH_CARD_TAP = {
+  scale: 0.985,
+} as const;
+
 export const BUTTON_TAP = {
   scale: 0.97,
 } as const;
@@ -247,6 +251,21 @@ export const stagger: Variants = {
     transition: {
       staggerChildren: 0.055,
       delayChildren: 0.04,
+    },
+  },
+};
+
+export const staggerCard: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 16,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.42,
+      ease: PRISM_EASE,
     },
   },
 };

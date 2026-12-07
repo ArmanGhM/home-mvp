@@ -1,4 +1,4 @@
-import { LazyMotion, MotionConfig } from 'framer-motion';
+import { LazyMotion, MotionConfig } from 'motion/react';
 import type { ReactNode } from 'react';
 import { I18nProvider } from './I18nProvider';
 import { ThemeProvider } from './ThemeProvider';

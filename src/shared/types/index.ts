@@ -81,15 +81,16 @@ export interface NavItem {
 }
 
 export interface Stat {
-  id: 'members' | 'projects' | 'years';
+  id: 'members' | 'packages' | 'languages';
   value: number;
   suffix?: string;
 }
 
 export interface SiteConfig {
   name: string;
-  email: string;
+  email?: string;
   socials: SocialLink[];
   stats: Stat[];
   storyVideoSrc?: string;
+  storyCaptionsSrc?: string;
 }

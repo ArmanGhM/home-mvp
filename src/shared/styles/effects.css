@@ -36,33 +36,43 @@
 }
 
 .hero-slogan-text {
-  font-size: clamp(1.16rem, 0.7rem + 2.35vw, 2.95rem);
+  font-size: clamp(1.1rem, 0.56rem + 2.75vw, 2.25rem);
   line-height: 1.24;
   letter-spacing: -0.025em;
 }
+@media (min-width: 600px) and (max-width: 767px) {
+  .hero-slogan-text {
+    font-size: clamp(1.75rem, 0.9rem + 2.2vw, 2.35rem);
+  }
+}
 @media (min-width: 768px) and (max-width: 1023px) {
   .hero-slogan-text {
-    font-size: clamp(2rem, 1.35rem + 1.4vw, 2.75rem);
+    font-size: clamp(1.42rem, 0.25rem + 2.45vw, 2.05rem);
   }
 }
 @media (min-width: 1024px) {
   .hero-slogan-text {
-    font-size: clamp(1.92rem, 0.85rem + 1.7vw, 3.05rem);
+    font-size: clamp(1.9rem, 0.85rem + 1.5vw, 2.68rem);
   }
 }
 html[lang='fa'] .hero-slogan-text {
-  font-size: clamp(1.22rem, 0.78rem + 2.15vw, 2.75rem);
-  line-height: 1.56;
+  font-size: clamp(1.14rem, 0.62rem + 2.45vw, 2.15rem);
+  line-height: 1.54;
   letter-spacing: 0em;
+}
+@media (min-width: 600px) and (max-width: 767px) {
+  html[lang='fa'] .hero-slogan-text {
+    font-size: clamp(1.68rem, 0.88rem + 2vw, 2.2rem);
+  }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   html[lang='fa'] .hero-slogan-text {
-    font-size: clamp(1.95rem, 1.35rem + 1.3vw, 2.65rem);
+    font-size: clamp(1.4rem, 0.3rem + 2.3vw, 1.98rem);
   }
 }
 @media (min-width: 1024px) {
   html[lang='fa'] .hero-slogan-text {
-    font-size: clamp(1.9rem, 0.9rem + 1.5vw, 2.85rem);
+    font-size: clamp(1.86rem, 0.9rem + 1.48vw, 2.8rem);
   }
 }
 
@@ -250,23 +260,11 @@ html[lang='fa'] .hero-slogan-text {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
 }
-@media (min-width: 1024px) {
-  .header-skip-link[data-visible='true'] {
-    position: relative;
-    inset: auto;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
 
 @keyframes hero-in {
   from {
-    opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    opacity: 0.85;
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
@@ -275,8 +273,8 @@ html[lang='fa'] .hero-slogan-text {
 }
 @keyframes hero-scale-in {
   from {
-    opacity: 0;
-    transform: scale(0.95);
+    opacity: 0.92;
+    transform: scale(0.975);
   }
   to {
     opacity: 1;
@@ -284,23 +282,22 @@ html[lang='fa'] .hero-slogan-text {
   }
 }
 .hero-in {
-  animation: hero-in 650ms var(--ease-out-expo) both;
-  animation-delay: var(--d, 0ms);
+  animation: hero-in 480ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--d, 0ms) * 0.35);
 }
 @keyframes hero-rise {
   from {
-    transform: translate3d(0, 20px, 0);
+    transform: translate3d(0, 16px, 0);
   }
   to {
     transform: none;
   }
 }
 .hero-rise {
-  animation: hero-rise 750ms var(--ease-out-expo) both;
+  animation: hero-rise 560ms var(--ease-out-expo) both;
 }
 .hero-scale-in {
-  animation: hero-scale-in 850ms var(--ease-out-expo) both;
-  animation-delay: var(--d, 0ms);
+  animation: hero-scale-in 600ms var(--ease-out-expo) both;
 }
 @keyframes hero-fade {
   from {

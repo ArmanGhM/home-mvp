@@ -51,6 +51,12 @@ export function AnimatedCounter({
     reducedMotion || target <= 0 ? formattedFinal : formatNumber(0, locale);
 
   useEffect(() => {
+    if (isCompletedRef.current && numberRef.current) {
+      numberRef.current.textContent = formatNumber(target, locale);
+    }
+  }, [locale, target]);
+
+  useEffect(() => {
     const numberEl = numberRef.current;
     const rootEl = rootRef.current;
     if (!numberEl || !rootEl) return;
@@ -63,7 +69,7 @@ export function AnimatedCounter({
     }
 
     if (isCompletedRef.current) {
-      numberEl.textContent = formatNumber(target, locale);
+      numberEl.textContent = formatNumber(target, localeRef.current);
       return;
     }
 
@@ -124,9 +130,14 @@ export function AnimatedCounter({
 
     return () => {
       observer?.disconnect();
-      if (rafId) window.cancelAnimationFrame(rafId);
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        if (!isCompletedRef.current) {
+          hasAnimatedRef.current = false;
+        }
+      }
     };
-  }, [effectiveDuration, locale, reducedMotion, target]);
+  }, [effectiveDuration, reducedMotion, target]);
 
   const effectivePhase: CounterPhase = reducedMotion || target <= 0 ? 'complete' : phase;
   const isComplete = effectivePhase === 'complete';

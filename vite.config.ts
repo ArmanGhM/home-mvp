@@ -59,12 +59,6 @@ function prism4Head(): Plugin {
                 name: 'PRISM4',
                 url: `${siteUrl}/`,
                 logo: `${siteUrl}/favicon.svg`,
-                email: 'hello@prism4.dev',
-                address: {
-                  '@type': 'PostalAddress',
-                  addressLocality: 'Tehran',
-                  addressCountry: 'IR',
-                },
               }),
               injectTo: 'head',
             },

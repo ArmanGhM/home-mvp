@@ -37,7 +37,7 @@ export function MemberCard({
         className="pointer-events-none absolute inset-x-8 top-0 z-10 h-px bg-[linear-gradient(90deg,transparent,rgb(255_114_0/0.72),rgb(107_124_255/0.45),transparent)] opacity-45 transition-opacity duration-300 group-hover:opacity-100"
       />
 
-      <div className="border-line bg-surface-raised relative aspect-[4/3.6] w-full overflow-hidden border-b sm:aspect-[4/4.2]">
+      <div className="border-line bg-surface-raised relative aspect-[4/3.5] w-full overflow-hidden border-b sm:aspect-[4/4]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_22%,rgb(255_114_0/0.16),transparent_68%)] opacity-80 transition-opacity duration-500 group-hover:opacity-100"
@@ -65,7 +65,7 @@ export function MemberCard({
         />
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col px-5 pt-5 pb-5">
+      <div className="flex min-w-0 flex-1 flex-col px-4 pt-4 pb-4.5 sm:px-5 sm:pt-5 sm:pb-5">
         <div className="flex items-start justify-between gap-2">
           <h3 className="text-heading text-fg group-hover:text-accent-text min-w-0 font-semibold break-words transition-colors duration-200">
             <Link
