@@ -26,30 +26,27 @@ export function MemberCard({
   return (
     <article
       className={cn(
-        'group rounded-card border-line bg-surface shadow-card relative flex h-full flex-col overflow-hidden border',
+        'group rounded-card border-line bg-surface shadow-card relative flex h-full w-full min-w-0 flex-col overflow-hidden border',
         'hover:border-accent/55 transition-[border-color,transform] duration-300 hover:-translate-y-1 active:scale-[0.985]',
         'has-[h3_a:focus-visible]:outline-2 has-[h3_a:focus-visible]:outline-offset-4 has-[h3_a:focus-visible]:outline-(--focus-ring)',
         className,
       )}
     >
-      {}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-8 top-0 z-10 h-px bg-[linear-gradient(90deg,transparent,rgb(255_114_0/0.72),rgb(107_124_255/0.45),transparent)] opacity-45 transition-opacity duration-300 group-hover:opacity-100"
       />
 
-      <div className="border-line bg-surface-raised relative aspect-[4/3.5] overflow-hidden border-b sm:aspect-[4/4.3]">
-        {}
+      <div className="border-line bg-surface-raised relative aspect-[4/3.6] w-full overflow-hidden border-b sm:aspect-[4/4.2]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_22%,rgb(255_114_0/0.16),transparent_68%)] opacity-80 transition-opacity duration-500 group-hover:opacity-100"
         />
         <MemberPhoto
           member={member}
-          sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 92vw"
+          sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 82vw"
           className="relative size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
-        {}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/55 via-black/10 to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-90"
@@ -58,7 +55,6 @@ export function MemberCard({
           aria-hidden="true"
           className="from-accent/30 pointer-events-none absolute inset-0 bg-linear-to-t via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         />
-        {}
         <span
           aria-hidden="true"
           className="border-prism-300/75 pointer-events-none absolute start-3 top-3 size-3 scale-75 border-s border-t opacity-0 transition-[opacity,transform] duration-300 group-hover:scale-100 group-hover:opacity-100"
@@ -69,9 +65,9 @@ export function MemberCard({
         />
       </div>
 
-      <div className="flex flex-1 flex-col px-5 pt-5 pb-5">
+      <div className="flex min-w-0 flex-1 flex-col px-5 pt-5 pb-5">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-heading text-fg group-hover:text-accent-text font-semibold transition-colors duration-200">
+          <h3 className="text-heading text-fg group-hover:text-accent-text min-w-0 font-semibold break-words transition-colors duration-200">
             <Link
               to={`/team/${member.id}`}
               aria-label={fmt(t.team.profile, { name: member.name })}
@@ -81,7 +77,7 @@ export function MemberCard({
             </Link>
           </h3>
           {index !== undefined ? (
-            <span className="text-fg-subtle pt-1 text-xs font-semibold tabular-nums">
+            <span className="text-fg-subtle shrink-0 pt-1 text-xs font-semibold tabular-nums">
               {formatNumber(index + 1, locale, 2)}
             </span>
           ) : null}

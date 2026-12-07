@@ -40,21 +40,22 @@ export function Footer() {
   const yearLabel = fmt(t.footer.rights, { year: formatYear(NOW, locale) });
 
   return (
-    <footer className="border-line bg-canvas-alt relative isolate overflow-hidden border-t">
+    <footer className="border-line bg-canvas-alt relative isolate overflow-x-clip border-t">
       <SectionBackdrop variant="footer" />
 
-      <Container className="relative pt-12 pb-32 md:pt-16 md:pb-10 lg:pt-20">
-        {}
+      <Container className="relative pt-12 pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pt-16 md:pb-12 lg:pt-20">
         <div className="border-line flex flex-col justify-between gap-7 border-b pb-10 md:flex-row md:items-end md:pb-12">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl min-w-0">
             <p className="text-accent-text inline-flex items-center gap-3 text-xs font-semibold sm:text-sm">
               <span
                 aria-hidden="true"
-                className="h-px w-6 bg-[linear-gradient(90deg,#ff5a00,#ffb000)] rtl:bg-[linear-gradient(270deg,#ff5a00,#ffb000)]"
+                className="h-px w-6 shrink-0 bg-[linear-gradient(90deg,#ff5a00,#ffb000)] rtl:bg-[linear-gradient(270deg,#ff5a00,#ffb000)]"
               />
               <span>{t.hero.visualLabels.studio}</span>
             </p>
-            <h2 className="text-title text-fg mt-4 font-semibold">{t.footer.ctaTitle}</h2>
+            <h2 className="text-title text-fg mt-4 font-semibold break-words">
+              {t.footer.ctaTitle}
+            </h2>
             <p className="text-lead text-fg-muted mt-3.5 max-w-xl">
               {t.footer.ctaDescription}
             </p>
@@ -66,10 +67,8 @@ export function Footer() {
           </div>
         </div>
 
-        {}
         <div className="grid gap-8 py-9 md:grid-cols-12 md:gap-8 md:py-12 lg:gap-10">
-          {}
-          <div className="md:col-span-12 lg:col-span-5">
+          <div className="min-w-0 md:col-span-12 lg:col-span-5">
             <Logo />
             <p className="text-fg-muted mt-4 max-w-sm text-sm leading-[1.88] sm:text-[0.9375rem]">
               {t.footer.tagline}
@@ -89,9 +88,8 @@ export function Footer() {
             </ul>
           </div>
 
-          {}
-          <div className="border-line/70 lg:border-line/70 grid grid-cols-2 gap-6 border-t pt-8 md:col-span-7 md:gap-8 md:border-t-0 md:pt-0 lg:col-span-4 lg:border-s lg:ps-8">
-            <nav aria-label={t.a11y.footerNav}>
+          <div className="border-line/70 lg:border-line/70 grid min-w-0 grid-cols-2 gap-6 border-t pt-8 md:col-span-7 md:gap-8 md:border-t-0 md:pt-0 lg:col-span-4 lg:border-s lg:ps-8">
+            <nav aria-label={t.a11y.footerNav} className="min-w-0">
               <h3 className="text-fg text-sm font-semibold">{t.footer.explore}</h3>
               <ul className="mt-3.5 grid gap-0.5">
                 {navItems.map((item) => (
@@ -107,7 +105,7 @@ export function Footer() {
               </ul>
             </nav>
 
-            <div>
+            <div className="min-w-0">
               <h3 className="text-fg text-sm font-semibold">{t.footer.sections}</h3>
               <ul className="mt-3.5 grid gap-0.5">
                 {sectionLinks.map((link) => (
@@ -124,27 +122,26 @@ export function Footer() {
             </div>
           </div>
 
-          {}
-          <div className="border-line/70 lg:border-line/70 border-t pt-8 md:col-span-5 md:border-t-0 md:pt-0 lg:col-span-3 lg:border-s lg:ps-8">
+          <div className="border-line/70 lg:border-line/70 min-w-0 border-t pt-8 md:col-span-5 md:border-t-0 md:pt-0 lg:col-span-3 lg:border-s lg:ps-8">
             <h3 className="text-fg text-sm font-semibold">{t.footer.contactTitle}</h3>
             <ul className="text-fg-muted mt-4 grid gap-3.5 text-sm">
-              <li>
+              <li className="min-w-0">
                 <a
                   href={`mailto:${siteConfig.email}`}
                   dir="ltr"
-                  className="text-fg hover:text-accent-text inline-flex min-h-11 items-center gap-3 transition-colors md:min-h-9"
+                  className="text-fg hover:text-accent-text inline-flex min-h-11 max-w-full items-center gap-3 transition-colors md:min-h-9"
                 >
                   <span className="border-line-strong text-accent-text grid size-9 shrink-0 place-items-center rounded-full border">
                     <MailIcon size={16} />
                   </span>
-                  <span className="font-medium">{siteConfig.email}</span>
+                  <span className="truncate font-medium">{siteConfig.email}</span>
                 </a>
               </li>
-              <li className="flex min-h-11 items-center gap-3 md:min-h-9">
+              <li className="flex min-h-11 min-w-0 items-center gap-3 md:min-h-9">
                 <span className="border-line-strong text-accent-text grid size-9 shrink-0 place-items-center rounded-full border">
                   <MapPinIcon size={16} />
                 </span>
-                <span>{t.site.location}</span>
+                <span className="break-words">{t.site.location}</span>
               </li>
             </ul>
             <p className="text-fg-subtle mt-4 text-xs leading-relaxed">
@@ -153,7 +150,6 @@ export function Footer() {
           </div>
         </div>
 
-        {}
         <div className="border-line text-fg-subtle flex flex-col-reverse items-stretch justify-between gap-4 border-t pt-6 text-xs sm:flex-row sm:items-center sm:text-sm">
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center sm:justify-start sm:text-start">
             <p>{yearLabel}</p>

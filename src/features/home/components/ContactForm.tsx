@@ -102,7 +102,7 @@ export default function ContactForm({
         noValidate
         onSubmit={handleSubmit}
         aria-label={f.label}
-        className="grid gap-7"
+        className="grid w-full min-w-0 gap-6 sm:gap-7"
       >
         <Field id="name" label={f.name} error={message('name')}>
           <input
@@ -154,7 +154,13 @@ export default function ContactForm({
         </Field>
 
         <div className="flex flex-wrap items-center gap-4">
-          <Button type="submit" size="lg" withArrow disabled={status === 'sending'}>
+          <Button
+            type="submit"
+            size="lg"
+            withArrow
+            disabled={status === 'sending'}
+            className="w-full min-[400px]:w-auto"
+          >
             {status === 'sending' ? f.sending : f.submit}
           </Button>
           <output aria-live="polite" className="block min-h-6 text-sm">

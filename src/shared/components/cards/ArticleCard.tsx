@@ -52,14 +52,14 @@ export function ArticleCard({
   return (
     <article
       className={cn(
-        'group rounded-card bg-surface shadow-card hover:border-accent/55 relative flex h-full flex-col overflow-hidden border transition-[border-color,transform] duration-300 hover:-translate-y-1 active:scale-[0.99]',
+        'group rounded-card bg-surface shadow-card hover:border-accent/55 relative flex h-full w-full min-w-0 flex-col overflow-hidden border transition-[border-color,transform] duration-300 hover:-translate-y-1 active:scale-[0.99]',
         isLead ? 'border-accent/30' : 'border-line',
-        featured && 'lg:grid lg:grid-cols-[1.15fr_1fr] lg:items-stretch',
+        featured &&
+          'md:grid md:grid-cols-[1.05fr_1fr] md:items-stretch lg:grid-cols-[1.15fr_1fr]',
         'has-[h3_a:focus-visible]:outline-2 has-[h3_a:focus-visible]:outline-offset-4 has-[h3_a:focus-visible]:outline-(--focus-ring)',
         className,
       )}
     >
-      {}
       <span
         aria-hidden="true"
         className={cn(
@@ -72,9 +72,9 @@ export function ArticleCard({
 
       <div
         className={cn(
-          'bg-surface-raised relative overflow-hidden',
+          'bg-surface-raised relative w-full overflow-hidden',
           featured
-            ? 'border-line aspect-[16/10] border-b lg:h-full lg:min-h-[21rem] lg:border-e lg:border-b-0'
+            ? 'border-line aspect-[16/10] border-b md:aspect-auto md:h-full md:min-h-[19rem] md:border-e md:border-b-0 lg:min-h-[21rem]'
             : framed
               ? 'px-4 pt-4'
               : 'border-line aspect-[4/3] border-b',
@@ -96,8 +96,8 @@ export function ArticleCard({
             loading="eager"
             sizes={
               featured
-                ? '(min-width: 1024px) 48vw, 92vw'
-                : '(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 86vw'
+                ? '(min-width: 1024px) 48vw, (min-width: 768px) 46vw, 92vw'
+                : '(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 88vw'
             }
             className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
           />
@@ -110,13 +110,13 @@ export function ArticleCard({
 
       <div
         className={cn(
-          'flex flex-1 flex-col p-5 sm:p-6',
-          featured && 'lg:justify-between lg:p-9',
+          'flex min-w-0 flex-1 flex-col p-5 sm:p-6',
+          featured && 'md:justify-between md:p-7 lg:p-9',
         )}
       >
-        <div>
+        <div className="min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-            <div className="text-fg-subtle flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+            <div className="text-fg-subtle flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs">
               {metadata.map((item, idx) => (
                 <Fragment key={item.key}>
                   {idx > 0 ? <span aria-hidden="true">·</span> : null}
@@ -125,7 +125,7 @@ export function ArticleCard({
               ))}
             </div>
             {index !== undefined ? (
-              <span className="text-fg-subtle text-[11px] font-semibold tabular-nums">
+              <span className="text-fg-subtle shrink-0 text-[11px] font-semibold tabular-nums">
                 {formatNumber(index + 1, locale, 2)}
               </span>
             ) : null}
@@ -133,8 +133,8 @@ export function ArticleCard({
 
           <h3
             className={cn(
-              'text-fg group-hover:text-accent-text mt-3.5 font-semibold transition-colors duration-200',
-              featured ? 'text-title sm:text-[2rem]' : 'text-heading',
+              'text-fg group-hover:text-accent-text mt-3.5 font-semibold break-words transition-colors duration-200',
+              featured ? 'text-title sm:text-[1.85rem] lg:text-[2rem]' : 'text-heading',
             )}
           >
             <SmartLink
@@ -147,7 +147,7 @@ export function ArticleCard({
 
           <p
             className={cn(
-              'text-fg-muted mt-3.5',
+              'text-fg-muted mt-3.5 break-words',
               featured ? 'text-lead' : 'line-clamp-3 text-sm leading-[1.82]',
             )}
           >
@@ -155,7 +155,7 @@ export function ArticleCard({
           </p>
         </div>
 
-        <div className="border-line/70 mt-6 flex items-center justify-between gap-4 border-t pt-4">
+        <div className="border-line/70 mt-6 flex items-center justify-between gap-3 border-t pt-4">
           <span className="text-fg-muted flex min-w-0 items-center gap-2 text-xs font-medium">
             <Avatar name={article.author} />
             <span className="truncate">{article.author}</span>

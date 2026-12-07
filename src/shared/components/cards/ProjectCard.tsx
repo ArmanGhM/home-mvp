@@ -26,14 +26,14 @@ export function ProjectCard({
   return (
     <article
       className={cn(
-        'group rounded-card border-line bg-surface shadow-card relative flex h-full flex-col overflow-hidden border',
+        'group rounded-card border-line bg-surface shadow-card relative flex h-full w-full min-w-0 flex-col overflow-hidden border',
         'hover:border-accent/55 transition-[border-color,transform] duration-300 hover:-translate-y-1 active:scale-[0.99]',
-        featured && 'lg:grid lg:grid-cols-[1.22fr_1fr] lg:items-stretch',
+        featured &&
+          'md:grid md:grid-cols-[1.08fr_1fr] md:items-stretch lg:grid-cols-[1.22fr_1fr]',
         'has-[h3_a:focus-visible]:outline-2 has-[h3_a:focus-visible]:outline-offset-4 has-[h3_a:focus-visible]:outline-(--focus-ring)',
         className,
       )}
     >
-      {}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-10 top-0 z-10 h-px bg-[linear-gradient(90deg,transparent,rgb(255_114_0/0.78),rgb(255_176_0/0.65),rgb(107_124_255/0.45),transparent)] opacity-45 transition-opacity duration-300 group-hover:opacity-100"
@@ -41,8 +41,9 @@ export function ProjectCard({
 
       <div
         className={cn(
-          'border-line bg-surface-raised relative aspect-[16/10] overflow-hidden border-b',
-          featured && 'lg:h-full lg:min-h-[22rem] lg:border-e lg:border-b-0',
+          'border-line bg-surface-raised relative aspect-[16/10] w-full overflow-hidden border-b',
+          featured &&
+            'md:aspect-auto md:h-full md:min-h-[20rem] md:border-e md:border-b-0 lg:min-h-[23rem]',
         )}
       >
         <CoverImage
@@ -53,8 +54,8 @@ export function ProjectCard({
           loading="eager"
           sizes={
             featured
-              ? '(min-width: 1024px) 54vw, 92vw'
-              : '(min-width: 1024px) 44vw, (min-width: 640px) 72vw, 88vw'
+              ? '(min-width: 1024px) 54vw, (min-width: 768px) 48vw, 92vw'
+              : '(min-width: 1024px) 44vw, (min-width: 640px) 46vw, 88vw'
           }
           className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
         />
@@ -62,7 +63,6 @@ export function ProjectCard({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent"
         />
-        {}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_15%_100%,rgb(255_90_0/0.24),transparent)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
@@ -71,12 +71,12 @@ export function ProjectCard({
 
       <div
         className={cn(
-          'flex flex-1 flex-col p-6',
-          featured && 'lg:justify-between lg:p-9',
+          'flex min-w-0 flex-1 flex-col p-5 sm:p-6',
+          featured && 'md:justify-between md:p-7 lg:p-9',
         )}
       >
-        <div>
-          <div className="flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <div className="flex items-start justify-between gap-3 sm:gap-4">
             <div className="min-w-0">
               {index !== undefined ? (
                 <span className="text-accent-text block text-xs font-semibold tabular-nums">
@@ -85,7 +85,7 @@ export function ProjectCard({
               ) : null}
               <h3
                 className={cn(
-                  'text-fg group-hover:text-accent-text mt-1.5 font-semibold transition-colors duration-200',
+                  'text-fg group-hover:text-accent-text mt-1.5 font-semibold break-words transition-colors duration-200',
                   featured ? 'text-title' : 'text-heading',
                 )}
               >
@@ -107,7 +107,7 @@ export function ProjectCard({
 
           <p
             className={cn(
-              'text-fg-muted mt-3.5',
+              'text-fg-muted mt-3.5 break-words',
               featured
                 ? 'text-lead'
                 : 'line-clamp-3 text-sm leading-[1.8] sm:text-[0.9375rem]',
@@ -117,9 +117,9 @@ export function ProjectCard({
           </p>
         </div>
 
-        <div className="border-line/70 mt-6 flex flex-wrap items-center justify-between gap-4 border-t pt-4">
+        <div className="border-line/70 mt-6 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
           <ul
-            className="text-fg-subtle flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium"
+            className="text-fg-subtle flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium"
             aria-label={t.a11y.technologies}
           >
             {project.technologies.map((tech, techIdx) => (
@@ -131,7 +131,10 @@ export function ProjectCard({
           </ul>
 
           {featured ? (
-            <span aria-hidden="true" className="text-accent-text text-xs font-semibold">
+            <span
+              aria-hidden="true"
+              className="text-accent-text shrink-0 text-xs font-semibold"
+            >
               {t.projects.explore}
             </span>
           ) : null}

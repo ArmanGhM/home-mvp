@@ -17,15 +17,6 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://prism4.dev/" />
-    <link
-      rel="preload"
-      as="image"
-      type="image/webp"
-      fetchpriority="high"
-      href="/images/hero-sara-480.webp"
-      imagesrcset="/images/hero-sara-480.webp 480w, /images/hero-sara-640.webp 640w"
-      imagesizes="(max-width: 640px) 90vw, 300px"
-    />
     <script>
       (function () {
         try {
@@ -46,33 +37,12 @@
           var lang = storedLang === 'en' ? 'en' : 'fa';
           root.lang = lang;
           root.dir = lang === 'fa' ? 'rtl' : 'ltr';
-
-          var fontLink = document.createElement('link');
-          fontLink.rel = 'preload';
-          fontLink.as = 'font';
-          fontLink.type = 'font/woff2';
-          fontLink.crossOrigin = 'anonymous';
-          fontLink.href =
-            lang === 'fa'
-              ? '/fonts/vazirmatn/vazirmatn-arabic.woff2'
-              : '/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2';
-          document.head.appendChild(fontLink);
         } catch (e) {}
       })();
     </script>
   </head>
   <body class="antialiased selection:bg-[#FF6A00]/25 selection:text-[#FF9D2E]">
-    <html lang="fa" dir="rtl">
-      <head>
-        <meta charset="UTF-8" />
-        <link rel="icon" href="data:," />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>PRISM4</title>
-      </head>
-      <body>
-        <div id="root"></div>
-        <script type="module" src="/src/main.tsx"></script>
-      </body>
-    </html>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -18,8 +18,8 @@ interface CarouselProps<T> {
 }
 
 const SLIDE_WIDTHS: Record<2 | 3, string> = {
-  2: 'w-[86%] sm:w-[72%] md:w-[calc((100%-1.5rem)/2)]',
-  3: 'w-[84%] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-3rem)/3)]',
+  2: 'w-[88%] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-1.5rem)/2)]',
+  3: 'w-[88%] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-3rem)/3)]',
 };
 
 export function Carousel<T>({
@@ -54,14 +54,13 @@ export function Carousel<T>({
       aria-roledescription="carousel"
       aria-label={label}
       onKeyDown={onKeyDown}
-      className={cn('relative', className)}
+      className={cn('relative w-full max-w-full min-w-0', className)}
     >
-      {}
       <div
         ref={trackRef}
         {...trackProps}
         className={cn(
-          'no-scrollbar -mt-2 flex gap-5 overflow-x-auto pt-2 pb-3 lg:gap-6',
+          'no-scrollbar -mt-2 flex w-full max-w-full min-w-0 gap-4 overflow-x-auto pt-2 pb-3 sm:gap-5 lg:gap-6',
           isDragging
             ? 'cursor-grabbing select-none'
             : 'cursor-grab snap-x snap-mandatory',
@@ -76,25 +75,24 @@ export function Carousel<T>({
               current: formatNumber(index + 1, locale),
               total: formatNumber(count, locale),
             })}
-            className={cn('shrink-0 snap-start', SLIDE_WIDTHS[columns])}
+            className={cn('min-w-0 shrink-0 snap-start', SLIDE_WIDTHS[columns])}
           >
             {renderItem(item, index)}
           </div>
         ))}
       </div>
 
-      {}
       {count > 1 ? (
-        <div className="border-line mt-6 flex flex-wrap items-center justify-between gap-4 border-t pt-5">
-          <div className="flex items-center gap-4">
-            <span className="text-fg-subtle text-xs font-medium tabular-nums">
+        <div className="border-line mt-6 flex flex-wrap items-center justify-between gap-3 border-t pt-5">
+          <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+            <span className="text-fg-subtle shrink-0 text-xs font-medium tabular-nums">
               {fmt(t.carousel.status, {
                 current: formatNumber(activeIndex + 1, locale, 2),
                 total: formatNumber(count, locale, 2),
               })}
             </span>
 
-            <div className="flex items-center">
+            <div className="flex min-w-0 flex-wrap items-center">
               {items.map((item, i) => {
                 const active = i === activeIndex;
                 return (
@@ -104,12 +102,12 @@ export function Carousel<T>({
                     onClick={() => scrollToIndex(i)}
                     aria-label={fmt(t.carousel.goTo, { n: formatNumber(i + 1, locale) })}
                     aria-current={active ? 'true' : undefined}
-                    className="group/dot flex h-11 min-w-7 items-center justify-center px-1"
+                    className="group/dot flex h-11 min-w-6 items-center justify-center px-0.5 sm:min-w-7 sm:px-1"
                   >
                     <span
                       className={cn(
                         'bg-fg/20 relative block h-1.5 rounded-full transition-[width,background-color] duration-300',
-                        active ? 'w-8' : 'group-hover/dot:bg-fg/40 w-2',
+                        active ? 'w-7 sm:w-8' : 'group-hover/dot:bg-fg/40 w-2',
                       )}
                     >
                       {active ? (
@@ -127,7 +125,7 @@ export function Carousel<T>({
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <IconButton label={t.carousel.previous} variant="outline" onClick={prev}>
               <ChevronLeftIcon size={18} className="rtl:-scale-x-100" />
             </IconButton>

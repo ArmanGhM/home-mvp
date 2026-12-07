@@ -15,7 +15,7 @@ export function GlassPrism({ className, draw = false }: GlassPrismProps) {
       aria-hidden="true"
       focusable="false"
       fill="none"
-      className={cn('overflow-visible', className)}
+      className={cn('overflow-hidden', className)}
     >
       <defs>
         <linearGradient id={`${uid}-edge`} x1="0" y1="1" x2="1" y2="0">

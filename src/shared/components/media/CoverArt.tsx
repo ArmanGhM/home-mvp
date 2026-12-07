@@ -167,10 +167,9 @@ const SCENES: Record<CoverVariant, () => ReactNode> = {
       <polygon points="304,36 400,162 214,250" fill="#ff6a00" fillOpacity="0.75" />
       <polygon points="214,250 400,162 400,250" fill="#b84400" fillOpacity="0.7" />
       <polygon points="0,250 0,120 120,86" fill="#ff6a00" fillOpacity="0.2" />
-      <polygon points="-420,250 -260,40 0,120 0,250" className="fill-accent/35" />
-      <polygon points="-260,40 120,86 0,120" fill="#ff8a1f" fillOpacity="0.22" />
-      <polygon points="400,162 760,40 640,250 400,250" fill="#ff6a00" fillOpacity="0.5" />
-      <polygon points="304,36 760,40 400,162" fill="#ff8a1f" fillOpacity="0.3" />
+      <polygon points="0,40 120,86 0,120" fill="#ff8a1f" fillOpacity="0.22" />
+      <polygon points="400,162 400,250 214,250" fill="#ff6a00" fillOpacity="0.32" />
+      <polygon points="304,36 400,40 400,162" fill="#ff8a1f" fillOpacity="0.3" />
       <polygon
         points="120,86 214,250 304,36"
         fill="none"
@@ -288,19 +287,19 @@ export function CoverArt({
   return (
     <svg
       viewBox="0 0 400 250"
-      preserveAspectRatio="xMidYMid meet"
+      preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
       focusable="false"
-      className={`overflow-visible ${className ?? ''}`}
+      className={`overflow-hidden ${className ?? ''}`}
     >
       <defs>
         <linearGradient
           id={`${uid}-bg`}
           gradientUnits="userSpaceOnUse"
-          x1="-300"
-          y1="-200"
-          x2="700"
-          y2="450"
+          x1="0"
+          y1="0"
+          x2="400"
+          y2="250"
         >
           <stop offset="0" style={{ stopColor: 'var(--surface-raised)' }} />
           <stop offset="1" style={{ stopColor: 'var(--canvas-alt)' }} />
@@ -310,14 +309,14 @@ export function CoverArt({
           gradientUnits="userSpaceOnUse"
           cx="330"
           cy="30"
-          r="340"
+          r="280"
         >
           <stop offset="0" stopColor="#ff6a00" stopOpacity="0.42" />
           <stop offset="1" stopColor="#ff6a00" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <rect x="-700" y="-500" width="1800" height="1250" fill={`url(#${uid}-bg)`} />
-      <rect x="-700" y="-500" width="1800" height="1250" fill={`url(#${uid}-glow)`} />
+      <rect x="0" y="0" width="400" height="250" fill={`url(#${uid}-bg)`} />
+      <rect x="0" y="0" width="400" height="250" fill={`url(#${uid}-glow)`} />
       {SCENES[variant]()}
     </svg>
   );

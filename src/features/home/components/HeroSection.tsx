@@ -26,19 +26,19 @@ export function HeroSection() {
       id="top"
       ref={rootRef}
       aria-labelledby="hero-title"
-      className="relative isolate pt-8 pb-16 sm:pt-12 md:pt-14 lg:pt-16 lg:pb-24"
+      className="relative isolate overflow-x-clip pt-6 pb-14 sm:pt-11 sm:pb-16 md:pt-14 lg:pt-16 lg:pb-24"
     >
       <div className="hero-fade" style={delay(0)}>
         <HeroBackdrop />
       </div>
 
-      <Container className="grid items-center gap-x-12 gap-y-10 lg:grid-cols-[1.08fr_1fr] xl:gap-x-16">
-        <div className="max-w-2xl lg:self-end">
+      <Container className="grid min-w-0 items-center gap-x-10 gap-y-8 sm:gap-y-10 lg:grid-cols-[1.06fr_1fr] lg:gap-x-12 xl:gap-x-16">
+        <div className="max-w-2xl min-w-0 lg:self-end">
           <div className="hero-in" style={delay(100)}>
-            <p className="text-accent-text inline-flex items-center gap-3 text-sm font-medium">
+            <p className="text-accent-text inline-flex items-center gap-2.5 text-xs font-medium sm:gap-3 sm:text-sm">
               <span
                 aria-hidden="true"
-                className="h-px w-8 bg-[linear-gradient(90deg,#ff5a00,#ffb000_65%,#6b7cff)] rtl:bg-[linear-gradient(270deg,#ff5a00,#ffb000_65%,#6b7cff)]"
+                className="h-px w-7 shrink-0 bg-[linear-gradient(90deg,#ff5a00,#ffb000_65%,#6b7cff)] sm:w-8 rtl:bg-[linear-gradient(270deg,#ff5a00,#ffb000_65%,#6b7cff)]"
               />
               <span>{t.hero.badge}</span>
             </p>
@@ -46,28 +46,33 @@ export function HeroSection() {
 
           <h1
             id="hero-title"
-            className="hero-rise text-display text-fg mt-5 font-semibold md:max-lg:text-[3.1rem]"
+            className="hero-rise text-display text-fg mt-4 font-semibold break-words sm:mt-5 md:max-lg:text-[3rem]"
           >
             <span className="block">{t.hero.headlineLead}</span>
             <TypewriterPhrase
               key={locale}
               phrases={t.hero.headlinePhrases}
-              className="text-gradient mt-2.5 sm:mt-3.5"
+              className="text-gradient mt-2 sm:mt-3.5"
             />
           </h1>
 
           <p
-            className="hero-in text-lead text-fg-muted mt-7 max-w-[35rem]"
+            className="hero-in text-lead text-fg-muted mt-5 max-w-[35rem] sm:mt-7"
             style={delay(240)}
           >
             {t.hero.description}
           </p>
 
           <div
-            className="hero-in mt-8 flex flex-wrap items-center gap-3.5 sm:mt-9 sm:gap-4"
+            className="hero-in mt-7 grid grid-cols-1 items-center gap-3 min-[420px]:flex min-[420px]:flex-wrap sm:mt-9 sm:gap-4"
             style={delay(340)}
           >
-            <Button to="/projects" size="lg" withArrow className="max-[400px]:w-full">
+            <Button
+              to="/projects"
+              size="lg"
+              withArrow
+              className="w-full min-[420px]:w-auto"
+            >
               {t.hero.ctaPrimary}
             </Button>
             <Button
@@ -75,7 +80,7 @@ export function HeroSection() {
               variant="secondary"
               size="lg"
               withArrow
-              className="glass-panel hover:shadow-card max-[400px]:w-full"
+              className="glass-panel hover:shadow-card w-full min-[420px]:w-auto"
             >
               {t.hero.ctaTalk}
             </Button>
@@ -87,7 +92,7 @@ export function HeroSection() {
         </div>
 
         <div
-          className="hero-in lg:col-start-1 lg:row-start-2 lg:self-start"
+          className="hero-in min-w-0 lg:col-start-1 lg:row-start-2 lg:self-start"
           style={delay(440)}
         >
           <HeroStats />

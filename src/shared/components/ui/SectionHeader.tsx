@@ -29,24 +29,29 @@ export function SectionHeader({
         className,
       )}
     >
-      <div className="max-w-2xl">
+      <div className="max-w-2xl min-w-0">
         {eyebrow ? (
-          <p className="text-accent-text mb-3.5 inline-flex items-center gap-3 text-xs font-semibold sm:text-sm">
+          <p className="text-accent-text mb-3 inline-flex items-center gap-3 text-xs font-semibold sm:mb-3.5 sm:text-sm">
             <span
               aria-hidden="true"
-              className="h-px w-6 bg-[linear-gradient(90deg,#ff5a00,#ffb000)] rtl:bg-[linear-gradient(270deg,#ff5a00,#ffb000)]"
+              className="h-px w-6 shrink-0 bg-[linear-gradient(90deg,#ff5a00,#ffb000)] rtl:bg-[linear-gradient(270deg,#ff5a00,#ffb000)]"
             />
             <span>{eyebrow}</span>
           </p>
         ) : null}
         <Heading
           id={id}
-          className={cn('text-title text-fg font-semibold', caps && 'caps-en')}
+          className={cn(
+            'text-title text-fg font-semibold break-words',
+            caps && 'caps-en',
+          )}
         >
           {title}
         </Heading>
         {description ? (
-          <p className="text-lead text-fg-muted mt-4 max-w-xl sm:mt-5">{description}</p>
+          <p className="text-lead text-fg-muted mt-3.5 max-w-xl break-words sm:mt-5">
+            {description}
+          </p>
         ) : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}

@@ -157,7 +157,7 @@ export const SectionBackdrop = memo(function SectionBackdrop({
           <div className="bg-grid absolute inset-0 opacity-65 max-md:hidden" />
           <div className="absolute start-[8%] -top-24 size-[32rem] rounded-full bg-[radial-gradient(closest-side,rgb(255_176_0/0.18),transparent)] opacity-80 max-md:hidden" />
           <div className="absolute end-[12%] top-[18%] size-[30rem] rounded-full bg-[radial-gradient(closest-side,var(--prism-cool),transparent)] opacity-60 max-md:hidden dark:opacity-90" />
-          <div className="absolute start-1/2 -bottom-44 h-[38rem] w-[62rem] max-w-none -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--glow),transparent)] max-md:w-[28rem] rtl:translate-x-1/2" />
+          <div className="absolute start-1/2 -bottom-44 h-[38rem] w-[min(62rem,140vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--glow),transparent)] rtl:translate-x-1/2" />
           <GlassPrism className="absolute -end-20 -top-12 w-[34rem] opacity-55 max-md:hidden" />
           <div className="to-canvas-alt/80 absolute inset-x-0 bottom-0 h-28 bg-linear-to-b from-transparent" />
         </div>

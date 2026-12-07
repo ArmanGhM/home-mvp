@@ -23,10 +23,10 @@ export function ProjectsShowcase() {
       id="projects"
       labelledBy="projects-title"
       tone="alt"
-      className="cv-auto isolate overflow-hidden"
+      className="cv-auto isolate overflow-x-clip"
     >
       <SectionBackdrop variant="projects" />
-      <Reveal kind="clipReveal">
+      <Reveal kind="clipReveal" className="min-w-0">
         <SectionHeader
           id="projects-title"
           eyebrow={t.nav.projects}
@@ -40,10 +40,10 @@ export function ProjectsShowcase() {
         />
       </Reveal>
 
-      <div className="grid gap-8 lg:gap-10">
+      <div className="grid min-w-0 gap-7 sm:gap-8 lg:gap-10">
         {lead ? (
-          <Reveal delay={60} kind="prismRise">
-            <div className="prism-frame rounded-[calc(var(--radius-card)+1px)] p-px">
+          <Reveal delay={60} kind="prismRise" className="min-w-0">
+            <div className="prism-frame min-w-0 rounded-[calc(var(--radius-card)+1px)] p-px">
               <ProjectCard
                 project={lead}
                 index={0}
@@ -55,7 +55,7 @@ export function ProjectsShowcase() {
         ) : null}
 
         {rest.length > 0 ? (
-          <Reveal delay={110} kind="fadeUp">
+          <Reveal delay={110} kind="fadeUp" className="min-w-0">
             <Carousel
               items={rest}
               columns={2}

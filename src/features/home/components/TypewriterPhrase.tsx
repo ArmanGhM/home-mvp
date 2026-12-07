@@ -12,17 +12,15 @@ export function TypewriterPhrase({ phrases, className }: TypewriterPhraseProps) 
   });
 
   return (
-    <span className="inline-grid max-w-full align-bottom">
-      {}
+    <span className="inline-grid max-w-full min-w-0 align-bottom">
       <span className="sr-only">{activeFullPhrase}</span>
 
-      {}
       {phrases.map((phrase) => (
         <span
           key={phrase}
           aria-hidden="true"
           className={cn(
-            'pointer-events-none invisible col-start-1 row-start-1 pe-[0.22em] select-none',
+            'pointer-events-none invisible col-start-1 row-start-1 min-w-0 pe-[0.22em] break-words select-none',
             className,
           )}
         >
@@ -30,8 +28,10 @@ export function TypewriterPhrase({ phrases, className }: TypewriterPhraseProps) 
         </span>
       ))}
 
-      {}
-      <span aria-hidden="true" className={cn('col-start-1 row-start-1', className)}>
+      <span
+        aria-hidden="true"
+        className={cn('col-start-1 row-start-1 min-w-0 break-words', className)}
+      >
         <span>{displayText}</span>
         {!isStatic ? (
           <span

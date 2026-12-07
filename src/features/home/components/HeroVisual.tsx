@@ -16,7 +16,7 @@ import { cn } from '@/shared/utils/cn';
 import type { HeroItem } from '../data/heroItems';
 import { useHeroSlider } from '../hooks/useHeroSlider';
 
-const BASE_SCALE = [0.95, 1, 0.97, 0.91];
+const BASE_SCALE = [0.94, 1, 0.97, 0.91];
 const LIFT = ['1%', '-1%', '0%', '2%'];
 
 function Trails() {
@@ -85,22 +85,44 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
           '--slide-glow': `color-mix(in srgb, ${slide.accent} 58%, transparent)`,
         } as CSSProperties
       }
-      className="relative [transition:--slide-glow_900ms_ease]"
+      className="relative w-full max-w-full min-w-0 [transition:--slide-glow_900ms_ease]"
       onPointerEnter={handlers.onPointerEnter}
       onPointerLeave={handlers.onPointerLeave}
       onFocus={handlers.onFocus}
       onBlur={handlers.onBlur}
       onKeyDown={handlers.onKeyDown}
     >
-      {}
+      {/* Bounded showcase stage: sculpted architectural card on mobile, expansive prism aperture on tablet/desktop */}
       <div
-        className="hero-scale-in relative mx-auto aspect-[1/0.86] w-full max-w-[36rem] touch-pan-y lg:max-w-none"
+        className="hero-scale-in max-md:border-line/75 max-md:bg-surface/45 max-md:shadow-card relative mx-auto aspect-[1/0.92] w-full max-w-[36rem] min-w-0 touch-pan-y overflow-hidden rounded-[1.75rem] max-md:border max-md:backdrop-blur-md sm:aspect-[1/0.86] md:rounded-[2rem] lg:max-w-none"
         style={{ '--d': '320ms' } as CSSProperties}
         {...swipe}
       >
-        <div className="px-layer pointer-events-none absolute -inset-[26%] rounded-full bg-[radial-gradient(closest-side,var(--slide-glow),transparent_72%)] [--k:9px]" />
+        {/* Top subtle edge sheen on mobile architectural card */}
+        <span
+          aria-hidden="true"
+          className="prism-seam pointer-events-none absolute inset-x-8 top-0 z-30 h-px opacity-75 md:hidden"
+        />
 
-        {}
+        {/* Compact mobile studio metadata header bar */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-3.5 top-3 z-30 flex items-center justify-between gap-2 md:hidden"
+        >
+          <span className="text-accent-text bg-surface/70 border-line/70 inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold backdrop-blur-sm">
+            {t.hero.visualLabels.studio}
+          </span>
+          <span className="text-fg-muted bg-surface/70 border-line/70 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-medium tabular-nums backdrop-blur-sm">
+            <span>{t.hero.visualLabels.craft}</span>
+            <span aria-hidden="true">·</span>
+            <span className="text-fg font-semibold">
+              {num(index + 1)} / {num(count)}
+            </span>
+          </span>
+        </div>
+
+        <div className="px-layer pointer-events-none absolute -inset-[18%] rounded-full bg-[radial-gradient(closest-side,var(--slide-glow),transparent_72%)] [--k:9px]" />
+
         <svg
           viewBox="0 0 520 520"
           fill="none"
@@ -124,25 +146,24 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
           />
         </svg>
 
-        <div className="px-layer pointer-events-none absolute inset-x-[4%] top-[2%] bottom-0 [--k:5px]">
+        <div className="px-layer pointer-events-none absolute inset-x-[4%] top-[6%] bottom-0 [--k:5px] md:top-[2%]">
           <GlassPrism draw className="size-full" />
         </div>
         <Trails />
 
-        {}
         <span
           aria-hidden="true"
-          className="animate-float border-accent/60 absolute start-[4%] top-[10%] size-4 rotate-45 border will-change-transform max-md:hidden"
+          className="animate-float border-accent/60 absolute start-[6%] top-[12%] size-3.5 rotate-45 border will-change-transform max-md:hidden"
         />
         <span
           aria-hidden="true"
-          className="animate-float border-prism-300/40 absolute start-[1%] bottom-[30%] size-7 rounded-full border will-change-transform [animation-delay:-6s] max-md:hidden"
+          className="animate-float border-prism-300/40 absolute start-[3%] bottom-[28%] size-6 rounded-full border will-change-transform [animation-delay:-6s] max-md:hidden"
         />
 
-        {}
+        {/* Tablet & Desktop floating glass studio badges kept strictly inset inside stage container */}
         <div
           aria-hidden="true"
-          className="px-layer glass-panel pointer-events-none absolute start-1 top-2 z-30 hidden overflow-hidden rounded-2xl border px-4 py-2.5 [--k:-3px] md:block xl:-start-3 xl:top-5"
+          className="px-layer glass-panel pointer-events-none absolute start-2.5 top-3 z-30 hidden overflow-hidden rounded-2xl border px-3.5 py-2 [--k:-3px] md:block xl:start-4 xl:top-5 xl:px-4 xl:py-2.5"
         >
           <span className="pointer-events-none absolute inset-x-3 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(255_128_0/0.65),transparent)]" />
           <p className="text-accent-text text-[11px] font-medium">
@@ -155,7 +176,7 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
 
         <div
           aria-hidden="true"
-          className="px-layer glass-panel pointer-events-none absolute end-1 top-[14%] z-30 hidden overflow-hidden rounded-2xl border px-4 py-2.5 text-end [--k:4px] md:block xl:-end-2"
+          className="px-layer glass-panel pointer-events-none absolute end-2.5 top-[14%] z-30 hidden overflow-hidden rounded-2xl border px-3.5 py-2 text-end [--k:4px] md:block xl:end-4 xl:px-4 xl:py-2.5"
         >
           <span className="pointer-events-none absolute inset-x-3 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(255_176_0/0.65),transparent)]" />
           <p className="text-fg-subtle text-[11px] font-medium tabular-nums">
@@ -170,7 +191,7 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
           {items.map((item, i) => {
             const active = i === index;
             const style = {
-              '--x': `${(i - (count - 1) / 2) * 22}%`,
+              '--x': `${(i - (count - 1) / 2) * 16}%`,
               '--s': BASE_SCALE[i] ?? 1,
               '--ty': LIFT[i] ?? '0%',
               zIndex: 20 - Math.abs(i - index),
@@ -189,7 +210,7 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
                   aria-current={active ? 'true' : undefined}
                   style={style}
                   className={cn(
-                    'cast-member cast-fade absolute bottom-0 aspect-[4/5] w-[56%] sm:w-[54%]',
+                    'cast-member cast-fade absolute bottom-0 aspect-[4/5] w-[45%] sm:w-[46%]',
                     active ? 'cursor-default' : 'cursor-pointer',
                   )}
                 >
@@ -199,7 +220,7 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
                     blend
                     loading="eager"
                     fetchPriority={i === 0 ? 'high' : 'low'}
-                    sizes="(min-width: 1024px) 28vw, 56vw"
+                    sizes="(min-width: 1024px) 24vw, 46vw"
                     className="size-full object-contain object-bottom"
                   />
                 </button>
@@ -209,8 +230,8 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
         </ul>
       </div>
 
-      {}
-      <div className="mx-auto mt-5 min-h-[10.5rem] max-w-md text-center min-[360px]:min-h-[9rem] sm:min-h-[8rem]">
+      {/* Caption & semantic focus strip */}
+      <div className="mx-auto mt-4 min-h-[10rem] max-w-md min-w-0 text-center min-[360px]:min-h-[8.75rem] sm:mt-5 sm:min-h-[8rem]">
         <m.div
           key={slide.id}
           initial={{ opacity: 0, y: 8 }}
@@ -219,9 +240,11 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
         >
           <p className="text-heading text-fg font-semibold">{member.name}</p>
           <p className="text-accent-text mt-0.5 text-sm font-medium">{member.role}</p>
-          <p className="text-fg-muted mt-2.5 text-sm">{slide.caption}</p>
+          <p className="text-fg-muted mt-2 text-sm leading-relaxed sm:mt-2.5">
+            {slide.caption}
+          </p>
           <ul
-            className="text-fg-subtle mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium"
+            className="text-fg-subtle mt-2.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-medium sm:mt-3 sm:gap-x-2.5"
             aria-label={t.a11y.focusAreas}
           >
             {slide.focus.map((tag, tagIdx) => (
@@ -243,7 +266,7 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
         })}
       </p>
 
-      <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-x-3">
+      <div className="mt-2 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-2 sm:gap-x-3">
         <IconButton label={s.previous} variant="outline" onClick={slider.prev}>
           <ChevronLeftIcon className="rtl:-scale-x-100" />
         </IconButton>
@@ -263,7 +286,7 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
                   name: item.member.name,
                 })}
                 aria-current={isActive ? 'true' : undefined}
-                className="group/dot flex h-11 w-11 items-center justify-center sm:w-auto sm:px-1"
+                className="group/dot flex h-11 min-w-10 items-center justify-center px-1 sm:min-w-0"
               >
                 <span
                   className={cn(

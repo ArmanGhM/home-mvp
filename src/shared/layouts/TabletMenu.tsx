@@ -65,11 +65,16 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
         }
         transition={{ duration: 0.28, ease: PRISM_EASE }}
         className={cn(
-          'max-w-page relative z-10 mx-auto mt-2.5 origin-top will-change-transform',
-          open ? 'pointer-events-auto visible' : 'pointer-events-none invisible',
+          'pointer-events-none absolute inset-x-[var(--spacing-gutter)] top-full z-10 origin-top pt-2.5 will-change-transform',
+          open ? 'visible' : 'invisible',
         )}
       >
-        <div className="header-gradient-frame rounded-2xl p-px">
+        <div
+          className={cn(
+            'header-gradient-frame max-w-page mx-auto rounded-2xl p-px',
+            open ? 'pointer-events-auto' : 'pointer-events-none',
+          )}
+        >
           <div className="header-gradient-shell-scrolled relative overflow-hidden rounded-[calc(1rem-1px)] p-4">
             {}
             <span
@@ -99,17 +104,17 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
                         onClick={onClose}
                         aria-current={active ? 'page' : undefined}
                         className={cn(
-                          'group flex min-h-12 items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 transition-[color,background-color,box-shadow] duration-200',
+                          'group flex min-h-12 min-w-0 items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 transition-[color,background-color,box-shadow] duration-200',
                           active
                             ? 'text-accent-fg bg-[linear-gradient(135deg,#ff5a00_0%,#ff7a14_55%,#ffb000_100%)] shadow-[0_8px_22px_-6px_rgb(255_95_0/0.6),inset_0_1px_0_rgb(255_255_255/0.32)]'
                             : 'bg-canvas/35 text-fg hover:border-line-strong/75 hover:bg-fg/[0.06] border border-transparent',
                         )}
                       >
-                        <span className="flex items-center gap-3">
+                        <span className="flex min-w-0 items-center gap-3">
                           <span
                             aria-hidden="true"
                             className={cn(
-                              'grid size-8 place-items-center rounded-lg transition-colors duration-200',
+                              'grid size-8 shrink-0 place-items-center rounded-lg transition-colors duration-200',
                               active
                                 ? 'text-accent-fg bg-black/15'
                                 : 'bg-fg/[0.06] text-accent-text group-hover:bg-accent/15',
@@ -119,7 +124,7 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
                           </span>
                           <span
                             className={cn(
-                              'text-[0.95rem] whitespace-nowrap',
+                              'truncate text-[0.95rem] whitespace-nowrap',
                               active ? 'font-bold' : 'font-medium',
                             )}
                           >
@@ -130,7 +135,7 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
                           size={16}
                           aria-hidden="true"
                           className={cn(
-                            'transition-transform duration-200 rtl:-scale-x-100',
+                            'shrink-0 transition-transform duration-200 rtl:-scale-x-100',
                             active
                               ? 'opacity-90'
                               : 'text-fg-subtle group-hover:text-accent-text opacity-60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 rtl:group-hover:-translate-x-0.5',
@@ -143,8 +148,8 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
               </ul>
             </nav>
 
-            <div className="border-line/70 mt-3.5 flex items-center justify-between gap-4 border-t pt-3.5">
-              <p className="text-fg-muted text-xs font-medium">
+            <div className="border-line/70 mt-3.5 flex flex-wrap items-center justify-between gap-4 border-t pt-3.5">
+              <p className="text-fg-muted min-w-0 text-xs font-medium">
                 {t.hero.visualLabels.vision}
               </p>
               <Button
@@ -152,7 +157,7 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
                 size="sm"
                 withArrow
                 onClick={onClose}
-                className="whitespace-nowrap"
+                className="shrink-0 whitespace-nowrap"
               >
                 {t.nav.join}
               </Button>

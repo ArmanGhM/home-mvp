@@ -65,8 +65,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 md:top-3 md:px-[var(--spacing-gutter)]">
-      {}
+    <header className="fixed inset-x-0 top-0 z-50 w-full max-w-full md:top-3 md:px-[var(--spacing-gutter)]">
       <div
         aria-hidden="true"
         className={cn(
@@ -77,21 +76,21 @@ export function Navbar() {
 
       <div
         className={cn(
-          'max-w-page relative z-10 mx-auto transition-[box-shadow,opacity] duration-300',
+          'max-w-page relative z-10 mx-auto w-full min-w-0 transition-[box-shadow,opacity] duration-300',
           'md:header-gradient-frame md:rounded-2xl md:p-px',
           scrolled && 'md:shadow-[0_18px_48px_-16px_rgb(0_0_0/0.42)]',
         )}
       >
         <div
           className={cn(
-            'relative flex h-14 min-h-14 items-center justify-between gap-2 sm:gap-4',
+            'relative flex h-14 min-h-14 w-full min-w-0 items-center justify-between gap-2 overflow-hidden sm:gap-4',
             'px-[var(--spacing-gutter)]',
             'transition-[background-image,box-shadow,border-color] duration-300',
             'max-md:border-b',
             scrolled
               ? 'max-md:header-gradient-shell-scrolled max-md:border-line-strong/80 max-md:shadow-[0_10px_30px_-14px_rgb(0_0_0/0.45)]'
               : 'max-md:header-gradient-shell max-md:border-line/70',
-            'md:h-[4.15rem] md:min-h-[4.15rem] md:overflow-hidden',
+            'md:h-[4.15rem] md:min-h-[4.15rem]',
             'md:rounded-[calc(1rem-1px)] md:px-4',
             'lg:grid lg:h-[4.35rem] lg:min-h-[4.35rem]',
             'lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]',
@@ -99,17 +98,15 @@ export function Navbar() {
             scrolled ? 'md:header-gradient-shell-scrolled' : 'md:header-gradient-shell',
           )}
         >
-          {}
           <span
             aria-hidden="true"
             className={cn(
-              'pointer-events-none absolute inset-x-10 bottom-0 h-px bg-[linear-gradient(90deg,transparent,rgb(255_105_0/0.78)_30%,rgb(255_176_0/0.78)_70%,transparent)] transition-opacity duration-300 md:top-0 md:bottom-auto',
+              'pointer-events-none absolute inset-x-8 bottom-0 h-px bg-[linear-gradient(90deg,transparent,rgb(255_105_0/0.78)_30%,rgb(255_176_0/0.78)_70%,transparent)] transition-opacity duration-300 md:inset-x-10 md:top-0 md:bottom-auto',
               scrolled ? 'opacity-100' : 'opacity-70',
             )}
           />
 
-          {}
-          <div className="flex h-full min-w-0 shrink-0 items-center gap-2 sm:gap-2.5 lg:justify-self-start">
+          <div className="flex h-full min-w-0 shrink items-center gap-2 sm:gap-2.5 lg:justify-self-start">
             <a
               href="#main-content"
               onClick={handleSkipToMain}
@@ -137,7 +134,6 @@ export function Navbar() {
             </div>
           </div>
 
-          {}
           <nav
             aria-label={t.a11y.mainNav}
             className="hidden h-full items-center lg:flex lg:justify-self-center"
@@ -175,8 +171,7 @@ export function Navbar() {
             </ul>
           </nav>
 
-          {}
-          <div className="flex h-full min-w-0 shrink-0 items-center gap-2 sm:gap-2.5 lg:justify-self-end">
+          <div className="flex h-full min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5 lg:justify-self-end">
             <div className="md:border-line/75 md:bg-canvas/45 max-md:contents md:inline-flex md:items-center md:gap-1 md:rounded-full md:border md:p-1 md:shadow-[inset_0_1px_0_rgb(255_255_255/0.07)]">
               <LanguageSwitch className="max-sm:w-10 max-sm:justify-center max-sm:px-0 md:border-transparent md:bg-transparent md:shadow-none" />
 
@@ -239,7 +234,6 @@ export function Navbar() {
             </div>
           </div>
 
-          {}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20">
             <ScrollProgress />
           </div>

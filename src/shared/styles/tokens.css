@@ -29,27 +29,27 @@
     'Geist Variable', 'Vazirmatn Variable', ui-sans-serif, system-ui, -apple-system,
     'Segoe UI', Tahoma, Roboto, 'Helvetica Neue', Arial, sans-serif;
 
-  --text-display: clamp(2.35rem, 1.15rem + 3.1vw, 4.15rem);
-  --text-display--line-height: 1.18;
+  --text-display: clamp(2rem, 1.05rem + 3.2vw, 4.25rem);
+  --text-display--line-height: 1.16;
   --text-display--letter-spacing: -0.03em;
-  --text-headline: clamp(2.1rem, 1.15rem + 3.4vw, 4.1rem);
-  --text-headline--line-height: 1.2;
+  --text-headline: clamp(1.85rem, 1.05rem + 3.1vw, 4rem);
+  --text-headline--line-height: 1.18;
   --text-headline--letter-spacing: -0.03em;
-  --text-title: clamp(1.75rem, 1.2rem + 2.1vw, 2.95rem);
+  --text-title: clamp(1.55rem, 1.08rem + 2.1vw, 2.95rem);
   --text-title--line-height: 1.24;
   --text-title--letter-spacing: -0.025em;
-  --text-heading: clamp(1.1875rem, 1.05rem + 0.55vw, 1.475rem);
+  --text-heading: clamp(1.125rem, 1.02rem + 0.5vw, 1.45rem);
   --text-heading--line-height: 1.38;
   --text-heading--letter-spacing: -0.015em;
-  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-  --text-lead--line-height: 1.7;
+  --text-lead: clamp(0.98rem, 0.94rem + 0.28vw, 1.1875rem);
+  --text-lead--line-height: 1.72;
 
   --radius-control: 0.75rem;
   --radius-card: 1.25rem;
   --radius-panel: 1.75rem;
 
-  --spacing-section: clamp(4.5rem, 2.75rem + 6vw, 8rem);
-  --spacing-gutter: clamp(1.125rem, 0.75rem + 2vw, 2.5rem);
+  --spacing-section: clamp(3.75rem, 2.25rem + 5.5vw, 7.75rem);
+  --spacing-gutter: clamp(1rem, 0.65rem + 1.8vw, 2.5rem);
 
   --container-page: 80rem;
   --container-content: 68rem;

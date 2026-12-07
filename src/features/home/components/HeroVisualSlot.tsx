@@ -18,9 +18,12 @@ export function HeroVisualSlot({ items }: { items: HeroItem[] }) {
 
   if (ready) return <HeroVisual items={items} />;
   return (
-    <div aria-hidden="true" className="mx-auto w-full max-w-[36rem] lg:max-w-none">
-      <div className="aspect-[1/0.86]" />
-      <div className="mt-5 min-h-[10.5rem] min-[360px]:min-h-[9rem] sm:min-h-[8rem]" />
+    <div
+      aria-hidden="true"
+      className="mx-auto w-full max-w-[36rem] min-w-0 lg:max-w-none"
+    >
+      <div className="aspect-[1/0.92] rounded-[1.75rem] sm:aspect-[1/0.86] md:rounded-[2rem]" />
+      <div className="mt-4 min-h-[10rem] min-[360px]:min-h-[8.75rem] sm:mt-5 sm:min-h-[8rem]" />
       <div className="mt-2 h-24 sm:h-11" />
     </div>
   );

@@ -29,18 +29,15 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label={t.a11y.mobileNav}
-      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 mx-auto max-w-[26.5rem] md:hidden"
+      className="fixed inset-x-2.5 bottom-[max(0.65rem,env(safe-area-inset-bottom))] z-50 mx-auto max-w-[min(26.5rem,calc(100vw-1.25rem))] md:hidden"
     >
-      {}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-8 -bottom-2 -z-10 h-6 rounded-full bg-[radial-gradient(closest-side,rgb(255_105_0/0.38),transparent)]"
       />
 
-      {}
       <div className="header-gradient-frame rounded-full p-[1.5px]">
-        <div className="header-gradient-shell-scrolled relative overflow-hidden rounded-full px-1.5 py-1">
-          {}
+        <div className="header-gradient-shell-scrolled relative overflow-hidden rounded-full px-1 py-1">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-10 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(255_180_0/0.75),transparent)]"
