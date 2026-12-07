@@ -1,78 +1,78 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react';
 
 interface ParallaxProps {
-  /** Travel in px each way. */
-  distance?: number
-  /** `section`: track scroll progress against the nearest <section> instead of the element itself. */
-  scope?: 'self' | 'section'
-  className?: string
-  children: ReactNode
+  distance?: number;
+  scope?: 'self' | 'section';
+  className?: string;
+  children: ReactNode;
 }
 
-/**
- * Lightweight, zero-dependency compositor scroll parallax (`translate3d` written via rAF, no React state).
- * Runs only on desktop viewports with fine pointers and no reduced-motion preference,
- * and pauses automatically when off-screen via IntersectionObserver.
- */
-export function Parallax({ distance = 40, scope = 'self', className, children }: ParallaxProps) {
-  const ref = useRef<HTMLDivElement>(null)
+export function Parallax({
+  distance = 40,
+  scope = 'self',
+  className,
+  children,
+}: ParallaxProps) {
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = ref.current
-    if (!el || typeof window === 'undefined' || !window.matchMedia) return
+    const el = ref.current;
+    if (!el || typeof window === 'undefined' || !window.matchMedia) return;
 
-    const mq = window.matchMedia('(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)')
-    if (!mq.matches) return
+    const mq = window.matchMedia(
+      '(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)',
+    );
+    if (!mq.matches) return;
 
-    const trigger = scope === 'section' ? (el.closest('section') ?? el) : el
-    let visible = true
-    let rafId = 0
+    const trigger = scope === 'section' ? (el.closest('section') ?? el) : el;
+    let visible = true;
+    let rafId = 0;
 
     const update = () => {
-      rafId = 0
-      if (!visible) return
-      const rect = trigger.getBoundingClientRect()
-      const total = window.innerHeight + rect.height
-      if (total <= 0) return
-      const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / total))
-      const offset = ((progress - 0.5) * 2 * distance).toFixed(2)
-      el.style.transform = `translate3d(0, ${offset}px, 0)`
-    }
+      rafId = 0;
+      if (!visible) return;
+      const rect = trigger.getBoundingClientRect();
+      const total = window.innerHeight + rect.height;
+      if (total <= 0) return;
+      const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / total));
+      const offset = ((progress - 0.5) * 2 * distance).toFixed(2);
+      el.style.transform = `translate3d(0, ${offset}px, 0)`;
+    };
 
     const onScroll = () => {
       if (visible && !rafId) {
-        rafId = window.requestAnimationFrame(update)
+        rafId = window.requestAnimationFrame(update);
       }
-    }
+    };
 
-    let observer: IntersectionObserver | undefined
+    let observer: IntersectionObserver | undefined;
     if ('IntersectionObserver' in window) {
       observer = new IntersectionObserver(
         (entries) => {
-          visible = entries.some((e) => e.isIntersecting)
-          if (visible) onScroll()
+          visible = entries.some((e) => e.isIntersecting);
+          if (visible) onScroll();
         },
         { rootMargin: '100px 0px' },
-      )
-      observer.observe(trigger)
+      );
+      observer.observe(trigger);
     }
 
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll, { passive: true })
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
 
     return () => {
-      observer?.disconnect()
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      if (rafId) window.cancelAnimationFrame(rafId)
-      el.style.removeProperty('transform')
-    }
-  }, [distance, scope])
+      observer?.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      el.style.removeProperty('transform');
+    };
+  }, [distance, scope]);
 
   return (
     <div ref={ref} className={className}>
       {children}
     </div>
-  )
+  );
 }

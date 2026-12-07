@@ -1,8 +1,7 @@
-import { createBrowserRouter } from 'react-router-dom'
-import { HomePage } from '@/features/home/pages/HomePage'
-import { RootLayout } from '@/shared/layouts/RootLayout'
-import { NotFoundPage, PlaceholderPage } from './PlaceholderPage'
-
+import { createBrowserRouter } from 'react-router-dom';
+import { HomePage } from '@/features/home/pages/HomePage';
+import { RootLayout } from '@/shared/layouts/RootLayout';
+import { NotFoundPage, PlaceholderPage } from './PlaceholderPage';
 
 export const router = createBrowserRouter([
   {
@@ -16,4 +15,4 @@ export const router = createBrowserRouter([
       { path: '*', element: <NotFoundPage /> },
     ],
   },
-])
+]);

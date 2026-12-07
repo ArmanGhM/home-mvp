@@ -1,12 +1,12 @@
-import { useEffect } from 'react'
+import { useEffect } from 'react';
 
 export function useLockBodyScroll(locked: boolean): void {
   useEffect(() => {
-    if (!locked) return
-    const { overflow } = document.body.style
-    document.body.style.overflow = 'hidden'
+    if (!locked) return;
+    const { overflow } = document.body.style;
+    document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = overflow
-    }
-  }, [locked])
+      document.body.style.overflow = overflow;
+    };
+  }, [locked]);
 }

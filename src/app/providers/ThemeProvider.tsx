@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { ThemeContext } from '@/shared/hooks/useTheme'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { ThemeContext } from '@/shared/hooks/useTheme';
 import {
   THEME_STORAGE_KEY,
   SYSTEM_THEME_QUERY,
@@ -9,49 +9,51 @@ import {
   persistTheme,
   readStoredTheme,
   type Theme,
-} from '@/shared/utils/theme'
+} from '@/shared/utils/theme';
 
-/**
- * Theme precedence: saved choice → system preference (first visit).
- * Until the visitor toggles, the site keeps following the OS setting live.
- * The initial class is applied by an inline script in index.html (no flash).
- */
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(() => readStoredTheme() ?? getSystemTheme())
-  const [hasChoice, setHasChoice] = useState(() => readStoredTheme() !== null)
+  const [theme, setThemeState] = useState<Theme>(
+    () => readStoredTheme() ?? getSystemTheme(),
+  );
+  const [hasChoice, setHasChoice] = useState(() => readStoredTheme() !== null);
 
   useEffect(() => {
-    applyTheme(theme)
-  }, [theme])
+    applyTheme(theme);
+  }, [theme]);
 
   useEffect(() => {
-    if (hasChoice) return
-    const mql = window.matchMedia(SYSTEM_THEME_QUERY)
-    const onChange = () => setThemeState(getSystemTheme())
-    mql.addEventListener('change', onChange)
-    return () => mql.removeEventListener('change', onChange)
-  }, [hasChoice])
+    if (hasChoice) return;
+    const mql = window.matchMedia(SYSTEM_THEME_QUERY);
+    const onChange = () => setThemeState(getSystemTheme());
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, [hasChoice]);
 
-  // Keep multiple open tabs in sync.
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
       if (event.key === THEME_STORAGE_KEY && isTheme(event.newValue)) {
-        setThemeState(event.newValue)
-        setHasChoice(true)
+        setThemeState(event.newValue);
+        setHasChoice(true);
       }
-    }
-    window.addEventListener('storage', onStorage)
-    return () => window.removeEventListener('storage', onStorage)
-  }, [])
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
 
   const setTheme = useCallback((next: Theme) => {
-    setThemeState(next)
-    setHasChoice(true)
-    persistTheme(next)
-  }, [])
+    setThemeState(next);
+    setHasChoice(true);
+    persistTheme(next);
+  }, []);
 
-  const toggleTheme = useCallback(() => setTheme(theme === 'dark' ? 'light' : 'dark'), [theme, setTheme])
+  const toggleTheme = useCallback(
+    () => setTheme(theme === 'dark' ? 'light' : 'dark'),
+    [theme, setTheme],
+  );
 
-  const value = useMemo(() => ({ theme, setTheme, toggleTheme }), [theme, setTheme, toggleTheme])
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+  const value = useMemo(
+    () => ({ theme, setTheme, toggleTheme }),
+    [theme, setTheme, toggleTheme],
+  );
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

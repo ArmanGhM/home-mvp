@@ -1,18 +1,13 @@
-import { useId } from 'react'
-import { cn } from '@/shared/utils/cn'
+import { useId } from 'react';
+import { cn } from '@/shared/utils/cn';
 
 interface GlassPrismProps {
-  className?: string
-  /** Draws the outline in once on mount (CSS stroke-dashoffset, one-time). */
-  draw?: boolean
+  className?: string;
+  draw?: boolean;
 }
 
-/**
- * The PRISM4 triangle as layered 3D-inspired optical glass:
- * faceted warm solar/amber planes paired with a delicate indigo spectral edge highlight.
- */
 export function GlassPrism({ className, draw = false }: GlassPrismProps) {
-  const uid = useId().replace(/:/g, '')
+  const uid = useId().replace(/:/g, '');
   return (
     <svg
       viewBox="0 0 600 520"
@@ -48,12 +43,17 @@ export function GlassPrism({ className, draw = false }: GlassPrismProps) {
           <stop offset="1" stopColor="#ff5a00" stopOpacity="0" />
         </linearGradient>
       </defs>
-      {/* Left & right faceted glass faces */}
+      {}
       <path d="M300 24 580 500H300Z" fill={`url(#${uid}-r)`} />
       <path d="M300 24 20 500H300Z" fill={`url(#${uid}-l)`} />
-      {/* Top specular facet & inner refractive prism */}
+      {}
       <path d="M300 24 190 222 365 222Z" fill={`url(#${uid}-sheen)`} />
-      <path d="M300 112 480 448H120Z" fill={`url(#${uid}-core)`} stroke="#ffb066" strokeOpacity="0.2" />
+      <path
+        d="M300 112 480 448H120Z"
+        fill={`url(#${uid}-core)`}
+        stroke="#ffb066"
+        strokeOpacity="0.2"
+      />
       <path d="M300 24V500" stroke="#ffb066" strokeOpacity="0.14" />
       <path d="M180 288H420" stroke="#8ea0ff" strokeOpacity="0.14" />
       <path
@@ -62,8 +62,10 @@ export function GlassPrism({ className, draw = false }: GlassPrismProps) {
         strokeWidth="1.75"
         strokeLinejoin="round"
         className={draw ? 'draw' : undefined}
-        style={draw ? ({ '--len': 1700, '--d': '500ms' } as React.CSSProperties) : undefined}
+        style={
+          draw ? ({ '--len': 1700, '--d': '500ms' } as React.CSSProperties) : undefined
+        }
       />
     </svg>
-  )
+  );
 }

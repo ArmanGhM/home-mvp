@@ -1,22 +1,18 @@
-import { useState } from 'react'
-import type { ImageSource } from '@/shared/types'
+import { useState } from 'react';
+import type { ImageSource } from '@/shared/types';
 
 interface ResponsiveImageProps {
-  image: ImageSource
-  alt: string
-  /** Rendered width hint for the browser, e.g. `(min-width: 1024px) 25vw, 100vw`. */
-  sizes?: string
-  /** Fallback intrinsic size when the image has none (plain URLs). Always set, so there is no layout shift. */
-  width: number
-  height: number
-  className?: string
-  loading?: 'lazy' | 'eager'
-  /** `high` for the LCP image only. */
-  fetchPriority?: 'high' | 'low' | 'auto'
-  onError?: () => void
+  image: ImageSource;
+  alt: string;
+  sizes?: string;
+  width: number;
+  height: number;
+  className?: string;
+  loading?: 'lazy' | 'eager';
+  fetchPriority?: 'high' | 'low' | 'auto';
+  onError?: () => void;
 }
 
-/** <picture> with AVIF/WebP sources when the build produced them; always with width/height and no-referrer policy. */
 export function ResponsiveImage({
   image,
   alt,
@@ -28,8 +24,8 @@ export function ResponsiveImage({
   fetchPriority,
   onError,
 }: ResponsiveImageProps) {
-  const [failed, setFailed] = useState(false)
-  if (failed) return null
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
 
   const img = (
     <img
@@ -43,19 +39,24 @@ export function ResponsiveImage({
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => {
-        setFailed(true)
-        onError?.()
+        setFailed(true);
+        onError?.();
       }}
       className={className}
     />
-  )
-  if (!image.sources?.length) return img
+  );
+  if (!image.sources?.length) return img;
   return (
     <picture className="contents">
       {image.sources.map((source) => (
-        <source key={source.type} type={source.type} srcSet={source.srcSet} sizes={sizes} />
+        <source
+          key={source.type}
+          type={source.type}
+          srcSet={source.srcSet}
+          sizes={sizes}
+        />
       ))}
       {img}
     </picture>
-  )
+  );
 }

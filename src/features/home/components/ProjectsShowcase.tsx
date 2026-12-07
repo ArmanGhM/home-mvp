@@ -1,12 +1,12 @@
-import { ProjectCard } from '@/shared/components/cards/ProjectCard'
-import { Carousel } from '@/shared/components/carousel/Carousel'
-import { Button } from '@/shared/components/ui/Button'
-import { Reveal } from '@/shared/components/ui/Reveal'
-import { Section } from '@/shared/components/ui/Section'
-import { SectionBackdrop } from '@/shared/components/ui/SectionBackdrop'
-import { SectionHeader } from '@/shared/components/ui/SectionHeader'
-import { useProjects } from '@/shared/hooks/useContent'
-import { useI18n } from '@/shared/hooks/useI18n'
+import { ProjectCard } from '@/shared/components/cards/ProjectCard';
+import { Carousel } from '@/shared/components/carousel/Carousel';
+import { Button } from '@/shared/components/ui/Button';
+import { Reveal } from '@/shared/components/ui/Reveal';
+import { Section } from '@/shared/components/ui/Section';
+import { SectionBackdrop } from '@/shared/components/ui/SectionBackdrop';
+import { SectionHeader } from '@/shared/components/ui/SectionHeader';
+import { useProjects } from '@/shared/hooks/useContent';
+import { useI18n } from '@/shared/hooks/useI18n';
 
 /**
  * Asymmetric flagship + responsive portfolio carousel:
@@ -14,12 +14,17 @@ import { useI18n } from '@/shared/hooks/useI18n'
  * - Selected Projects (02–05) showcased in an interactive 2-column responsive carousel with swipe, drag & RTL controls
  */
 export function ProjectsShowcase() {
-  const { t } = useI18n()
-  const projects = useProjects()
-  const [lead, ...rest] = projects
+  const { t } = useI18n();
+  const projects = useProjects();
+  const [lead, ...rest] = projects;
 
   return (
-    <Section id="projects" labelledBy="projects-title" tone="alt" className="cv-auto isolate overflow-hidden">
+    <Section
+      id="projects"
+      labelledBy="projects-title"
+      tone="alt"
+      className="cv-auto isolate overflow-hidden"
+    >
       <SectionBackdrop variant="projects" />
       <Reveal kind="clipReveal">
         <SectionHeader
@@ -39,7 +44,12 @@ export function ProjectsShowcase() {
         {lead ? (
           <Reveal delay={60} kind="prismRise">
             <div className="prism-frame rounded-[calc(var(--radius-card)+1px)] p-px">
-              <ProjectCard project={lead} index={0} featured className="border-0 shadow-none" />
+              <ProjectCard
+                project={lead}
+                index={0}
+                featured
+                className="border-0 shadow-none"
+              />
             </div>
           </Reveal>
         ) : null}
@@ -57,5 +67,5 @@ export function ProjectsShowcase() {
         ) : null}
       </div>
     </Section>
-  )
+  );
 }

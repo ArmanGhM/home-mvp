@@ -1,10 +1,22 @@
-import { useId } from 'react'
+import { useId } from 'react';
 
-/** The PRISM4 triangle: two facets and a cut-out core. */
-export function PrismMark({ size = 28, className }: { size?: number; className?: string }) {
-  const uid = useId().replace(/:/g, '')
+export function PrismMark({
+  size = 28,
+  className,
+}: {
+  size?: number;
+  className?: string;
+}) {
+  const uid = useId().replace(/:/g, '');
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 32 32"
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+    >
       <defs>
         <linearGradient id={`${uid}-g`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#FF9A3D" />
@@ -20,5 +32,5 @@ export function PrismMark({ size = 28, className }: { size?: number; className?:
         <path d="M16 3 2 28H16Z" fill="#E05A00" />
       </g>
     </svg>
-  )
+  );
 }

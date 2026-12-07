@@ -1,4 +1,4 @@
-@import "tailwindcss";
-@import "./tokens.css";
-@import "./base.css";
-@import "./effects.css";
+@import 'tailwindcss';
+@import './tokens.css';
+@import './base.css';
+@import './effects.css';

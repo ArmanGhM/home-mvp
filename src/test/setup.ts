@@ -1,17 +1,16 @@
-import '@testing-library/jest-dom/vitest'
-import { cleanup } from '@testing-library/react'
-import { afterEach, vi } from 'vitest'
+import '@testing-library/jest-dom/vitest';
+import { cleanup } from '@testing-library/react';
+import { afterEach, vi } from 'vitest';
 
 afterEach(() => {
-  cleanup()
-  window.localStorage.clear()
-  document.documentElement.classList.remove('dark')
-  document.documentElement.lang = 'fa'
-  document.documentElement.dir = 'rtl'
-  window.history.replaceState(null, '', '/')
-})
+  cleanup();
+  window.localStorage.clear();
+  document.documentElement.classList.remove('dark');
+  document.documentElement.lang = 'fa';
+  document.documentElement.dir = 'rtl';
+  window.history.replaceState(null, '', '/');
+});
 
-/** jsdom does not implement matchMedia: tests can override the answer per query. */
 export function mockMatchMedia(matches: (query: string) => boolean = () => false) {
   Object.defineProperty(window, 'matchMedia', {
     writable: true,
@@ -27,6 +26,6 @@ export function mockMatchMedia(matches: (query: string) => boolean = () => false
         removeListener: vi.fn(),
         dispatchEvent: vi.fn(),
       }) as unknown as MediaQueryList,
-  })
+  });
 }
-mockMatchMedia()
+mockMatchMedia();

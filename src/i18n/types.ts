@@ -1,127 +1,166 @@
-export type Locale = 'fa' | 'en'
-export type Direction = 'rtl' | 'ltr'
+export type Locale = 'fa' | 'en';
+export type Direction = 'rtl' | 'ltr';
 
-export interface MemberText { name: string; role: string; bio: string }
-export interface ProjectText { title: string; summary: string }
-export interface ArticleText { title: string; excerpt: string; category: string }
-export interface SlideText { caption: string; focus: string[] }
+export interface MemberText {
+  name: string;
+  role: string;
+  bio: string;
+}
+export interface ProjectText {
+  title: string;
+  summary: string;
+}
+export interface ArticleText {
+  title: string;
+  excerpt: string;
+  category: string;
+}
+export interface SlideText {
+  caption: string;
+  focus: string[];
+}
 
-/**
- * Every user-facing string on the site. `fa.ts` and `en.ts` both implement this
- * interface, so a missing or extra key is a compile error, never a runtime gap.
- * Strings may contain `{placeholders}` filled in with `fmt()`.
- */
 export interface Dictionary {
-  meta: { title: string; description: string }
+  meta: { title: string; description: string };
   a11y: {
-    skipToContent: string
-    mainNav: string
-    mobileNav: string
-    footerNav: string
-    menu: string
-    openMenu: string
-    closeMenu: string
-    switchLanguage: string
-    switchToLight: string
-    switchToDark: string
-    socialLinks: string
-    focusAreas: string
-    technologies: string
-    storyVideo: string
-    closeVideo: string
-  }
-  nav: { home: string; team: string; projects: string; insights: string; about: string; join: string }
+    skipToContent: string;
+    mainNav: string;
+    mobileNav: string;
+    footerNav: string;
+    menu: string;
+    openMenu: string;
+    closeMenu: string;
+    switchLanguage: string;
+    switchToLight: string;
+    switchToDark: string;
+    socialLinks: string;
+    focusAreas: string;
+    technologies: string;
+    storyVideo: string;
+    closeVideo: string;
+  };
+  nav: {
+    home: string;
+    team: string;
+    projects: string;
+    insights: string;
+    about: string;
+    join: string;
+  };
   carousel: {
-    previous: string
-    next: string
-    goTo: string
-    status: string
-    hint: string
-  }
+    previous: string;
+    next: string;
+    goTo: string;
+    status: string;
+    hint: string;
+  };
   hero: {
-    badge: string
-    headlineLead: string
-    headlinePhrases: readonly string[]
-    titleLead: string
-    titleConnector: string
-    titleHighlight: string
-    description: string
-    ctaPrimary: string
-    ctaSecondary: string
-    ctaTalk: string
+    badge: string;
+    headlineLead: string;
+    headlinePhrases: readonly string[];
+    titleLead: string;
+    titleConnector: string;
+    titleHighlight: string;
+    description: string;
+    ctaPrimary: string;
+    ctaSecondary: string;
+    ctaTalk: string;
     visualLabels: {
-      studio: string
-      vision: string
-      craft: string
-    }
-    stats: { members: string; projects: string; years: string }
+      studio: string;
+      vision: string;
+      craft: string;
+    };
+    stats: { members: string; projects: string; years: string };
     slider: {
-      label: string
-      stageHint: string
-      previous: string
-      next: string
-      pause: string
-      play: string
-      choose: string
-      show: string
-      slideLabel: string
-      announce: string
-    }
-  }
+      label: string;
+      stageHint: string;
+      previous: string;
+      next: string;
+      pause: string;
+      play: string;
+      choose: string;
+      show: string;
+      slideLabel: string;
+      announce: string;
+    };
+  };
   about: {
-    lines: [string, string, string]
-    intro: string
+    lines: [string, string, string];
+    intro: string;
     principles: [
       { title: string; description: string },
       { title: string; description: string },
       { title: string; description: string },
-    ]
-  }
-  team: { title: string; description: string; viewAll: string; github: string; linkedin: string; profile: string }
-  projects: { title: string; description: string; viewAll: string; explore: string }
-  insights: { title: string; description: string; viewAll: string; minRead: string; read: string }
+    ];
+  };
+  team: {
+    title: string;
+    description: string;
+    viewAll: string;
+    github: string;
+    linkedin: string;
+    profile: string;
+  };
+  projects: { title: string; description: string; viewAll: string; explore: string };
+  insights: {
+    title: string;
+    description: string;
+    viewAll: string;
+    minRead: string;
+    read: string;
+  };
   contact: {
-    eyebrow: string
-    titleLine1: string
-    titleLine2: string
-    description: string
-    supportingNote: string
-    cta: string
-    emailLabel: string
-    locationLabel: string
+    eyebrow: string;
+    titleLine1: string;
+    titleLine2: string;
+    description: string;
+    supportingNote: string;
+    cta: string;
+    emailLabel: string;
+    locationLabel: string;
     form: {
-      label: string
-      name: string
-      email: string
-      message: string
-      namePlaceholder: string
-      emailPlaceholder: string
-      messagePlaceholder: string
-      submit: string
-      sending: string
-      success: string
-      error: string
-      errors: { nameRequired: string; emailRequired: string; emailInvalid: string; messageShort: string }
-    }
-  }
+      label: string;
+      name: string;
+      email: string;
+      message: string;
+      namePlaceholder: string;
+      emailPlaceholder: string;
+      messagePlaceholder: string;
+      submit: string;
+      sending: string;
+      success: string;
+      error: string;
+      errors: {
+        nameRequired: string;
+        emailRequired: string;
+        emailInvalid: string;
+        messageShort: string;
+      };
+    };
+  };
   footer: {
-    tagline: string
-    ctaTitle: string
-    ctaDescription: string
-    ctaAction: string
-    explore: string
-    sections: string
-    contactTitle: string
-    backToTop: string
-    rights: string
-    credit: string
-  }
-  site: { location: string }
-  pages: { placeholder: string; notFoundTitle: string; notFoundDescription: string; backHome: string }
+    tagline: string;
+    ctaTitle: string;
+    ctaDescription: string;
+    ctaAction: string;
+    explore: string;
+    sections: string;
+    contactTitle: string;
+    backToTop: string;
+    rights: string;
+    credit: string;
+  };
+  site: { location: string };
+  pages: {
+    placeholder: string;
+    notFoundTitle: string;
+    notFoundDescription: string;
+    backHome: string;
+  };
   content: {
-    team: Record<string, MemberText>
-    projects: Record<string, ProjectText>
-    articles: Record<string, ArticleText>
-    slides: Record<string, SlideText>
-  }
+    team: Record<string, MemberText>;
+    projects: Record<string, ProjectText>;
+    articles: Record<string, ArticleText>;
+    slides: Record<string, SlideText>;
+  };
 }

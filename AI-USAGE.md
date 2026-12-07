@@ -1,0 +1,69 @@
+<<<<<<< HEAD
+# گزارش استفاده از هوش مصنوعی
+
+این فایل گزارش واقعی استفاده است؛ هر عضو موارد خودش را تکمیل کند.
+
+## ثبت مسئولیت اعضای تیم — ۱۴۰۵/۰۹/۰۷
+
+- ابزار: Codex، به درخواست آرمین.
+- تغییر: ثبت آرمان غلامعلی برای A، سام قربانی برای C و امیرحسین فیضی برای D؛ حفظ آرمین پناهی به‌عنوان لیدر و مسئول B. اصلاح انتساب قدیمی پکیج C در README آن پکیج.
+- محدوده: README، AGENTS.md، مستندات تصمیم‌ها و شروع کار و README چهار Feature. اطلاعات رزومه، حساب GitHub و سابقهٔ مشارکت فرض نشده‌اند.
+- روش بررسی: اجرای npm run check پس از ویرایش؛ نتیجه در گزارش همین تغییر اعلام می‌شود.
+- هیچ commit، push یا PR انجام نشد.
+
+## قالب ثبت بعدی
+
+- عضو و تاریخ:
+- ابزار:
+- کار یا فایل‌های متأثر:
+- پیشنهاد پذیرفته‌شده یا اصلاح‌شده:
+- روش بررسی و نتیجه:
+- لینک PR:
+=======
+# AI usage report
+
+This file records actual AI usage. Each member completes their own entries.
+
+## Template for future entries
+
+- Member and date:
+- Tool:
+- Task or affected files:
+- Suggestions accepted or modified:
+- Verification method and result:
+- PR link:
+
+## Blog package — 2026-11-28 and 2026-11-29
+
+- Codex helped implement the blog list, shared article cards, article detail route and suggested reading, and draft the first technical article. Checks included component rendering with temporary data, linting, TypeScript and production builds.
+
+## Blog layout and code examples — 2026-11-29
+
+- Codex helped style the responsive blog list, article cards and reading view using shared tokens, and added an optional plain-text code example to the article model.
+
+## Blog integration — 2026-11-30
+
+- Codex helped transfer the blog changes onto the merged features branch, apply the approved Home theme tokens with scoped fallbacks, and load the official Vazirmatn v33.003 variable font. The font license is distributed alongside the asset.
+
+- Added three clearly labeled development-only sample articles for reviewing the four-card layout before teammates submit their own writing.
+
+- Codex helped apply the team review feedback on blog metadata colors and Persian-calendar publication dates.
+
+- Used AI assistance to align blog navigation and article surfaces with the Home design, adapt the reading palette for both themes, and draft English article translations.
+
+## Blog PR review follow-up — 2026-12-01
+
+- Codex moved the existing team identities into the shared member dataset, kept sample articles development-only, removed the temporary contact and join links, and updated the browser title when the blog language changes.
+- `npm run check` passed. Chrome against the production preview confirmed all four direct member URLs, the 404 pages for an unknown member and a development-only article, the header and footer links, and keyboard language switching on the blog list and article page. The title updated in both languages and the selected language survived a reload. The mobile menu was also checked at 390 px.
+- [PR #3 review](https://github.com/armin-panahi/PRISM4/pull/3#pullrequestreview-6122228755)
+
+## Formatting documentation — 2026-12-04
+
+- Codex documented the editor and CI formatting workflow in `CONTRIBUTING.md` and the reason for the shared print width in `docs/DECISIONS.md`.
+- Verification: `npm run check` passed with Node 24.22.3 after the documentation updates.
+
+## File-specific formatting — 2026-12-04
+
+- Codex restored the TSX print width override, VS Code format-on-save settings for JavaScript and TypeScript, and the related documentation.
+- Verification: `npm run check` passed on Node 24.22.3. Format-on-save was not tested interactively.
+>>>>>>> origin/features

@@ -1,29 +1,28 @@
-import { useId } from 'react'
-import type { PortraitVariant } from '@/shared/types'
+import { useId } from 'react';
+import type { PortraitVariant } from '@/shared/types';
 
 const HAIR: Record<PortraitVariant, string> = {
   short: 'M139 226C136 160 168 150 200 150s64 10 61 76c-11-30-33-42-61-42s-50 12-61 42Z',
   long: 'M136 236c-8-80 28-90 64-90s72 10 64 90l6 110c-22-6-26-40-26-76 0-56-18-82-44-82s-44 26-44 82c0 36-4 70-26 76Z',
   bun: 'M139 226C136 160 168 150 200 150s64 10 61 76c-11-30-33-42-61-42s-50 12-61 42Zm35-92a26 26 0 1 1 52 0 26 26 0 0 1-52 0Z',
-  beard: 'M139 226C136 160 168 150 200 150s64 10 61 76c-11-30-33-42-61-42s-50 12-61 42Zm3 24c4 62 112 62 116 0-14 32-102 32-116 0Z',
-}
+  beard:
+    'M139 226C136 160 168 150 200 150s64 10 61 76c-11-30-33-42-61-42s-50 12-61 42Zm3 24c4 62 112 62 116 0-14 32-102 32-116 0Z',
+};
 
 interface PortraitArtProps {
-  variant: PortraitVariant
-  /** Transparent background (no backdrop, glow or facets) so the figure sits directly on the page. */
-  cutout?: boolean
-  /** Hex accent for the backlight and rim light. */
-  accent?: string
-  className?: string
+  variant: PortraitVariant;
+  cutout?: boolean;
+  accent?: string;
+  className?: string;
 }
 
-/**
- * Generated placeholder portrait: a backlit silhouette on a faceted studio
- * backdrop. It is self-contained (same in light and dark themes) and is
- * replaced automatically by a real photo when one exists (see MemberPhoto).
- */
-export function PortraitArt({ variant, cutout = false, accent = '#ff5a00', className }: PortraitArtProps) {
-  const uid = useId().replace(/:/g, '')
+export function PortraitArt({
+  variant,
+  cutout = false,
+  accent = '#ff5a00',
+  className,
+}: PortraitArtProps) {
+  const uid = useId().replace(/:/g, '');
   return (
     <svg
       viewBox="0 0 400 500"
@@ -56,20 +55,35 @@ export function PortraitArt({ variant, cutout = false, accent = '#ff5a00', class
         <>
           <rect width="400" height="500" fill={`url(#${uid}-bg)`} />
           <rect width="400" height="500" fill={`url(#${uid}-glow)`} />
-          {/* faceted prism lines */}
-          <path d="M200 60 396 412H4Z" fill="none" stroke="#ffb066" strokeOpacity="0.28" />
-          <path d="M200 132 316 360H84Z" fill="none" stroke="#ffb066" strokeOpacity="0.18" />
-          <path d="M200 60v352M4 412l196-98 196 98" fill="none" stroke="#ffb066" strokeOpacity="0.1" />
+          {}
+          <path
+            d="M200 60 396 412H4Z"
+            fill="none"
+            stroke="#ffb066"
+            strokeOpacity="0.28"
+          />
+          <path
+            d="M200 132 316 360H84Z"
+            fill="none"
+            stroke="#ffb066"
+            strokeOpacity="0.18"
+          />
+          <path
+            d="M200 60v352M4 412l196-98 196 98"
+            fill="none"
+            stroke="#ffb066"
+            strokeOpacity="0.1"
+          />
         </>
       )}
 
-      {/* shoulders, neck, head, hair */}
+      {}
       <path d="M36 500c0-100 74-150 164-150s164 50 164 150Z" fill={`url(#${uid}-body)`} />
       <rect x="174" y="288" width="52" height="76" rx="24" fill="#101010" />
       <ellipse cx="200" cy="232" rx="60" ry="72" fill={`url(#${uid}-head)`} />
       <path d={HAIR[variant]} fill="#050505" fillRule="evenodd" />
 
-      {/* rim light, both sides */}
+      {}
       <g fill="none" stroke="#ffb066" strokeLinecap="round">
         <path d="M262 226c3 38-12 68-38 80" strokeWidth="3" strokeOpacity="0.95" />
         <path d="M138 232c-2 22 4 44 16 58" strokeWidth="2" strokeOpacity="0.4" />
@@ -77,5 +91,5 @@ export function PortraitArt({ variant, cutout = false, accent = '#ff5a00', class
         <path d="M200 350c-90 0-164 50-164 150" strokeWidth="2" strokeOpacity="0.3" />
       </g>
     </svg>
-  )
+  );
 }

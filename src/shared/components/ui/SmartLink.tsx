@@ -1,18 +1,21 @@
-import type { AnchorHTMLAttributes } from 'react'
-import { Link } from 'react-router-dom'
+import type { AnchorHTMLAttributes } from 'react';
+import { Link } from 'react-router-dom';
 
-/** Router link for internal paths, plain anchor (new tab, noopener) for external URLs. */
-export function SmartLink({ href, children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
+export function SmartLink({
+  href,
+  children,
+  ...props
+}: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
   if (/^https?:\/\//.test(href)) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
         {children}
       </a>
-    )
+    );
   }
   return (
     <Link to={href} {...props}>
       {children}
     </Link>
-  )
+  );
 }

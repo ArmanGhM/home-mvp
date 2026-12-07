@@ -1,9 +1,5 @@
-import type { MemberBase } from '@/shared/types'
+import type { MemberBase } from '@/shared/types';
 
-/**
- * Placeholder team data (structure only; names, roles and bios live in `i18n/`).
- * Drop photos into `src/assets/team/<id>.webp` and they are picked up automatically.
- */
 export const teamBase: MemberBase[] = [
   {
     id: 'sara-ahmadi',
@@ -29,4 +25,4 @@ export const teamBase: MemberBase[] = [
     skills: ['Docker', 'GitHub Actions'],
     socials: { github: 'https://github.com', linkedin: 'https://www.linkedin.com' },
   },
-]
+];

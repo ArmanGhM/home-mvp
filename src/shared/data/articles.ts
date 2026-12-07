@@ -1,6 +1,5 @@
-import type { ArticleBase } from '@/shared/types'
+import type { ArticleBase } from '@/shared/types';
 
-/** Structural article catalog (titles, excerpts and categories live in `i18n/`). */
 export const articlesBase: ArticleBase[] = [
   {
     id: 'building-scalable-react-apps',
@@ -42,4 +41,4 @@ export const articlesBase: ArticleBase[] = [
     cover: 'network',
     href: '/blog/zero-shift-web-performance',
   },
-]
+];

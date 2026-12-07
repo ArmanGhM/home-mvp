@@ -1,109 +1,153 @@
-import { act, fireEvent, screen } from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { mockMatchMedia } from '@/test/setup'
-import { renderApp } from '@/test/render'
-import { HeroSection } from './HeroSection'
+import { act, fireEvent, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { mockMatchMedia } from '@/test/setup';
+import { renderApp } from '@/test/render';
+import { HeroSection } from './HeroSection';
 
 describe('HeroSection', () => {
-  beforeEach(() => mockMatchMedia())
-  afterEach(() => vi.useRealTimers())
+  beforeEach(() => mockMatchMedia());
+  afterEach(() => vi.useRealTimers());
 
   it('renders the Persian typewriter headline and CTAs first', () => {
-    renderApp(<HeroSection />)
-    const h1 = screen.getByRole('heading', { level: 1 })
-    expect(h1).toHaveTextContent('ما تیمی از')
-    expect(h1).toHaveTextContent('ذهن‌های خلاق هستیم.')
-    expect(h1.querySelector('.typewriter-caret')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'کاوش در کارهای ما' })).toHaveAttribute('href', '/projects')
-    expect(screen.getByRole('link', { name: 'گفتگو کنیم' })).toHaveAttribute('href', '/#contact')
-    expect(screen.getByText('عضو تیم')).toBeInTheDocument()
-  })
+    renderApp(<HeroSection />);
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(h1).toHaveTextContent('ما تیمی از');
+    expect(h1).toHaveTextContent('ذهن‌های خلاق هستیم.');
+    expect(h1.querySelector('.typewriter-caret')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'کاوش در کارهای ما' })).toHaveAttribute(
+      'href',
+      '/projects',
+    );
+    expect(screen.getByRole('link', { name: 'گفتگو کنیم' })).toHaveAttribute(
+      'href',
+      '/#contact',
+    );
+    expect(screen.getByText('عضو تیم')).toBeInTheDocument();
+  });
 
   it('renders the English typewriter headline and CTAs', async () => {
-    renderApp(<HeroSection />, { locale: 'en' })
-    const h1 = screen.getByRole('heading', { level: 1 })
-    expect(h1).toHaveTextContent('We are a team of')
-    expect(h1).toHaveTextContent('Creative Minds.')
-    expect(screen.getByRole('link', { name: 'Explore Our Work' })).toHaveAttribute('href', '/projects')
-    expect(screen.getByRole('link', { name: 'Let’s Talk' })).toHaveAttribute('href', '/#contact')
-    expect(await screen.findAllByRole('button', { name: /^Show slide \d of 4/ })).toHaveLength(4)
-  })
+    renderApp(<HeroSection />, { locale: 'en' });
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(h1).toHaveTextContent('We are a team of');
+    expect(h1).toHaveTextContent('Creative Minds.');
+    expect(screen.getByRole('link', { name: 'Explore Our Work' })).toHaveAttribute(
+      'href',
+      '/projects',
+    );
+    expect(screen.getByRole('link', { name: 'Let’s Talk' })).toHaveAttribute(
+      'href',
+      '/#contact',
+    );
+    expect(
+      await screen.findAllByRole('button', { name: /^Show slide \d of 4/ }),
+    ).toHaveLength(4);
+  });
 
   it('types characters over time and preserves full accessible text', () => {
-    vi.useFakeTimers()
-    renderApp(<HeroSection />, { locale: 'en' })
-    const h1 = screen.getByRole('heading', { level: 1 })
+    vi.useFakeTimers();
+    renderApp(<HeroSection />, { locale: 'en' });
+    const h1 = screen.getByRole('heading', { level: 1 });
 
-    // Screen reader text is always complete immediately
-    expect(h1).toHaveTextContent('Creative Minds.')
+    expect(h1).toHaveTextContent('Creative Minds.');
 
-    // Visual typed layer progresses character-by-character
     act(() => {
-      vi.advanceTimersByTime(360)
-    })
-    const caret = h1.querySelector('.typewriter-caret')
-    const typedText = caret?.previousElementSibling?.textContent ?? ''
-    expect(typedText.length).toBeGreaterThan(0)
-    expect('Creative Minds.'.startsWith(typedText)).toBe(true)
-  })
+      vi.advanceTimersByTime(360);
+    });
+    const caret = h1.querySelector('.typewriter-caret');
+    const typedText = caret?.previousElementSibling?.textContent ?? '';
+    expect(typedText.length).toBeGreaterThan(0);
+    expect('Creative Minds.'.startsWith(typedText)).toBe(true);
+  });
 
   it('keeps the typewriter static without cursor when prefers-reduced-motion is enabled', () => {
-    mockMatchMedia((query) => query.includes('prefers-reduced-motion'))
-    vi.useFakeTimers()
-    renderApp(<HeroSection />, { locale: 'en' })
-    const h1 = screen.getByRole('heading', { level: 1 })
-    expect(h1).toHaveTextContent('Creative Minds.')
-    expect(h1.querySelector('.typewriter-caret')).not.toBeInTheDocument()
+    mockMatchMedia((query) => query.includes('prefers-reduced-motion'));
+    vi.useFakeTimers();
+    renderApp(<HeroSection />, { locale: 'en' });
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(h1).toHaveTextContent('Creative Minds.');
+    expect(h1.querySelector('.typewriter-caret')).not.toBeInTheDocument();
 
     act(() => {
-      vi.advanceTimersByTime(6000)
-    })
-    expect(h1).toHaveTextContent('Creative Minds.')
-  })
+      vi.advanceTimersByTime(6000);
+    });
+    expect(h1).toHaveTextContent('Creative Minds.');
+  });
 
   it('moves with next/previous buttons and updates the active pagination item', async () => {
-    renderApp(<HeroSection />, { locale: 'en' })
-    await screen.findByRole('button', { name: 'Next slide' })
-    expect(screen.getByRole('button', { name: /Show slide 1 of 4/ })).toHaveAttribute('aria-current', 'true')
+    renderApp(<HeroSection />, { locale: 'en' });
+    await screen.findByRole('button', { name: 'Next slide' });
+    expect(screen.getByRole('button', { name: /Show slide 1 of 4/ })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
 
-    fireEvent.click(screen.getByRole('button', { name: 'Next slide' }))
-    expect(screen.getByRole('button', { name: /Show slide 2 of 4/ })).toHaveAttribute('aria-current', 'true')
-    expect(screen.getByText('Arman Rahimi')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Next slide' }));
+    expect(screen.getByRole('button', { name: /Show slide 2 of 4/ })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+    expect(screen.getByText('Arman Rahimi')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Previous slide' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Previous slide' }))
-    expect(screen.getByRole('button', { name: /Show slide 4 of 4/ })).toHaveAttribute('aria-current', 'true')
-  })
+    fireEvent.click(screen.getByRole('button', { name: 'Previous slide' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Previous slide' }));
+    expect(screen.getByRole('button', { name: /Show slide 4 of 4/ })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+  });
 
   it('selecting a member on the stage changes the slide', async () => {
-    renderApp(<HeroSection />, { locale: 'en' })
-    fireEvent.click(await screen.findByRole('button', { name: 'Show Nika Farahani, UI/UX Designer' }))
-    expect(screen.getByRole('button', { name: /Show slide 3 of 4/ })).toHaveAttribute('aria-current', 'true')
-  })
+    renderApp(<HeroSection />, { locale: 'en' });
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Show Nika Farahani, UI/UX Designer' }),
+    );
+    expect(screen.getByRole('button', { name: /Show slide 3 of 4/ })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+  });
 
   it('arrow keys follow the reading direction (LTR)', async () => {
-    renderApp(<HeroSection />, { locale: 'en' })
-    const next = await screen.findByRole('button', { name: 'Next slide' })
-    fireEvent.keyDown(next, { key: 'ArrowRight' })
-    expect(screen.getByRole('button', { name: /Show slide 2 of 4/ })).toHaveAttribute('aria-current', 'true')
-    fireEvent.keyDown(next, { key: 'End' })
-    expect(screen.getByRole('button', { name: /Show slide 4 of 4/ })).toHaveAttribute('aria-current', 'true')
-    fireEvent.keyDown(next, { key: 'Home' })
-    expect(screen.getByRole('button', { name: /Show slide 1 of 4/ })).toHaveAttribute('aria-current', 'true')
-  })
+    renderApp(<HeroSection />, { locale: 'en' });
+    const next = await screen.findByRole('button', { name: 'Next slide' });
+    fireEvent.keyDown(next, { key: 'ArrowRight' });
+    expect(screen.getByRole('button', { name: /Show slide 2 of 4/ })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+    fireEvent.keyDown(next, { key: 'End' });
+    expect(screen.getByRole('button', { name: /Show slide 4 of 4/ })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+    fireEvent.keyDown(next, { key: 'Home' });
+    expect(screen.getByRole('button', { name: /Show slide 1 of 4/ })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+  });
 
   it('arrow keys are mirrored in RTL: ArrowLeft goes forward', async () => {
-    renderApp(<HeroSection />)
-    const next = await screen.findByRole('button', { name: 'اسلاید بعدی' })
-    fireEvent.keyDown(next, { key: 'ArrowLeft' })
-    expect(screen.getByRole('button', { name: /نمایش اسلاید ۲ از ۴/ })).toHaveAttribute('aria-current', 'true')
-    fireEvent.keyDown(next, { key: 'ArrowRight' })
-    expect(screen.getByRole('button', { name: /نمایش اسلاید ۱ از ۴/ })).toHaveAttribute('aria-current', 'true')
-  })
+    renderApp(<HeroSection />);
+    const next = await screen.findByRole('button', { name: 'اسلاید بعدی' });
+    fireEvent.keyDown(next, { key: 'ArrowLeft' });
+    expect(screen.getByRole('button', { name: /نمایش اسلاید ۲ از ۴/ })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+    fireEvent.keyDown(next, { key: 'ArrowRight' });
+    expect(screen.getByRole('button', { name: /نمایش اسلاید ۱ از ۴/ })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+  });
 
   it('lets the user pause autoplay', async () => {
-    renderApp(<HeroSection />, { locale: 'en' })
-    fireEvent.click(await screen.findByRole('button', { name: 'Pause autoplay' }))
-    expect(screen.getByRole('button', { name: 'Start autoplay' })).toHaveAttribute('aria-pressed', 'true')
-  })
-})
+    renderApp(<HeroSection />, { locale: 'en' });
+    fireEvent.click(await screen.findByRole('button', { name: 'Pause autoplay' }));
+    expect(screen.getByRole('button', { name: 'Start autoplay' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+  });
+});

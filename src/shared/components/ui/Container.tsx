@@ -1,18 +1,25 @@
-import { createElement, type ComponentPropsWithoutRef, type ElementType } from 'react'
-import { cn } from '@/shared/utils/cn'
+import { createElement, type ComponentPropsWithoutRef, type ElementType } from 'react';
+import { cn } from '@/shared/utils/cn';
 
 const WIDTHS = {
   narrow: 'max-w-narrow',
   content: 'max-w-content',
   page: 'max-w-page',
-} as const
+} as const;
 
 export interface ContainerProps extends ComponentPropsWithoutRef<'div'> {
-  size?: keyof typeof WIDTHS
-  as?: ElementType
+  size?: keyof typeof WIDTHS;
+  as?: ElementType;
 }
 
-/** Centred, gutter-padded max-width wrapper. The only place page width is decided. */
-export function Container({ size = 'page', as = 'div', className, ...props }: ContainerProps) {
-  return createElement(as, { className: cn('mx-auto w-full px-gutter', WIDTHS[size], className), ...props })
+export function Container({
+  size = 'page',
+  as = 'div',
+  className,
+  ...props
+}: ContainerProps) {
+  return createElement(as, {
+    className: cn('mx-auto w-full px-gutter', WIDTHS[size], className),
+    ...props,
+  });
 }

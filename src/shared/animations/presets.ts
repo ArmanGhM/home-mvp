@@ -1,24 +1,19 @@
-import type { Transition, Variants } from "framer-motion";
+import type { Transition, Variants } from 'framer-motion';
 
 export type RevealKind =
-  | "fadeUp"
-  | "fadeIn"
-  | "scaleIn"
-  | "slideIn"
-  | "clipReveal"
-  | "prismRise";
+  'fadeUp' | 'fadeIn' | 'scaleIn' | 'slideIn' | 'clipReveal' | 'prismRise';
 
 export const PRISM_EASE = [0.16, 1, 0.3, 1] as const;
 
 export const PRISM_SPRING: Transition = {
-  type: "spring",
+  type: 'spring',
   stiffness: 390,
   damping: 32,
   mass: 0.85,
 };
 
 export const PRISM_SNAPPY_SPRING: Transition = {
-  type: "spring",
+  type: 'spring',
   stiffness: 480,
   damping: 34,
   mass: 0.72,
@@ -29,45 +24,41 @@ export const PRISM_VIEWPORT = {
   amount: 0.14,
 } as const;
 
-/**
- * GSAP entrance presets.
- * Returns initial animation properties based on reveal type.
- */
 export function gsapFrom(kind: RevealKind, dir: 1 | -1 = 1) {
   switch (kind) {
-    case "fadeIn":
+    case 'fadeIn':
       return {
         opacity: 0,
       };
 
-    case "scaleIn":
+    case 'scaleIn':
       return {
         opacity: 0,
         scale: 0.94,
         y: 14,
       };
 
-    case "slideIn":
+    case 'slideIn':
       return {
         opacity: 0,
         x: 34 * dir,
       };
 
-    case "clipReveal":
+    case 'clipReveal':
       return {
         opacity: 0,
         y: 26,
-        clipPath: "inset(0% 0% 16% 0%)",
+        clipPath: 'inset(0% 0% 16% 0%)',
       };
 
-    case "prismRise":
+    case 'prismRise':
       return {
         opacity: 0,
         y: 30,
         scale: 0.965,
       };
 
-    case "fadeUp":
+    case 'fadeUp':
     default:
       return {
         opacity: 0,
@@ -76,16 +67,12 @@ export function gsapFrom(kind: RevealKind, dir: 1 | -1 = 1) {
   }
 }
 
-/**
- * Builds Framer Motion entrance variants.
- * Supports reading direction and animation delay.
- */
 export function buildRevealVariants(
   kind: RevealKind,
   dir: 1 | -1 = 1,
   delaySec = 0,
 ): Variants {
-  const duration = kind === "clipReveal" || kind === "prismRise" ? 0.68 : 0.56;
+  const duration = kind === 'clipReveal' || kind === 'prismRise' ? 0.68 : 0.56;
 
   const transition: Transition = {
     duration,
@@ -94,7 +81,7 @@ export function buildRevealVariants(
   };
 
   switch (kind) {
-    case "fadeIn":
+    case 'fadeIn':
       return {
         hidden: {
           opacity: 0,
@@ -109,7 +96,7 @@ export function buildRevealVariants(
         },
       };
 
-    case "scaleIn":
+    case 'scaleIn':
       return {
         hidden: {
           opacity: 0,
@@ -124,7 +111,7 @@ export function buildRevealVariants(
         },
       };
 
-    case "slideIn":
+    case 'slideIn':
       return {
         hidden: {
           opacity: 0,
@@ -137,22 +124,22 @@ export function buildRevealVariants(
         },
       };
 
-    case "clipReveal":
+    case 'clipReveal':
       return {
         hidden: {
           opacity: 0,
           y: 26,
-          clipPath: "inset(0% 0% 16% 0%)",
+          clipPath: 'inset(0% 0% 16% 0%)',
         },
         visible: {
           opacity: 1,
           y: 0,
-          clipPath: "inset(0% 0% 0% 0%)",
+          clipPath: 'inset(0% 0% 0% 0%)',
           transition,
         },
       };
 
-    case "prismRise":
+    case 'prismRise':
       return {
         hidden: {
           opacity: 0,
@@ -167,7 +154,7 @@ export function buildRevealVariants(
         },
       };
 
-    case "fadeUp":
+    case 'fadeUp':
     default:
       return {
         hidden: {
@@ -183,7 +170,6 @@ export function buildRevealVariants(
   }
 }
 
-/** Tactile micro-interaction presets. */
 export const TOUCH_TAP = {
   scale: 0.975,
 } as const;
@@ -196,8 +182,6 @@ export const CARD_HOVER_SPRING: Transition = {
   duration: 0.24,
   ease: PRISM_EASE,
 };
-
-/** Shared Motion variants. */
 
 export const fadeUp: Variants = {
   hidden: {

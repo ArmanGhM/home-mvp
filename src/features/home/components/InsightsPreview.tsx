@@ -1,25 +1,24 @@
-import { ArticleCard } from '@/shared/components/cards/ArticleCard'
-import { Carousel } from '@/shared/components/carousel/Carousel'
-import { Button } from '@/shared/components/ui/Button'
-import { Reveal } from '@/shared/components/ui/Reveal'
-import { Section } from '@/shared/components/ui/Section'
-import { SectionBackdrop } from '@/shared/components/ui/SectionBackdrop'
-import { SectionHeader } from '@/shared/components/ui/SectionHeader'
-import { useArticles } from '@/shared/hooks/useContent'
-import { useI18n } from '@/shared/hooks/useI18n'
+import { ArticleCard } from '@/shared/components/cards/ArticleCard';
+import { Carousel } from '@/shared/components/carousel/Carousel';
+import { Button } from '@/shared/components/ui/Button';
+import { Reveal } from '@/shared/components/ui/Reveal';
+import { Section } from '@/shared/components/ui/Section';
+import { SectionBackdrop } from '@/shared/components/ui/SectionBackdrop';
+import { SectionHeader } from '@/shared/components/ui/SectionHeader';
+import { useArticles } from '@/shared/hooks/useContent';
+import { useI18n } from '@/shared/hooks/useI18n';
 
-/**
- * Editorial Blog / Insights Showcase:
- * - Top: Broadsheet-proportioned Lead Monograph (01) with two-column editorial split
- * - Bottom: Responsive 3-column interactive carousel of dispatches (02–05) with alternating framing rhythm
- */
 export function InsightsPreview() {
-  const { t } = useI18n()
-  const articles = useArticles()
-  const [lead, ...dispatches] = articles
+  const { t } = useI18n();
+  const articles = useArticles();
+  const [lead, ...dispatches] = articles;
 
   return (
-    <Section id="insights" labelledBy="insights-title" className="cv-auto isolate overflow-hidden">
+    <Section
+      id="insights"
+      labelledBy="insights-title"
+      className="cv-auto isolate overflow-hidden"
+    >
       <SectionBackdrop variant="insights" />
       <Reveal kind="clipReveal">
         <SectionHeader
@@ -40,7 +39,12 @@ export function InsightsPreview() {
         {lead ? (
           <Reveal delay={60} kind="prismRise">
             <div className="prism-frame rounded-[calc(var(--radius-card)+1px)] p-px">
-              <ArticleCard article={lead} index={0} featured className="border-0 shadow-none" />
+              <ArticleCard
+                article={lead}
+                index={0}
+                featured
+                className="border-0 shadow-none"
+              />
             </div>
           </Reveal>
         ) : null}
@@ -60,5 +64,5 @@ export function InsightsPreview() {
         ) : null}
       </div>
     </Section>
-  )
+  );
 }

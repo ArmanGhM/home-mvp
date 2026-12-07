@@ -1,7 +1,5 @@
 @layer base {
   html {
-    /* Reserve the scrollbar's space permanently: ScrollTrigger refreshes (and sections mounting) can
-       toggle overflow, and a scrollbar appearing would otherwise shift the whole page sideways. */
     scrollbar-gutter: stable;
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-height) + 1rem);
@@ -28,31 +26,47 @@
     text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4 { text-wrap: balance; }
-  p { text-wrap: pretty; }
-  /* Balanced/pretty wrapping re-runs line breaking several times; with Arabic-script shaping that is expensive.
-     Persian keeps normal wrapping (headings are broken deliberately in markup). */
-  html[lang="fa"] :is(h1, h2, h3, h4, p) { text-wrap: wrap; }
-  img, svg, video { display: block; max-width: 100%; }
-  svg.lucide { stroke-width: 1.75; }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  html[lang='fa'] :is(h1, h2, h3, h4, p) {
+    text-wrap: wrap;
+  }
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+  svg.lucide {
+    stroke-width: 1.75;
+  }
 
   :focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
   }
-  ::selection { background: var(--accent); color: var(--accent-fg); }
-  ::placeholder { color: var(--fg-subtle); opacity: 1; }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  ::placeholder {
+    color: var(--fg-subtle);
+    opacity: 1;
+  }
 
-  /* ── English (LTR) prose readability ──────────────────────────────── */
-  html[lang="en"] p,
-  html[lang="en"] li {
+  html[lang='en'] p,
+  html[lang='en'] li {
     line-height: 1.7;
   }
 
-  /* ── Persian (RTL) typography ─────────────────────────────────────────
-     Arabic-script letters must never be tracked (it breaks joining) and
-     need generous leading so ascenders, diacritics, and stacked lines breathe. */
-  html[lang="fa"] {
+  html[lang='fa'] {
     letter-spacing: 0;
     --tracking-tighter: 0em;
     --tracking-tight: 0em;
@@ -61,52 +75,71 @@
     --text-title--letter-spacing: 0em;
     --text-heading--letter-spacing: 0em;
   }
-  html[lang="fa"] .text-display {
+  html[lang='fa'] .text-display {
     font-size: clamp(2rem, 0.95rem + 2.4vw, 3.3rem);
     line-height: 1.54;
   }
   @media (min-width: 768px) and (max-width: 1023px) {
-    html[lang="fa"] .text-display { font-size: clamp(2.5rem, 2rem + 1.5vw, 3.05rem); }
+    html[lang='fa'] .text-display {
+      font-size: clamp(2.5rem, 2rem + 1.5vw, 3.05rem);
+    }
   }
-  html[lang="fa"] .text-headline {
+  html[lang='fa'] .text-headline {
     font-size: clamp(1.9rem, 0.95rem + 2.8vw, 3.65rem);
     line-height: 1.52;
   }
-  html[lang="fa"] .text-title {
+  html[lang='fa'] .text-title {
     font-size: clamp(1.65rem, 1.1rem + 1.9vw, 2.75rem);
     line-height: 1.5;
   }
-  html[lang="fa"] .text-heading {
+  html[lang='fa'] .text-heading {
     line-height: 1.6;
   }
-  html[lang="fa"] .text-lead {
+  html[lang='fa'] .text-lead {
     line-height: 2;
   }
-  html[lang="fa"] p,
-  html[lang="fa"] li {
+  html[lang='fa'] p,
+  html[lang='fa'] li {
     line-height: 1.92;
   }
-  html[lang="fa"] .font-semibold { font-weight: 700; }
-  /* English uppercase headings (Persian has no case) */
-  html[lang="en"] .caps-en { text-transform: uppercase; letter-spacing: -0.01em; }
+  html[lang='fa'] .font-semibold {
+    font-weight: 700;
+  }
+  html[lang='en'] .caps-en {
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
 
-  /* Custom scrollbar: fine pointers only, so touch devices keep native overlay scrollbars */
   @media (hover: hover) and (pointer: fine) {
-    html { scrollbar-width: thin; scrollbar-color: #ff5a00 var(--scroll-track); }
-    ::-webkit-scrollbar { width: 10px; height: 10px; }
-    ::-webkit-scrollbar-track { background: var(--scroll-track); }
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: #ff5a00 var(--scroll-track);
+    }
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--scroll-track);
+    }
     ::-webkit-scrollbar-thumb {
       background: linear-gradient(180deg, #ff5a00, #ff7200 55%, #ffb000);
       border-radius: 999px;
       border: 2px solid var(--scroll-track);
       box-shadow: 0 0 8px rgb(255 90 0 / 0.55);
     }
-    ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #ff7200, #ffb000); }
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #ff7200, #ffb000);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;

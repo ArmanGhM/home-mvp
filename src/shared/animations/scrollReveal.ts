@@ -1,5 +1,5 @@
-import { loadGsap, type GsapApi } from "./gsap";
-import { gsapFrom, type RevealKind } from "./presets";
+import { loadGsap, type GsapApi } from './gsap';
+import { gsapFrom, type RevealKind } from './presets';
 
 type Cleanup = () => void;
 
@@ -14,7 +14,7 @@ let loading: Promise<void> | null = null;
 const jobs = new Set<Job>();
 
 const prefersReducedMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function run(job: Job) {
   if (api && !job.cleanup) {
@@ -22,9 +22,6 @@ function run(job: Job) {
   }
 }
 
-/**
- * Loads GSAP once and arms all registered animations.
- */
 export function startScrollAnimations(): Promise<void> {
   loading ??= loadGsap().then((loaded) => {
     api = loaded;
@@ -34,18 +31,8 @@ export function startScrollAnimations(): Promise<void> {
   return loading;
 }
 
-/**
- * Starts GSAP on the first real user interaction
- * or after 8 seconds of inactivity.
- */
 export function scheduleScrollAnimations(): Cleanup {
-  const events = [
-    "pointerdown",
-    "keydown",
-    "wheel",
-    "touchstart",
-    "scroll",
-  ] as const;
+  const events = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'] as const;
 
   const start = () => {
     stop();
@@ -72,10 +59,7 @@ export function scheduleScrollAnimations(): Cleanup {
   return stop;
 }
 
-/**
- * Registers an animation job.
- */
-function register(arm: Job["arm"]): Cleanup {
+function register(arm: Job['arm']): Cleanup {
   const job: Job = { arm };
 
   jobs.add(job);
@@ -90,7 +74,7 @@ function register(arm: Job["arm"]): Cleanup {
 export function registerReveal(
   el: HTMLElement,
   {
-    kind = "fadeUp",
+    kind = 'fadeUp',
     delay = 0,
   }: {
     kind?: RevealKind;
@@ -100,21 +84,20 @@ export function registerReveal(
   return register(({ gsap, ScrollTrigger }) => {
     if (prefersReducedMotion()) return;
 
-    // Keep already visible elements visible.
     if (el.getBoundingClientRect().top < window.innerHeight * 0.92) {
       return;
     }
 
-    const dir = document.documentElement.dir === "rtl" ? -1 : 1;
+    const dir = document.documentElement.dir === 'rtl' ? -1 : 1;
 
     const ctx = gsap.context(() => {
       gsap.set(el, gsapFrom(kind, dir));
 
-      const isClipReveal = kind === "clipReveal";
+      const isClipReveal = kind === 'clipReveal';
 
       ScrollTrigger.create({
         trigger: el,
-        start: "top 90%",
+        start: 'top 90%',
         once: true,
 
         onEnter: () => {
@@ -125,16 +108,14 @@ export function registerReveal(
             scale: 1,
 
             ...(isClipReveal && {
-              clipPath: "inset(0% 0% 0% 0%)",
+              clipPath: 'inset(0% 0% 0% 0%)',
             }),
 
             duration: 0.8,
             delay: delay / 1000,
-            ease: "power3.out",
+            ease: 'power3.out',
 
-            clearProps: isClipReveal
-              ? "opacity,transform,clipPath"
-              : "opacity,transform",
+            clearProps: isClipReveal ? 'opacity,transform,clipPath' : 'opacity,transform',
           });
         },
       });
@@ -145,35 +126,28 @@ export function registerReveal(
 }
 
 interface ParallaxOptions {
-  /** Travel distance in pixels. */
   distance?: number;
 
-  /** Element that triggers the parallax animation. */
   trigger?: Element;
 
   start?: string;
   end?: string;
 }
 
-/**
- * Scroll-scrubbed parallax.
- * Enabled only on desktop with fine pointer
- * and when reduced motion is not requested.
- */
 export function registerParallax(
   el: HTMLElement,
   {
     distance = 40,
     trigger = el,
-    start = "top bottom",
-    end = "bottom top",
+    start = 'top bottom',
+    end = 'bottom top',
   }: ParallaxOptions = {},
 ): Cleanup {
   return register(({ gsap }) => {
     const mm = gsap.matchMedia();
 
     mm.add(
-      "(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)",
+      '(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)',
       () => {
         gsap.fromTo(
           el,
@@ -182,7 +156,7 @@ export function registerParallax(
           },
           {
             y: distance,
-            ease: "none",
+            ease: 'none',
             scrollTrigger: {
               trigger,
               start,

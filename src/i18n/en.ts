@@ -1,9 +1,10 @@
-import type { Dictionary } from './types'
+import type { Dictionary } from './types';
 
 export const en: Dictionary = {
   meta: {
     title: 'PRISM4 | We build digital experiences that move forward',
-    description: 'PRISM4 is a team of four developers and designers building modern, fast and accessible web experiences.',
+    description:
+      'PRISM4 is a team of four developers and designers building modern, fast and accessible web experiences.',
   },
   a11y: {
     skipToContent: 'Skip to content',
@@ -53,7 +54,8 @@ export const en: Dictionary = {
     titleLead: 'We build digital experiences',
     titleConnector: 'that ',
     titleHighlight: 'move forward.',
-    description: 'Four builders crafting modern web experiences that move forward — uniting design craft, reliable engineering, and thoughtful motion.',
+    description:
+      'Four builders crafting modern web experiences that move forward — uniting design craft, reliable engineering, and thoughtful motion.',
     ctaPrimary: 'Explore Our Work',
     ctaSecondary: 'Watch Our Story',
     ctaTalk: 'Let’s Talk',
@@ -62,7 +64,11 @@ export const en: Dictionary = {
       vision: 'Four Minds. One Vision.',
       craft: 'Ideas Into Experiences',
     },
-    stats: { members: 'Team members', projects: 'Projects shipped', years: 'Years together' },
+    stats: {
+      members: 'Team members',
+      projects: 'Projects shipped',
+      years: 'Years together',
+    },
     slider: {
       label: 'Meet the PRISM4 team',
       stageHint: 'Use the left and right arrow keys to change slide.',
@@ -81,9 +87,21 @@ export const en: Dictionary = {
     intro:
       'PRISM4 is a team of developers and designers who build modern digital experiences, learn together and solve complex problems. It started as a small idea among friends and grew into four people who love building, learning and sharing what they know.',
     principles: [
-      { title: 'Design', description: 'Clear, distinctive interfaces that make the work easier before they catch the eye.' },
-      { title: 'Engineering', description: 'Clean, typed, dependable code that stays healthy as the product grows.' },
-      { title: 'Experience', description: 'From the first click to the last detail: fast, accessible and a pleasure to use.' },
+      {
+        title: 'Design',
+        description:
+          'Clear, distinctive interfaces that make the work easier before they catch the eye.',
+      },
+      {
+        title: 'Engineering',
+        description:
+          'Clean, typed, dependable code that stays healthy as the product grows.',
+      },
+      {
+        title: 'Experience',
+        description:
+          'From the first click to the last detail: fast, accessible and a pleasure to use.',
+      },
     ],
   },
   team: {
@@ -113,7 +131,8 @@ export const en: Dictionary = {
     titleLine2: 'Let’s Turn It Into Reality.',
     description:
       'Every great digital experience starts with an idea. We bring creativity, technology, and collaboration together to transform your vision into something meaningful.',
-    supportingNote: 'Let’s create something meaningful — we reply within two working days.',
+    supportingNote:
+      'Let’s create something meaningful — we reply within two working days.',
     cta: 'Start Your Project',
     emailLabel: 'Email',
     locationLabel: 'Location',
@@ -138,9 +157,11 @@ export const en: Dictionary = {
     },
   },
   footer: {
-    tagline: 'Together, we build more — a four-person studio crafting fast, accessible web products.',
+    tagline:
+      'Together, we build more — a four-person studio crafting fast, accessible web products.',
     ctaTitle: 'Ready to build what comes next?',
-    ctaDescription: 'Start a conversation with our team about your product, design system, or engineering roadmap.',
+    ctaDescription:
+      'Start a conversation with our team about your product, design system, or engineering roadmap.',
     ctaAction: 'Start a conversation',
     explore: 'Explore',
     sections: 'On this page',
@@ -151,7 +172,8 @@ export const en: Dictionary = {
   },
   site: { location: 'Tehran, Iran' },
   pages: {
-    placeholder: 'This page is built in the “{section}” feature. It will render inside this shared layout and use the same design system.',
+    placeholder:
+      'This page is built in the “{section}” feature. It will render inside this shared layout and use the same design system.',
     notFoundTitle: 'Page not found',
     notFoundDescription: 'The page you’re looking for doesn’t exist or has moved.',
     backHome: 'Back to Home',
@@ -182,40 +204,56 @@ export const en: Dictionary = {
     projects: {
       techsphere: {
         title: 'TechSphere',
-        summary: 'A modern tech blog platform with fast search, clean reading and a writer-friendly editor.',
+        summary:
+          'A modern tech blog platform with fast search, clean reading and a writer-friendly editor.',
       },
-      devconnect: { title: 'DevConnect', summary: 'A developer community hub for sharing questions, snippets and ideas.' },
-      taskflow: { title: 'TaskFlow', summary: 'A smart task management app that keeps small teams in sync.' },
-      'ai-studio': { title: 'AI Studio', summary: 'An AI-powered creative tool for generating and refining visual ideas.' },
+      devconnect: {
+        title: 'DevConnect',
+        summary: 'A developer community hub for sharing questions, snippets and ideas.',
+      },
+      taskflow: {
+        title: 'TaskFlow',
+        summary: 'A smart task management app that keeps small teams in sync.',
+      },
+      'ai-studio': {
+        title: 'AI Studio',
+        summary: 'An AI-powered creative tool for generating and refining visual ideas.',
+      },
       'prism-ui': {
         title: 'PrismUI',
-        summary: 'A bilingual RTL/LTR token and component kit with dual-theme architecture for modern web apps.',
+        summary:
+          'A bilingual RTL/LTR token and component kit with dual-theme architecture for modern web apps.',
       },
     },
     articles: {
       'building-scalable-react-apps': {
         title: 'Building scalable React apps',
-        excerpt: 'Feature-based folders, strict TypeScript and the boundaries that keep a codebase calm as it grows.',
+        excerpt:
+          'Feature-based folders, strict TypeScript and the boundaries that keep a codebase calm as it grows.',
         category: 'Engineering',
       },
       'one-design-system-four-people': {
         title: 'One design system, four people',
-        excerpt: 'How we share tokens and components so Team, Projects and Blog still feel like one website.',
+        excerpt:
+          'How we share tokens and components so Team, Projects and Blog still feel like one website.',
         category: 'Design',
       },
       'ci-for-a-student-team': {
         title: 'CI that a small team can trust',
-        excerpt: 'A pragmatic GitHub Actions and Docker setup: fast feedback, reproducible builds and no ceremony.',
+        excerpt:
+          'A pragmatic GitHub Actions and Docker setup: fast feedback, reproducible builds and no ceremony.',
         category: 'DevOps',
       },
       'rtl-persian-typography-at-scale': {
         title: 'Bilingual RTL typography & logical layouts',
-        excerpt: 'Practical rules for building Persian and English interfaces with logical CSS, optical font pairing, and zero tracking bugs.',
+        excerpt:
+          'Practical rules for building Persian and English interfaces with logical CSS, optical font pairing, and zero tracking bugs.',
         category: 'Design',
       },
       'zero-shift-web-performance': {
         title: 'Zero-shift web performance in practice',
-        excerpt: 'How progressive section mounting, preloaded variable fonts, and responsive AVIF/WebP imagery protect Core Web Vitals.',
+        excerpt:
+          'How progressive section mounting, preloaded variable fonts, and responsive AVIF/WebP imagery protect Core Web Vitals.',
         category: 'Performance',
       },
     },
@@ -238,4 +276,4 @@ export const en: Dictionary = {
       },
     },
   },
-}
+};

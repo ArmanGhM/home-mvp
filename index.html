@@ -1,55 +1,78 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>PRISM4 | ما تجربه‌های دیجیتال می‌سازیم</title>
-    <meta name="description" content="PRISM4 تیمی چهارنفره از توسعه‌دهندگان و طراحان است که تجربه‌های وب مدرن، سریع و در دسترس می‌سازد." />
-    <meta name="theme-color" content="#050505" />
-    <meta name="robots" content="index, follow" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PRISM4 — استودیو محصولات دیجیتال</title>
+    <meta
+      name="description"
+      content="استودیو محصولات دیجیتال PRISM4 — تیمی از توسعه‌دهندگان و طراحان که تجربه‌های مدرن وب را خلق می‌کنند."
+    />
+    <meta property="og:title" content="PRISM4 — استودیو محصولات دیجیتال" />
+    <meta
+      property="og:description"
+      content="تیمی پرشور از توسعه‌دهندگان، طراحان و حل‌کنندگان مسئله در حال ساخت راه‌حل‌های نوآورانه وب."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="PRISM4" />
-    <meta property="og:title" content="PRISM4 | ما تجربه‌های دیجیتال می‌سازیم" />
-    <meta property="og:description" content="PRISM4 تیمی چهارنفره از توسعه‌دهندگان و طراحان است که تجربه‌های وب مدرن، سریع و در دسترس می‌سازد." />
-    <meta property="og:locale" content="fa_IR" />
-    <meta property="og:locale:alternate" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-
-    <!--
-      Runs before first paint: applies the saved (or default Persian) language and the saved (or system)
-      theme, so there is never a flash of the wrong language, direction or colours.
-      ?lang=en|fa beats the saved language.
-    -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://prism4.dev/" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      fetchpriority="high"
+      href="/images/hero-sara-480.webp"
+      imagesrcset="/images/hero-sara-480.webp 480w, /images/hero-sara-640.webp 640w"
+      imagesizes="(max-width: 640px) 90vw, 300px"
+    />
     <script>
       (function () {
-        var root = document.documentElement;
-        var lang = 'fa';
         try {
-          var fromUrl = new URLSearchParams(location.search).get('lang');
-          var stored = localStorage.getItem('prism4-lang');
-          if (fromUrl === 'fa' || fromUrl === 'en') lang = fromUrl;
-          else if (stored === 'fa' || stored === 'en') lang = stored;
-        } catch (e) {}
-        root.lang = lang;
-        root.dir = lang === 'fa' ? 'rtl' : 'ltr';
+          var themeKey = 'prism4-theme';
+          var storedTheme = window.localStorage.getItem(themeKey);
+          var theme = storedTheme === 'light' ? 'light' : 'dark';
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+          }
 
-        var theme = null;
-        try {
-          var t = localStorage.getItem('prism4-theme');
-          if (t === 'light' || t === 'dark') theme = t;
+          var langKey = 'prism4-lang';
+          var storedLang = window.localStorage.getItem(langKey);
+          var lang = storedLang === 'en' ? 'en' : 'fa';
+          root.lang = lang;
+          root.dir = lang === 'fa' ? 'rtl' : 'ltr';
+
+          var fontLink = document.createElement('link');
+          fontLink.rel = 'preload';
+          fontLink.as = 'font';
+          fontLink.type = 'font/woff2';
+          fontLink.crossOrigin = 'anonymous';
+          fontLink.href =
+            lang === 'fa'
+              ? '/fonts/vazirmatn/vazirmatn-arabic.woff2'
+              : '/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2';
+          document.head.appendChild(fontLink);
         } catch (e) {}
-        if (!theme) theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-        if (theme === 'dark') root.classList.add('dark');
-        root.style.colorScheme = theme;
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#050505' : '#f7f7f8');
       })();
     </script>
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body class="antialiased selection:bg-[#FF6A00]/25 selection:text-[#FF9D2E]">
+    <html lang="fa" dir="rtl">
+      <head>
+        <meta charset="UTF-8" />
+        <link rel="icon" href="data:," />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>PRISM4</title>
+      </head>
+      <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.tsx"></script>
+      </body>
+    </html>
   </body>
 </html>
