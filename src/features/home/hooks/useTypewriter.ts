@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
+import type { HeroSlogan } from '@/i18n/types';
 import { usePrefersReducedMotion } from '@/shared/hooks/useMediaQuery';
 
+export type TypewriterPhraseInput = string | HeroSlogan;
+
 export interface UseTypewriterOptions {
-  phrases: readonly string[];
+  phrases: readonly TypewriterPhraseInput[];
   typeSpeedMs?: number;
   deleteSpeedMs?: number;
   pauseAfterTypeMs?: number;
@@ -37,23 +40,46 @@ function splitGraphemes(text: string): string[] {
   return merged;
 }
 
+function normalizePhrase(input: TypewriterPhraseInput): HeroSlogan {
+  return typeof input === 'string' ? { line1: input, line2: '' } : input;
+}
+
 export function useTypewriter({
   phrases,
-  typeSpeedMs = 64,
-  deleteSpeedMs = 34,
-  pauseAfterTypeMs = 1900,
-  pauseBeforeNextMs = 320,
+  typeSpeedMs = 52,
+  deleteSpeedMs = 26,
+  pauseAfterTypeMs = 2100,
+  pauseBeforeNextMs = 280,
 }: UseTypewriterOptions) {
   const reducedMotion = usePrefersReducedMotion();
-  const clustersList = useMemo(() => phrases.map(splitGraphemes), [phrases]);
+
+  const parsedPhrases = useMemo(
+    () =>
+      phrases.map((raw) => {
+        const { line1, line2 } = normalizePhrase(raw);
+        const line1Clusters = splitGraphemes(line1);
+        const line2Clusters = splitGraphemes(line2);
+        return {
+          line1,
+          line2,
+          line1Clusters,
+          line2Clusters,
+          totalLen: line1Clusters.length + line2Clusters.length,
+        };
+      }),
+    [phrases],
+  );
+
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [charCount, setCharCount] = useState(0);
   const [phase, setPhase] = useState<'typing' | 'pausing' | 'deleting' | 'gap'>('typing');
 
   useEffect(() => {
-    if (reducedMotion || clustersList.length === 0) return;
+    if (reducedMotion || parsedPhrases.length === 0) return;
 
-    const currentClusters = clustersList[phraseIndex % clustersList.length] ?? [];
+    const current = parsedPhrases[phraseIndex % parsedPhrases.length];
+    if (!current) return;
+
     let timerId: number | undefined;
 
     const schedule = () => {
@@ -61,12 +87,24 @@ export function useTypewriter({
       if (document.hidden) return;
 
       if (phase === 'typing') {
-        if (charCount < currentClusters.length) {
-          const nextChar = currentClusters[charCount] ?? '';
-          const jitter = nextChar === ' ' ? -16 : nextChar === '.' ? 90 : 0;
+        if (charCount < current.totalLen) {
+          const idx1 = charCount;
+          const nextChar =
+            idx1 < current.line1Clusters.length
+              ? (current.line1Clusters[idx1] ?? '')
+              : (current.line2Clusters[idx1 - current.line1Clusters.length] ?? '');
+          const atLineBoundary =
+            current.line2Clusters.length > 0 && idx1 === current.line1Clusters.length;
+          const jitter = atLineBoundary
+            ? 80
+            : nextChar === ' '
+              ? -12
+              : nextChar === '.'
+                ? 70
+                : 0;
           timerId = window.setTimeout(
             () => setCharCount((c) => c + 1),
-            Math.max(24, typeSpeedMs + jitter),
+            Math.max(20, typeSpeedMs + jitter),
           );
         } else {
           setPhase('pausing');
@@ -81,7 +119,7 @@ export function useTypewriter({
         }
       } else {
         timerId = window.setTimeout(() => {
-          setPhraseIndex((idx) => (idx + 1) % clustersList.length);
+          setPhraseIndex((idx) => (idx + 1) % parsedPhrases.length);
           setPhase('typing');
         }, pauseBeforeNextMs);
       }
@@ -104,8 +142,8 @@ export function useTypewriter({
     };
   }, [
     charCount,
-    clustersList,
     deleteSpeedMs,
+    parsedPhrases,
     pauseAfterTypeMs,
     pauseBeforeNextMs,
     phase,
@@ -114,16 +152,34 @@ export function useTypewriter({
     typeSpeedMs,
   ]);
 
-  const safeIndex = phraseIndex % Math.max(1, phrases.length);
-  const activeFullPhrase = phrases[safeIndex] ?? phrases[0] ?? '';
-  const activeClusters = clustersList[safeIndex] ?? [];
-  const displayText = reducedMotion
-    ? (phrases[0] ?? '')
-    : activeClusters.slice(0, charCount).join('');
+  const safeIndex = phraseIndex % Math.max(1, parsedPhrases.length);
+  const current = parsedPhrases[safeIndex] ?? parsedPhrases[0];
+  const first = parsedPhrases[0];
+
+  const line1Count = current ? Math.min(charCount, current.line1Clusters.length) : 0;
+  const line2Count = current ? Math.max(0, charCount - current.line1Clusters.length) : 0;
+
+  const line1Text = reducedMotion
+    ? (first?.line1 ?? '')
+    : (current?.line1Clusters.slice(0, line1Count).join('') ?? '');
+  const line2Text = reducedMotion
+    ? (first?.line2 ?? '')
+    : (current?.line2Clusters.slice(0, line2Count).join('') ?? '');
+
+  const hasSecondLine = Boolean(current?.line2);
+  const activeLine: 1 | 2 =
+    hasSecondLine && current && charCount >= current.line1Clusters.length ? 2 : 1;
+
+  const joinTwoLines = (l1: string, l2: string) => (l2 ? `${l1} ${l2}` : l1);
 
   return {
-    displayText,
-    activeFullPhrase: reducedMotion ? (phrases[0] ?? '') : activeFullPhrase,
+    line1Text,
+    line2Text,
+    activeLine,
+    displayText: joinTwoLines(line1Text, line2Text),
+    activeFullPhrase: reducedMotion
+      ? joinTwoLines(first?.line1 ?? '', first?.line2 ?? '')
+      : joinTwoLines(current?.line1 ?? '', current?.line2 ?? ''),
     isStatic: reducedMotion,
     isTypingOrDeleting: !reducedMotion && (phase === 'typing' || phase === 'deleting'),
   };

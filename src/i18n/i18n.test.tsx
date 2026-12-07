@@ -66,6 +66,17 @@ describe('dictionaries', () => {
     for (const key of Object.keys(en))
       expect(tokens(fa[key] ?? ''), key).toBe(tokens(en[key] ?? ''));
   });
+
+  it('every hero slogan in fa and en has non-empty line1 and line2', () => {
+    for (const locale of ['fa', 'en'] as const) {
+      const slogans = dictionaries[locale].hero.headlinePhrases;
+      expect(slogans.length).toBeGreaterThanOrEqual(4);
+      for (const slogan of slogans) {
+        expect(slogan.line1.trim().length).toBeGreaterThan(0);
+        expect(slogan.line2.trim().length).toBeGreaterThan(0);
+      }
+    }
+  });
 });
 
 describe('formatting', () => {

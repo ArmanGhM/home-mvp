@@ -1,7 +1,11 @@
 import { useEffect, type RefObject } from 'react';
 
-export function useMouseParallax(ref: RefObject<HTMLElement | null>): void {
+export function useMouseParallax(
+  ref: RefObject<HTMLElement | null>,
+  enabled = true,
+): void {
   useEffect(() => {
+    if (!enabled) return;
     const root = ref.current;
     if (!root) return;
     const query = window.matchMedia(
@@ -51,5 +55,5 @@ export function useMouseParallax(ref: RefObject<HTMLElement | null>): void {
       root.style.removeProperty('--mx');
       root.style.removeProperty('--my');
     };
-  }, [ref]);
+  }, [enabled, ref]);
 }

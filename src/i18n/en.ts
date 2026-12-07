@@ -42,14 +42,30 @@ export const en: Dictionary = {
     badge: 'Welcome to PRISM4',
     headlineLead: 'We are a team of',
     headlinePhrases: [
-      'Creative Minds.',
-      'Digital Innovators.',
-      'Future Builders.',
-      'Creative Developers.',
-      'Experience Designers.',
-      'Problem Solvers.',
-      'Passionate Creators.',
-      'Turning Ideas Into Experiences.',
+      {
+        line1: 'Creative Minds.',
+        line2: 'Building What’s Next.',
+      },
+      {
+        line1: 'Digital Innovators.',
+        line2: 'Crafting Faster Products.',
+      },
+      {
+        line1: 'Future Builders.',
+        line2: 'Turning Ideas Into Reality.',
+      },
+      {
+        line1: 'Design Engineers.',
+        line2: 'Shaping Modern Interfaces.',
+      },
+      {
+        line1: 'Experience Makers.',
+        line2: 'Driven by Craft & Clarity.',
+      },
+      {
+        line1: 'Problem Solvers.',
+        line2: 'Shipping Accessible Web.',
+      },
     ],
     titleLead: 'We build digital experiences',
     titleConnector: 'that ',

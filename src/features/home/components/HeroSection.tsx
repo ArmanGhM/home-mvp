@@ -4,6 +4,7 @@ import { Container } from '@/shared/components/ui/Container';
 import { useSlides, useTeam } from '@/shared/hooks/useContent';
 import { useI18n } from '@/shared/hooks/useI18n';
 import { useMouseParallax } from '@/shared/hooks/useMouseParallax';
+import { usePerformanceProfile } from '@/shared/hooks/usePerformanceProfile';
 import { slidesBase } from '../data/slides';
 import { buildHeroItems } from '../data/heroItems';
 import { HeroBackdrop } from './HeroBackdrop';
@@ -16,20 +17,22 @@ const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 export function HeroSection() {
   const { t, locale } = useI18n();
   const rootRef = useRef<HTMLElement>(null);
+  const { tier } = usePerformanceProfile();
   const team = useTeam();
   const slides = useSlides(slidesBase);
   const items = useMemo(() => buildHeroItems(slides, team), [slides, team]);
-  useMouseParallax(rootRef);
+  useMouseParallax(rootRef, tier === 'high');
 
   return (
     <section
       id="top"
       ref={rootRef}
+      data-perf={tier}
       aria-labelledby="hero-title"
       className="relative isolate overflow-x-clip pt-6 pb-14 sm:pt-11 sm:pb-16 md:pt-14 lg:pt-16 lg:pb-24"
     >
       <div className="hero-fade" style={delay(0)}>
-        <HeroBackdrop />
+        <HeroBackdrop tier={tier} />
       </div>
 
       <Container className="grid min-w-0 items-center gap-x-10 gap-y-8 sm:gap-y-10 lg:grid-cols-[1.06fr_1fr] lg:gap-x-12 xl:gap-x-16">
@@ -46,13 +49,13 @@ export function HeroSection() {
 
           <h1
             id="hero-title"
-            className="hero-rise text-display text-fg mt-4 font-semibold break-words sm:mt-5 md:max-lg:text-[3rem]"
+            className="hero-rise text-display text-fg mt-4 font-semibold break-words sm:mt-5 md:max-lg:text-[2.9rem]"
           >
             <span className="block">{t.hero.headlineLead}</span>
             <TypewriterPhrase
               key={locale}
               phrases={t.hero.headlinePhrases}
-              className="text-gradient mt-2 sm:mt-3.5"
+              className="hero-slogan-text"
             />
           </h1>
 
@@ -80,7 +83,11 @@ export function HeroSection() {
               variant="secondary"
               size="lg"
               withArrow
-              className="glass-panel hover:shadow-card w-full min-[420px]:w-auto"
+              className={
+                tier === 'high'
+                  ? 'glass-panel hover:shadow-card w-full min-[420px]:w-auto'
+                  : 'bg-surface/92 border-line hover:shadow-card w-full min-[420px]:w-auto'
+              }
             >
               {t.hero.ctaTalk}
             </Button>
@@ -88,14 +95,14 @@ export function HeroSection() {
         </div>
 
         <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
-          <HeroVisualSlot items={items} />
+          <HeroVisualSlot items={items} tier={tier} />
         </div>
 
         <div
           className="hero-in min-w-0 lg:col-start-1 lg:row-start-2 lg:self-start"
           style={delay(440)}
         >
-          <HeroStats />
+          <HeroStats tier={tier} />
         </div>
       </Container>
     </section>

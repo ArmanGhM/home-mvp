@@ -1,7 +1,5 @@
-import { m, useReducedMotion as useMotionReduced } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { formatNumber, type Locale } from '@/i18n';
-import { PRISM_EASE, PRISM_SPRING } from '@/shared/animations/presets';
 import { usePrefersReducedMotion } from '@/shared/hooks/useMediaQuery';
 import { cn } from '@/shared/utils/cn';
 
@@ -13,6 +11,7 @@ interface AnimatedCounterProps {
   durationMs?: number;
   className?: string;
   suffixClassName?: string;
+  lightweight?: boolean;
 }
 
 type CounterPhase = 'idle' | 'counting' | 'complete';
@@ -27,10 +26,9 @@ export function AnimatedCounter({
   durationMs = 1350,
   className,
   suffixClassName,
+  lightweight = false,
 }: AnimatedCounterProps) {
-  const mediaReduced = usePrefersReducedMotion();
-  const motionReduced = useMotionReduced();
-  const reducedMotion = Boolean(mediaReduced || motionReduced);
+  const reducedMotion = usePrefersReducedMotion();
 
   const rootRef = useRef<HTMLSpanElement>(null);
   const numberRef = useRef<HTMLSpanElement>(null);
@@ -47,6 +45,7 @@ export function AnimatedCounter({
     localeRef.current = locale;
   }, [locale]);
 
+  const effectiveDuration = lightweight ? Math.min(durationMs, 850) : durationMs;
   const formattedFinal = formatNumber(target, locale);
   const initialDisplay =
     reducedMotion || target <= 0 ? formattedFinal : formatNumber(0, locale);
@@ -82,7 +81,7 @@ export function AnimatedCounter({
 
       const tick = (now: number) => {
         const elapsed = now - startTime;
-        const progress = Math.min(1, elapsed / durationMs);
+        const progress = Math.min(1, elapsed / effectiveDuration);
         const eased = easeOutQuart(progress);
         const current = Math.min(target, Math.max(0, Math.round(target * eased)));
 
@@ -127,7 +126,7 @@ export function AnimatedCounter({
       observer?.disconnect();
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [durationMs, locale, reducedMotion, target]);
+  }, [effectiveDuration, locale, reducedMotion, target]);
 
   const effectivePhase: CounterPhase = reducedMotion || target <= 0 ? 'complete' : phase;
   const isComplete = effectivePhase === 'complete';
@@ -140,29 +139,12 @@ export function AnimatedCounter({
       data-phase={effectivePhase}
       className={cn('group/stat relative inline-grid place-items-center', className)}
     >
-      {}
       <span className="sr-only">
         {prefix}
         {formattedFinal}
         {suffix}
       </span>
 
-      {}
-      {!reducedMotion ? (
-        <m.span
-          aria-hidden="true"
-          initial={false}
-          animate={
-            isComplete
-              ? { opacity: [0, 0.55, 0], scale: [0.82, 1.24] }
-              : { opacity: 0, scale: 0.82 }
-          }
-          transition={{ duration: 0.65, ease: PRISM_EASE }}
-          className="pointer-events-none absolute -inset-x-4 -inset-y-2 rounded-full bg-[radial-gradient(closest-side,rgb(255_114_0/0.35),transparent)]"
-        />
-      ) : null}
-
-      {}
       <span
         aria-hidden="true"
         dir="ltr"
@@ -173,22 +155,14 @@ export function AnimatedCounter({
         {suffix ? <span className={suffixClassName}>{suffix}</span> : null}
       </span>
 
-      {}
-      <m.span
+      <span
         aria-hidden="true"
         dir="ltr"
-        initial={false}
-        animate={
-          reducedMotion
-            ? { scale: 1, opacity: 1 }
-            : isCounting
-              ? { scale: 1.07, y: -1, opacity: 1 }
-              : isComplete
-                ? { scale: 1, y: 0, opacity: 1 }
-                : { scale: 0.94, y: 2, opacity: 0.8 }
-        }
-        transition={PRISM_SPRING}
-        className="stat-value relative col-start-1 row-start-1 will-change-transform"
+        className={cn(
+          'stat-value relative col-start-1 row-start-1 transition-[transform,opacity] duration-300 ease-out',
+          !reducedMotion && !lightweight && isCounting && 'scale-105',
+          isComplete ? 'scale-100 opacity-100' : 'opacity-90',
+        )}
       >
         {prefix ? <span>{prefix}</span> : null}
         <span
@@ -201,42 +175,31 @@ export function AnimatedCounter({
           {initialDisplay}
         </span>
         {suffix ? (
-          <m.span
-            initial={false}
-            animate={
-              reducedMotion
-                ? { opacity: 1, scale: 1 }
-                : isComplete
-                  ? { opacity: 1, scale: 1 }
-                  : { opacity: 0.55, scale: 0.85 }
-            }
-            transition={{ duration: 0.3, ease: PRISM_EASE }}
-            className={suffixClassName}
+          <span
+            className={cn(
+              'transition-opacity duration-300',
+              isComplete ? 'opacity-100' : 'opacity-65',
+              suffixClassName,
+            )}
           >
             {suffix}
-          </m.span>
+          </span>
         ) : null}
-      </m.span>
+      </span>
 
-      {}
-      <m.span
-        aria-hidden="true"
-        initial={false}
-        animate={
-          reducedMotion
-            ? { scaleX: 1, opacity: 0.35 }
-            : isCounting
-              ? { scaleX: 1, opacity: 0.9 }
-              : isComplete
-                ? { scaleX: 1, opacity: 0.28 }
-                : { scaleX: 0, opacity: 0 }
-        }
-        transition={{
-          scaleX: { duration: durationMs / 1000, ease: PRISM_EASE },
-          opacity: { duration: 0.45, ease: PRISM_EASE },
-        }}
-        className="pointer-events-none absolute inset-x-1 -bottom-1.5 h-[2px] origin-center rounded-full bg-[linear-gradient(90deg,transparent,#ff5a00_25%,#ffb000_75%,transparent)] will-change-transform"
-      />
+      {!lightweight ? (
+        <span
+          aria-hidden="true"
+          className={cn(
+            'pointer-events-none absolute inset-x-1 -bottom-1.5 h-[2px] origin-center rounded-full bg-[linear-gradient(90deg,transparent,#ff5a00_25%,#ffb000_75%,transparent)] transition-[transform,opacity] duration-500 ease-out',
+            isComplete
+              ? 'scale-x-100 opacity-30'
+              : isCounting
+                ? 'scale-x-100 opacity-85'
+                : 'scale-x-0 opacity-0',
+          )}
+        />
+      ) : null}
     </span>
   );
 }

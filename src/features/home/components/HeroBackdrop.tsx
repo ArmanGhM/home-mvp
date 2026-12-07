@@ -1,35 +1,75 @@
 import { memo } from 'react';
 import { Parallax } from '@/shared/components/ui/Parallax';
+import type { PerformanceTier } from '@/shared/hooks/usePerformanceProfile';
 
-export const HeroBackdrop = memo(function HeroBackdrop() {
+export const HeroBackdrop = memo(function HeroBackdrop({
+  tier = 'high',
+}: {
+  tier?: PerformanceTier;
+}) {
+  if (tier === 'lite') {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-[var(--header-height)] bottom-0 -z-10 overflow-hidden [contain:strict]"
+      >
+        <div className="absolute inset-x-0 top-0 h-96 bg-[radial-gradient(ellipse_85%_68%_at_50%_0%,rgb(255_105_0/0.16),transparent)]" />
+        <div className="to-canvas absolute inset-x-0 bottom-0 h-36 bg-linear-to-b from-transparent" />
+        <span className="prism-seam absolute inset-x-[12%] bottom-0 h-px opacity-45" />
+      </div>
+    );
+  }
+
+  if (tier === 'balanced') {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-[var(--header-height)] bottom-0 -z-10 overflow-hidden [contain:strict]"
+      >
+        <div
+          className="absolute inset-0 opacity-65 dark:opacity-90"
+          style={{
+            backgroundImage:
+              'radial-gradient(ellipse 75% 58% at 50% 8%, rgb(255 105 0 / 0.16), transparent), radial-gradient(ellipse 52% 44% at 80% 24%, var(--prism-cool), transparent)',
+          }}
+        />
+        <svg
+          viewBox="0 0 420 380"
+          fill="none"
+          className="absolute -end-24 top-16 w-[36rem] opacity-75"
+        >
+          <path d="M210 10 404 364H16Z" className="stroke-accent/25" />
+          <path d="M210 92 342 332H78Z" className="stroke-indigo-400/20" />
+        </svg>
+        <div className="to-canvas absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent" />
+        <span className="prism-seam absolute inset-x-[12%] bottom-0 h-px opacity-50" />
+      </div>
+    );
+  }
+
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-x-0 -top-[var(--header-height)] bottom-0 -z-10 overflow-hidden [contain:strict]"
     >
-      {}
       <div
-        className="absolute inset-0 opacity-70 max-md:hidden dark:opacity-95"
+        className="absolute inset-0 opacity-70 dark:opacity-95"
         style={{
           backgroundImage:
             'conic-gradient(from 212deg at 74% 26%, rgb(255 176 0 / 0.18), rgb(255 90 0 / 0.09) 20%, rgb(107 124 255 / 0.08) 38%, rgb(138 92 246 / 0.04) 48%, transparent 58%)',
         }}
       />
 
-      {}
-      <div className="px-layer absolute start-[16%] -top-56 size-[46rem] rounded-full bg-[radial-gradient(closest-side,rgb(255_90_0/0.2),transparent)] opacity-65 [--k:5px] max-md:hidden dark:opacity-95" />
-      <div className="px-layer absolute -start-64 -bottom-72 size-[46rem] rounded-full bg-[radial-gradient(closest-side,rgb(255_176_0/0.26),transparent)] opacity-55 [--k:-6px] max-md:hidden dark:opacity-100" />
-      <div className="px-layer absolute -end-32 -top-24 size-[36rem] rounded-full bg-[radial-gradient(closest-side,var(--prism-cool),transparent)] opacity-60 [--k:4px] max-md:hidden dark:opacity-95" />
-
-      {}
-      <div className="absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_85%_65%_at_50%_0%,rgb(255_105_0/0.16),transparent)] md:hidden" />
+      <div className="px-layer absolute start-[16%] -top-56 size-[46rem] rounded-full bg-[radial-gradient(closest-side,rgb(255_90_0/0.2),transparent)] opacity-65 [--k:5px] dark:opacity-95" />
+      <div className="px-layer absolute -start-64 -bottom-72 size-[46rem] rounded-full bg-[radial-gradient(closest-side,rgb(255_176_0/0.26),transparent)] opacity-55 [--k:-6px] dark:opacity-100" />
+      <div className="px-layer absolute -end-32 -top-24 size-[36rem] rounded-full bg-[radial-gradient(closest-side,var(--prism-cool),transparent)] opacity-60 [--k:4px] dark:opacity-95" />
 
       <Parallax distance={50} scope="section" className="absolute inset-0">
-        <div className="bg-grid absolute inset-0 max-md:hidden" />
+        <div className="bg-grid absolute inset-0" />
         <svg
           viewBox="0 0 420 380"
           fill="none"
-          className="absolute -end-24 top-16 hidden w-[40rem] md:block"
+          className="absolute -end-24 top-16 w-[40rem]"
         >
           <path d="M210 10 404 364H16Z" className="stroke-accent/30" />
           <path d="M210 92 342 332H78Z" className="stroke-indigo-400/22" />
@@ -40,14 +80,14 @@ export const HeroBackdrop = memo(function HeroBackdrop() {
         <svg
           viewBox="0 0 120 108"
           fill="none"
-          className="absolute start-[45%] bottom-28 hidden w-24 lg:block"
+          className="absolute start-[45%] bottom-28 w-24"
         >
           <path d="M60 4 116 104H4Z" className="stroke-accent/40" />
           <path d="M60 4v100" className="stroke-indigo-400/25" />
         </svg>
       </Parallax>
 
-      <div className="bg-grain absolute inset-0 opacity-[0.045] max-md:hidden dark:opacity-[0.08]" />
+      <div className="bg-grain absolute inset-0 opacity-[0.045] dark:opacity-[0.08]" />
       <div className="to-canvas absolute inset-x-0 bottom-0 h-44 bg-linear-to-b from-transparent" />
       <span className="prism-seam absolute inset-x-[12%] bottom-0 h-px opacity-55" />
     </div>

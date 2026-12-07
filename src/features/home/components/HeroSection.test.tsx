@@ -150,4 +150,28 @@ describe('HeroSection', () => {
       'true',
     );
   });
+
+  it('renders both lines of the two-line slogan when prefers-reduced-motion is enabled', () => {
+    mockMatchMedia((query) => query.includes('prefers-reduced-motion'));
+    renderApp(<HeroSection />, { locale: 'en' });
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(h1).toHaveTextContent('Creative Minds.');
+    expect(h1).toHaveTextContent('Building What’s Next.');
+  });
+
+  it('selects lightweight hero profile on tablet with modest hardware capabilities', () => {
+    mockMatchMedia((query) => query === '(min-width: 768px)');
+    const origCores = navigator.hardwareConcurrency;
+    Object.defineProperty(navigator, 'hardwareConcurrency', {
+      configurable: true,
+      value: 2,
+    });
+    const { container } = renderApp(<HeroSection />, { locale: 'en' });
+    const hero = container.querySelector('#top');
+    expect(hero).toHaveAttribute('data-perf', 'lite');
+    Object.defineProperty(navigator, 'hardwareConcurrency', {
+      configurable: true,
+      value: origCores,
+    });
+  });
 });

@@ -20,6 +20,11 @@ export interface SlideText {
   focus: string[];
 }
 
+export interface HeroSlogan {
+  readonly line1: string;
+  readonly line2: string;
+}
+
 export interface Dictionary {
   meta: { title: string; description: string };
   a11y: {
@@ -57,7 +62,7 @@ export interface Dictionary {
   hero: {
     badge: string;
     headlineLead: string;
-    headlinePhrases: readonly string[];
+    headlinePhrases: readonly HeroSlogan[];
     titleLead: string;
     titleConnector: string;
     titleHighlight: string;

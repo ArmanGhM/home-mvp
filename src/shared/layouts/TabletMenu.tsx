@@ -49,8 +49,10 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
         animate={open ? { opacity: 1 } : { opacity: 0 }}
         transition={{ duration: 0.24, ease: PRISM_EASE }}
         className={cn(
-          'bg-canvas/55 fixed inset-0 z-0 backdrop-blur-[6px]',
-          open ? 'pointer-events-auto visible' : 'pointer-events-none invisible',
+          'bg-canvas/55 fixed inset-0 z-0',
+          open
+            ? 'pointer-events-auto visible backdrop-blur-[6px]'
+            : 'pointer-events-none invisible',
         )}
       />
 
@@ -75,7 +77,12 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
             open ? 'pointer-events-auto' : 'pointer-events-none',
           )}
         >
-          <div className="header-gradient-shell-scrolled relative overflow-hidden rounded-[calc(1rem-1px)] p-4">
+          <div
+            className={cn(
+              'relative overflow-hidden rounded-[calc(1rem-1px)] p-4',
+              open ? 'header-gradient-shell-scrolled' : 'bg-surface',
+            )}
+          >
             {}
             <span
               aria-hidden="true"

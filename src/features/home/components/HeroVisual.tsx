@@ -1,4 +1,3 @@
-import { m } from 'framer-motion';
 import { Fragment, type CSSProperties } from 'react';
 import {
   ChevronLeftIcon,
@@ -11,6 +10,7 @@ import { MemberPhoto } from '@/shared/components/media/MemberPhoto';
 import { IconButton } from '@/shared/components/ui/IconButton';
 import { fmt, formatNumber } from '@/i18n';
 import { useI18n } from '@/shared/hooks/useI18n';
+import type { PerformanceTier } from '@/shared/hooks/usePerformanceProfile';
 import { useSwipe } from '@/shared/hooks/useSwipe';
 import { cn } from '@/shared/utils/cn';
 import type { HeroItem } from '../data/heroItems';
@@ -60,7 +60,13 @@ function Trails() {
   );
 }
 
-export function HeroVisual({ items }: { items: HeroItem[] }) {
+export function HeroVisual({
+  items,
+  tier = 'high',
+}: {
+  items: HeroItem[];
+  tier?: PerformanceTier;
+}) {
   const { t, dir, locale } = useI18n();
   const rtl = dir === 'rtl';
   const num = (n: number) => formatNumber(n, locale);
@@ -74,6 +80,9 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
   if (!current) return null;
   const { member, slide } = current;
   const s = t.hero.slider;
+
+  const isHigh = tier === 'high';
+  const isLite = tier === 'lite';
 
   return (
     // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
@@ -92,27 +101,40 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
       onBlur={handlers.onBlur}
       onKeyDown={handlers.onKeyDown}
     >
-      {/* Bounded showcase stage: sculpted architectural card on mobile, expansive prism aperture on tablet/desktop */}
       <div
-        className="hero-scale-in max-md:border-line/75 max-md:bg-surface/45 max-md:shadow-card relative mx-auto aspect-[1/0.92] w-full max-w-[36rem] min-w-0 touch-pan-y overflow-hidden rounded-[1.75rem] max-md:border max-md:backdrop-blur-md sm:aspect-[1/0.86] md:rounded-[2rem] lg:max-w-none"
+        className={cn(
+          'hero-scale-in max-md:border-line/75 max-md:shadow-card relative mx-auto aspect-[1/0.92] w-full max-w-[36rem] min-w-0 touch-pan-y overflow-hidden rounded-[1.75rem] max-md:border sm:aspect-[1/0.86] md:rounded-[2rem] lg:max-w-none',
+          isLite
+            ? 'max-md:bg-surface/92'
+            : 'max-md:bg-surface/45 max-md:backdrop-blur-md',
+        )}
         style={{ '--d': '320ms' } as CSSProperties}
         {...swipe}
       >
-        {/* Top subtle edge sheen on mobile architectural card */}
         <span
           aria-hidden="true"
           className="prism-seam pointer-events-none absolute inset-x-8 top-0 z-30 h-px opacity-75 md:hidden"
         />
 
-        {/* Compact mobile studio metadata header bar */}
+        {/* Mobile showcase chrome — lightweight translucent pill surfaces without heavy backdrop blurs on lite tier */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-3.5 top-3 z-30 flex items-center justify-between gap-2 md:hidden"
         >
-          <span className="text-accent-text bg-surface/70 border-line/70 inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold backdrop-blur-sm">
+          <span
+            className={cn(
+              'text-accent-text border-line/70 inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold',
+              isLite ? 'bg-surface/92' : 'bg-surface/75 backdrop-blur-sm',
+            )}
+          >
             {t.hero.visualLabels.studio}
           </span>
-          <span className="text-fg-muted bg-surface/70 border-line/70 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-medium tabular-nums backdrop-blur-sm">
+          <span
+            className={cn(
+              'text-fg-muted border-line/70 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-medium tabular-nums',
+              isLite ? 'bg-surface/92' : 'bg-surface/75 backdrop-blur-sm',
+            )}
+          >
             <span>{t.hero.visualLabels.craft}</span>
             <span aria-hidden="true">·</span>
             <span className="text-fg font-semibold">
@@ -121,49 +143,71 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
           </span>
         </div>
 
-        <div className="px-layer pointer-events-none absolute -inset-[18%] rounded-full bg-[radial-gradient(closest-side,var(--slide-glow),transparent_72%)] [--k:9px]" />
+        <div
+          className={cn(
+            'pointer-events-none absolute -inset-[18%] rounded-full bg-[radial-gradient(closest-side,var(--slide-glow),transparent_72%)]',
+            isHigh && 'px-layer [--k:9px]',
+          )}
+        />
 
-        <svg
-          viewBox="0 0 520 520"
-          fill="none"
-          aria-hidden="true"
-          className="prism-orbit-slow pointer-events-none absolute inset-x-[6%] top-[-4%] hidden size-[88%] opacity-40 md:block"
+        {isHigh ? (
+          <svg
+            viewBox="0 0 520 520"
+            fill="none"
+            aria-hidden="true"
+            className="prism-orbit-slow pointer-events-none absolute inset-x-[6%] top-[-4%] size-[88%] opacity-40"
+          >
+            <circle
+              cx="260"
+              cy="260"
+              r="246"
+              stroke="url(#hv-trail)"
+              strokeWidth="0.9"
+              strokeDasharray="6 14 28 14"
+            />
+            <circle
+              cx="260"
+              cy="260"
+              r="218"
+              className="stroke-indigo-400/20"
+              strokeDasharray="2 12"
+            />
+          </svg>
+        ) : null}
+
+        <div
+          className={cn(
+            'pointer-events-none absolute inset-x-[4%] top-[6%] bottom-0 md:top-[2%]',
+            isHigh && 'px-layer [--k:5px]',
+          )}
         >
-          <circle
-            cx="260"
-            cy="260"
-            r="246"
-            stroke="url(#hv-trail)"
-            strokeWidth="0.9"
-            strokeDasharray="6 14 28 14"
-          />
-          <circle
-            cx="260"
-            cy="260"
-            r="218"
-            className="stroke-indigo-400/20"
-            strokeDasharray="2 12"
-          />
-        </svg>
-
-        <div className="px-layer pointer-events-none absolute inset-x-[4%] top-[6%] bottom-0 [--k:5px] md:top-[2%]">
-          <GlassPrism draw className="size-full" />
+          <GlassPrism draw={isHigh} className="size-full" />
         </div>
-        <Trails />
 
-        <span
-          aria-hidden="true"
-          className="animate-float border-accent/60 absolute start-[6%] top-[12%] size-3.5 rotate-45 border will-change-transform max-md:hidden"
-        />
-        <span
-          aria-hidden="true"
-          className="animate-float border-prism-300/40 absolute start-[3%] bottom-[28%] size-6 rounded-full border will-change-transform [animation-delay:-6s] max-md:hidden"
-        />
+        {!isLite ? <Trails /> : null}
 
-        {/* Tablet & Desktop floating glass studio badges kept strictly inset inside stage container */}
+        {isHigh ? (
+          <>
+            <span
+              aria-hidden="true"
+              className="animate-float border-accent/60 absolute start-[6%] top-[12%] size-3.5 rotate-45 border will-change-transform"
+            />
+            <span
+              aria-hidden="true"
+              className="animate-float border-prism-300/40 absolute start-[3%] bottom-[28%] size-6 rounded-full border will-change-transform [animation-delay:-6s]"
+            />
+          </>
+        ) : null}
+
+        {/* Tablet & Desktop studio badges: use solid-glass on balanced/lite tablets to eliminate backdrop-filter stalls */}
         <div
           aria-hidden="true"
-          className="px-layer glass-panel pointer-events-none absolute start-2.5 top-3 z-30 hidden overflow-hidden rounded-2xl border px-3.5 py-2 [--k:-3px] md:block xl:start-4 xl:top-5 xl:px-4 xl:py-2.5"
+          className={cn(
+            'pointer-events-none absolute start-2.5 top-3 z-30 hidden overflow-hidden rounded-2xl border px-3.5 py-2 md:block xl:start-4 xl:top-5 xl:px-4 xl:py-2.5',
+            isHigh
+              ? 'px-layer glass-panel [--k:-3px]'
+              : 'border-line bg-surface/92 shadow-card',
+          )}
         >
           <span className="pointer-events-none absolute inset-x-3 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(255_128_0/0.65),transparent)]" />
           <p className="text-accent-text text-[11px] font-medium">
@@ -176,7 +220,12 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
 
         <div
           aria-hidden="true"
-          className="px-layer glass-panel pointer-events-none absolute end-2.5 top-[14%] z-30 hidden overflow-hidden rounded-2xl border px-3.5 py-2 text-end [--k:4px] md:block xl:end-4 xl:px-4 xl:py-2.5"
+          className={cn(
+            'pointer-events-none absolute end-2.5 top-[14%] z-30 hidden overflow-hidden rounded-2xl border px-3.5 py-2 text-end md:block xl:end-4 xl:px-4 xl:py-2.5',
+            isHigh
+              ? 'px-layer glass-panel [--k:4px]'
+              : 'border-line bg-surface/92 shadow-card',
+          )}
         >
           <span className="pointer-events-none absolute inset-x-3 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(255_176_0/0.65),transparent)]" />
           <p className="text-fg-subtle text-[11px] font-medium tabular-nums">
@@ -187,7 +236,7 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
           </p>
         </div>
 
-        <ul className="px-layer absolute inset-0 [--k:3px]">
+        <ul className={cn('absolute inset-0', isHigh && 'px-layer [--k:3px]')}>
           {items.map((item, i) => {
             const active = i === index;
             const style = {
@@ -232,12 +281,7 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
 
       {/* Caption & semantic focus strip */}
       <div className="mx-auto mt-4 min-h-[10rem] max-w-md min-w-0 text-center min-[360px]:min-h-[8.75rem] sm:mt-5 sm:min-h-[8rem]">
-        <m.div
-          key={slide.id}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-        >
+        <div key={slide.id} className={isLite ? undefined : 'caption-in'}>
           <p className="text-heading text-fg font-semibold">{member.name}</p>
           <p className="text-accent-text mt-0.5 text-sm font-medium">{member.role}</p>
           <p className="text-fg-muted mt-2 text-sm leading-relaxed sm:mt-2.5">
@@ -254,7 +298,7 @@ export function HeroVisual({ items }: { items: HeroItem[] }) {
               </Fragment>
             ))}
           </ul>
-        </m.div>
+        </div>
       </div>
 
       <p className="sr-only" aria-live={isPlaying ? 'off' : 'polite'} aria-atomic="true">
