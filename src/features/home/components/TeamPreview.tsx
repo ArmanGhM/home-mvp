@@ -14,7 +14,7 @@ import { homeCopy } from '../data/homeCopy'
 import { slidesBase } from '../data/slides'
 import styles from '../pages/Home.module.css'
 
-const GALLERY_OFFSETS = ['lg:mt-0', 'lg:mt-7', 'lg:-mt-2', 'lg:mt-9'] as const
+const GALLERY_OFFSETS = ['lg:mt-0', 'lg:mt-3.5', 'lg:-mt-1', 'lg:mt-4'] as const
 
 export function TeamPreview() {
   const { t, locale } = useI18n()
@@ -55,9 +55,9 @@ export function TeamPreview() {
       <div aria-hidden="true" className={styles.teamAtmosphere} />
 
       <Reveal kind="clipReveal" className="min-w-0">
-        <div className="border-line mb-8 grid min-w-0 gap-5 border-b pb-6 sm:mb-11 sm:pb-7 lg:grid-cols-12 lg:items-end">
+        <div className="border-line mb-6 grid min-w-0 gap-4 border-b pb-4 sm:mb-8 sm:pb-5 lg:grid-cols-12 lg:items-end">
           <div className="min-w-0 lg:col-span-7">
-            <p className="text-accent-text mb-2.5 inline-flex items-center gap-2.5 text-xs font-semibold tracking-wider uppercase sm:mb-3 sm:text-sm">
+            <p className="text-accent-text mb-2 inline-flex items-center gap-2.5 text-xs font-semibold tracking-wider uppercase sm:mb-2.5 sm:text-sm">
               <span aria-hidden="true" className="border-accent/60 bg-accent/25 size-1.5 shrink-0 rotate-45 border" />
               <span
                 aria-hidden="true"
@@ -70,7 +70,7 @@ export function TeamPreview() {
             </h2>
           </div>
 
-          <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:col-span-5 lg:flex-col lg:items-end lg:text-end">
+          <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-end sm:justify-between lg:col-span-5 lg:flex-col lg:items-end lg:text-end">
             <p className="text-lead text-fg-muted max-w-md break-words lg:ms-auto">{t.team.description}</p>
             <div className="shrink-0">
               <Button to="/team" variant="secondary" size="sm" withArrow className={styles.gradientOutlineBtn}>
@@ -83,7 +83,7 @@ export function TeamPreview() {
 
       {/* Mobile quick-jump member selector rail */}
       {team.length > 1 ? (
-        <div role="group" aria-label={t.team.title} className="mb-4 grid grid-cols-4 gap-1.5 sm:hidden">
+        <div role="group" aria-label={t.team.title} className="mb-3.5 grid grid-cols-4 gap-1 sm:hidden">
           {team.map((member, i) => {
             const active = activeSlide === i
             const firstName = member.name.split(' ')[0] ?? member.name
@@ -94,7 +94,7 @@ export function TeamPreview() {
                 aria-pressed={active}
                 onClick={() => jumpToMember(i)}
                 className={cn(
-                  'relative flex min-h-11 flex-col items-start justify-center overflow-hidden rounded-sm border px-2 py-1.5 text-start transition-colors',
+                  'relative flex min-h-11 flex-col items-start justify-center overflow-hidden rounded-sm border px-1.5 py-1.5 text-start transition-colors',
                   active
                     ? 'border-accent/70 text-fg shadow-card bg-[linear-gradient(135deg,rgb(233_99_32/0.12),rgb(245_154_72/0.07),var(--surface))] dark:bg-[linear-gradient(135deg,rgb(255_118_40/0.16),rgb(255_170_84/0.09),var(--surface))]'
                     : 'border-line/70 bg-surface/55 text-fg-muted hover:text-fg',
@@ -117,14 +117,14 @@ export function TeamPreview() {
       ) : null}
 
       {/* Connected Optical Horizon & Staggered 4-Perspective Exhibition */}
-      <div className={cn(styles.teamStageGlow, 'relative lg:pb-6')}>
+      <div className={cn(styles.teamStageGlow, 'relative lg:pb-3')}>
         {/* Connecting Optical Baseline Thread behind Desktop Exhibition */}
-        <span aria-hidden="true" className={cn(styles.spectralHairline, 'pointer-events-none absolute inset-x-4 top-28 -z-10 hidden opacity-40 lg:block')} />
+        <span aria-hidden="true" className={cn(styles.spectralHairline, 'pointer-events-none absolute inset-x-4 top-24 -z-10 hidden opacity-40 lg:block')} />
 
         <ul
           ref={trackRef}
           onScroll={handleTrackScroll}
-          className="no-scrollbar max-sm:-mx-[var(--spacing-gutter)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-4 max-sm:overflow-x-auto max-sm:px-[var(--spacing-gutter)] max-sm:pt-1.5 max-sm:pb-3 sm:grid sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:items-start lg:gap-6"
+          className="no-scrollbar max-sm:-mx-[var(--spacing-gutter)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-3.5 max-sm:overflow-x-auto max-sm:px-[var(--spacing-gutter)] max-sm:pt-1 max-sm:pb-2.5 sm:grid sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:items-start lg:gap-5"
         >
           {team.map((member, i) => {
             const accent = slidesBase[i]?.accent ?? 'var(--accent)'
@@ -136,11 +136,11 @@ export function TeamPreview() {
                 ref={(el) => {
                   itemRefs.current[i] = el
                 }}
-                className={cn('min-w-0 max-sm:w-[min(80vw,18.75rem)] max-sm:shrink-0 max-sm:snap-start', GALLERY_OFFSETS[i] ?? '')}
+                className={cn('min-w-0 max-sm:w-[min(80vw,18.25rem)] max-sm:shrink-0 max-sm:snap-start', GALLERY_OFFSETS[i] ?? '')}
               >
                 <Reveal delay={i * 75} kind="prismRise" className="flex h-full min-w-0 flex-col">
                   {/* Editorial Specimen Header Bar */}
-                  <div className="border-line/85 mb-2.5 flex items-center justify-between gap-2 border-b pb-2">
+                  <div className="border-line/85 mb-2 flex items-center justify-between gap-2 border-b pb-1.5">
                     <div className="flex items-center gap-2">
                       <span aria-hidden="true" className="size-2 shrink-0 rotate-45" style={{ backgroundColor: accent }} />
                       <span className={styles.indexNumeral}>{formatNumber(i + 1, locale, 2)}</span>

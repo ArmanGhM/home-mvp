@@ -70,7 +70,7 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
           '--slide-glow': `color-mix(in srgb, ${slide.accent} 58%, transparent)`,
         } as CSSProperties
       }
-      className="relative mx-auto w-full max-w-[36rem] min-w-0 lg:max-w-none [transition:--slide-glow_900ms_ease]"
+      className="relative mx-auto w-full max-w-[30rem] min-w-0 lg:max-w-none [transition:--slide-glow_900ms_ease]"
       onPointerEnter={handlers.onPointerEnter}
       onPointerLeave={handlers.onPointerLeave}
       onFocus={handlers.onFocus}
@@ -78,19 +78,23 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
       onKeyDown={handlers.onKeyDown}
     >
       {/* 1. Suspended Open Prismatic Stage (No Heavy Box Border) */}
-      <div className="hero-scale-in relative aspect-[1/0.86] w-full min-w-0 touch-pan-y overflow-hidden sm:aspect-[1/0.82] md:aspect-[1/0.84]" style={{ '--d': '180ms' } as CSSProperties} {...swipe}>
+      <div
+        className="hero-scale-in relative aspect-[1/0.8] w-full min-w-0 touch-pan-y overflow-hidden sm:aspect-[1/0.74] md:aspect-[1/0.72] lg:aspect-[1/0.68] xl:aspect-[1/0.72]"
+        style={{ '--d': '180ms' } as CSSProperties}
+        {...swipe}
+      >
         {/* Architectural Corner Coordinate Reticles */}
-        <span aria-hidden="true" className="border-accent/55 pointer-events-none absolute top-0 start-0 z-30 size-4 border-s border-t" />
-        <span aria-hidden="true" className="border-accent/55 pointer-events-none absolute top-0 end-0 z-30 size-4 border-e border-t" />
+        <span aria-hidden="true" className="border-accent/55 pointer-events-none absolute top-0 start-0 z-30 size-3.5 border-s border-t" />
+        <span aria-hidden="true" className="border-accent/55 pointer-events-none absolute top-0 end-0 z-30 size-3.5 border-e border-t" />
 
         <div aria-hidden="true" className={cn(styles.heroStageGrid, 'pointer-events-none absolute inset-0 opacity-75')} />
         <div aria-hidden="true" className={cn(styles.prismBeam, 'pointer-events-none absolute inset-0 opacity-95')} />
 
         {/* Top Studio Coordinate Strip */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-3 px-4 pt-3.5 pb-6 md:px-5">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-3 px-3.5 pt-2.5 pb-4 md:px-4">
           <div className="min-w-0">
             <p className={cn(styles.gradientTextAccent, 'text-[10px] font-semibold tracking-wider uppercase sm:text-[11px]')}>{t.hero.visualLabels.studio}</p>
-            <p className="text-fg mt-0.5 text-xs font-semibold max-sm:hidden">{t.hero.visualLabels.vision}</p>
+            <p className="text-fg mt-0.5 text-[11px] font-semibold max-sm:hidden">{t.hero.visualLabels.vision}</p>
           </div>
           <div className="shrink-0 text-end">
             <p className="text-fg text-[11px] font-semibold tabular-nums sm:text-xs">
@@ -130,7 +134,7 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
                   })}
                   aria-current={active ? 'true' : undefined}
                   style={style}
-                  className={cn('cast-member cast-fade absolute bottom-0 aspect-[4/5] w-[46%] sm:w-[44%]', active ? 'cursor-default' : 'cursor-pointer')}
+                  className={cn('cast-member cast-fade absolute bottom-0 aspect-[4/5] w-[41%] sm:w-[39%]', active ? 'cursor-default' : 'cursor-pointer')}
                 >
                   <MemberPhoto
                     member={item.member}
@@ -165,7 +169,7 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
                 onClick={() => slider.goTo(i)}
                 aria-pressed={active}
                 className={cn(
-                  'group/member relative flex min-h-11 min-w-0 items-center gap-1.5 px-2.5 py-2 text-start transition-colors duration-200 min-[460px]:flex-col min-[460px]:items-start min-[460px]:justify-center min-[460px]:gap-0.5 min-[460px]:px-3 min-[460px]:py-2.5',
+                  'group/member relative flex min-h-11 min-w-0 items-center gap-1.5 px-2.5 py-1.5 text-start transition-colors duration-200 min-[460px]:min-h-10 min-[460px]:flex-col min-[460px]:items-start min-[460px]:justify-center min-[460px]:gap-0.5 min-[460px]:px-2.5 min-[460px]:py-2',
                   'border-line/60 max-[459px]:nth-[odd]:border-e max-[459px]:nth-[-n+2]:border-b min-[460px]:not-last:border-e',
                   active
                     ? 'bg-[linear-gradient(135deg,rgb(233_99_32/0.12),rgb(245_154_72/0.06),transparent)] dark:bg-[linear-gradient(135deg,rgb(255_118_40/0.16),rgb(255_170_84/0.07),transparent)]'
@@ -199,26 +203,26 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
           initial={reducedMotion || isLite ? false : { opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28, ease: PRISM_EASE }}
-          className="px-4 py-3.5 sm:px-5 sm:py-4"
+          className="px-3.5 py-3 sm:px-4 sm:py-3.5"
         >
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
             <div className="min-w-0">
-              <p className="text-heading text-fg font-semibold">{member.name}</p>
-              <p className="text-accent-text mt-0.5 text-xs font-medium sm:text-sm">{member.role}</p>
+              <p className="text-fg text-base font-semibold sm:text-[1.0625rem]">{member.name}</p>
+              <p className="text-accent-text mt-0.5 text-xs font-medium">{member.role}</p>
             </div>
             <SmartLink
               href={`/team/${encodeURIComponent(member.slug)}`}
-              className={cn(styles.gradientTextAccent, 'inline-flex shrink-0 items-center gap-1 py-1 text-xs font-semibold whitespace-nowrap transition-opacity hover:opacity-80')}
+              className={cn(styles.gradientTextAccent, 'inline-flex shrink-0 items-center gap-1 py-0.5 text-xs font-semibold whitespace-nowrap transition-opacity hover:opacity-80')}
             >
               <span>{copy.hero.viewProfile}</span>
               <ArrowUpRightIcon size={13} className="text-accent-text rtl:-scale-x-100" />
             </SmartLink>
           </div>
 
-          <p className="text-fg-muted mt-2 text-xs leading-relaxed sm:text-[0.84rem]">{slide.caption}</p>
+          <p className="text-fg-muted mt-1.5 text-xs leading-relaxed sm:text-[0.82rem]">{slide.caption}</p>
 
-          <div className="border-line/60 mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t pt-2.5">
-            <ul className="text-fg-subtle flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium sm:text-xs" aria-label={t.a11y.focusAreas}>
+          <div className="border-line/60 mt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-t pt-2">
+            <ul className="text-fg-subtle flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-medium" aria-label={t.a11y.focusAreas}>
               {slide.focus.map((tag, tagIdx) => (
                 <Fragment key={tag}>
                   {tagIdx > 0 ? <li aria-hidden="true">·</li> : null}
@@ -228,8 +232,8 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
             </ul>
 
             <div className="ms-auto flex items-center gap-1">
-              <IconButton label={s.previous} variant="outline" onClick={slider.prev} className={cn(styles.gradientOutlineBtn, 'size-10 min-h-10 min-w-10 sm:size-9 sm:min-h-9 sm:min-w-9')}>
-                <ChevronLeftIcon size={16} className="rtl:-scale-x-100" />
+              <IconButton label={s.previous} variant="outline" onClick={slider.prev} className={cn(styles.gradientOutlineBtn, 'size-10 min-h-10 min-w-10 sm:size-8 sm:min-h-8 sm:min-w-8')}>
+                <ChevronLeftIcon size={15} className="rtl:-scale-x-100" />
               </IconButton>
 
               <fieldset className="flex items-center">
@@ -275,8 +279,8 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
                 })}
               </fieldset>
 
-              <IconButton label={s.next} variant="outline" onClick={slider.next} className={cn(styles.gradientOutlineBtn, 'size-10 min-h-10 min-w-10 sm:size-9 sm:min-h-9 sm:min-w-9')}>
-                <ChevronRightIcon size={16} className="rtl:-scale-x-100" />
+              <IconButton label={s.next} variant="outline" onClick={slider.next} className={cn(styles.gradientOutlineBtn, 'size-10 min-h-10 min-w-10 sm:size-8 sm:min-h-8 sm:min-w-8')}>
+                <ChevronRightIcon size={15} className="rtl:-scale-x-100" />
               </IconButton>
 
               {canAutoplay ? (
@@ -285,9 +289,9 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
                   variant="ghost"
                   aria-pressed={!isPlaying}
                   onClick={slider.toggle}
-                  className="size-10 min-h-10 min-w-10 sm:size-9 sm:min-h-9 sm:min-w-9"
+                  className="size-10 min-h-10 min-w-10 sm:size-8 sm:min-h-8 sm:min-w-8"
                 >
-                  {isPlaying ? <PauseIcon size={15} fill="currentColor" /> : <PlayIcon size={15} fill="currentColor" className="ms-0.5 rtl:-scale-x-100" />}
+                  {isPlaying ? <PauseIcon size={14} fill="currentColor" /> : <PlayIcon size={14} fill="currentColor" className="ms-0.5 rtl:-scale-x-100" />}
                 </IconButton>
               ) : null}
             </div>

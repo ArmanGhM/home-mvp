@@ -62,7 +62,7 @@ export function ContactSection() {
           <span aria-hidden="true" className={`${pageStyles.spectralHairline} pointer-events-none absolute inset-x-0 top-0 opacity-85`} />
 
           {/* Architectural Wireframe Prism Silhouette Behind Closing Invitation */}
-          <svg aria-hidden="true" viewBox="0 0 440 360" fill="none" className="pointer-events-none absolute -top-6 -start-10 -z-10 h-72 w-auto opacity-55 max-md:hidden rtl:-scale-x-100">
+          <svg aria-hidden="true" viewBox="0 0 440 360" fill="none" className="pointer-events-none absolute -top-4 -start-8 -z-10 h-56 w-auto opacity-55 max-md:hidden rtl:-scale-x-100">
             <polygon points="210,18 402,328 18,328" stroke="var(--accent)" strokeOpacity="0.22" strokeWidth="1" />
             <line x1="210" y1="18" x2="210" y2="328" stroke="var(--prism-secondary)" strokeOpacity="0.18" strokeWidth="0.9" />
             <polygon points="210,152 292,292 128,292" stroke="var(--prism-gold)" strokeOpacity="0.22" strokeWidth="0.9" />

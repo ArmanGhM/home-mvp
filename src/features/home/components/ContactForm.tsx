@@ -248,7 +248,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
           ref={messageRef}
           id="message"
           name="message"
-          rows={4}
+          rows={3}
           dir="auto"
           required
           disabled={status === 'sending'}
