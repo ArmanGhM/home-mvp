@@ -1,26 +1,20 @@
-import { LazyMotion, m, useReducedMotion } from 'motion/react'
+import { m } from 'motion/react'
 import { useCallback, useRef, useState } from 'react'
+import { PRISM_SNAPPY_SPRING } from '../../../shared/prism-design/animations/presets'
 import { MemberCard } from '../../../shared/components/MemberCard'
 import { members } from '../../../shared/data/members'
-import { BUTTON_TAP, PRISM_EASE, PRISM_SNAPPY_SPRING, PRISM_VIEWPORT } from '../../../shared/prism-design/animations/presets'
 import { Button } from '../../../shared/prism-design/components/ui/Button'
 import { Reveal } from '../../../shared/prism-design/components/ui/Reveal'
 import { Section } from '../../../shared/prism-design/components/ui/Section'
 import { SectionBackdrop } from '../../../shared/prism-design/components/ui/SectionBackdrop'
 import { SectionHeader } from '../../../shared/prism-design/components/ui/SectionHeader'
-import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 import { formatNumber } from '../../../shared/prism-design/i18n/index'
+import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 import { cn } from '../../../shared/prism-design/utils/cn'
-import { homeCopy } from '../data/homeCopy'
-import styles from '../pages/Home.module.css'
-
-const loadFeatures = () => import('../../../shared/prism-design/animations/motionFeatures').then((module) => module.default)
 
 export function TeamPreview() {
   const { t, locale } = useI18n()
-  const copy = homeCopy[locale]
   const team = members
-  const reducedMotion = useReducedMotion()
   const [activeSlide, setActiveSlide] = useState(0)
   const trackRef = useRef<HTMLUListElement>(null)
   const itemRefs = useRef<(HTMLLIElement | null)[]>([])
@@ -51,110 +45,79 @@ export function TeamPreview() {
   }, [])
 
   return (
-    <LazyMotion features={loadFeatures} strict>
-      <Section id="team" labelledBy="team-title" className={cn('cv-auto isolate overflow-x-clip', styles.sectionGradientTeam)}>
-        <SectionBackdrop variant="team" />
+    <Section id="team" labelledBy="team-title" className="cv-auto isolate overflow-x-clip">
+      <SectionBackdrop variant="team" />
+      <Reveal kind="clipReveal" className="min-w-0">
+        <SectionHeader
+          id="team-title"
+          caps
+          eyebrow={t.nav.team}
+          title={t.team.title}
+          description={t.team.description}
+          action={
+            <Button to="/team" variant="secondary" size="sm" withArrow>
+              {t.team.viewAll}
+            </Button>
+          }
+        />
+      </Reveal>
 
-        <Reveal kind="clipReveal" className="min-w-0">
-          <SectionHeader
-            id="team-title"
-            caps
-            eyebrow={t.nav.team}
-            title={t.team.title}
-            description={t.team.description}
-            action={
-              <m.div whileTap={reducedMotion ? undefined : BUTTON_TAP}>
-                <Button to="/team" variant="secondary" size="sm" withArrow>
-                  {t.team.viewAll}
-                </Button>
-              </m.div>
-            }
-          />
-        </Reveal>
-
-        {/* Studio package ownership bar on tablet/desktop */}
-        <m.div
-          initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-          whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={PRISM_VIEWPORT}
-          transition={{ duration: 0.44, ease: PRISM_EASE }}
-          className={cn(styles.prismCardSurface, 'divide-line mb-6 hidden grid-cols-2 divide-x overflow-hidden sm:grid lg:mb-8 lg:grid-cols-4 rtl:divide-x-reverse')}
-        >
+      {/* Mobile quick-jump member selector rail */}
+      {team.length > 1 ? (
+        <div role="group" aria-label={t.team.title} className="mb-4 grid grid-cols-4 gap-1.5 sm:hidden">
           {team.map((member, i) => {
-            const translated = locale === 'en' ? t.content.team[member.id] : undefined
-            const displayName = translated?.name ?? member.name
-            const pkgLabel = copy.team.packageLabels[i] ?? ''
+            const active = activeSlide === i
+            const firstName = member.name.split(' ')[0] ?? member.name
             return (
-              <div key={member.id} className="min-w-0 px-4 py-3.5">
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="text-accent-text font-semibold tabular-nums">{formatNumber(i + 1, locale, 2)}</span>
-                  <span className="text-fg-subtle font-medium">{pkgLabel}</span>
-                </div>
-                <p className="text-fg mt-1 truncate text-sm font-semibold">{displayName}</p>
-              </div>
+              <button
+                key={member.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => jumpToMember(i)}
+                className={cn(
+                  'relative flex min-h-11 flex-col items-start justify-center overflow-hidden rounded-xl border px-1.5 py-1.5 text-start transition-colors',
+                  active ? 'border-accent/65 bg-surface text-fg shadow-card' : 'border-line/70 bg-surface/55 text-fg-muted hover:text-fg',
+                )}
+              >
+                <span className="text-accent-text text-[10px] font-semibold tabular-nums">{formatNumber(i + 1, locale, 2)}</span>
+                <span className="w-full truncate text-[10px] font-semibold min-[414px]:text-[11px]">{firstName}</span>
+                {active ? (
+                  <m.span
+                    layoutId="team-mobile-tab-bar"
+                    aria-hidden="true"
+                    transition={PRISM_SNAPPY_SPRING}
+                    className="absolute inset-x-1.5 bottom-0 h-0.5 rounded-full bg-[linear-gradient(90deg,#ff5a00,#ffb000)]"
+                  />
+                ) : null}
+              </button>
             )
           })}
-        </m.div>
+        </div>
+      ) : null}
 
-        {/* Mobile quick-jump member selector rail */}
-        {team.length > 1 ? (
-          <div role="group" aria-label={t.team.title} className="mb-4 grid grid-cols-4 gap-1.5 sm:hidden">
-            {team.map((member, i) => {
-              const active = activeSlide === i
-              const translated = locale === 'en' ? t.content.team[member.id] : undefined
-              const displayName = translated?.name ?? member.name
-              const firstName = displayName.split(' ')[0] ?? displayName
-              return (
-                <button
-                  key={member.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => jumpToMember(i)}
-                  className={cn(
-                    'relative flex min-h-11 flex-col items-start justify-center overflow-hidden rounded-xl border px-1.5 py-1.5 text-start transition-colors',
-                    active ? 'border-accent/65 bg-surface text-fg shadow-card' : 'border-line/70 bg-surface/55 text-fg-muted hover:text-fg',
-                  )}
-                >
-                  <span className="text-accent-text text-[10px] font-semibold tabular-nums">{formatNumber(i + 1, locale, 2)}</span>
-                  <span className="w-full truncate text-[10px] font-semibold min-[414px]:text-[11px]">{firstName}</span>
-                  {active ? (
-                    <m.span
-                      layoutId="team-mobile-tab-bar"
-                      aria-hidden="true"
-                      transition={PRISM_SNAPPY_SPRING}
-                      className="absolute inset-x-1.5 bottom-0 h-0.5 rounded-full bg-[linear-gradient(90deg,#ff5a00,#ffb000)]"
-                    />
-                  ) : null}
-                </button>
-              )
-            })}
-          </div>
-        ) : null}
+      <ul
+        ref={trackRef}
+        onScroll={handleTrackScroll}
+        className="no-scrollbar max-sm:-mx-[var(--spacing-gutter)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-3.5 max-sm:overflow-x-auto max-sm:px-[var(--spacing-gutter)] max-sm:pt-1.5 max-sm:pb-3 sm:grid sm:grid-cols-2 sm:gap-6 lg:mx-auto lg:max-w-[var(--content-width)] lg:grid-cols-4"
+      >
+        {team.map((member, i) => (
+          <li
+            key={member.id}
+            ref={(el) => {
+              itemRefs.current[i] = el
+            }}
+            className="min-w-0 max-sm:w-[min(80vw,18.75rem)] max-sm:shrink-0 max-sm:snap-start"
+          >
+            <Reveal delay={i * 75} kind="prismRise" className="h-full min-w-0">
+              <div className="canonical-member-card h-full" lang="fa" dir="rtl">
+                <MemberCard member={member} />
+              </div>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
 
-        <ul
-          ref={trackRef}
-          onScroll={handleTrackScroll}
-          className="no-scrollbar max-sm:-mx-[var(--spacing-gutter)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-3.5 max-sm:overflow-x-auto max-sm:px-[var(--spacing-gutter)] max-sm:pt-1.5 max-sm:pb-3 sm:grid sm:grid-cols-2 sm:gap-6 lg:mx-auto lg:max-w-[var(--content-width)] lg:grid-cols-4 lg:pb-5"
-        >
-          {team.map((member, i) => (
-            <li
-              key={member.id}
-              ref={(el) => {
-                itemRefs.current[i] = el
-              }}
-              className="min-w-0 transition-transform duration-300 max-sm:w-[min(82vw,19rem)] max-sm:shrink-0 max-sm:snap-start lg:even:translate-y-4"
-            >
-              <Reveal delay={i * 75} kind="prismRise" className="h-full min-w-0">
-                <div className="canonical-member-card h-full" lang="fa" dir="rtl">
-                  <MemberCard member={member} />
-                </div>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-
-        <p className="text-fg-subtle mt-2.5 text-center text-xs font-medium sm:hidden">{copy.team.swipeHint}</p>
-      </Section>
-    </LazyMotion>
+      <p className="text-fg-subtle mt-2 text-center text-xs font-medium sm:hidden">{t.carousel.hint}</p>
+    </Section>
   )
 }

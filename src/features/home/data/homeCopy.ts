@@ -1,215 +1,296 @@
-import type { Locale } from '../../../shared/prism-design/i18n/types'
-
-export interface HomeSectionCopy {
+export const fa = {
   hero: {
-    studioLabel: string
-    constellationLabel: string
-    memberExploreHint: string
-    scrollCue: string
-  }
+    badge: 'به PRISM4 خوش آمدید',
+    headlineLead: 'ما تیمی از',
+    headlinePhrases: [
+      {
+        line1: 'ذهن های خلاق هستیم.',
+        line2: 'برای ساخت آینده وب.',
+      },
+      {
+        line1: 'نوآوران دیجیتال هستیم.',
+        line2: 'در پی تجربه های ماندگار.',
+      },
+      {
+        line1: 'معماران محصول هستیم.',
+        line2: 'از ایده تا اجرای دقیق.',
+      },
+      {
+        line1: 'توسعه دهندگان خلاق هستیم.',
+        line2: 'با تمرکز بر سرعت و کیفیت.',
+      },
+      {
+        line1: 'طراحان تجربه هستیم.',
+        line2: 'ساده، روشن و دسترس پذیر.',
+      },
+      {
+        line1: 'سازندگان پرشور هستیم.',
+        line2: 'همراه با مهندسی مدرن.',
+      },
+    ],
+    titleLead: 'ما تجربه های دیجیتال\u00A0می سازیم',
+    titleConnector: 'که ',
+    titleHighlight: 'رو به جلو حرکت\u00A0می کنند.',
+    description:
+      'تیم چهارنفره PRISM4 با همگرایی طراحی دقیق، مهندسی تایپ شده و حرکت هدفمند، رابط های وب مدرن و دسترس پذیر می سازد.',
+    ctaPrimary: 'مشاهده پروژه ها',
+    ctaSecondary: 'داستان ما را ببینید',
+    ctaTalk: 'گفتگو کنیم',
+    visualLabels: {
+      studio: 'پروژه تیمی PRISM4',
+      vision: 'چهار عضو. یک چشم انداز.',
+      craft: 'از ساختار تا تجربه',
+    },
+    stats: {
+      members: 'عضو تیم',
+      packages: 'بخش اصلی محصول',
+      languages: 'زبان راست و چپ چین',
+    },
+    slider: {
+      label: 'اعضای تیم PRISM4',
+      stageHint: 'برای تغییر اسلاید از کلیدهای جهت نما استفاده کنید.',
+      previous: 'اسلاید قبلی',
+      next: 'اسلاید بعدی',
+      pause: 'توقف پخش خودکار',
+      play: 'شروع پخش خودکار',
+      choose: 'انتخاب اسلاید',
+      show: 'نمایش {name}، {role}',
+      slideLabel: 'نمایش اسلاید {current} از {total}: {name}',
+      announce: 'اسلاید {current} از {total}: {name}، {role}',
+    },
+  },
+  about: {
+    lines: ['چهار ذهن.', 'یک دیدگاه.', 'همکاری پیوسته.'],
+    intro:
+      'PRISM4 یک پروژه پایانی چهارنفره در مهندسی فرانت اند است که در آن طراحی سیستم، مسیریابی، مدیریت پروژه ها و انتشار با یک معماری مشترک پیش می رود.',
+    principles: [
+      {
+        title: 'طراحی',
+        description:
+          'رابط هایی روشن و منسجم که بر پایه توکن های مشترک و چیدمان منطقی ساخته می شوند.',
+      },
+      {
+        title: 'مهندسی',
+        description:
+          'کد تمیز با TypeScript سخت گیر، مرزبندی دقیق پکیج ها و داده های مشترک تایپ شده.',
+      },
+      {
+        title: 'تجربه',
+        description:
+          'دسترس پذیری کیبورد، پشتیبانی کامل از دو زبان و تمرکز بر سرعت در موبایل و دسکتاپ.',
+      },
+    ],
+  },
   team: {
-    packageLabels: readonly string[]
-    swipeHint: string
-  }
+    title: 'افراد پشت PRISM4',
+    description: 'چهار عضو، چهار حوزه مالکیت، یک معماری مشترک.',
+    viewAll: 'مشاهده همه اعضا',
+    github: '{name} در گیت هاب',
+    linkedin: '{name} در لینکدین',
+    profile: 'مشاهده پروفایل {name}',
+    detailNote:
+      'نمای جزئیات عضو از داده مشترک تیم خوانده شده است؛ بخش کامل رزومه در پکیج B تکمیل می شود.',
+  },
   projects: {
-    countLabel: string
-    stackLabel: string
-    spotlightLabel: string
-    selectProjectLabel: string
-  }
+    title: 'پروژه های منتخب',
+    description: 'نمایشی از پروژه های تاییدشده تیم پس از ثبت در داده مشترک.',
+    viewAll: 'مشاهده همه پروژه ها',
+    explore: 'مشاهده پروژه',
+    emptyTitle: 'هنوز پروژه ای در داده مشترک ثبت نشده است',
+    emptyDescription:
+      'فهرست پروژه ها پس از تکمیل و ثبت داده های واقعی توسط مالک پکیج پروژه ها در این بخش نمایش داده می شود.',
+  },
   insights: {
-    countLabel: string
-    readingTimeLabel: string
-    coverStoryLabel: string
-    latestLabel: string
-    archiveLabel: string
-    carouselLabel: string
-    prevSlide: string
-    nextSlide: string
-    chooseSlide: string
-    slideOf: string
-    swipeHint: string
-  }
+    title: 'آخرین نوشته ها',
+    description: 'یادداشت ها و مقاله های فنی اعضا پس از انتشار در بخش وبلاگ.',
+    viewAll: 'مشاهده همه نوشته ها',
+    minRead: '{n} دقیقه مطالعه',
+    read: 'ادامه مطلب',
+    emptyTitle: 'هنوز مقاله ای در داده مشترک منتشر نشده است',
+    emptyDescription:
+      'پس از افزودن مقاله های واقعی اعضا و اتصال نویسنده ها به داده تیم، جدیدترین مطالب اینجا قرار می گیرند.',
+  },
   contact: {
-    eyebrow: string
-    titleLine1: string
-    titleLine2: string
-    description: string
-    highlights: readonly { label: string; value: string }[]
-    exploreLinksLabel: string
+    eyebrow: 'فرم آزمایشی تعاملی',
+    titleLine1: 'ساختار آماده برای',
+    titleLine2: 'همکاری و گفتگوی\u00A0تیمی.',
+    description:
+      'این بخش رابط فرم تماس، اعتبارسنجی دسترس پذیر و وضعیت پاسخ را در هر دو زبان و تم به صورت محلی نمایش می دهد.',
+    supportingNote: 'این فرم به سرویس ارسال ایمیل متصل نیست و پیام واقعی به سرور ارسال نمی کند.',
+    scopeTitle: 'پروژه تیمی PRISM4',
+    scopeDescription: 'طراحی و توسعه چهار بخش خانه، تیم، پروژه ها و وبلاگ روی زیرساخت مشترک.',
+    cta: 'تمرکز روی فرم نمایشی',
     form: {
-      label: string
-      name: string
-      email: string
-      subject: string
-      message: string
-      namePlaceholder: string
-      emailPlaceholder: string
-      subjectPlaceholder: string
-      messagePlaceholder: string
-      submit: string
-      sending: string
-      retry: string
-      sendAnother: string
-      successTitle: string
-      successDetail: string
-      errorTitle: string
-      errorGeneric: string
-      errorNetwork: string
+      label: 'فرم نمایشی تماس با PRISM4',
+      demoTitle: 'حالت نمایشی (Demo)',
+      demoNote:
+        'ارسال واقعی پیام در این نسخه به بک اند متصل نیست؛ با ثبت فرم، اعتبارسنجی بررسی می شود و متن شما در فرم باقی می ماند.',
+      name: 'نام',
+      email: 'ایمیل',
+      message: 'پیام',
+      namePlaceholder: 'نام شما',
+      emailPlaceholder: 'you@example.com',
+      messagePlaceholder: 'متن پیام آزمایشی خود را بنویسید',
+      submit: 'بررسی در حالت نمایشی',
+      sending: 'در حال بررسی…',
+      demoResult:
+        'حالت نمایشی: ورودی ها معتبر هستند، اما ارسال پیام به سرور متصل نیست و پیامی فرستاده نشد. متن شما در فرم حفظ شده است.',
+      error: 'امکان اجرای نمایشی وجود نداشت. دوباره تلاش کنید.',
       errors: {
-        nameRequired: string
-        emailRequired: string
-        emailInvalid: string
-        subjectRequired: string
-        messageShort: string
-      }
-    }
-  }
-}
-
-export const homeCopy: Record<Locale, HomeSectionCopy> = {
-  fa: {
-    hero: {
-      studioLabel: 'استودیو و پروژه تیمی PRISM4',
-      constellationLabel: 'منشور چهار پکیج مهندسی',
-      memberExploreHint: 'مشاهده پروفایل عضو',
-      scrollCue: 'مرور بخش ها',
-    },
-    team: {
-      packageLabels: ['پکیج A', 'پکیج B', 'پکیج C', 'پکیج D'],
-      swipeHint: 'برای مشاهده اعضای بیشتر بکشید یا انتخاب کنید',
-    },
-    projects: {
-      countLabel: 'پروژه ثبت شده',
-      stackLabel: 'فناوری های به کار رفته',
-      spotlightLabel: 'پروژه منتخب استودیو',
-      selectProjectLabel: 'انتخاب پروژه',
-    },
-    insights: {
-      countLabel: 'مقاله منتشرشده',
-      readingTimeLabel: 'دقیقه مطالعه',
-      coverStoryLabel: 'نوشته برگزیده شماره',
-      latestLabel: 'فهرست اسلایدهای مجله',
-      archiveLabel: 'ادامه آرشیو بلاگ',
-      carouselLabel: 'گردونه مقاله های فنی PRISM4',
-      prevSlide: 'مقاله قبلی',
-      nextSlide: 'مقاله بعدی',
-      chooseSlide: 'انتخاب مقاله',
-      slideOf: 'از',
-      swipeHint: 'برای جابجایی بین مقاله ها بکشید یا از دکمه ها استفاده کنید',
-    },
-    contact: {
-      eyebrow: 'ارتباط مستقیم با تیم',
-      titleLine1: 'بیایید گفتگوی',
-      titleLine2: 'تازه ای را شروع کنیم.',
-      description:
-        'پرسش، ایده همکاری یا بازخورد فنی دارید؟ پیام خود را مستقیما از همین فرم ارسال کنید تا برای تیم PRISM4 ثبت شود.',
-      highlights: [
-        { label: 'پاسخگویی', value: 'ارسال مستقیم و آنلاین' },
-        { label: 'همکاری', value: 'پروژه ها و فرصت های فرانت اند' },
-        { label: 'معماری', value: 'دوزبانه و دسترس پذیر' },
-      ],
-      exploreLinksLabel: 'مسیرهای مرتبط پیش از ارسال پیام',
-      form: {
-        label: 'فرم تماس با PRISM4',
-        name: 'نام کامل',
-        email: 'ایمیل',
-        subject: 'موضوع',
-        message: 'پیام شما',
-        namePlaceholder: 'نام و نام خانوادگی',
-        emailPlaceholder: 'you@example.com',
-        subjectPlaceholder: 'مثلا همکاری در پروژه یا بازخورد',
-        messagePlaceholder: 'درباره ایده، پروژه یا پیام خود بنویسید…',
-        submit: 'ارسال پیام',
-        sending: 'در حال ارسال پیام…',
-        retry: 'تلاش دوباره',
-        sendAnother: 'ارسال پیام جدید',
-        successTitle: 'پیام شما با موفقیت ارسال شد',
-        successDetail:
-          'سپاس از پیام شما. درخواست شما ثبت شد و تیم PRISM4 پس از بررسی با شما در ارتباط خواهد بود.',
-        errorTitle: 'خطا در ارسال پیام',
-        errorGeneric: 'در ارسال پیام مشکلی رخ داد. لطفا دوباره تلاش کنید.',
-        errorNetwork:
-          'ارتباط با سرور برقرار نشد. اتصال اینترنت خود را بررسی کرده و دوباره تلاش کنید.',
-        errors: {
-          nameRequired: 'نام کامل خود را وارد کنید.',
-          emailRequired: 'نشانی ایمیل خود را وارد کنید.',
-          emailInvalid: 'یک ایمیل معتبر وارد کنید، مثل name@example.com.',
-          subjectRequired: 'موضوع پیام را بنویسید.',
-          messageShort: 'دست کم ۱۰ نویسه درباره پیام خود بنویسید.',
-        },
+        nameRequired: 'نام خود را وارد کنید.',
+        emailRequired: 'نشانی ایمیل خود را وارد کنید.',
+        emailInvalid: 'یک ایمیل معتبر وارد کنید، مثل name@example.com.',
+        messageShort: 'دست کم ۱۰ نویسه بنویسید تا اعتبارسنجی پیام کامل شود.',
       },
     },
   },
-  en: {
-    hero: {
-      studioLabel: 'PRISM4 Engineering Studio',
-      constellationLabel: 'Four-Package Optical Matrix',
-      memberExploreHint: 'View member profile',
-      scrollCue: 'Explore sections',
+}
+
+export const en = {
+  hero: {
+    badge: 'Welcome to PRISM4',
+    headlineLead: 'We are a team of',
+    headlinePhrases: [
+      {
+        line1: 'Creative Minds.',
+        line2: 'Building What’s Next.',
+      },
+      {
+        line1: 'Digital Innovators.',
+        line2: 'Crafting Faster Products.',
+      },
+      {
+        line1: 'Future Builders.',
+        line2: 'Turning Ideas Into Reality.',
+      },
+      {
+        line1: 'Design Engineers.',
+        line2: 'Shaping Modern Interfaces.',
+      },
+      {
+        line1: 'Experience Makers.',
+        line2: 'Driven by Craft & Clarity.',
+      },
+      {
+        line1: 'Problem Solvers.',
+        line2: 'Shipping Accessible Web.',
+      },
+    ],
+    titleLead: 'We build digital experiences',
+    titleConnector: 'that ',
+    titleHighlight: 'move forward.',
+    description:
+      'Four capstone contributors uniting shared design tokens, strict TypeScript engineering, and responsive bilingual interfaces.',
+    ctaPrimary: 'Explore Projects',
+    ctaSecondary: 'Watch Our Story',
+    ctaTalk: 'Try Contact Demo',
+    visualLabels: {
+      studio: 'PRISM4 Capstone',
+      vision: 'Four Members. One System.',
+      craft: 'Shared Craft & Code',
     },
-    team: {
-      packageLabels: ['Package A', 'Package B', 'Package C', 'Package D'],
-      swipeHint: 'Swipe or select a member above to browse',
+    stats: {
+      members: 'Team members',
+      packages: 'Core packages',
+      languages: 'RTL & LTR locales',
     },
-    projects: {
-      countLabel: 'Published project',
-      stackLabel: 'Verified stack',
-      spotlightLabel: 'Featured Case Study',
-      selectProjectLabel: 'Select project',
+    slider: {
+      label: 'Meet the PRISM4 team',
+      stageHint: 'Use the left and right arrow keys to change slide.',
+      previous: 'Previous slide',
+      next: 'Next slide',
+      pause: 'Pause autoplay',
+      play: 'Start autoplay',
+      choose: 'Choose a slide',
+      show: 'Show {name}, {role}',
+      slideLabel: 'Show slide {current} of {total}: {name}',
+      announce: 'Slide {current} of {total}: {name}, {role}',
     },
-    insights: {
-      countLabel: 'Published articles',
-      readingTimeLabel: 'min total read',
-      coverStoryLabel: 'Featured Edition',
-      latestLabel: 'Publication Index',
-      archiveLabel: 'More from the publication',
-      carouselLabel: 'PRISM4 editorial articles carousel',
-      prevSlide: 'Previous article',
-      nextSlide: 'Next article',
-      chooseSlide: 'Select article',
-      slideOf: 'of',
-      swipeHint: 'Swipe, click an index card, or use arrow keys to browse articles',
-    },
-    contact: {
-      eyebrow: 'Direct Team Inquiry',
-      titleLine1: 'Start a conversation',
-      titleLine2: 'with the PRISM4 team.',
-      description:
-        'Have a project idea, technical question, or collaboration inquiry? Send your message directly through this form.',
-      highlights: [
-        { label: 'Delivery', value: 'Live Formspree submission' },
-        { label: 'Focus', value: 'Frontend craft & UI systems' },
-        { label: 'Support', value: 'Bilingual RTL & LTR ready' },
-      ],
-      exploreLinksLabel: 'Explore before reaching out',
-      form: {
-        label: 'PRISM4 contact form',
-        name: 'Full name',
-        email: 'Email',
-        subject: 'Subject',
-        message: 'Message',
-        namePlaceholder: 'Your full name',
-        emailPlaceholder: 'you@example.com',
-        subjectPlaceholder: 'Project inquiry, feedback, or role',
-        messagePlaceholder: 'Tell us about your idea, timeline, or question…',
-        submit: 'Send Message',
-        sending: 'Sending message…',
-        retry: 'Try again',
-        sendAnother: 'Send another message',
-        successTitle: 'Message sent successfully',
-        successDetail:
-          'Thank you for reaching out. Your message has been delivered to the PRISM4 team.',
-        errorTitle: 'Could not send message',
-        errorGeneric: 'Something went wrong while sending your message. Please try again.',
-        errorNetwork: 'Network error — please check your connection and try again.',
-        errors: {
-          nameRequired: 'Enter your full name.',
-          emailRequired: 'Enter your email address.',
-          emailInvalid: 'Enter a valid email address, like name@example.com.',
-          subjectRequired: 'Enter a brief subject for your message.',
-          messageShort: 'Write at least 10 characters in your message.',
-        },
+  },
+  about: {
+    lines: ['Four minds.', 'One vision.', 'Shared engineering.'],
+    intro:
+      'PRISM4 is a four-person frontend bootcamp capstone organized around clear package ownership across Home, Team, Projects, and Blog on top of a shared design system.',
+    principles: [
+      {
+        title: 'Design',
+        description:
+          'Clear, distinctive interfaces built on shared semantic tokens and direction-agnostic logical layouts.',
+      },
+      {
+        title: 'Engineering',
+        description:
+          'Strict TypeScript, clean feature-to-shared boundaries, and typed shared content selectors.',
+      },
+      {
+        title: 'Experience',
+        description:
+          'Keyboard accessibility, bilingual RTL/LTR support, and responsive layouts verified across viewports.',
+      },
+    ],
+  },
+  team: {
+    title: 'The people behind PRISM4',
+    description: 'Four members, four package scopes, one shared architecture.',
+    viewAll: 'View all members',
+    github: '{name} on GitHub',
+    linkedin: '{name} on LinkedIn',
+    profile: 'View {name}’s profile',
+    detailNote:
+      'Rendered from shared team data. Full member resume details are owned by Package B.',
+  },
+  projects: {
+    title: 'Featured projects',
+    description: 'Verified team projects appear here directly from the shared dataset.',
+    viewAll: 'View all projects',
+    explore: 'Explore project',
+    emptyTitle: 'No projects published yet',
+    emptyDescription:
+      'Verified project entries will appear here once teammates add them to the shared projects dataset.',
+  },
+  insights: {
+    title: 'Latest insights',
+    description: 'Engineering notes and articles published by PRISM4 members.',
+    viewAll: 'View all insights',
+    minRead: '{n} min read',
+    read: 'Read article',
+    emptyTitle: 'No articles published yet',
+    emptyDescription:
+      'Verified member articles will appear here once added to the shared dataset and linked to team authors.',
+  },
+  contact: {
+    eyebrow: 'Interactive Demo Form',
+    titleLine1: 'Test the Contact Flow',
+    titleLine2: 'Across Themes & Locales.',
+    description:
+      'Explore accessible validation, focus management, and bilingual status feedback in this interactive preview form.',
+    supportingNote:
+      'Delivery is not configured in this build — submitting validates your input without sending an email.',
+    scopeTitle: 'PRISM4 Team Capstone',
+    scopeDescription:
+      'Four-package collaborative architecture covering Home, Team, Projects, and Blog.',
+    cta: 'Focus Demo Form',
+    form: {
+      label: 'PRISM4 contact demo form',
+      demoTitle: 'Interactive Demo Mode',
+      demoNote:
+        'This form is not connected to an email backend. Submitting runs validation and preserves your entered text.',
+      name: 'Name',
+      email: 'Email',
+      message: 'Message',
+      namePlaceholder: 'Your name',
+      emailPlaceholder: 'you@example.com',
+      messagePlaceholder: 'Enter a sample message (at least 10 characters)',
+      submit: 'Validate in Demo Mode',
+      sending: 'Checking…',
+      demoResult:
+        'Demo mode only: validation passed, but backend delivery is not configured so no message was sent. Your text has been preserved.',
+      error: 'Could not complete the demo check. Please try again.',
+      errors: {
+        nameRequired: 'Enter your name.',
+        emailRequired: 'Enter your email address.',
+        emailInvalid: 'Enter a valid email address, like name@example.com.',
+        messageShort: 'Write at least 10 characters so we can validate the message.',
       },
     },
   },

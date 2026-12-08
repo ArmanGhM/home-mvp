@@ -26,11 +26,11 @@ export function HeroStats({ className, tier = 'high' }: { className?: string; ti
           {siteConfig.stats.map((stat) => (
             <div
               key={stat.id}
-              className="hover:bg-fg/[0.025] flex min-h-[4.75rem] min-w-0 flex-col-reverse items-center justify-center gap-1 px-1.5 py-3 text-center transition-colors min-[390px]:px-2.5 sm:min-h-[5.85rem] sm:gap-1.5 sm:px-5 sm:py-4.5"
+              className="hover:bg-fg/[0.025] flex min-h-[4.85rem] min-w-0 flex-col-reverse items-center justify-center gap-1 px-1.5 py-3 text-center transition-colors min-[390px]:px-2.5 sm:min-h-[6rem] sm:gap-1.5 sm:px-5 sm:py-4.5"
             >
               <dt className="text-fg-muted w-full text-center text-[0.6875rem] leading-snug font-medium break-words min-[390px]:text-xs sm:text-[0.8125rem]">{t.hero.stats[stat.id]}</dt>
-              <dd className="stat-value text-fg w-full text-xl font-semibold tracking-tight tabular-nums min-[360px]:text-2xl min-[414px]:text-3xl sm:text-4xl">
-                <AnimatedCounter value={stat.value} suffix={stat.suffix} locale={locale} suffixClassName="text-gradient" lightweight={isLite} />
+              <dd className="stat-value text-fg w-full text-xl font-semibold tracking-tight min-[360px]:text-2xl min-[414px]:text-3xl sm:text-4xl">
+                <AnimatedCounter value={stat.value} suffix={stat.suffix} locale={locale} suffixClassName="text-accent-text" lightweight={isLite} />
               </dd>
             </div>
           ))}
