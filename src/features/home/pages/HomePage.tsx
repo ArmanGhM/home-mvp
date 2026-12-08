@@ -7,13 +7,13 @@ import { TeamPreview } from '../components/TeamPreview'
 
 export function HomePage() {
   return (
-    <>
+    <div className="min-w-0">
       <HeroSection />
       <AboutSection />
       <TeamPreview />
       <ProjectsShowcase />
       <InsightsPreview />
       <ContactSection />
-    </>
+    </div>
   )
 }

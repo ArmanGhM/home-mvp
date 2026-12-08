@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "vitest run --exclude scripts/blog.test.mjs",
-    "dev": "vite",
+    "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "npm run validate:blog && tsc -b && vite build",
     "lint": "eslint . --max-warnings 0",
     "preview": "vite preview",
@@ -44,6 +44,6 @@
     "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=24 <25"
+    "node": ">=22"
   }
 }
