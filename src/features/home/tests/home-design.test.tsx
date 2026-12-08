@@ -11,7 +11,7 @@ import { projects } from '../../../shared/data/projects'
 import { HeroSection } from '../components/HeroSection'
 import { TeamPreview } from '../components/TeamPreview'
 import { ProjectsShowcase } from '../components/ProjectsShowcase'
-import ContactForm from '../components/ContactForm'
+import ContactForm, { FORMSPREE_ENDPOINT } from '../components/ContactForm'
 import { mockMatchMedia } from '../hooks/mockMatchMedia'
 
 function renderDesign(children: ReactNode, locale = 'en') {
@@ -39,6 +39,7 @@ beforeEach(() => {
     )
   }
 })
+
 afterEach(() => {
   cleanup()
   window.localStorage.clear()
@@ -64,13 +65,16 @@ describe('Package A visual integration', () => {
     expect(container.querySelectorAll('footer')).toHaveLength(1)
   })
 
-  it('uses canonical member slugs and project IDs in Home cards', () => {
+  it('uses canonical member slugs, project IDs, and full-width Team grid in Home cards', () => {
     const { container } = renderDesign(
       <>
         <TeamPreview />
         <ProjectsShowcase />
       </>,
     )
+    const teamList = container.querySelector('#team ul')
+    expect(teamList).not.toBeNull()
+    expect(teamList?.className).not.toContain('--content-width')
     for (const member of members) {
       expect(container.querySelector(`a[href="/team/${encodeURIComponent(member.slug)}"]`)).not.toBeNull()
     }
@@ -79,27 +83,167 @@ describe('Package A visual integration', () => {
     }
   })
 
-  it('shows both accessible slogan lines with reduced motion and can navigate the slider', () => {
-    renderDesign(<HeroSection />)
+  it('shows both accessible slogan lines, all four member names in the hero roster, spanning stats plinth, and can navigate the slider', () => {
+    const { container } = renderDesign(<HeroSection />)
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Creative Minds.')
+    expect(container.querySelector('a[href="/projects"]')).not.toBeNull()
+    expect(container.querySelector('a[href="/team"]')).not.toBeNull()
+    const roster = screen.getByRole('group', { name: 'PRISM4 team members' })
+    for (const member of ['Arman Gholamali', 'Armin Panahi', 'Sam Ghorbani', 'Amirhossein Feizi']) {
+      expect(roster.textContent).toContain(member)
+    }
+    const statsList = container.querySelector('#top dl')
+    expect(statsList).not.toBeNull()
+    expect(statsList?.querySelectorAll('dt')).toHaveLength(3)
     const next = screen.getByRole('button', { name: 'Next slide' })
     fireEvent.click(next)
     expect(screen.getByRole('button', { name: /Show slide 2 of 4/ }).getAttribute('aria-current')).toBe('true')
   })
 
-  it('validates contact fields without claiming delivery', async () => {
+  it('caps Home insights at most 5 articles, renders the 3 About principles + 4 scopes, and omits Team on GitHub from ContactSection', async () => {
+    const { AboutSection } = await import('../components/AboutSection')
+    const { InsightsPreview } = await import('../components/InsightsPreview')
+    const { ContactSection } = await import('../components/ContactSection')
+
+    const { container } = renderDesign(
+      <>
+        <AboutSection />
+        <InsightsPreview />
+        <ContactSection />
+      </>,
+    )
+
+    const about = container.querySelector('#about')
+    expect(about).not.toBeNull()
+    expect(about?.querySelectorAll('button, [role="button"], [tabindex="0"]')).toHaveLength(0)
+    expect(about?.querySelector('a[href="/team"]')).not.toBeNull()
+    expect(about?.textContent).toContain('One team, multiple dimensions')
+    for (const principle of ['Design', 'Engineering', 'Experience']) {
+      expect(about?.textContent).toContain(principle)
+    }
+    for (const scope of ['Home & Design System', 'Team & Routing', 'Projects & Testing', 'Blog & Deployment']) {
+      expect(about?.textContent).toContain(scope)
+    }
+
+    const insightCards = container.querySelectorAll('#insights article')
+    expect(insightCards.length).toBeGreaterThan(0)
+    expect(insightCards.length).toBeLessThanOrEqual(5)
+
+    const contact = container.querySelector('#contact')
+    expect(contact?.textContent).not.toContain('Team on GitHub')
+    expect(contact?.textContent).toContain('Direct inquiry routing')
+  })
+
+  it('switches between Dark Prismatic and Warm Stone Light themes on HomePage while keeping single eager hero LCP image', async () => {
+    const { HomePage } = await import('../pages/HomePage')
+    const { container } = renderDesign(
+      <>
+        <Navbar />
+        <HomePage />
+      </>,
+    )
+    expect(container.querySelectorAll('img[loading="eager"][fetchpriority="high"]')).toHaveLength(1)
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
+    const toggle = screen.getByRole('button', { name: /theme/i })
+    fireEvent.click(toggle)
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
+    expect(container.querySelector('#hero-title')).not.toBeNull()
+    expect(container.querySelector('#about')).not.toBeNull()
+    expect(container.querySelector('#team')).not.toBeNull()
+    expect(container.querySelector('#projects')).not.toBeNull()
+    expect(container.querySelector('#insights')).not.toBeNull()
+    expect(container.querySelector('#contact')).not.toBeNull()
+  })
+
+  it('validates fields and submits to the real Formspree endpoint with loading and success states', async () => {
+    let resolveFetch!: (value: Response) => void
+    const fetchMock = vi.fn(
+      () =>
+        new Promise<Response>((resolve) => {
+          resolveFetch = resolve
+        }),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+
     renderDesign(<ContactForm />)
+    const form = screen.getByRole('form', { name: 'PRISM4 contact form' })
+    expect(form.getAttribute('action')).toBe(FORMSPREE_ENDPOINT)
+
     const submit = screen.getByRole('button', { name: 'Send Message' })
     fireEvent.click(submit)
-    const name = screen.getByLabelText('Name')
+
+    const name = screen.getByLabelText('Full name') as HTMLInputElement
     expect(name.getAttribute('aria-invalid')).toBe('true')
     expect(document.activeElement).toBe(name)
-    fireEvent.change(name, { target: { value: 'Demo' } })
-    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'demo@example.com' } })
-    fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'This is a demo message.' } })
+    expect(fetchMock).not.toHaveBeenCalled()
+
+    fireEvent.change(name, { target: { value: 'Nima' } })
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'nima@example.com' } })
+    fireEvent.change(screen.getByLabelText('Subject'), { target: { value: 'Project collaboration' } })
+    fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'Hello team, let us collaborate on a UI build.' } })
+
     fireEvent.click(submit)
-    await waitFor(() => expect(screen.getByRole('status').textContent?.toLowerCase()).toContain('no message was sent'))
-    expect((name as HTMLInputElement).value).toBe('Demo')
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(fetchMock).toHaveBeenCalledWith(
+      FORMSPREE_ENDPOINT,
+      expect.objectContaining({
+        method: 'POST',
+        headers: expect.objectContaining({ Accept: 'application/json' }),
+      }),
+    )
+
+    const busyButton = screen.getByRole('button', { name: /Sending/ }) as HTMLButtonElement
+    expect(busyButton.disabled).toBe(true)
+    expect(form.getAttribute('aria-busy')).toBe('true')
+
+    resolveFetch({
+      ok: true,
+      json: async () => ({ ok: true }),
+    } as Response)
+
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
+    expect(name.value).toBe('')
+  })
+
+  it('preserves user input, displays server field errors, and allows retry when Formspree fails', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        json: async () => ({
+          error: 'Validation failed',
+          errors: [{ field: 'email', message: 'Email domain rejected' }],
+        }),
+      } as Response)
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ ok: true }),
+      } as Response)
+    vi.stubGlobal('fetch', fetchMock)
+
+    renderDesign(<ContactForm />)
+    const name = screen.getByLabelText('Full name') as HTMLInputElement
+    const email = screen.getByLabelText('Email') as HTMLInputElement
+    const subject = screen.getByLabelText('Subject') as HTMLInputElement
+    const message = screen.getByLabelText('Message') as HTMLTextAreaElement
+
+    fireEvent.change(name, { target: { value: 'Arman' } })
+    fireEvent.change(email, { target: { value: 'arman@example.com' } })
+    fireEvent.change(subject, { target: { value: 'Design feedback' } })
+    fireEvent.change(message, { target: { value: 'Checking Formspree error preservation and retry.' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Send Message' }))
+
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('Validation failed'))
+    expect(email.getAttribute('aria-invalid')).toBe('true')
+    expect(screen.getByText('Email domain rejected')).toBeDefined()
+    expect(name.value).toBe('Arman')
+    expect(email.value).toBe('arman@example.com')
+    expect(subject.value).toBe('Design feedback')
+    expect(message.value).toBe('Checking Formspree error preservation and retry.')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Try Again' }))
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
+    expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
   it('renders Persian contact fields and keeps email left to right', () => {
@@ -107,8 +251,8 @@ describe('Package A visual integration', () => {
     expect(screen.getByRole('form', { name: 'فرم تماس با PRISM4' })).toBeDefined()
     expect(screen.getByLabelText('ایمیل').getAttribute('dir')).toBe('ltr')
     fireEvent.click(screen.getByRole('button', { name: 'ارسال پیام' }))
-    expect(screen.getByLabelText('نام').getAttribute('aria-invalid')).toBe('true')
-    expect(document.activeElement).toBe(screen.getByLabelText('نام'))
+    expect(screen.getByLabelText('نام و نام خانوادگی').getAttribute('aria-invalid')).toBe('true')
+    expect(document.activeElement).toBe(screen.getByLabelText('نام و نام خانوادگی'))
   })
 
   it('calls an explicitly provided submit handler only after validation', async () => {
@@ -117,12 +261,18 @@ describe('Package A visual integration', () => {
     const submit = screen.getByRole('button', { name: 'Send Message' })
     fireEvent.click(submit)
     expect(onSubmit).not.toHaveBeenCalled()
-    fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'PRISM4' } })
+    fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'PRISM4' } })
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'test@example.com' } })
+    fireEvent.change(screen.getByLabelText('Subject'), { target: { value: 'Architecture' } })
     fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'This is a test message.' } })
     fireEvent.click(submit)
     await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Your message was sent successfully.'))
     expect(onSubmit).toHaveBeenCalledTimes(1)
-    expect(onSubmit).toHaveBeenCalledWith({ name: 'PRISM4', email: 'test@example.com', message: 'This is a test message.' })
+    expect(onSubmit).toHaveBeenCalledWith({
+      name: 'PRISM4',
+      email: 'test@example.com',
+      subject: 'Architecture',
+      message: 'This is a test message.',
+    })
   })
 })
