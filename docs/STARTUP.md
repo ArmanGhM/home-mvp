@@ -25,8 +25,9 @@ This is a local task list, not a record of created GitHub issues. Create focused
 
 ## A - Arman Gholamali, member 1
 
-- [x] Design tokens, shared layout, navigation and footer with mobile and keyboard checks.
-- [x] Home sections using shared data, interactive slider, persistent dark mode and honest demo contact form.
+- [ ] Design tokens, shared layout, navigation and footer with mobile and keyboard checks.
+- [ ] Home sections using shared data, including contact information.
+- [ ] Slider and persistent dark mode according to team priorities.
 
 ## B - Armin Panahi, member 2 and team lead
 
@@ -37,9 +38,12 @@ This is a local task list, not a record of created GitHub issues. Create focused
 ## C - Sam Ghorbani, member 3
 
 - [ ] Finalize Project and implement the shared project card.
-- [ ] Project list and details.
-- [ ] URL filters with sharing, reload and Back/Forward checks.
-- [ ] Vitest setup and filter tests; command palette after core requirements.
+- [x] Project list.
+- [ ] Complete the project detail page and verify unknown project IDs in a separate follow-up PR.
+- [x] Set up Vitest and test project search, member filtering, tag filtering and combined member and tag filters.
+- [x] Connect search, member and tag filters to the URL.
+- [x] Verify sharing, reload and Back/Forward behavior for the combined filters.
+- [ ] Optional command palette after core requirements.
 
 ## D - Amirhossein Feizi, member 4
 

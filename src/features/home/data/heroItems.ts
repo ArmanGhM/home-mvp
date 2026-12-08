@@ -1,13 +1,16 @@
-import type { Member, Slide } from '@/shared/types';
+import type { Member, Slide } from '../../../shared/prism-design/types'
 
-export interface HeroItem {
-  slide: Slide;
-  member: Member;
+export interface HeroItem<T extends { id: string } = Member> {
+  slide: Slide
+  member: T
 }
 
-export function buildHeroItems(slides: Slide[], team: Member[]): HeroItem[] {
+export function buildHeroItems<T extends { id: string }>(
+  slides: readonly Slide[],
+  team: readonly T[],
+): HeroItem<T>[] {
   return slides.flatMap((slide) => {
-    const member = team.find((m) => m.id === slide.memberId);
-    return member ? [{ slide, member }] : [];
-  });
+    const member = team.find((candidate) => candidate.id === slide.memberId)
+    return member ? [{ slide, member }] : []
+  })
 }

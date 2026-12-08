@@ -45,19 +45,53 @@ This file records actual AI usage. Each member completes their own entries.
 - Codex restored the TSX print width override, VS Code format-on-save settings for JavaScript and TypeScript, and the related documentation.
 - Verification: `npm run check` passed on Node 24.22.3. Format-on-save was not tested interactively.
 
-## Home integration and review fixes — 2026-12-07
+## Article ideas — 2026-12-05
 
-- AI assistance resolved remaining merge conflict markers in repository documentation and configuration files (`AGENTS.md`, `README.md`, `CONTRIBUTING.md`, `docs/CONTRACTS.md`, `docs/DECISIONS.md`, `docs/STARTUP.md`, `.gitignore`, and GitHub templates) using English documentation per repository rules.
-- Aligned motion imports from undeclared `framer-motion` to `motion/react`, removed unused `lenis`, generated `package-lock.json` for `npm ci`, and updated `npm run check` in `package.json` to run `format:check`, `lint`, `typecheck`, `test:run`, and `build`.
-- Replaced placeholder team records, stats, and unverified contact/location metadata (`vite.config.ts`, `index.html`, `src/shared/data/team.ts`, `src/shared/data/site.ts`, `src/i18n/fa.ts`, `src/i18n/en.ts`, and `src/features/home/data/slides.ts`) with verified PRISM4 member roles and kept production project and article arrays empty in `src/shared/data/projects.ts` and `src/shared/data/articles.ts`.
-- Added pure shared selectors (`src/shared/data/selectors.ts`), clean empty states in `ProjectsShowcase` and `InsightsPreview`, explicit demo validation behavior preserving typed inputs in `ContactForm`, unknown-entity 404 scaffolding for `/team/:slug`, `/projects/:id`, and `/blog/:slug`, and `StoryButton` dialog focus restoration and caption tracks.
-- Hardened section loading against transient module fetch failures by loading HomePage sections and Footer through static imports inside `Deferred`, adding `lazyWithRetry` + `LazyBoundary` recovery for `ContactForm`, adding a `RouteErrorPage` `errorElement` in `src/app/router/index.tsx`, and adding a one-time `vite:preloadError` reload guard in `src/main.tsx`.
-- Verification: `npm run check`, `npx tsx --test src/shared/data/selectors.node-test.ts src/shared/utils/lazyWithRetry.node-test.ts`, and headless Chromium browser checks on `http://localhost:3000` (desktop `1440x900` and mobile `390x844`, checking routes, 404 handling, demo contact form preservation, transient chunk failure recovery, zero horizontal overflow, and zero console errors). No human PR review is claimed here.
+- At Sam's request, Codex recorded his proposed article about member filtering and search results in `docs/ARTICLE-IDEAS.md`.
 
-## Mobile-first and tablet UI/UX redesign — 2026-12-07
+## Sam Market project entry - 2026-12-06
 
-- AI assistance redesigned the Home experience and shared navigation chrome for smartphone (`320–599px`), tablet (`600–1023px`), and desktop (`1024–1920px`) viewports while preserving all existing routes, shared selectors, and member/demo data guardrails.
-- Removed the `"About"` / `"درباره ما"` navigation link from all Header surfaces (`src/shared/data/navigation.ts`, `src/shared/layouts/Navbar.tsx`, `src/shared/layouts/TabletMenu.tsx`, `src/shared/layouts/MobileBottomNav.tsx`, `src/shared/layouts/MobileMenu.tsx`, and `src/shared/data/navigation.test.ts`) while keeping `#about`, `AboutSection`, and `Footer` links intact.
-- Added bespoke two-column tablet compositions across `HeroSection`, `AboutSection`, `ProjectsShowcase`, `InsightsPreview`, `ContactSection`, and balanced tablet footer columns in `Footer`; added a synchronized mobile quick-jump team tab rail in `TeamPreview`, differentiated architectural/editorial empty states in `ProjectsShowcase` and `InsightsPreview`, refined two-line `.hero-slogan-text` scales, replaced static HeroVisual pills with unboxed editorial corner markers, prevented mid-count `AnimatedCounter` stalls on language switches, and eliminated `opacity: 0` animation stalls on Hero LCP elements.
-- Verification: `npx tsx --test src/shared/data/selectors.node-test.ts src/shared/utils/lazyWithRetry.node-test.ts` (5/5 passed), `npm run check` (`prettier --check`, `eslint`, `tsc --noEmit`, `vitest run` 14 files / 66 tests passed, and `vite build`), plus Playwright Chromium verification against `vite preview` across 14 viewports (`320` to `1920`) in Persian (RTL) and English (LTR), Light and Dark themes, confirming zero horizontal overflow, single-line two-line hero slogans, combined mobile sticky height at `14.8%` (`99px` at `320x667`), Footer clearance above `MobileBottomNav`, `CLS: 0`, `FCP: 212ms`, and zero console errors. No human PR review is claimed here.
+- Codex added Sam Market to the shared project data using the local Gang of Forty shop files, the configured shop repository URL and Sam's confirmation that the week 7 production work was complete.
+- Verification passed with `npm run check`, including all 13 Vitest tests and the production build.
 
+# back/forward tests - 2026-12-7
+
+- Codex helped via writing Vitest coverage for React Router memory history.
+- Verification: `npm run check` passed with 15 Vitest tests and a production build. The new controls were not checked in a browser.
+
+## PR #18 — Home and shared layout integration — 2026-12-08
+
+- Member: Armin Panahi (package B, team lead).
+- Tool: ChatGPT (AI-assisted code analysis, implementation suggestions, replacement files, test drafts, review and documentation).
+- PR: [#18](https://github.com/armin-panahi/PRISM4/pull/18), `fix/pr-6-home` targeting `features`.
+- Original Home visual design and implementation credit: Arman Gholamali, [PR #6](https://github.com/armin-panahi/PRISM4/pull/6).
+
+### Work and accepted changes
+
+- Reviewed the original Home PR and helped integrate its visual design with the existing architecture rather than replacing the production route tree or canonical feature implementations. Integrated Home, Header, Footer, responsive navigation and the scoped `src/shared/prism-design` system.
+- Adapted Home previews to canonical shared content; retained the existing domain models, routes, application entry points and other members' feature implementations. Connected shared theme and language preferences to the existing language context.
+- Helped resolve integration lint/type errors, including contact form ref handling, unused Error Boundary parameters, a missing Motion feature module and the AnimatedCounter capability check.
+- Added Vite/Rolldown vendor code splitting, scoped Tailwind source scanning, viewport-aware contact form loading, animation-frame mouse parallax updates and `scripts/report-bundle.mjs`.
+- Prepared review fixes for shared shell height, BlogShell reading-surface ownership, redundant styles, light-theme compatibility, image loading priorities and fallback behavior, non-interactive About principles, hash navigation and focus management.
+- Drafted unit, component and real-route integration tests for Home, carousel-related logic, viewport-aware loading, images, the shared layout, language/theme persistence, keyboard navigation and 404 handling. Corrected a test assumption about global versus local semantic header/footer elements after the first integration run failed. No existing validation suite was disabled.
+- Helped replace Home's independent member card presentation with the canonical shared MemberCard, consolidate all Home articles into one carousel, and refine the corresponding Persian and English copy.
+- Redesigned the bilingual Contact section and removed the separate team introduction/GitHub block at the user's request. The form retains local validation, deferred loading and an optional async submission callback; Formspree integration and real message delivery remain unimplemented.
+- Suggested mobile-only Hero ordering so the member slider precedes introductory copy without changing the tablet/desktop grid or DOM order.
+- Armin applied the generated files locally, ran project commands and recorded Git changes. The reported `npm audit fix` was run locally by Armin to update the vulnerable cross-spawn and minimatch dependencies.
+
+### Verification and limitations
+
+- Local baseline and integration checks were executed by Armin. The review-fix revision initially failed four route integration tests; after correcting the global-landmark assertions, `npm run check` passed with 54 Vitest tests and five Node blog tests (59 total). The build completed in 1.11 s. This result is for that earlier revision, not the latest source.
+- The bundle report after those review fixes recorded 703.65 kB initial static JS (225.29 kB gzip) and 126.03 kB initial static CSS (22.48 kB gzip). The largest JavaScript chunk was 245.50 kB. These are historical local measurements, not measurements of the current commit. The reporting script excludes dynamic imports, images, fonts and actual network/cache effects.
+- Final verified code revision for this entry: `f6b0a8d72073ebecc590eea67189b79bb91d9ad4`. The [GitHub CI run](https://github.com/armin-panahi/PRISM4/actions/runs/48011925017) on 2026-12-08 completed successfully. Its job log records successful `npm ci` (zero reported vulnerabilities) and `npm run check`, including Prettier, ESLint, TypeScript, 57 Vitest tests in 11 files, five Node blog tests, validation of seven articles including development fixtures, and a production build with no reported chunk-size warning.
+- The CI build reported the largest individual JS chunk as 237.58 kB and CSS as 128.10 kB. The bundle reporting script was not run for that commit in the recorded CI job; no exact latest initial bundle measurement is claimed.
+- AI assistance included source inspection and isolated syntax/style checks. The AI environment could not complete its own full application dependency installation/build. Local and CI results above are attributed to their actual execution environments. The user's screenshots and reports support individual visual iterations, not a complete independently executed browser matrix. Full visual QA, measured loading performance and final team approval are not asserted.
+
+## PR #18 — Documentation review follow-up — 2026-12-08
+
+- Member: Armin Panahi.
+- Tool: ChatGPT.
+- Task: review Sam Ghorbani's [review request](https://github.com/armin-panahi/PRISM4/pull/18#pullrequestreview-6236396371) and align `README.md`, `CONTRIBUTING.md`, `docs/DECISIONS.md`, `docs/CONTRACTS.md` and this report with the actual code and verification evidence for `f6b0a8d`.
+- Changes: document shared layout and provider ownership, current commands and test locations, production bundle reporting, current card reuse/adapters, and the post-merge test/card consolidation that Sam volunteered to coordinate. Preserve existing documentation history and AI usage entries. No runtime source, dependency or test configuration changes are included in this documentation package.
+- Verification: inspected the PR review, relevant source and documentation, package scripts, Vite configuration and successful CI job log for `f6b0a8d`. The documented test counts and build results come from that code revision. A new full `npm run check` after applying this documentation-only package has not been run at the time of writing; record its actual result before requesting review again.
+- PR: [#18](https://github.com/armin-panahi/PRISM4/pull/18). It remains open and under review; no merge or approval is claimed.
