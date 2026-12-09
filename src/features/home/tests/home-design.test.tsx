@@ -84,21 +84,44 @@ describe('Package A visual integration', () => {
     }
   })
 
-  it('shows both accessible slogan lines, all four member names in the hero roster, spanning stats plinth, and can navigate the slider', () => {
+  it('shows PRISM4 welcome label above the team headline, omits the old intro and stats strip, and navigates all hero slides', () => {
     const { container } = renderDesign(<HeroSection />)
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Creative Minds.')
+    const hero = container.querySelector('#top')
+    const heading = screen.getByRole('heading', { level: 1 })
+    expect(heading.textContent).toContain('Creative Minds.')
+
+    const welcomeText = screen.getByText('Welcome to PRISM4')
+    expect(welcomeText.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(hero?.textContent).not.toContain('04 Perspectives')
+    expect(hero?.querySelector('dl')).toBeNull()
+
     expect(container.querySelector('a[href="/projects"]')).not.toBeNull()
     expect(container.querySelector('a[href="/team"]')).not.toBeNull()
+    expect(container.querySelector('a[href="/#contact"]')).not.toBeNull()
+    expect(container.querySelectorAll('img[loading="eager"][fetchpriority="high"]')).toHaveLength(1)
+
     const roster = screen.getByRole('group', { name: 'PRISM4 team members' })
     for (const member of ['Arman Gholamali', 'Armin Panahi', 'Sam Ghorbani', 'Amirhossein Feizi']) {
       expect(roster.textContent).toContain(member)
     }
-    const statsList = container.querySelector('#top dl')
-    expect(statsList).not.toBeNull()
-    expect(statsList?.querySelectorAll('dt')).toHaveLength(3)
+
     const next = screen.getByRole('button', { name: 'Next slide' })
     fireEvent.click(next)
     expect(screen.getByRole('button', { name: /Show slide 2 of 4/ }).getAttribute('aria-current')).toBe('true')
+
+    const prev = screen.getByRole('button', { name: 'Previous slide' })
+    fireEvent.click(prev)
+    expect(screen.getByRole('button', { name: /Show slide 1 of 4/ }).getAttribute('aria-current')).toBe('true')
+
+    cleanup()
+    const faView = renderDesign(<HeroSection />, 'fa')
+    const faHero = faView.container.querySelector('#top')
+    const faHeading = screen.getByRole('heading', { level: 1 })
+    const faWelcome = screen.getByText('به PRISM4 خوش آمدید')
+    expect(faWelcome.compareDocumentPosition(faHeading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(faHeading.textContent).toContain('ما تیمی از')
+    expect(faHero?.textContent).not.toContain('معماری ۴ بخشی')
+    expect(faHero?.querySelector('dl')).toBeNull()
   })
 
   it('caps Home insights at most 5 articles, renders the 3 About principles + 4 scopes, and omits Team on GitHub from ContactSection', async () => {

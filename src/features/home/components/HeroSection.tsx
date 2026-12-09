@@ -8,14 +8,13 @@ import { useSlides, useTeam } from '../../../shared/prism-design/hooks/useConten
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 import { useMouseParallax } from '../../../shared/prism-design/hooks/useMouseParallax'
 import { usePerformanceProfile } from '../../../shared/prism-design/hooks/usePerformanceProfile'
-import { formatNumber } from '../../../shared/prism-design/i18n/index'
 import { cn } from '../../../shared/prism-design/utils/cn'
 import { buildHeroItems } from '../data/heroItems'
 import { homeCopy } from '../data/homeCopy'
 import { slidesBase } from '../data/slides'
 import styles from '../pages/Home.module.css'
 import { HeroBackdrop } from './HeroBackdrop'
-import { HeroStats } from './HeroStats'
+import sectionStyles from './HeroSection.module.css'
 import { HeroVisual } from './HeroVisual'
 import { TypewriterPhrase } from './TypewriterPhrase'
 
@@ -32,94 +31,54 @@ export function HeroSection() {
   useMouseParallax(rootRef, tier === 'high')
 
   return (
-    <section id="top" ref={rootRef} data-perf={tier} aria-labelledby="hero-title" className={cn('relative isolate overflow-x-clip', styles.heroSection)}>
+    <section id="top" ref={rootRef} data-perf={tier} aria-labelledby="hero-title" className={sectionStyles.section}>
       <div className="hero-fade" style={delay(0)}>
         <HeroBackdrop tier={tier} />
       </div>
 
       <Container className="min-w-0">
-        {/* Architectural Masthead Coordinate Bar */}
-        <div
-          className="hero-in border-line/85 mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b pb-2 text-[11px] font-semibold tracking-wider uppercase sm:mb-5"
-          style={delay(30)}
-        >
-          <div className="flex items-center gap-2">
-            <PrismMark size={15} className="shrink-0" />
-            <span className={styles.gradientTextAccent}>{t.hero.badge}</span>
-          </div>
-          <p className="text-fg-muted hidden sm:block">{copy.hero.studioCue}</p>
-          <p className={cn(styles.indexNumeral, 'text-[11px]')}>{copy.hero.blueprintTag}</p>
-        </div>
+        <div className={sectionStyles.layoutGrid}>
+          {/* 1. Refined Welcome Label -> Main Team Headline -> Description -> CTAs */}
+          <div className={sectionStyles.introColumn}>
+            <div className={cn('hero-in', sectionStyles.welcomeRow)} style={delay(40)}>
+              <span aria-hidden="true" className={sectionStyles.welcomeMark}>
+                <PrismMark size={16} />
+              </span>
+              <span aria-hidden="true" className={sectionStyles.welcomeRule} />
+              <p className={cn(styles.gradientTextAccent, sectionStyles.welcomeLabel)}>{t.hero.badge}</p>
+            </div>
 
-        <div className="grid min-w-0 items-center gap-x-6 gap-y-6 md:grid-cols-[1.06fr_0.94fr] lg:gap-x-9 xl:gap-x-12">
-          {/* Monumental Asymmetric Typography & Four-Facet Convergence */}
-          <div className="relative min-w-0">
-            <span aria-hidden="true" className={cn(styles.heroWatermark, 'pointer-events-none absolute -top-4 -start-2 -z-10 opacity-65 max-sm:hidden lg:-top-6 lg:-start-3')}>
-              {formatNumber(4, locale, 2)}
-            </span>
-
-            <p className="text-fg-subtle mb-2 text-[11px] font-semibold tracking-wider uppercase sm:hidden">{copy.hero.studioCue}</p>
-
-            <h1 id="hero-title" data-document-title={t.meta.title} tabIndex={-1} className={cn('hero-rise text-fg font-semibold break-words', styles.heroHeading)}>
+            <h1 id="hero-title" data-document-title={t.meta.title} tabIndex={-1} className={cn('hero-rise', sectionStyles.heading)}>
               <span className="block">{t.hero.headlineLead}</span>
-              <TypewriterPhrase key={locale} phrases={t.hero.headlinePhrases} className={styles.heroSlogan} />
+              <TypewriterPhrase key={locale} phrases={t.hero.headlinePhrases} className={sectionStyles.slogan} />
             </h1>
 
-            <p className="hero-in text-fg-muted mt-3 max-w-[33rem] text-[0.9rem] leading-[1.68] sm:mt-3.5 sm:text-[0.95rem] lg:mt-4 lg:text-[0.97rem]" style={delay(160)}>
+            <p className={cn('hero-in', sectionStyles.description)} style={delay(140)}>
               {t.hero.description}
             </p>
 
-            {/* Four-Perspective Spectral Index Ribbon */}
-            <div aria-hidden="true" className="hero-in border-line/75 mt-4 grid grid-cols-2 gap-x-3 gap-y-1.5 border-y py-2 sm:grid-cols-4 sm:gap-2" style={delay(200)}>
-              {copy.about.pillars.map((pillar, i) => (
-                <div key={pillar.code} className="flex min-w-0 items-center gap-1.5">
-                  <span className="size-1.5 shrink-0 rotate-45" style={{ backgroundColor: slidesBase[i]?.accent ?? 'var(--accent)' }} />
-                  <span className="text-fg-subtle truncate text-[10px] font-semibold tracking-wider uppercase sm:text-[11px]">
-                    {pillar.code} · {pillar.label.split(' ')[0]}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            {/* Action Hierarchy */}
-            <div className="hero-in mt-4 flex flex-wrap items-center gap-2.5 sm:mt-5 sm:gap-3" style={delay(240)}>
+            <div className={cn('hero-in', sectionStyles.actions)} style={delay(210)}>
               <Button to="/projects" size="md" withArrow className={cn(styles.gradientPrimaryBtn, 'w-full whitespace-nowrap min-[430px]:w-auto md:h-10 md:px-5 md:text-sm')}>
                 {t.hero.ctaPrimary}
               </Button>
               <Button to="/team" variant="secondary" size="md" withArrow className={cn(styles.gradientOutlineBtn, 'w-full whitespace-nowrap min-[430px]:w-auto md:h-10 md:px-5 md:text-sm')}>
                 {copy.hero.teamCta}
               </Button>
-              <SmartLink
-                href="/#contact"
-                className="text-fg-muted hover:text-accent-text inline-flex h-10 items-center gap-1.5 px-2 text-xs font-semibold whitespace-nowrap transition-colors sm:text-sm"
-              >
+              <SmartLink href="/#contact" className={sectionStyles.talkLink}>
                 <span>{t.hero.ctaTalk}</span>
                 <ArrowRightIcon size={14} className="text-accent-text rtl:-scale-x-100" />
               </SmartLink>
             </div>
           </div>
 
-          {/* Suspended Prismatic Monolith & Four-Member Cast */}
+          {/* 2. Prismatic Studio Slider */}
           <div className="min-w-0">
             <HeroVisual items={items} tier={tier} />
           </div>
         </div>
 
-        {/* Open Architectural Ledger Plinth bridging Hero into About */}
-        <div className="hero-in mt-5 sm:mt-6 lg:mt-7" style={delay(300)}>
-          <HeroStats tier={tier} />
-        </div>
+        <div aria-hidden="true" className={sectionStyles.bottomSeam} />
       </Container>
-
-      {/* Refracted Triangular Apex Seam guiding down into #about */}
-      <div aria-hidden="true" className="pointer-events-none mt-4 flex items-center justify-center sm:mt-5 lg:mt-6">
-        <span className={cn(styles.spectralHairline, 'w-16 opacity-55 sm:w-28')} />
-        <svg width="24" height="14" viewBox="0 0 28 16" fill="none" className="mx-2.5 shrink-0">
-          <path d="M1 1 14 14 27 1" stroke="var(--accent)" strokeOpacity="0.78" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M8 1 14 7 20 1" stroke="var(--prism-secondary)" strokeOpacity="0.55" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        <span className={cn(styles.spectralHairline, 'w-16 opacity-55 sm:w-28')} />
-      </div>
     </section>
   )
 }

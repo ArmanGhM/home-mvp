@@ -1,11 +1,9 @@
 export const homeCopy = {
   fa: {
     hero: {
-      studioCue: 'چهار ذهن · یک چشم انداز · امکان های بی پایان',
       viewProfile: 'پروفایل عضو',
       rosterLabel: 'اعضای تیم PRISM4',
       teamCta: 'آشنایی با تیم',
-      blueprintTag: 'معماری ۴ بخشی',
     },
     about: {
       pillarsTitle: 'یک تیم، چهار بعد تخصصی',
@@ -80,11 +78,9 @@ export const homeCopy = {
   },
   en: {
     hero: {
-      studioCue: 'Four Minds · One Vision · Infinite Possibilities',
       viewProfile: 'View profile',
       rosterLabel: 'PRISM4 team members',
       teamCta: 'Meet the Team',
-      blueprintTag: '04 Perspectives',
     },
     about: {
       pillarsTitle: 'One team, multiple dimensions',

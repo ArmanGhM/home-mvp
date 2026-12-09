@@ -138,65 +138,6 @@
  * Swiss-Editorial & Architectural Typography Scale (Balanced Laptop & Desktop)
  * ============================================================================ */
 
-.heroSection {
-  padding-block: 0.65rem 1.35rem;
-}
-
-@media (min-width: 640px) {
-  .heroSection {
-    padding-block: 0.9rem 1.75rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .heroSection {
-    padding-block: 1rem 2rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .heroSection {
-    padding-block: 1.15rem 2.25rem;
-  }
-}
-
-@media (min-width: 1024px) and (max-height: 800px) {
-  .heroSection {
-    padding-block: 0.75rem 1.5rem;
-  }
-}
-
-@media (min-width: 1440px) {
-  .heroSection {
-    padding-block: 1.5rem 2.75rem;
-  }
-}
-
-.heroHeading {
-  font-size: clamp(1.62rem, 1.12rem + 1.7vw, 2.7rem);
-  line-height: 1.09;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-
-:global(html[lang='fa']) .heroHeading {
-  font-size: clamp(1.48rem, 1.04rem + 1.45vw, 2.35rem);
-  line-height: 1.38;
-  letter-spacing: 0;
-}
-
-.heroSlogan {
-  font-size: clamp(1.2rem, 0.88rem + 1.15vw, 2.02rem);
-  line-height: 1.15;
-  letter-spacing: -0.026em;
-}
-
-:global(html[lang='fa']) .heroSlogan {
-  font-size: clamp(1.12rem, 0.84rem + 1vw, 1.8rem);
-  line-height: 1.44;
-  letter-spacing: 0;
-}
-
 .sectionHeading {
   font-size: clamp(1.38rem, 1.05rem + 1.05vw, 2.1rem);
   line-height: 1.18;
@@ -246,20 +187,6 @@
     rgb(255 170 84 / 0.14) 55%,
     transparent 100%
   );
-}
-
-.heroWatermark {
-  font-size: clamp(4.4rem, 2.8rem + 5.8vw, 8.25rem);
-  font-weight: 800;
-  line-height: 0.82;
-  letter-spacing: -0.06em;
-  -webkit-text-stroke: 1px rgb(23 22 20 / 0.08);
-  color: transparent;
-  user-select: none;
-}
-
-:global(.dark) .heroWatermark {
-  -webkit-text-stroke: 1px rgb(245 243 239 / 0.06);
 }
 
 /* ============================================================================
@@ -432,52 +359,36 @@
   transform: scaleX(-1);
 }
 
-/* 1. HERO — Editorial Architectural Ivory (Light) / Deep Optical Chamber (Dark) */
+/* 1. HERO — Prismatic Ivory Studio (Light) / Deep Charcoal & Chromatic Prism (Dark) */
 .heroAtmosphere {
-  --h-pos-a: 50% 10%;
-  --h-pos-b: 82% 46%;
-  --h-cone: 50% 18%;
+  --h-pos-a: 76% 24%;
+  --h-pos-b: 18% 72%;
   background-image:
-    radial-gradient(ellipse 96% 42% at var(--h-pos-a), rgb(233 99 32 / 0.08), transparent 68%),
-    linear-gradient(180deg, #faf9f6 0%, #f6f4ef 62%, #ece9e2 100%);
+    radial-gradient(ellipse 68% 52% at var(--h-pos-a), rgb(233 99 32 / 0.085), transparent 68%),
+    radial-gradient(ellipse 56% 48% at var(--h-pos-b), rgb(99 102 241 / 0.06), transparent 70%),
+    linear-gradient(168deg, #faf8f4 0%, #f4efe6 58%, #ece7dc 100%);
 }
 
 :global(.dark) .heroAtmosphere {
   background-image:
-    radial-gradient(ellipse 108% 46% at var(--h-pos-a), rgb(255 118 40 / 0.19), transparent 68%),
-    radial-gradient(ellipse 84% 42% at var(--h-pos-b), rgb(255 170 84 / 0.13), transparent 66%),
-    linear-gradient(160deg, #121419 0%, #08090b 56%, #08090b 100%);
-}
-
-@media (min-width: 768px) {
-  .heroAtmosphere {
-    --h-pos-a: 74% 24%;
-    --h-pos-b: 20% 52%;
-    --h-cone: 72% 22%;
-  }
+    radial-gradient(ellipse 70% 54% at var(--h-pos-a), rgb(255 118 40 / 0.15), transparent 66%),
+    radial-gradient(ellipse 58% 52% at var(--h-pos-b), rgb(107 124 255 / 0.115), transparent 68%),
+    radial-gradient(ellipse 46% 36% at 52% 4%, rgb(245 154 72 / 0.08), transparent 66%),
+    linear-gradient(156deg, #0d0f17 0%, #08090d 55%, #0a0b11 100%);
 }
 
 @media (min-width: 1024px) {
   .heroAtmosphere {
-    --h-pos-a: 72% 28%;
-    --h-pos-b: 14% 48%;
-    background-image:
-      radial-gradient(ellipse 56% 58% at var(--h-pos-a), rgb(233 99 32 / 0.09), transparent 68%),
-      radial-gradient(ellipse 46% 44% at var(--h-pos-b), rgb(245 154 72 / 0.07), transparent 68%),
-      linear-gradient(165deg, #faf9f6 0%, #f6f4ef 58%, #ece9e2 100%);
+    --h-pos-a: 74% 34%;
+    --h-pos-b: 14% 74%;
   }
 
   :global(.dark) .heroAtmosphere {
     background-image:
-      radial-gradient(ellipse 58% 60% at var(--h-pos-a), rgb(255 118 40 / 0.21), transparent 66%),
-      radial-gradient(ellipse 52% 48% at var(--h-pos-b), rgb(255 170 84 / 0.14), transparent 66%),
-      conic-gradient(
-        from 206deg at var(--h-cone),
-        rgb(255 170 84 / 0.14),
-        rgb(255 118 40 / 0.08) 22%,
-        transparent 56%
-      ),
-      linear-gradient(142deg, #13151a 0%, #08090b 54%, #08090b 100%);
+      radial-gradient(ellipse 58% 58% at var(--h-pos-a), rgb(255 118 40 / 0.17), transparent 66%),
+      radial-gradient(ellipse 52% 48% at var(--h-pos-b), rgb(107 124 255 / 0.13), transparent 68%),
+      radial-gradient(ellipse 44% 38% at 46% 6%, rgb(138 92 246 / 0.07), transparent 68%),
+      linear-gradient(148deg, #0d0f17 0%, #07080c 56%, #0b0c12 100%);
   }
 }
 
