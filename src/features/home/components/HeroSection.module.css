@@ -8,6 +8,11 @@
   isolation: isolate;
   overflow-x: clip;
   padding-block: 1.1rem 1.75rem;
+  --grad-brand: linear-gradient(132deg, #c84200 0%, #e96320 55%, #ff7628 100%);
+}
+
+:global(.dark) .section {
+  --grad-brand: linear-gradient(132deg, #ff6a1a 0%, #ff7a28 55%, #ff944d 100%);
 }
 
 @media (min-width: 640px) {
@@ -88,11 +93,11 @@
   width: 1.5rem;
   height: 1px;
   flex-shrink: 0;
-  background: linear-gradient(90deg, var(--accent), var(--prism-secondary, #f59a48), #6b7cff);
+  background: linear-gradient(90deg, var(--accent), rgb(255 118 40 / 0.35), transparent);
 }
 
 :global([dir='rtl']) .welcomeRule {
-  background: linear-gradient(270deg, var(--accent), var(--prism-secondary, #f59a48), #6b7cff);
+  background: linear-gradient(270deg, var(--accent), rgb(255 118 40 / 0.35), transparent);
 }
 
 .welcomeLabel {
@@ -219,9 +224,9 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgb(233 99 32 / 0.35) 26%,
-    rgb(245 154 72 / 0.42) 50%,
-    rgb(99 102 241 / 0.3) 74%,
+    rgb(233 99 32 / 0.32) 30%,
+    rgb(255 118 40 / 0.42) 50%,
+    rgb(233 99 32 / 0.32) 70%,
     transparent 100%
   );
 }
@@ -230,9 +235,9 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgb(255 118 40 / 0.45) 26%,
-    rgb(255 170 84 / 0.45) 50%,
-    rgb(107 124 255 / 0.38) 74%,
+    rgb(255 118 40 / 0.42) 30%,
+    rgb(255 138 66 / 0.5) 50%,
+    rgb(255 118 40 / 0.42) 70%,
     transparent 100%
   );
 }

@@ -359,21 +359,20 @@
   transform: scaleX(-1);
 }
 
-/* 1. HERO — Prismatic Ivory Studio (Light) / Deep Charcoal & Chromatic Prism (Dark) */
+/* 1. HERO — Minimal Ivory Studio (Light) / Deep Obsidian & Orange Accent (Dark) */
 .heroAtmosphere {
   --h-pos-a: 76% 24%;
   --h-pos-b: 18% 72%;
   background-image:
-    radial-gradient(ellipse 68% 52% at var(--h-pos-a), rgb(233 99 32 / 0.085), transparent 68%),
-    radial-gradient(ellipse 56% 48% at var(--h-pos-b), rgb(99 102 241 / 0.06), transparent 70%),
+    radial-gradient(ellipse 68% 52% at var(--h-pos-a), rgb(233 99 32 / 0.08), transparent 68%),
+    radial-gradient(ellipse 52% 44% at var(--h-pos-b), rgb(233 99 32 / 0.04), transparent 70%),
     linear-gradient(168deg, #faf8f4 0%, #f4efe6 58%, #ece7dc 100%);
 }
 
 :global(.dark) .heroAtmosphere {
   background-image:
-    radial-gradient(ellipse 70% 54% at var(--h-pos-a), rgb(255 118 40 / 0.15), transparent 66%),
-    radial-gradient(ellipse 58% 52% at var(--h-pos-b), rgb(107 124 255 / 0.115), transparent 68%),
-    radial-gradient(ellipse 46% 36% at 52% 4%, rgb(245 154 72 / 0.08), transparent 66%),
+    radial-gradient(ellipse 70% 54% at var(--h-pos-a), rgb(255 118 40 / 0.14), transparent 66%),
+    radial-gradient(ellipse 54% 48% at var(--h-pos-b), rgb(255 90 0 / 0.065), transparent 68%),
     linear-gradient(156deg, #0d0f17 0%, #08090d 55%, #0a0b11 100%);
 }
 
@@ -385,9 +384,8 @@
 
   :global(.dark) .heroAtmosphere {
     background-image:
-      radial-gradient(ellipse 58% 58% at var(--h-pos-a), rgb(255 118 40 / 0.17), transparent 66%),
-      radial-gradient(ellipse 52% 48% at var(--h-pos-b), rgb(107 124 255 / 0.13), transparent 68%),
-      radial-gradient(ellipse 44% 38% at 46% 6%, rgb(138 92 246 / 0.07), transparent 68%),
+      radial-gradient(ellipse 58% 58% at var(--h-pos-a), rgb(255 118 40 / 0.16), transparent 66%),
+      radial-gradient(ellipse 48% 44% at var(--h-pos-b), rgb(255 90 0 / 0.075), transparent 68%),
       linear-gradient(148deg, #0d0f17 0%, #07080c 56%, #0b0c12 100%);
   }
 }

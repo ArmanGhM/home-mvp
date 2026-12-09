@@ -16,20 +16,19 @@ function PrismFacetGeometry({ detailed }: { detailed: boolean }) {
     <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMin slice" fill="none" aria-hidden="true" className="pointer-events-none absolute inset-0 size-full select-none rtl:-scale-x-100">
       <defs>
         <linearGradient id={`${uid}-left-facet`} x1="0.2" y1="0" x2="0.85" y2="1">
-          <stop offset="0" stopColor="var(--accent)" stopOpacity="0.1" />
-          <stop offset="0.7" stopColor="#6b7cff" stopOpacity="0.045" />
-          <stop offset="1" stopColor="#6b7cff" stopOpacity="0" />
+          <stop offset="0" stopColor="var(--accent)" stopOpacity="0.11" />
+          <stop offset="0.7" stopColor="#ff7628" stopOpacity="0.045" />
+          <stop offset="1" stopColor="#ff7628" stopOpacity="0" />
         </linearGradient>
         <linearGradient id={`${uid}-right-facet`} x1="0.15" y1="0" x2="0.9" y2="1">
-          <stop offset="0" stopColor="var(--prism-secondary, #f59a48)" stopOpacity="0.12" />
-          <stop offset="0.65" stopColor="#8a5cf6" stopOpacity="0.055" />
-          <stop offset="1" stopColor="#8a5cf6" stopOpacity="0" />
+          <stop offset="0" stopColor="#ff8533" stopOpacity="0.1" />
+          <stop offset="0.65" stopColor="var(--accent)" stopOpacity="0.04" />
+          <stop offset="1" stopColor="var(--accent)" stopOpacity="0" />
         </linearGradient>
         <linearGradient id={`${uid}-edge`} x1="0.15" y1="0" x2="0.9" y2="1">
           <stop offset="0" stopColor="var(--accent)" stopOpacity="0.34" />
-          <stop offset="0.48" stopColor="var(--prism-secondary, #f59a48)" stopOpacity="0.24" />
-          <stop offset="0.8" stopColor="#6b7cff" stopOpacity="0.22" />
-          <stop offset="1" stopColor="#6b7cff" stopOpacity="0" />
+          <stop offset="0.55" stopColor="#ff8533" stopOpacity="0.22" />
+          <stop offset="1" stopColor="var(--accent)" stopOpacity="0" />
         </linearGradient>
       </defs>
 

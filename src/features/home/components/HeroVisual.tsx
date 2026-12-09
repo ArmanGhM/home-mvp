@@ -14,22 +14,21 @@ import { cn } from '../../../shared/prism-design/utils/cn'
 import type { HeroItem } from '../data/heroItems'
 import { homeCopy } from '../data/homeCopy'
 import { useHeroSlider } from '../hooks/useHeroSlider'
-import styles from '../pages/Home.module.css'
 import sliderStyles from './HeroVisual.module.css'
 
-const COUNTER_ACCENTS = ['#6B7CFF', '#8A5CF6', '#4F46E5', '#7C3AED'] as const
+const SLIDE_ACCENTS = ['#FF6A14', '#FF7628', '#E95B14', '#FF8533'] as const
 
 function StageFacetLines() {
   const uid = useId().replace(/:/g, '')
   const gradId = `${uid}-stage-facet`
 
   return (
-    <svg viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none" className="pointer-events-none absolute inset-0 size-full opacity-60">
+    <svg viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none" className="pointer-events-none absolute inset-0 size-full opacity-55">
       <defs>
         <linearGradient id={gradId} gradientUnits="userSpaceOnUse" x1="300" y1="12" x2="580" y2="380">
-          <stop offset="0" stopColor="var(--prism-secondary, #f59a48)" stopOpacity="0.65" />
-          <stop offset="0.55" stopColor="var(--accent)" stopOpacity="0.28" />
-          <stop offset="1" stopColor="#6b7cff" stopOpacity="0" />
+          <stop offset="0" stopColor="var(--accent)" stopOpacity="0.62" />
+          <stop offset="0.55" stopColor="#ff8533" stopOpacity="0.28" />
+          <stop offset="1" stopColor="var(--accent)" stopOpacity="0" />
         </linearGradient>
       </defs>
       <polygon points="300,14 522,350 78,350" stroke={`url(#${gradId})`} strokeWidth="0.9" opacity="0.5" />
@@ -59,14 +58,15 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
   const isHigh = tier === 'high'
   const isLite = tier === 'lite'
 
+  const activeAccent = SLIDE_ACCENTS[index % SLIDE_ACCENTS.length]
+
   return (
     <section
       aria-roledescription="carousel"
       aria-label={s.label}
       style={
         {
-          '--slide-accent': slide.accent,
-          '--slide-counter': COUNTER_ACCENTS[index % COUNTER_ACCENTS.length],
+          '--slide-accent': activeAccent,
         } as CSSProperties
       }
       className={sliderStyles.sliderRoot}
@@ -83,7 +83,7 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
             <div aria-hidden="true" className={sliderStyles.stageGrid} />
 
             <div className={sliderStyles.prismBackdrop}>
-              <GlassPrism draw={isHigh} className="size-full" />
+              <GlassPrism draw={isHigh} tone="orange" className="size-full" />
             </div>
 
             {!isLite ? <StageFacetLines /> : null}
@@ -109,7 +109,7 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
                       <span aria-hidden="true" className={sliderStyles.portraitGlow} />
                       <MemberPhoto
                         member={item.member}
-                        accent={item.slide.accent}
+                        accent={SLIDE_ACCENTS[i % SLIDE_ACCENTS.length]}
                         blend
                         loading="eager"
                         fetchPriority={i === 0 ? 'high' : 'low'}
@@ -179,7 +179,7 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
               </ul>
 
               <div className={sliderStyles.navCluster}>
-                <IconButton label={s.previous} variant="outline" onClick={slider.prev} className={cn(styles.gradientOutlineBtn, 'size-10 min-h-10 min-w-10 sm:size-8 sm:min-h-8 sm:min-w-8')}>
+                <IconButton label={s.previous} variant="outline" onClick={slider.prev} className="bg-surface/75 size-10 min-h-10 min-w-10 sm:size-8 sm:min-h-8 sm:min-w-8">
                   <ChevronLeftIcon size={15} className="rtl:-scale-x-100" />
                 </IconButton>
 
@@ -221,7 +221,7 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
                   })}
                 </fieldset>
 
-                <IconButton label={s.next} variant="outline" onClick={slider.next} className={cn(styles.gradientOutlineBtn, 'size-10 min-h-10 min-w-10 sm:size-8 sm:min-h-8 sm:min-w-8')}>
+                <IconButton label={s.next} variant="outline" onClick={slider.next} className="bg-surface/75 size-10 min-h-10 min-w-10 sm:size-8 sm:min-h-8 sm:min-w-8">
                   <ChevronRightIcon size={15} className="rtl:-scale-x-100" />
                 </IconButton>
 

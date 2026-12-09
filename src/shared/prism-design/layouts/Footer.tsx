@@ -6,7 +6,6 @@ import { Container } from '../components/ui/Container'
 import { IconButton } from '../components/ui/IconButton'
 import { SectionBackdrop } from '../components/ui/SectionBackdrop'
 import { fmt, formatYear } from '../i18n/index'
-import { navItems } from '../data/navigation'
 import { siteConfig } from '../data/site'
 import { useI18n } from '../hooks/useI18n'
 import { usePrefersReducedMotion } from '../hooks/useMediaQuery'
@@ -54,7 +53,7 @@ export function Footer() {
         </div>
 
         <div className="grid gap-8 py-8 md:grid-cols-12 md:gap-7 md:py-11 lg:gap-10">
-          <div className="min-w-0 md:col-span-4 lg:col-span-5">
+          <div className="min-w-0 md:col-span-5">
             <Logo />
             <p className="text-fg-muted mt-4 max-w-sm text-sm leading-[1.88] sm:text-[0.9375rem]">{t.footer.tagline}</p>
             <p className="text-accent-text mt-2.5 text-xs font-medium">{t.hero.visualLabels.vision}</p>
@@ -72,35 +71,20 @@ export function Footer() {
             ) : null}
           </div>
 
-          <div className="border-line/70 grid min-w-0 grid-cols-2 gap-6 border-t pt-7 md:col-span-5 md:gap-6 md:border-s md:border-t-0 md:ps-6 md:pt-0 lg:col-span-4 lg:ps-8">
-            <nav aria-label={t.a11y.footerNav} className="min-w-0">
-              <h3 className="text-fg text-sm font-semibold">{t.footer.explore}</h3>
-              <ul className="mt-3 grid gap-0.5">
-                {navItems.map((item) => (
-                  <li key={item.to}>
-                    <Link to={item.to} className="text-fg-muted hover:text-accent-text inline-flex min-h-11 items-center text-sm transition-colors md:min-h-9">
-                      {t.nav[item.id]}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+          <nav aria-label={t.a11y.footerNav} className="border-line/70 min-w-0 border-t pt-7 md:col-span-3 md:border-s md:border-t-0 md:ps-6 md:pt-0 lg:ps-8">
+            <h3 className="text-fg text-sm font-semibold">{t.footer.sections}</h3>
+            <ul className="mt-3 grid gap-0.5">
+              {sectionLinks.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} className="text-fg-muted hover:text-accent-text inline-flex min-h-11 items-center text-sm transition-colors md:min-h-9">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-            <div className="min-w-0">
-              <h3 className="text-fg text-sm font-semibold">{t.footer.sections}</h3>
-              <ul className="mt-3 grid gap-0.5">
-                {sectionLinks.map((link) => (
-                  <li key={link.to}>
-                    <Link to={link.to} className="text-fg-muted hover:text-accent-text inline-flex min-h-11 items-center text-sm transition-colors md:min-h-9">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="border-line/70 min-w-0 border-t pt-7 md:col-span-3 md:border-s md:border-t-0 md:ps-6 md:pt-0 lg:ps-8">
+          <div className="border-line/70 min-w-0 border-t pt-7 md:col-span-4 md:border-s md:border-t-0 md:ps-6 md:pt-0 lg:ps-8">
             <h3 className="text-fg text-sm font-semibold">{t.footer.contactTitle}</h3>
             {siteConfig.email ? (
               <ul className="text-fg-muted mt-4 grid gap-3.5 text-sm">

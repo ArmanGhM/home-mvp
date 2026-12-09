@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DesignProviders } from '../../../shared/prism-design/layouts/DesignProviders'
 import { Navbar } from '../../../shared/prism-design/layouts/Navbar'
 import { Footer } from '../../../shared/prism-design/layouts/Footer'
+import { articles } from '../../../shared/data/articles'
 import { members } from '../../../shared/data/members'
 import { projects } from '../../../shared/data/projects'
 import { HeroSection } from '../components/HeroSection'
@@ -62,6 +63,13 @@ describe('Package A visual integration', () => {
     for (const to of ['/', '/team', '/projects', '/blog', '/#contact']) {
       expect(container.querySelector(`a[href="${to}"]`)).not.toBeNull()
     }
+    const footer = container.querySelector('footer')
+    expect(footer).not.toBeNull()
+    const footerHeadings = Array.from(footer?.querySelectorAll('h3') ?? [], (heading) => heading.textContent)
+    expect(footerHeadings).not.toContain('Explore')
+    expect(footerHeadings).not.toContain('پیمایش')
+    expect(footerHeadings).toEqual(['On this page', 'Contact'])
+    expect(footer?.querySelector('a[href="/#contact"]')).not.toBeNull()
     expect(container.querySelectorAll('header')).toHaveLength(1)
     expect(container.querySelectorAll('footer')).toHaveLength(1)
   })
@@ -88,7 +96,14 @@ describe('Package A visual integration', () => {
 
     const nav = screen.getByRole('navigation', { name: 'Main' })
     const homeLink = nav.querySelector('a[href="/"]')
+    const projectsLink = nav.querySelector('a[href="/projects"]')
     expect(homeLink?.getAttribute('aria-current')).toBe('page')
+    expect(homeLink?.className).not.toContain('bg-fg/')
+    expect(projectsLink?.className).not.toContain('hover:bg-')
+    expect(projectsLink?.className).not.toContain('border')
+    expect(projectsLink?.querySelectorAll('*')).toHaveLength(1)
+    expect(homeLink?.innerHTML).toContain('--header-nav-underline')
+    expect(header?.querySelector('.header-logo-tile')).toBeNull()
 
     const tabletMenu = container.querySelector('#tablet-nav-menu')
     expect(tabletMenu?.getAttribute('aria-hidden')).toBe('true')
@@ -107,6 +122,74 @@ describe('Package A visual integration', () => {
     expect(tabletProjectsLink).not.toBeNull()
     if (tabletProjectsLink) fireEvent.click(tabletProjectsLink)
     expect(menuButton.getAttribute('aria-expanded')).toBe('false')
+  })
+
+  it('tracks vertical scroll progress accurately from top to bottom, syncs header glass scrolled state, and resets at top', () => {
+    const scrollHeightDesc = Object.getOwnPropertyDescriptor(document.documentElement, 'scrollHeight')
+    const innerHeightDesc = Object.getOwnPropertyDescriptor(window, 'innerHeight')
+    const scrollYDesc = Object.getOwnPropertyDescriptor(window, 'scrollY')
+
+    let currentScrollY = 0
+    Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: 2800 })
+    Object.defineProperty(window, 'innerHeight', { configurable: true, value: 800 })
+    Object.defineProperty(window, 'scrollY', { configurable: true, get: () => currentScrollY })
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
+      cb(0)
+      return 1
+    })
+    vi.stubGlobal('cancelAnimationFrame', vi.fn())
+
+    try {
+      const { container, unmount } = renderDesign(<Navbar />)
+      const header = container.querySelector<HTMLElement>('header')
+      const shell = header?.firstElementChild as HTMLElement | null
+      const rail = container.querySelector<HTMLElement>('[data-scroll-progress]')
+      expect(header).not.toBeNull()
+      expect(shell).not.toBeNull()
+      expect(rail).not.toBeNull()
+
+      expect(header?.getAttribute('data-scrolled')).toBe('false')
+      expect(shell?.className).toContain('header-glass')
+      expect(shell?.className).not.toContain('header-glass-scrolled')
+      expect(rail?.getAttribute('data-active')).toBe('false')
+      expect(rail?.getAttribute('data-complete')).toBe('false')
+      expect(rail?.style.getPropertyValue('--scroll-progress')).toBe('0.0000')
+      expect(rail?.querySelectorAll('.prism-progress-fill')).toHaveLength(1)
+      expect(rail?.querySelector('.prism-progress-glint')).toBeNull()
+      expect(header?.querySelector('.header-rgb-seam')).toBeNull()
+
+      currentScrollY = 1000
+      fireEvent.scroll(window)
+      expect(header?.getAttribute('data-scrolled')).toBe('true')
+      expect(shell?.className).toContain('header-glass-scrolled')
+      expect(rail?.getAttribute('data-active')).toBe('true')
+      expect(rail?.getAttribute('data-complete')).toBe('false')
+      expect(rail?.style.getPropertyValue('--scroll-progress')).toBe('0.5000')
+
+      currentScrollY = 2000
+      fireEvent.scroll(window)
+      expect(rail?.getAttribute('data-active')).toBe('true')
+      expect(rail?.getAttribute('data-complete')).toBe('true')
+      expect(rail?.style.getPropertyValue('--scroll-progress')).toBe('1.0000')
+
+      currentScrollY = 0
+      fireEvent.scroll(window)
+      expect(header?.getAttribute('data-scrolled')).toBe('false')
+      expect(shell?.className).toContain('header-glass')
+      expect(shell?.className).not.toContain('header-glass-scrolled')
+      expect(rail?.getAttribute('data-active')).toBe('false')
+      expect(rail?.getAttribute('data-complete')).toBe('false')
+      expect(rail?.style.getPropertyValue('--scroll-progress')).toBe('0.0000')
+
+      unmount()
+    } finally {
+      if (scrollHeightDesc) Object.defineProperty(document.documentElement, 'scrollHeight', scrollHeightDesc)
+      else Reflect.deleteProperty(document.documentElement, 'scrollHeight')
+      if (innerHeightDesc) Object.defineProperty(window, 'innerHeight', innerHeightDesc)
+      else Reflect.deleteProperty(window, 'innerHeight')
+      if (scrollYDesc) Object.defineProperty(window, 'scrollY', scrollYDesc)
+      else Reflect.deleteProperty(window, 'scrollY')
+    }
   })
 
   it('uses canonical member slugs, project IDs, and full-width Team grid in Home cards', () => {
@@ -148,6 +231,10 @@ describe('Package A visual integration', () => {
       expect(roster.textContent).toContain(member)
     }
 
+    const carousel = container.querySelector('[aria-roledescription="carousel"]')
+    expect(carousel?.getAttribute('style')).not.toContain('--slide-counter')
+    expect(carousel?.getAttribute('style')).toContain('--slide-accent')
+
     const next = screen.getByRole('button', { name: 'Next slide' })
     fireEvent.click(next)
     expect(screen.getByRole('button', { name: /Show slide 2 of 4/ }).getAttribute('aria-current')).toBe('true')
@@ -167,7 +254,7 @@ describe('Package A visual integration', () => {
     expect(faHero?.querySelector('dl')).toBeNull()
   })
 
-  it('caps Home insights at most 5 articles, renders the 3 About principles + 4 scopes, and omits Team on GitHub from ContactSection', async () => {
+  it('caps Home insights at most 4 articles, renders the 3 About principles + 4 scopes, and omits Team on GitHub from ContactSection', async () => {
     const { AboutSection } = await import('../components/AboutSection')
     const { ContactSection } = await import('../components/ContactSection')
 
@@ -193,7 +280,8 @@ describe('Package A visual integration', () => {
 
     const insightCards = container.querySelectorAll('#insights article')
     expect(insightCards.length).toBeGreaterThan(0)
-    expect(insightCards.length).toBeLessThanOrEqual(5)
+    expect(insightCards.length).toBeLessThanOrEqual(4)
+    expect(insightCards.length).toBe(Math.min(articles.length, 4))
     expect(container.querySelector('#insights a[href="/blog"]')).not.toBeNull()
 
     const contact = container.querySelector('#contact')
@@ -280,7 +368,7 @@ describe('Package A visual integration', () => {
     expect(projectsSection?.textContent).not.toContain('مرور مسئله')
     expect(container.querySelector('#insights a[href="/blog"]')).not.toBeNull()
     expect(container.querySelectorAll('#projects article').length).toBeLessThanOrEqual(5)
-    expect(container.querySelectorAll('#insights article').length).toBeLessThanOrEqual(5)
+    expect(container.querySelectorAll('#insights article').length).toBeLessThanOrEqual(4)
   })
 
   it('switches between Dark Prismatic and Warm Stone Light themes on HomePage while keeping single eager hero LCP image', async () => {

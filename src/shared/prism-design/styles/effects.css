@@ -19,7 +19,7 @@
 }
 
 .text-gradient-secondary {
-  background-image: linear-gradient(135deg, #b84400 0%, #ff7200 45%, #5563e6 100%);
+  background-image: linear-gradient(135deg, #b84400 0%, #e96320 52%, #ff7628 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -32,7 +32,7 @@
   margin-inline: -0.06em;
 }
 .dark .text-gradient-secondary {
-  background-image: linear-gradient(135deg, #ffd166 0%, #ff9a1f 52%, #a6b2ff 100%);
+  background-image: linear-gradient(135deg, #ff9d5c 0%, #ff7628 52%, #e05300 100%);
 }
 
 .hero-slogan-text {
@@ -108,15 +108,38 @@ html[lang='fa'] .hero-slogan-text {
 @utility header-gradient-shell {
   background-image: var(--header-shell-grad);
   box-shadow: 0 1px 0 rgb(255 255 255 / 0.1) inset;
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
-  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
 }
 
 @utility header-gradient-shell-scrolled {
   background-image: var(--header-shell-scrolled);
   box-shadow: 0 1px 0 rgb(255 255 255 / 0.14) inset;
-  -webkit-backdrop-filter: blur(20px) saturate(155%);
-  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+.header-glass {
+  background-color: var(--header-glass-bg);
+  border-color: var(--header-glass-border);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(6px) saturate(110%);
+  backdrop-filter: blur(6px) saturate(110%);
+}
+
+.header-glass-scrolled {
+  background-color: var(--header-glass-bg-scrolled);
+  border-color: var(--header-glass-border-scrolled);
+  box-shadow: var(--header-glass-shadow);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  backdrop-filter: blur(12px) saturate(125%);
+}
+
+@media (min-width: 768px) {
+  .header-glass-scrolled {
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    backdrop-filter: blur(16px) saturate(130%);
+  }
 }
 
 @utility prism-frame {
@@ -133,6 +156,25 @@ html[lang='fa'] .hero-slogan-text {
     rgb(107 124 255 / 0.36) 74%,
     transparent 100%
   );
+}
+
+.prism-progress-rail {
+  --scroll-progress: 0;
+  position: relative;
+  height: 2px;
+  width: 100%;
+  background-color: var(--header-progress-track);
+}
+
+.prism-progress-fill {
+  position: absolute;
+  inset: 0;
+  background-image: var(--header-progress-fill);
+  clip-path: inset(0 calc((1 - var(--scroll-progress, 0)) * 100%) 0 0);
+  will-change: clip-path;
+}
+[dir='rtl'] .prism-progress-fill {
+  clip-path: inset(0 0 0 calc((1 - var(--scroll-progress, 0)) * 100%));
 }
 
 .btn-prism-sheen {
@@ -177,6 +219,10 @@ html[lang='fa'] .hero-slogan-text {
   .glass-nav,
   .glass-panel {
     background-color: var(--glass-bg-fallback);
+  }
+  .header-glass,
+  .header-glass-scrolled {
+    background-color: var(--header-glass-fallback);
   }
   .header-gradient-shell,
   .header-gradient-shell-scrolled,
@@ -360,8 +406,8 @@ html[lang='fa'] .hero-slogan-text {
   }
 }
 .typewriter-caret {
-  background: linear-gradient(180deg, #ffb000 0%, #ff5a00 100%);
-  box-shadow: 0 0 10px rgb(255 114 0 / 0.45);
+  background: linear-gradient(180deg, #ff8533 0%, #ff5a00 100%);
+  box-shadow: 0 0 8px rgb(255 114 0 / 0.32);
   animation: caret-blink 1.05s ease-in-out infinite;
 }
 .typewriter-caret.is-active {

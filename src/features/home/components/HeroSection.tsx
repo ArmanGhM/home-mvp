@@ -45,7 +45,7 @@ export function HeroSection() {
                 <PrismMark size={16} />
               </span>
               <span aria-hidden="true" className={sectionStyles.welcomeRule} />
-              <p className={cn(styles.gradientTextAccent, sectionStyles.welcomeLabel)}>{t.hero.badge}</p>
+              <p className={sectionStyles.welcomeLabel}>{t.hero.badge}</p>
             </div>
 
             <h1 id="hero-title" data-document-title={t.meta.title} tabIndex={-1} className={cn('hero-rise', sectionStyles.heading)}>

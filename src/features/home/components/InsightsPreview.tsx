@@ -16,7 +16,7 @@ import { homeCopy } from '../data/homeCopy'
 import styles from '../pages/Home.module.css'
 import sectionStyles from './InsightsPreview.module.css'
 
-const MAX_HOME_ARTICLES = 5
+const MAX_HOME_ARTICLES = 4
 
 export function InsightsPreview() {
   const { t, dir, locale } = useI18n()
