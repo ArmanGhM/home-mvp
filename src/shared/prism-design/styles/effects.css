@@ -566,3 +566,49 @@ html[dir='rtl'] .header-glass-scrolled {
 .px-layer {
   transform: translate3d(calc(var(--mx, 0) * var(--k, 0px)), calc(var(--my, 0) * var(--k, 0px)), 0);
 }
+
+@keyframes nav-underline-in {
+  from {
+    opacity: 0.45;
+    transform: scaleX(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.nav-underline-active {
+  transform-origin: center;
+  animation: nav-underline-in 260ms var(--ease-out-expo) both;
+}
+
+.prism-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 520ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+    transform 520ms var(--ease-out-expo) var(--reveal-delay, 0ms);
+}
+
+.prism-reveal[data-reveal='fadeIn'] {
+  transform: none;
+}
+
+.prism-reveal[data-reveal='scaleIn'],
+.prism-reveal[data-reveal='prismRise'] {
+  transform: translate3d(0, 22px, 0) scale(0.975);
+}
+
+.prism-reveal[data-revealed='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prism-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

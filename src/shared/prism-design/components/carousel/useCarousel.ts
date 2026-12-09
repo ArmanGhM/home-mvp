@@ -11,9 +11,10 @@ import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
 interface UseCarouselOptions {
   count: number
   rtl?: boolean
+  enabled?: boolean
 }
 
-export function useCarousel({ count, rtl = false }: UseCarouselOptions) {
+export function useCarousel({ count, rtl = false, enabled = true }: UseCarouselOptions) {
   const reducedMotion = usePrefersReducedMotion()
   const trackRef = useRef<HTMLDivElement>(null)
   const itemRefs = useRef<Array<HTMLDivElement | null>>([])
@@ -68,6 +69,7 @@ export function useCarousel({ count, rtl = false }: UseCarouselOptions) {
   }, [count, rtl])
 
   useEffect(() => {
+    if (!enabled) return
     const track = trackRef.current
     if (!track) return
     let raf = 0
@@ -78,7 +80,6 @@ export function useCarousel({ count, rtl = false }: UseCarouselOptions) {
         updateMetrics()
       })
     }
-    onScroll()
     track.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll, { passive: true })
     return () => {
@@ -86,7 +87,7 @@ export function useCarousel({ count, rtl = false }: UseCarouselOptions) {
       window.removeEventListener('resize', onScroll)
       cancelAnimationFrame(raf)
     }
-  }, [updateMetrics])
+  }, [enabled, updateMetrics])
 
   const scrollToIndex = useCallback(
     (index: number) => {

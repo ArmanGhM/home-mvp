@@ -1,6 +1,4 @@
-import { m } from 'motion/react'
 import { useEffect, useRef, type RefObject } from 'react'
-import { PRISM_EASE } from '../../../shared/prism-design/animations/presets'
 import { Button } from '../../../shared/prism-design/components/ui/Button'
 import { LazyBoundary } from '../../../shared/prism-design/components/ui/LazyBoundary'
 import { Reveal } from '../../../shared/prism-design/components/ui/Reveal'
@@ -32,9 +30,9 @@ function ContactFormWithFocus({ focusRequestedRef, reducedMotion }: { focusReque
   }, [focusRequestedRef, reducedMotion])
 
   return (
-    <m.div initial={reducedMotion ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: PRISM_EASE }}>
+    <div className={reducedMotion ? undefined : 'caption-in'}>
       <ContactForm />
-    </m.div>
+    </div>
   )
 }
 
@@ -54,7 +52,7 @@ export function ContactSection() {
   }
 
   return (
-    <Section id="contact" labelledBy="contact-title" size="page" className="isolate overflow-x-clip">
+    <Section id="contact" labelledBy="contact-title" size="page" className="cv-auto isolate overflow-x-clip">
       <div aria-hidden="true" className={styles.contactAtmosphere} />
 
       <Reveal kind="fadeUp" className="min-w-0">

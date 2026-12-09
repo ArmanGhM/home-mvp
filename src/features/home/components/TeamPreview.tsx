@@ -1,8 +1,6 @@
-import { m } from 'motion/react'
 import { useCallback, useRef, useState } from 'react'
 import { members } from '../../../shared/data/members'
 import { MemberCard } from '../../../shared/components/MemberCard'
-import { PRISM_SNAPPY_SPRING } from '../../../shared/prism-design/animations/presets'
 import { Button } from '../../../shared/prism-design/components/ui/Button'
 import { Reveal } from '../../../shared/prism-design/components/ui/Reveal'
 import { Section } from '../../../shared/prism-design/components/ui/Section'
@@ -103,12 +101,7 @@ export function TeamPreview() {
                 <span className={cn(styles.indexNumeral, 'text-[11px]')}>{formatNumber(i + 1, locale, 2)}</span>
                 <span className="mt-0.5 w-full truncate text-[11px] font-semibold">{firstName}</span>
                 {active ? (
-                  <m.span
-                    layoutId="team-mobile-tab-bar"
-                    aria-hidden="true"
-                    transition={PRISM_SNAPPY_SPRING}
-                    className="absolute inset-x-1 bottom-0 h-0.5 bg-[linear-gradient(90deg,var(--accent),var(--prism-secondary)_55%,var(--prism-gold))]"
-                  />
+                  <span aria-hidden="true" className="nav-underline-active absolute inset-x-1 bottom-0 h-0.5 bg-[linear-gradient(90deg,var(--accent),var(--prism-secondary)_55%,var(--prism-gold))]" />
                 ) : null}
               </button>
             )

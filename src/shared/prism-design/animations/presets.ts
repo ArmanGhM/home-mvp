@@ -1,4 +1,5 @@
-import type { Transition, Variants } from 'motion/react'
+type Transition = Record<string, unknown>
+type Variants = Record<string, unknown>
 
 export type RevealKind = 'fadeUp' | 'fadeIn' | 'scaleIn' | 'slideIn' | 'clipReveal' | 'prismRise'
 

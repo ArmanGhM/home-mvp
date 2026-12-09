@@ -1,7 +1,5 @@
-import { m } from 'motion/react'
 import { useCallback, useEffect, useState, type MouseEvent } from 'react'
 import { Link, useLocation } from 'react-router'
-import { PRISM_SPRING } from '../animations/presets'
 import { Logo } from '../components/brand/Logo'
 import { ArrowDownIcon, CloseIcon, MenuIcon } from '../components/icons/index'
 import { Button } from '../components/ui/Button'
@@ -12,11 +10,12 @@ import { getActiveNavTo, navItems } from '../data/navigation'
 import { useI18n } from '../hooks/useI18n'
 import { usePrefersReducedMotion } from '../hooks/useMediaQuery'
 import { useScrolled } from '../hooks/useScrolled'
+import { formatNumber } from '../i18n/index'
 import { cn } from '../utils/cn'
 import { TabletMenu } from './TabletMenu'
 
 export function Navbar() {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const scrolled = useScrolled(16)
   const reducedMotion = usePrefersReducedMotion()
   const { pathname, hash } = useLocation()
@@ -101,8 +100,9 @@ export function Navbar() {
 
         <nav aria-label={t.a11y.mainNav} className="relative z-10 hidden h-full items-center lg:flex lg:justify-self-center">
           <ul className="flex items-center gap-1.5 xl:gap-2">
-            {visibleNavItems.map((item) => {
+            {visibleNavItems.map((item, i) => {
               const active = item.to === activeTo
+              const navNumber = formatNumber(i + 1, locale, 2)
 
               return (
                 <li key={item.to}>
@@ -110,19 +110,21 @@ export function Navbar() {
                     to={item.to}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'relative inline-flex h-10 shrink-0 items-center px-3.5 text-[0.875rem] whitespace-nowrap transition-colors duration-200 xl:px-4 xl:text-[0.90625rem]',
+                      'group/nav relative inline-flex h-10 shrink-0 items-center gap-1.5 px-3.5 text-[0.875rem] whitespace-nowrap transition-colors duration-200 xl:px-4 xl:text-[0.90625rem]',
                       active ? 'text-fg font-semibold' : 'text-fg-muted hover:text-accent-text font-medium',
                     )}
                   >
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'text-[0.6875rem] font-semibold tracking-[0.04em] tabular-nums transition-colors duration-200',
+                        active ? 'text-accent-text' : 'text-fg-subtle group-hover/nav:text-accent-text',
+                      )}
+                    >
+                      {navNumber}
+                    </span>
                     <span>{t.nav[item.id]}</span>
-                    {active ? (
-                      <m.span
-                        layoutId="desktop-nav-active-pill"
-                        aria-hidden="true"
-                        transition={reducedMotion ? { duration: 0.01 } : PRISM_SPRING}
-                        className="absolute inset-x-3 bottom-1 h-[2px] rounded-full bg-[image:var(--header-nav-underline)]"
-                      />
-                    ) : null}
+                    {active ? <span aria-hidden="true" className="nav-underline-active absolute inset-x-3 bottom-1 h-[2px] rounded-full bg-[image:var(--header-nav-underline)]" /> : null}
                   </Link>
                 </li>
               )

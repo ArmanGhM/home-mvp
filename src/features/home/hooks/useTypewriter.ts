@@ -10,6 +10,7 @@ export interface UseTypewriterOptions {
   deleteSpeedMs?: number
   pauseAfterTypeMs?: number
   pauseBeforeNextMs?: number
+  startComplete?: boolean
 }
 
 function splitGraphemes(text: string): string[] {
@@ -48,6 +49,7 @@ export function useTypewriter({
   deleteSpeedMs = 26,
   pauseAfterTypeMs = 2100,
   pauseBeforeNextMs = 280,
+  startComplete = false,
 }: UseTypewriterOptions) {
   const reducedMotion = usePrefersReducedMotion()
 
@@ -69,8 +71,12 @@ export function useTypewriter({
   )
 
   const [phraseIndex, setPhraseIndex] = useState(0)
-  const [charCount, setCharCount] = useState(0)
-  const [phase, setPhase] = useState<'typing' | 'pausing' | 'deleting' | 'gap'>('typing')
+  const [charCount, setCharCount] = useState(() =>
+    startComplete ? (parsedPhrases[0]?.totalLen ?? 0) : 0,
+  )
+  const [phase, setPhase] = useState<'typing' | 'pausing' | 'deleting' | 'gap'>(() =>
+    startComplete ? 'pausing' : 'typing',
+  )
 
   useEffect(() => {
     if (reducedMotion || parsedPhrases.length === 0) return

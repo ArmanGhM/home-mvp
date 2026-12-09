@@ -101,7 +101,10 @@ describe('Package A visual integration', () => {
     expect(homeLink?.className).not.toContain('bg-fg/')
     expect(projectsLink?.className).not.toContain('hover:bg-')
     expect(projectsLink?.className).not.toContain('border')
-    expect(projectsLink?.querySelectorAll('*')).toHaveLength(1)
+    expect(projectsLink?.querySelectorAll('*')).toHaveLength(2)
+    expect(projectsLink?.textContent).toContain('03')
+    expect(projectsLink?.textContent).toContain('Projects')
+    expect(homeLink?.textContent).toContain('01')
     expect(homeLink?.innerHTML).toContain('--header-nav-underline')
     expect(header?.querySelector('.header-logo-tile')).toBeNull()
 
@@ -226,10 +229,10 @@ describe('Package A visual integration', () => {
     expect(container.querySelector('a[href="/#contact"]')).toBeNull()
     expect(container.querySelectorAll('img[loading="eager"][fetchpriority="high"]')).toHaveLength(1)
 
-    const roster = screen.getByRole('group', { name: 'PRISM4 team members' })
-    for (const member of ['Arman Gholamali', 'Armin Panahi', 'Sam Ghorbani', 'Amirhossein Feizi']) {
-      expect(roster.textContent).toContain(member)
-    }
+    expect(screen.queryByRole('group', { name: 'PRISM4 team members' })).toBeNull()
+
+    const counter = screen.getByTestId('hero-slide-counter')
+    expect(counter.textContent?.replace(/\s+/g, '')).toBe('01/04')
 
     const carousel = container.querySelector('[aria-roledescription="carousel"]')
     expect(carousel?.getAttribute('style')).not.toContain('--slide-counter')
@@ -238,10 +241,12 @@ describe('Package A visual integration', () => {
     const next = screen.getByRole('button', { name: 'Next slide' })
     fireEvent.click(next)
     expect(screen.getByRole('button', { name: /Show slide 2 of 4/ }).getAttribute('aria-current')).toBe('true')
+    expect(counter.textContent?.replace(/\s+/g, '')).toBe('02/04')
 
     const prev = screen.getByRole('button', { name: 'Previous slide' })
     fireEvent.click(prev)
     expect(screen.getByRole('button', { name: /Show slide 1 of 4/ }).getAttribute('aria-current')).toBe('true')
+    expect(counter.textContent?.replace(/\s+/g, '')).toBe('01/04')
 
     cleanup()
     const faView = renderDesign(<HeroSection />, 'fa')

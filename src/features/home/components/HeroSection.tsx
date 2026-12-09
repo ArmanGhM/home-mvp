@@ -31,7 +31,7 @@ export function HeroSection() {
   return (
     <section id="top" ref={rootRef} data-perf={tier} aria-labelledby="hero-title" className={sectionStyles.section}>
       <div className="hero-fade" style={delay(0)}>
-        <HeroBackdrop tier={tier} />
+        <HeroBackdrop />
       </div>
 
       <Container className="min-w-0">

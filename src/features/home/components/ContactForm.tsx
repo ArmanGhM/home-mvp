@@ -1,9 +1,6 @@
-import { m } from 'motion/react'
 import { useCallback, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { PRISM_SNAPPY_SPRING } from '../../../shared/prism-design/animations/presets'
 import { Button } from '../../../shared/prism-design/components/ui/Button'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
-import { usePrefersReducedMotion } from '../../../shared/prism-design/hooks/useMediaQuery'
 import { fmt, formatNumber } from '../../../shared/prism-design/i18n/index'
 import { homeCopy } from '../data/homeCopy'
 import pageStyles from '../pages/Home.module.css'
@@ -78,7 +75,6 @@ async function submitToFormspree(values: ContactValues): Promise<FormspreeRespon
 
 export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactValues) => Promise<void> }) {
   const { locale } = useI18n()
-  const reducedMotion = usePrefersReducedMotion()
   const f = homeCopy[locale].contact.form
   const [values, setValues] = useState<ContactValues>(EMPTY)
   const [errors, setErrors] = useState<ContactErrors>({})
@@ -262,12 +258,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
       </Field>
 
       <div className={styles.actions}>
-        <m.div
-          whileHover={!reducedMotion && status !== 'sending' ? { y: -1 } : undefined}
-          whileTap={!reducedMotion && status !== 'sending' ? { scale: 0.98 } : undefined}
-          transition={PRISM_SNAPPY_SPRING}
-          className="max-[420px]:w-full"
-        >
+        <div className="max-[420px]:w-full">
           <Button type="submit" size="md" withArrow={status !== 'sending'} disabled={status === 'sending'} className={`${styles.submit} ${pageStyles.gradientPrimaryBtn}`}>
             {status === 'sending' ? (
               <span className="inline-flex items-center gap-2">
@@ -278,7 +269,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
               f.submit
             )}
           </Button>
-        </m.div>
+        </div>
       </div>
 
       <output aria-live="polite" className={styles.statusRegion}>

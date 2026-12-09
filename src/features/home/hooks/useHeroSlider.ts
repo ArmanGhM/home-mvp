@@ -38,7 +38,13 @@ export function useHeroSlider({
   const count = Number.isFinite(rawCount) ? Math.max(0, Math.trunc(rawCount)) : 0
   const interval = Number.isFinite(rawInterval) ? Math.max(1, rawInterval) : 6500
   const reducedMotion = usePrefersReducedMotion()
-  const [rawIndex, setIndex] = useState(0)
+  const [{ rawIndex, direction }, setSlideState] = useState<{
+    rawIndex: number
+    direction: 1 | -1
+  }>({
+    rawIndex: 0,
+    direction: 1,
+  })
   const index = normalizeSlideIndex(rawIndex, count)
   const [userPaused, setUserPaused] = useState(!autoplay)
   const [hovered, setHovered] = useState(false)
@@ -53,15 +59,32 @@ export function useHeroSlider({
 
   const next = useCallback(
     () =>
-      setIndex((previous) => normalizeSlideIndex(normalizeSlideIndex(previous, count) + 1, count)),
+      setSlideState(({ rawIndex: previous }) => ({
+        rawIndex: normalizeSlideIndex(normalizeSlideIndex(previous, count) + 1, count),
+        direction: 1,
+      })),
     [count],
   )
   const prev = useCallback(
     () =>
-      setIndex((previous) => normalizeSlideIndex(normalizeSlideIndex(previous, count) - 1, count)),
+      setSlideState(({ rawIndex: previous }) => ({
+        rawIndex: normalizeSlideIndex(normalizeSlideIndex(previous, count) - 1, count),
+        direction: -1,
+      })),
     [count],
   )
-  const goTo = useCallback((i: number) => setIndex(normalizeSlideIndex(i, count)), [count])
+  const goTo = useCallback(
+    (i: number) =>
+      setSlideState(({ rawIndex: previous, direction: currentDir }) => {
+        const current = normalizeSlideIndex(previous, count)
+        const target = normalizeSlideIndex(i, count)
+        if (target === current || count <= 1) return { rawIndex: target, direction: currentDir }
+        const forwardDist = (target - current + count) % count
+        const backwardDist = (current - target + count) % count
+        return { rawIndex: target, direction: forwardDist <= backwardDist ? 1 : -1 }
+      }),
+    [count],
+  )
   const toggle = useCallback(() => setUserPaused((paused) => !paused), [])
 
   useEffect(() => {
@@ -121,6 +144,7 @@ export function useHeroSlider({
 
   return {
     index,
+    direction,
     count,
     interval,
     next,

@@ -1,6 +1,4 @@
-import { m } from 'motion/react'
-import { useId, type ReactNode } from 'react'
-import { PRISM_SNAPPY_SPRING } from '../../animations/presets'
+import { type ReactNode } from 'react'
 import { ChevronLeftIcon, ChevronRightIcon } from '../icons/index'
 import { IconButton } from '../ui/IconButton'
 import { fmt, formatNumber } from '../../i18n/index'
@@ -23,7 +21,6 @@ const SLIDE_WIDTHS: Record<2 | 3, string> = {
 }
 
 export function Carousel<T>({ items, getKey, renderItem, label, columns = 3, className }: CarouselProps<T>) {
-  const uid = useId()
   const { t, dir, locale } = useI18n()
   const rtl = dir === 'rtl'
   const count = items.length
@@ -80,14 +77,7 @@ export function Carousel<T>({ items, getKey, renderItem, label, columns = 3, cla
                     className="group/dot flex h-11 min-w-6 items-center justify-center px-0.5 sm:min-w-7 sm:px-1"
                   >
                     <span className={cn('bg-fg/20 relative block h-1.5 rounded-full transition-[width,background-color] duration-300', active ? 'w-7 sm:w-8' : 'group-hover/dot:bg-fg/40 w-2')}>
-                      {active ? (
-                        <m.span
-                          layoutId={`${uid}-active-dot`}
-                          aria-hidden="true"
-                          transition={PRISM_SNAPPY_SPRING}
-                          className="absolute inset-0 rounded-full bg-[linear-gradient(90deg,#ff5a00,#ffb000)] shadow-[0_2px_10px_-2px_rgb(255_95_0/0.6)]"
-                        />
-                      ) : null}
+                      {active ? <span aria-hidden="true" className="absolute inset-0 rounded-full bg-[linear-gradient(90deg,#ff5a00,#ffb000)] shadow-[0_2px_10px_-2px_rgb(255_95_0/0.6)]" /> : null}
                     </span>
                   </button>
                 )

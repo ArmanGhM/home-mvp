@@ -1,7 +1,7 @@
-import { m, useReducedMotion } from 'motion/react'
-import { useMemo, type ReactNode } from 'react'
-import { buildRevealVariants, PRISM_VIEWPORT, type RevealKind } from '../../animations/presets'
-import { useI18n } from '../../hooks/useI18n'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import type { RevealKind } from '../../animations/presets'
+import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
+import { cn } from '../../utils/cn'
 
 interface RevealProps {
   kind?: RevealKind
@@ -10,19 +10,66 @@ interface RevealProps {
   children: ReactNode
 }
 
+type RevealListener = () => void
+
+let sharedObserver: IntersectionObserver | null = null
+const revealListeners = new WeakMap<Element, RevealListener>()
+
+function getSharedObserver(): IntersectionObserver | null {
+  if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') return null
+  if (!sharedObserver) {
+    sharedObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          const notify = revealListeners.get(entry.target)
+          if (notify) {
+            revealListeners.delete(entry.target)
+            sharedObserver?.unobserve(entry.target)
+            notify()
+          }
+        }
+      },
+      { threshold: 0.06, rootMargin: '60px 0px' },
+    )
+  }
+  return sharedObserver
+}
+
 export function Reveal({ kind = 'fadeUp', delay = 0, className, children }: RevealProps) {
-  const reducedMotion = useReducedMotion()
-  const { dir } = useI18n()
-  const dirNum = dir === 'rtl' ? -1 : 1
-  const variants = useMemo(() => buildRevealVariants(kind, dirNum, delay / 1000), [kind, dirNum, delay])
+  const reducedMotion = usePrefersReducedMotion()
+  const ref = useRef<HTMLDivElement>(null)
+  const [revealed, setRevealed] = useState(() => reducedMotion || typeof IntersectionObserver === 'undefined')
+
+  useEffect(() => {
+    if (reducedMotion || revealed) return
+    const node = ref.current
+    const observer = getSharedObserver()
+    if (!node || !observer) {
+      setRevealed(true)
+      return
+    }
+    revealListeners.set(node, () => setRevealed(true))
+    observer.observe(node)
+    return () => {
+      revealListeners.delete(node)
+      observer.unobserve(node)
+    }
+  }, [reducedMotion, revealed])
 
   if (reducedMotion) {
     return <div className={className}>{children}</div>
   }
 
   return (
-    <m.div variants={variants} initial="hidden" whileInView="visible" viewport={PRISM_VIEWPORT} className={className}>
+    <div
+      ref={ref}
+      data-reveal={kind}
+      data-revealed={revealed ? 'true' : 'false'}
+      style={delay > 0 ? ({ '--reveal-delay': `${delay}ms` } as CSSProperties) : undefined}
+      className={cn('prism-reveal', className)}
+    >
       {children}
-    </m.div>
+    </div>
   )
 }

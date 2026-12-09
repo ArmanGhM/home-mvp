@@ -1,5 +1,4 @@
 import { useCallback, useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
-import { LazyMotion, MotionConfig, domMax } from 'motion/react'
 import { LanguageContext } from '../../layouts/language'
 import { readPreference, writePreference } from '../../layouts/preferences'
 import { dictionaries, directionOf, type Locale } from '../i18n'
@@ -36,11 +35,7 @@ export function DesignProviders({ children }: { children: ReactNode }) {
   return (
     <LanguageContext.Provider value={locale}>
       <I18nContext.Provider value={language}>
-        <ThemeContext.Provider value={appearance}>
-          <MotionConfig reducedMotion="user">
-            <LazyMotion features={domMax}>{children}</LazyMotion>
-          </MotionConfig>
-        </ThemeContext.Provider>
+        <ThemeContext.Provider value={appearance}>{children}</ThemeContext.Provider>
       </I18nContext.Provider>
     </LanguageContext.Provider>
   )

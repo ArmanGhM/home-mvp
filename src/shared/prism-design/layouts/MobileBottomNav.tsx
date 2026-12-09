@@ -1,6 +1,4 @@
-import { m } from 'motion/react'
 import { Link, useLocation } from 'react-router'
-import { PRISM_SNAPPY_SPRING } from '../animations/presets'
 import { BookOpenIcon, HomeIcon, LayersIcon, UsersIcon } from '../components/icons/index'
 import { getActiveNavTo, navItems } from '../data/navigation'
 import { useI18n } from '../hooks/useI18n'
@@ -37,7 +35,7 @@ export function MobileBottomNav() {
               const Icon = NAV_ICONS[item.id] ?? HomeIcon
               return (
                 <li key={item.to} className="min-w-0">
-                  <m.div whileTap={{ scale: 0.92 }} transition={PRISM_SNAPPY_SPRING}>
+                  <div className="transition-transform duration-150 active:scale-[0.92]">
                     <Link
                       to={item.to}
                       aria-current={active ? 'page' : undefined}
@@ -47,19 +45,17 @@ export function MobileBottomNav() {
                       )}
                     >
                       {active ? (
-                        <m.span
-                          layoutId="mobile-bottom-active-pill"
+                        <span
                           aria-hidden="true"
-                          transition={PRISM_SNAPPY_SPRING}
                           className="absolute inset-0 rounded-full bg-[linear-gradient(135deg,#ff5a00_0%,#ff7a14_55%,#ffb000_100%)] shadow-[0_6px_18px_-4px_rgb(255_95_0/0.58)]"
                         />
                       ) : null}
-                      <m.span animate={active ? { y: -0.5, scale: 1.08 } : { y: 0, scale: 1 }} transition={PRISM_SNAPPY_SPRING} className="relative z-10">
+                      <span className={cn('relative z-10 transition-transform duration-200', active ? '-translate-y-0.5 scale-105' : 'translate-y-0 scale-100')}>
                         <Icon size={18} strokeWidth={active ? 2.3 : 1.75} aria-hidden="true" />
-                      </m.span>
+                      </span>
                       <span className={cn('relative z-10 max-w-full truncate text-[11px] leading-tight whitespace-nowrap', active ? 'font-semibold' : 'font-medium')}>{t.nav[item.id]}</span>
                     </Link>
-                  </m.div>
+                  </div>
                 </li>
               )
             })}

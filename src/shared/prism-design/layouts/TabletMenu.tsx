@@ -1,7 +1,5 @@
-import { m } from 'motion/react'
 import { useRef } from 'react'
 import { Link } from 'react-router'
-import { PRISM_EASE, PRISM_SNAPPY_SPRING } from '../animations/presets'
 import { ArrowUpRightIcon, BookOpenIcon, HomeIcon, LayersIcon, UsersIcon } from '../components/icons/index'
 import { Button } from '../components/ui/Button'
 import { formatNumber } from '../i18n/index'
@@ -9,7 +7,6 @@ import { navItems } from '../data/navigation'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import { useI18n } from '../hooks/useI18n'
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll'
-import { usePrefersReducedMotion } from '../hooks/useMediaQuery'
 import type { NavId } from '../types/index'
 import { cn } from '../utils/cn'
 
@@ -28,7 +25,6 @@ interface TabletMenuProps {
 
 export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
   const { t, locale } = useI18n()
-  const reducedMotion = usePrefersReducedMotion()
   const panelRef = useRef<HTMLDivElement>(null)
   const visibleItems = navItems.filter((item) => item.id !== 'about')
 
@@ -37,23 +33,23 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
 
   return (
     <div className="hidden md:block lg:hidden">
-      <m.div
+      <div
         aria-hidden="true"
         onClick={onClose}
-        initial={false}
-        animate={open ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ duration: reducedMotion ? 0.01 : 0.22, ease: PRISM_EASE }}
-        className={cn('bg-canvas/70 fixed inset-0 z-0', open ? 'pointer-events-auto visible backdrop-blur-[6px]' : 'pointer-events-none invisible')}
+        className={cn(
+          'bg-canvas/70 fixed inset-0 z-0 transition-opacity duration-200',
+          open ? 'pointer-events-auto visible opacity-100 backdrop-blur-[6px]' : 'pointer-events-none invisible opacity-0',
+        )}
       />
 
-      <m.div
+      <div
         id="tablet-nav-menu"
         ref={panelRef}
         aria-hidden={!open}
-        initial={false}
-        animate={open ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: -10, scale: 0.985 }}
-        transition={{ duration: reducedMotion ? 0.01 : 0.26, ease: PRISM_EASE }}
-        className={cn('pointer-events-none absolute inset-x-[var(--spacing-gutter)] top-full z-10 origin-top pt-3 will-change-transform', open ? 'visible' : 'invisible')}
+        className={cn(
+          'pointer-events-none absolute inset-x-[var(--spacing-gutter)] top-full z-10 origin-top pt-3 transition-[opacity,transform,visibility] duration-250 ease-[var(--ease-out-expo)] will-change-transform',
+          open ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible -translate-y-2.5 scale-[0.985] opacity-0',
+        )}
       >
         <div className={cn('header-glass-scrolled max-w-page relative mx-auto overflow-hidden rounded-2xl border p-5 sm:p-6', open ? 'pointer-events-auto' : 'pointer-events-none')}>
           <nav aria-label={t.a11y.mainNav} className="relative z-10">
@@ -62,16 +58,10 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
                 const active = item.to === activeTo
                 const Icon = NAV_ICONS[item.id] ?? HomeIcon
                 return (
-                  <m.li
+                  <li
                     key={item.to}
-                    initial={false}
-                    animate={open ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-                    transition={{
-                      duration: reducedMotion ? 0.01 : 0.24,
-                      delay: open && !reducedMotion ? 0.03 + i * 0.03 : 0,
-                      ease: PRISM_EASE,
-                    }}
-                    whileTap={reducedMotion ? undefined : { scale: 0.98 }}
+                    style={{ transitionDelay: open ? `${30 + i * 30}ms` : '0ms' }}
+                    className={cn('transition-[opacity,transform] duration-250 ease-[var(--ease-out-expo)] active:scale-[0.98]', open ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0')}
                   >
                     <Link
                       to={item.to}
@@ -87,17 +77,15 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
                       {active ? <span aria-hidden="true" className="pointer-events-none absolute inset-x-4 bottom-0 h-[2px] rounded-full bg-[image:var(--header-nav-underline)]" /> : null}
 
                       <span className="flex min-w-0 items-center gap-3">
-                        <m.span
+                        <span
                           aria-hidden="true"
-                          animate={active ? { scale: 1.04 } : { scale: 1 }}
-                          transition={PRISM_SNAPPY_SPRING}
                           className={cn(
-                            'grid size-10 shrink-0 place-items-center rounded-xl transition-colors duration-200',
-                            active ? 'bg-accent text-accent-fg' : 'bg-fg/[0.05] text-accent-text group-hover:bg-accent/12',
+                            'grid size-10 shrink-0 place-items-center rounded-xl transition-[colors,transform] duration-200',
+                            active ? 'bg-accent text-accent-fg scale-[1.04]' : 'bg-fg/[0.05] text-accent-text group-hover:bg-accent/12 scale-100',
                           )}
                         >
                           <Icon size={18} strokeWidth={active ? 2.25 : 1.85} />
-                        </m.span>
+                        </span>
                         <span className="min-w-0">
                           <span className={cn('block text-[10px] leading-none font-semibold tabular-nums', active ? 'text-accent-text' : 'text-fg-subtle')}>{formatNumber(i + 1, locale, 2)}</span>
                           <span className={cn('mt-1 block truncate text-[0.96rem] whitespace-nowrap', active ? 'font-bold' : 'font-semibold')}>{t.nav[item.id]}</span>
@@ -114,7 +102,7 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
                         )}
                       />
                     </Link>
-                  </m.li>
+                  </li>
                 )
               })}
             </ul>
@@ -130,7 +118,7 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
             </Button>
           </div>
         </div>
-      </m.div>
+      </div>
     </div>
   )
 }

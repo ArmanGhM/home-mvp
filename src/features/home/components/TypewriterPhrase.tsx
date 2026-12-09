@@ -10,6 +10,8 @@ interface TypewriterPhraseProps {
 export function TypewriterPhrase({ phrases, className }: TypewriterPhraseProps) {
   const { line1Text, line2Text, activeLine, activeFullPhrase, isStatic, isTypingOrDeleting } = useTypewriter({
     phrases,
+    startComplete: true,
+    pauseAfterTypeMs: 2400,
   })
 
   const caret = !isStatic ? (
