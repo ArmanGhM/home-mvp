@@ -11,6 +11,7 @@ import { projects } from '../../../shared/data/projects'
 import { HeroSection } from '../components/HeroSection'
 import { TeamPreview } from '../components/TeamPreview'
 import { ProjectsShowcase } from '../components/ProjectsShowcase'
+import { InsightsPreview } from '../components/InsightsPreview'
 import ContactForm, { FORMSPREE_ENDPOINT } from '../components/ContactForm'
 import { mockMatchMedia } from '../hooks/mockMatchMedia'
 
@@ -102,7 +103,6 @@ describe('Package A visual integration', () => {
 
   it('caps Home insights at most 5 articles, renders the 3 About principles + 4 scopes, and omits Team on GitHub from ContactSection', async () => {
     const { AboutSection } = await import('../components/AboutSection')
-    const { InsightsPreview } = await import('../components/InsightsPreview')
     const { ContactSection } = await import('../components/ContactSection')
 
     const { container } = renderDesign(
@@ -128,10 +128,52 @@ describe('Package A visual integration', () => {
     const insightCards = container.querySelectorAll('#insights article')
     expect(insightCards.length).toBeGreaterThan(0)
     expect(insightCards.length).toBeLessThanOrEqual(5)
+    expect(container.querySelector('#insights a[href="/blog"]')).not.toBeNull()
 
     const contact = container.querySelector('#contact')
     expect(contact?.textContent).not.toContain('Team on GitHub')
     expect(contact?.textContent).toContain('Direct inquiry routing')
+  })
+
+  it('renders equal-weight Projects and Insights cards without featured labels and enables mobile carousel region on small viewports', () => {
+    mockMatchMedia((query) => query.includes('prefers-reduced-motion') || query.includes('max-width: 767px'))
+
+    const { container } = renderDesign(
+      <>
+        <ProjectsShowcase />
+        <InsightsPreview />
+      </>,
+      'en',
+    )
+
+    const projectCards = container.querySelectorAll('#projects article')
+    expect(projectCards.length).toBeGreaterThan(0)
+    expect(projectCards.length).toBeLessThanOrEqual(5)
+    expect(container.querySelector('#projects a[href="/projects"]')).not.toBeNull()
+    expect(container.querySelector('#projects')?.textContent).not.toContain('Featured Case Study')
+
+    const insightRegion = container.querySelector('#insights [role="region"][aria-roledescription="carousel"]')
+    expect(insightRegion).not.toBeNull()
+    const slides = insightRegion?.querySelectorAll('[aria-roledescription="slide"]')
+    const insightCards = container.querySelectorAll('#insights article')
+    expect(slides?.length).toBe(insightCards.length)
+    expect(container.querySelector('#insights')?.textContent).not.toContain('Lead Essay')
+    expect(container.querySelector('#insights a[href="/blog"]')).not.toBeNull()
+  })
+
+  it('renders ProjectsShowcase and InsightsPreview cleanly in Persian RTL mode', () => {
+    const { container } = renderDesign(
+      <>
+        <ProjectsShowcase />
+        <InsightsPreview />
+      </>,
+      'fa',
+    )
+
+    expect(container.querySelector('#projects a[href="/projects"]')).not.toBeNull()
+    expect(container.querySelector('#insights a[href="/blog"]')).not.toBeNull()
+    expect(container.querySelectorAll('#projects article').length).toBeLessThanOrEqual(5)
+    expect(container.querySelectorAll('#insights article').length).toBeLessThanOrEqual(5)
   })
 
   it('switches between Dark Prismatic and Warm Stone Light themes on HomePage while keeping single eager hero LCP image', async () => {
