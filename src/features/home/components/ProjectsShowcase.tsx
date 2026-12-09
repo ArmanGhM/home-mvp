@@ -41,234 +41,139 @@ const ProjectsBackdrop = memo(function ProjectsBackdrop() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none [contain:strict] rtl:-scale-x-100">
-      {/* Desktop & Laptop Bold Angular PRISM4 Geometry (>= 1024px) */}
-      <svg viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false" className="hidden size-full lg:block">
+      {/* Desktop & Tablet Bold Architectural Studio Geometry */}
+      <svg viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false" className="hidden size-full md:block">
         <defs>
           <linearGradient id={`${uid}-p-plane`} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="var(--proj-plane-a)" />
-            <stop offset="0.55" stopColor="var(--proj-plane-mid)" />
             <stop offset="1" stopColor="var(--proj-plane-b)" />
           </linearGradient>
-          <linearGradient id={`${uid}-p-tri-back`} x1="0.1" y1="0" x2="0.9" y2="1">
-            <stop offset="0" stopColor="#ff944d" stopOpacity="0.16" />
-            <stop offset="0.6" stopColor="#e96320" stopOpacity="0.06" />
-            <stop offset="1" stopColor="#e96320" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id={`${uid}-p-tri-l`} x1="0.08" y1="0" x2="0.88" y2="1">
-            <stop offset="0" stopColor="#d45212" stopOpacity="0.34" />
-            <stop offset="0.54" stopColor="#ff7628" stopOpacity="0.16" />
+          <linearGradient id={`${uid}-p-tri-l`} x1="0.1" y1="0" x2="0.88" y2="1">
+            <stop offset="0" stopColor="#d45212" stopOpacity="0.24" />
+            <stop offset="0.58" stopColor="#ff7628" stopOpacity="0.12" />
             <stop offset="1" stopColor="#ff944d" stopOpacity="0.02" />
           </linearGradient>
           <linearGradient id={`${uid}-p-tri-r`} x1="0.05" y1="0" x2="0.92" y2="1">
-            <stop offset="0" stopColor="#ffbe6b" stopOpacity="0.44" />
-            <stop offset="0.52" stopColor="#e96320" stopOpacity="0.2" />
-            <stop offset="1" stopColor="#ff7628" stopOpacity="0.03" />
+            <stop offset="0" stopColor="#ffb35c" stopOpacity="0.34" />
+            <stop offset="0.52" stopColor="#e96320" stopOpacity="0.16" />
+            <stop offset="1" stopColor="#ff7628" stopOpacity="0.02" />
           </linearGradient>
           <linearGradient id={`${uid}-p-bar`} x1="0" y1="0" x2="1" y2="0.4">
-            <stop offset="0" stopColor="#e96320" stopOpacity="0.36" />
-            <stop offset="0.65" stopColor="#ffb35c" stopOpacity="0.18" />
+            <stop offset="0" stopColor="#e96320" stopOpacity="0.28" />
+            <stop offset="0.65" stopColor="#ffb35c" stopOpacity="0.16" />
             <stop offset="1" stopColor="#ff7628" stopOpacity="0.02" />
           </linearGradient>
           <linearGradient id={`${uid}-p-stroke`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#ffb35c" stopOpacity="0.72" />
-            <stop offset="0.58" stopColor="#e96320" stopOpacity="0.34" />
-            <stop offset="1" stopColor="#e96320" stopOpacity="0.06" />
+            <stop offset="0" stopColor="#ff944d" stopOpacity="0.62" />
+            <stop offset="0.6" stopColor="#e96320" stopOpacity="0.28" />
+            <stop offset="1" stopColor="#e96320" stopOpacity="0.04" />
           </linearGradient>
           <linearGradient id={`${uid}-p-blue`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#2563eb" stopOpacity="0.26" />
-            <stop offset="0.65" stopColor="#60a5fa" stopOpacity="0.11" />
-            <stop offset="1" stopColor="#3b82f6" stopOpacity="0.015" />
+            <stop offset="0" stopColor="#2563eb" stopOpacity="0.22" />
+            <stop offset="0.65" stopColor="#60a5fa" stopOpacity="0.09" />
+            <stop offset="1" stopColor="#3b82f6" stopOpacity="0.01" />
           </linearGradient>
           <pattern id={`${uid}-p-dots`} width="14" height="14" patternUnits="userSpaceOnUse">
-            <circle cx="3" cy="3" r="1.2" fill="var(--proj-dot)" />
+            <circle cx="3" cy="3" r="1.15" fill="var(--proj-dot)" />
           </pattern>
           <mask id={`${uid}-p-aperture`}>
             <rect width="1440" height="860" fill="#fff" />
-            <path d="M1212 214 1334 432H1090Z" fill="#000" />
+            <path d="M1204 216 1324 430H1084Z" fill="#000" />
           </mask>
           <mask id={`${uid}-p-dot-wedge`}>
-            <path d="M1212 -44 1212 504H896Z" fill="#fff" />
-            <path d="M1212 214 1334 432H1090Z" fill="#000" />
+            <path d="M1204 -42 1204 494H894Z" fill="#fff" />
+            <path d="M1204 216 1324 430H1084Z" fill="#000" />
           </mask>
         </defs>
 
-        {/* Diagonal Structural Split Plane & Drafting Construction Vectors */}
-        <polygon points="-40,652 1480,144 1480,880 -40,880" fill={`url(#${uid}-p-plane)`} />
-        <line x1="-40" y1="652" x2="1480" y2="144" stroke="var(--proj-rule)" strokeWidth="1.15" />
+        {/* Diagonal Architectural Structural Plane & Bold 22deg Dividing Vector */}
+        <polygon points="-40,660 1480,144 1480,880 -40,880" fill={`url(#${uid}-p-plane)`} />
+        <line x1="-40" y1="660" x2="1480" y2="144" stroke="var(--proj-rule)" strokeWidth="1.1" />
         <line x1="0" y1="184" x2="1440" y2="184" stroke="var(--proj-rule)" strokeWidth="0.8" />
-        <line x1="640" y1="42" x2="1212" y2="42" stroke={`url(#${uid}-p-stroke)`} strokeWidth="0.95" />
-        <line x1="896" y1="504" x2="1480" y2="504" stroke="var(--proj-rule)" strokeWidth="0.75" strokeDasharray="5 7" />
+        <line x1="654" y1="42" x2="1204" y2="42" stroke={`url(#${uid}-p-stroke)`} strokeWidth="0.9" />
 
-        {/* Layered Supporting Cropped Triangle Silhouette Behind Main Apex */}
-        <path d="M1056 -84 1404 516H708Z" fill={`url(#${uid}-p-tri-back)`} stroke="var(--proj-rule)" strokeWidth="0.95" />
-        <line x1="1056" y1="-84" x2="1056" y2="516" stroke="var(--proj-rule)" strokeWidth="0.75" />
+        {/* Back Cropped Supporting Triangle Silhouette for Architectural Depth */}
+        <path d="M1076 -72 1396 494H756Z" stroke="var(--proj-rule)" strokeWidth="0.95" />
+        <line x1="1076" y1="-72" x2="1076" y2="494" stroke="var(--proj-rule)" strokeWidth="0.7" />
 
-        {/* Monumental Upper-End PRISM4 Split-Triangle Signature + Masked Dot-Matrix Plane */}
+        {/* Monumental 3-Facet Upper-End PRISM4 Split Triangle + Masked Dot-Matrix Facet */}
         <g mask={`url(#${uid}-p-dot-wedge)`}>
-          <rect x="888" y="-50" width="336" height="560" fill={`url(#${uid}-p-dots)`} />
+          <rect x="880" y="-48" width="340" height="550" fill={`url(#${uid}-p-dots)`} />
         </g>
         <g mask={`url(#${uid}-p-aperture)`}>
-          <path d="M1212 -44 1212 504H896Z" fill={`url(#${uid}-p-tri-l)`} />
-          <path d="M1212 -44 1528 504H1212Z" fill={`url(#${uid}-p-tri-r)`} />
+          <path d="M1204 -42 1204 494H894Z" fill={`url(#${uid}-p-tri-l)`} />
+          <path d="M1204 -42 1514 494H1204Z" fill={`url(#${uid}-p-tri-r)`} />
         </g>
-        <path d="M1212 -44 1528 504H896Z" stroke={`url(#${uid}-p-stroke)`} strokeWidth="1.4" />
-        <line x1="1212" y1="-44" x2="1212" y2="504" stroke={`url(#${uid}-p-stroke)`} strokeWidth="1.05" opacity="0.84" />
-        <path d="M1212 214 1334 432H1090Z" stroke={`url(#${uid}-p-stroke)`} strokeWidth="1.15" />
+        <path d="M1204 -42 1514 494H894Z" stroke={`url(#${uid}-p-stroke)`} strokeWidth="1.35" />
+        <line x1="1204" y1="-42" x2="1204" y2="494" stroke={`url(#${uid}-p-stroke)`} strokeWidth="1" opacity="0.78" />
+        <path d="M1204 216 1324 430H1084Z" stroke={`url(#${uid}-p-stroke)`} strokeWidth="1.1" />
 
-        {/* Cropped Lower-End Corner Prism Slice & Intersecting Tilted Orange Bar */}
-        <polygon points="884,186 1060,124 1078,172 902,234" fill={`url(#${uid}-p-bar)`} stroke="#ff944d" strokeOpacity="0.48" strokeWidth="0.95" />
-        <path d="M1344 654 1480 886H1208Z" fill={`url(#${uid}-p-tri-back)`} stroke="#ff944d" strokeOpacity="0.34" strokeWidth="0.95" />
+        {/* Diagonal Tilted Bar & Architectural Square/Column Anchors */}
+        <polygon points="884,186 1054,126 1072,174 902,234" fill={`url(#${uid}-p-bar)`} stroke="#ff944d" strokeOpacity="0.42" strokeWidth="0.9" />
+        <rect x="52" y="84" width="106" height="328" rx="2" fill="var(--proj-rect)" stroke="var(--proj-rule)" strokeWidth="0.95" />
+        <rect x="122" y="132" width="84" height="84" rx="1.5" stroke={`url(#${uid}-p-stroke)`} strokeWidth="1.05" />
+        <rect x="122" y="132" width="12" height="12" fill="#e96320" fillOpacity="0.65" />
+        <rect x="194" y="204" width="12" height="12" fill="#f59a48" fillOpacity="0.55" />
 
-        {/* Architectural Rectangles & Precision Corner Squares (Upper-Start) */}
-        <rect x="52" y="84" width="110" height="332" rx="2" fill="var(--proj-rect)" stroke="var(--proj-rule)" strokeWidth="1" />
-        <rect x="122" y="132" width="88" height="88" rx="1.5" stroke={`url(#${uid}-p-stroke)`} strokeWidth="1.1" />
-        <rect x="122" y="132" width="13" height="13" fill="#e96320" fillOpacity="0.72" />
-        <rect x="197" y="207" width="13" height="13" fill="#ffaa54" fillOpacity="0.62" />
+        {/* Lower-Start Sapphire Diagonal Wedge & Counterpoint Split Triangle */}
+        <polygon points="-24,876 346,568 486,876" fill={`url(#${uid}-p-blue)`} />
+        <path d="M156 544 294 792H18Z" fill={`url(#${uid}-p-blue)`} stroke="#3b82f6" strokeOpacity="0.4" strokeWidth="1.1" />
+        <path d="M156 628 224 750H88Z" stroke="#60a5fa" strokeOpacity="0.34" strokeWidth="0.9" />
+        <line x1="156" y1="544" x2="432" y2="544" stroke="#60a5fa" strokeOpacity="0.32" strokeWidth="0.85" />
 
-        {/* Restrained Lower-Start Sapphire Diagonal Wedge & Dual Counterpoint Triangles */}
-        <polygon points="-28,876 352,556 504,876" fill={`url(#${uid}-p-blue)`} />
-        <path d="M158 544 298 794H18Z" fill={`url(#${uid}-p-blue)`} stroke="#3b82f6" strokeOpacity="0.46" strokeWidth="1.15" />
-        <path d="M158 628 228 752H88Z" stroke="#60a5fa" strokeOpacity="0.38" strokeWidth="0.95" />
-        <line x1="158" y1="544" x2="438" y2="544" stroke="#60a5fa" strokeOpacity="0.36" strokeWidth="0.9" />
-
-        {/* Purposeful Subtle Kinetic Wireframes (Compositor Transform + Opacity Only) */}
+        {/* Kinetic Wireframe Overlays (Compositor Transform + Opacity Only, >= 768px) */}
         <g className={sectionStyles.prismFloatSlow}>
-          <path d="M1212 -18 1502 492H922Z" stroke="#ff944d" strokeOpacity="0.36" strokeWidth="1" />
-          <path d="M1212 198 1348 442H1076Z" stroke="#ffb35c" strokeOpacity="0.4" strokeWidth="0.9" />
+          <path d="M1204 -18 1492 484H916Z" stroke="#ff944d" strokeOpacity="0.32" strokeWidth="0.95" />
+          <path d="M1204 202 1336 438H1072Z" stroke="#ffb35c" strokeOpacity="0.36" strokeWidth="0.85" />
         </g>
         <g className={sectionStyles.prismFloatCounter}>
-          <rect x="108" y="118" width="116" height="116" rx="1.5" stroke="#ff8533" strokeOpacity="0.32" strokeWidth="0.9" />
-          <path d="M158 524 314 804H2Z" stroke="#60a5fa" strokeOpacity="0.32" strokeWidth="0.95" />
+          <rect x="108" y="118" width="112" height="112" rx="1.5" stroke="#ff8533" strokeOpacity="0.28" strokeWidth="0.85" />
+          <path d="M156 526 310 802H2Z" stroke="#60a5fa" strokeOpacity="0.28" strokeWidth="0.9" />
         </g>
       </svg>
 
-      {/* Dedicated Tablet Architectural Composition (768px - 1023px) */}
-      <svg viewBox="0 0 900 960" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false" className="hidden size-full md:block lg:hidden">
-        <defs>
-          <linearGradient id={`${uid}-pt-plane`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="var(--proj-plane-a)" />
-            <stop offset="1" stopColor="var(--proj-plane-b)" />
-          </linearGradient>
-          <linearGradient id={`${uid}-pt-tri-l`} x1="0.1" y1="0" x2="0.9" y2="1">
-            <stop offset="0" stopColor="#d45212" stopOpacity="0.32" />
-            <stop offset="0.65" stopColor="#ff7628" stopOpacity="0.12" />
-            <stop offset="1" stopColor="#ff944d" stopOpacity="0.02" />
-          </linearGradient>
-          <linearGradient id={`${uid}-pt-tri-r`} x1="0.05" y1="0" x2="0.95" y2="1">
-            <stop offset="0" stopColor="#ffbe6b" stopOpacity="0.4" />
-            <stop offset="0.6" stopColor="#e96320" stopOpacity="0.16" />
-            <stop offset="1" stopColor="#ff7628" stopOpacity="0.02" />
-          </linearGradient>
-          <linearGradient id={`${uid}-pt-stroke`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#ffb35c" stopOpacity="0.68" />
-            <stop offset="0.7" stopColor="#e96320" stopOpacity="0.24" />
-            <stop offset="1" stopColor="#e96320" stopOpacity="0.05" />
-          </linearGradient>
-          <linearGradient id={`${uid}-pt-blue`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#2563eb" stopOpacity="0.24" />
-            <stop offset="1" stopColor="#3b82f6" stopOpacity="0.02" />
-          </linearGradient>
-          <pattern id={`${uid}-pt-dots`} width="13" height="13" patternUnits="userSpaceOnUse">
-            <circle cx="3" cy="3" r="1.1" fill="var(--proj-dot)" />
-          </pattern>
-          <mask id={`${uid}-pt-aperture`}>
-            <rect width="900" height="960" fill="#fff" />
-            <path d="M744 134 824 278H664Z" fill="#000" />
-          </mask>
-          <mask id={`${uid}-pt-dot-wedge`}>
-            <path d="M744 -28 744 334H534Z" fill="#fff" />
-            <path d="M744 134 824 278H664Z" fill="#000" />
-          </mask>
-        </defs>
-
-        <polygon points="-20,710 920,256 920,980 -20,980" fill={`url(#${uid}-pt-plane)`} />
-        <line x1="-20" y1="710" x2="920" y2="256" stroke="var(--proj-rule)" strokeWidth="1" />
-        <line x1="0" y1="168" x2="900" y2="168" stroke="var(--proj-rule)" strokeWidth="0.75" />
-
-        <path d="M640 -48 866 346H414Z" stroke="var(--proj-rule)" strokeWidth="0.85" />
-        <g mask={`url(#${uid}-pt-dot-wedge)`}>
-          <rect x="526" y="-32" width="224" height="372" fill={`url(#${uid}-pt-dots)`} />
-        </g>
-        <g mask={`url(#${uid}-pt-aperture)`}>
-          <path d="M744 -28 744 334H534Z" fill={`url(#${uid}-pt-tri-l)`} />
-          <path d="M744 -28 954 334H744Z" fill={`url(#${uid}-pt-tri-r)`} />
-        </g>
-        <path d="M744 -28 954 334H534Z" stroke={`url(#${uid}-pt-stroke)`} strokeWidth="1.2" />
-        <line x1="744" y1="-28" x2="744" y2="334" stroke={`url(#${uid}-pt-stroke)`} strokeWidth="0.9" />
-        <path d="M744 134 824 278H664Z" stroke={`url(#${uid}-pt-stroke)`} strokeWidth="1" />
-
-        <rect x="34" y="74" width="76" height="236" rx="2" fill="var(--proj-rect)" stroke="var(--proj-rule)" strokeWidth="0.9" />
-        <rect x="86" y="108" width="60" height="60" rx="1.5" stroke={`url(#${uid}-pt-stroke)`} strokeWidth="0.95" />
-        <rect x="86" y="108" width="10" height="10" fill="#e96320" fillOpacity="0.68" />
-
-        <polygon points="-20,972 246,722 362,972" fill={`url(#${uid}-pt-blue)`} />
-        <path d="M124 676 232 872H16Z" fill={`url(#${uid}-pt-blue)`} stroke="#3b82f6" strokeOpacity="0.4" strokeWidth="1.05" />
-        <path d="M124 742 178 838H70Z" stroke="#60a5fa" strokeOpacity="0.32" strokeWidth="0.85" />
-
-        <g className={sectionStyles.prismFloatSlow}>
-          <path d="M744 -8 938 326H550Z" stroke="#ff944d" strokeOpacity="0.3" strokeWidth="0.9" />
-        </g>
-        <g className={sectionStyles.prismFloatCounter}>
-          <path d="M124 660 244 878H4Z" stroke="#60a5fa" strokeOpacity="0.28" strokeWidth="0.85" />
-        </g>
-      </svg>
-
-      {/* Recomposed Lightweight Mobile Geometry (< 768px, Static) */}
+      {/* Recomposed Mobile Architectural Geometry (< 768px, Static) */}
       <svg viewBox="0 0 420 760" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false" className="block size-full md:hidden">
         <defs>
           <linearGradient id={`${uid}-pm-plane`} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="var(--proj-plane-a)" />
             <stop offset="1" stopColor="var(--proj-plane-b)" />
           </linearGradient>
-          <linearGradient id={`${uid}-pm-warm-l`} x1="0.1" y1="0" x2="0.88" y2="1">
-            <stop offset="0" stopColor="#d45212" stopOpacity="0.3" />
-            <stop offset="0.65" stopColor="#ff7628" stopOpacity="0.11" />
-            <stop offset="1" stopColor="#ff8533" stopOpacity="0.01" />
-          </linearGradient>
-          <linearGradient id={`${uid}-pm-warm-r`} x1="0.1" y1="0" x2="0.88" y2="1">
-            <stop offset="0" stopColor="#ffbe6b" stopOpacity="0.36" />
-            <stop offset="0.68" stopColor="#e96320" stopOpacity="0.13" />
+          <linearGradient id={`${uid}-pm-warm`} x1="0.12" y1="0" x2="0.88" y2="1">
+            <stop offset="0" stopColor="#e96320" stopOpacity="0.26" />
+            <stop offset="0.68" stopColor="#ff8533" stopOpacity="0.09" />
             <stop offset="1" stopColor="#ff8533" stopOpacity="0.01" />
           </linearGradient>
           <linearGradient id={`${uid}-pm-stroke`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#ffb35c" stopOpacity="0.62" />
-            <stop offset="1" stopColor="#e96320" stopOpacity="0.1" />
+            <stop offset="0" stopColor="#ff944d" stopOpacity="0.54" />
+            <stop offset="1" stopColor="#e96320" stopOpacity="0.08" />
           </linearGradient>
           <linearGradient id={`${uid}-pm-blue`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#2563eb" stopOpacity="0.24" />
+            <stop offset="0" stopColor="#2563eb" stopOpacity="0.2" />
             <stop offset="1" stopColor="#3b82f6" stopOpacity="0.02" />
           </linearGradient>
           <pattern id={`${uid}-pm-dots`} width="12" height="12" patternUnits="userSpaceOnUse">
             <circle cx="2.5" cy="2.5" r="1" fill="var(--proj-dot)" />
           </pattern>
-          <mask id={`${uid}-pm-aperture`}>
-            <rect width="420" height="760" fill="#fff" />
-            <path d="M324 102 378 198H270Z" fill="#000" />
-          </mask>
           <mask id={`${uid}-pm-dot-wedge`}>
             <path d="M324 -20 324 252H172Z" fill="#fff" />
-            <path d="M324 102 378 198H270Z" fill="#000" />
           </mask>
         </defs>
 
-        <polygon points="-20,564 440,264 440,780 -20,780" fill={`url(#${uid}-pm-plane)`} />
-        <line x1="-20" y1="564" x2="440" y2="264" stroke="var(--proj-rule)" strokeWidth="1" />
+        <polygon points="-20,560 440,260 440,780 -20,780" fill={`url(#${uid}-pm-plane)`} />
+        <line x1="-20" y1="560" x2="440" y2="260" stroke="var(--proj-rule)" strokeWidth="0.95" />
 
         <g mask={`url(#${uid}-pm-dot-wedge)`}>
           <rect x="170" y="-24" width="160" height="280" fill={`url(#${uid}-pm-dots)`} />
         </g>
-        <g mask={`url(#${uid}-pm-aperture)`}>
-          <path d="M324 -20 324 252H172Z" fill={`url(#${uid}-pm-warm-l)`} />
-          <path d="M324 -20 476 252H324Z" fill={`url(#${uid}-pm-warm-r)`} />
-        </g>
-        <path d="M324 -20 476 252H172Z" stroke={`url(#${uid}-pm-stroke)`} strokeWidth="1.1" />
-        <line x1="324" y1="-20" x2="324" y2="252" stroke={`url(#${uid}-pm-stroke)`} strokeWidth="0.9" opacity="0.72" />
-        <path d="M324 102 378 198H270Z" stroke={`url(#${uid}-pm-stroke)`} strokeWidth="0.95" opacity="0.88" />
+        <path d="M324 -20 476 252H172Z" fill={`url(#${uid}-pm-warm)`} stroke={`url(#${uid}-pm-stroke)`} strokeWidth="1.05" />
+        <line x1="324" y1="-20" x2="324" y2="252" stroke={`url(#${uid}-pm-stroke)`} strokeWidth="0.85" opacity="0.68" />
+        <path d="M324 102 378 198H270Z" stroke={`url(#${uid}-pm-stroke)`} strokeWidth="0.95" opacity="0.84" />
 
-        <rect x="20" y="68" width="54" height="54" rx="1.5" stroke={`url(#${uid}-pm-stroke)`} strokeWidth="0.95" opacity="0.6" />
-        <rect x="20" y="68" width="9" height="9" fill="#e96320" fillOpacity="0.68" />
+        <rect x="20" y="68" width="56" height="56" rx="1.5" stroke={`url(#${uid}-pm-stroke)`} strokeWidth="0.9" opacity="0.54" />
+        <rect x="20" y="68" width="9" height="9" fill="#e96320" fillOpacity="0.6" />
 
-        <path d="M88 564 184 736H-8Z" fill={`url(#${uid}-pm-blue)`} stroke="#3b82f6" strokeOpacity="0.38" strokeWidth="1" />
+        <path d="M88 564 184 736H-8Z" fill={`url(#${uid}-pm-blue)`} stroke="#3b82f6" strokeOpacity="0.32" strokeWidth="0.95" />
       </svg>
     </div>
   )

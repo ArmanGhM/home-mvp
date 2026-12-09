@@ -8,21 +8,19 @@
   overflow-x: clip;
   padding-block: clamp(2.45rem, 1.85rem + 1.5vw, 3.5rem);
   border-block: 1px solid var(--line);
-  --proj-plane-a: rgb(233 99 32 / 0.055);
-  --proj-plane-mid: rgb(23 22 20 / 0.032);
-  --proj-plane-b: rgb(37 99 235 / 0.065);
-  --proj-rect: rgb(233 99 32 / 0.075);
-  --proj-rule: rgb(23 22 20 / 0.13);
-  --proj-dot: rgb(23 22 20 / 0.2);
+  --proj-plane-a: rgb(23 22 20 / 0.045);
+  --proj-plane-b: rgb(37 99 235 / 0.045);
+  --proj-rect: rgb(233 99 32 / 0.055);
+  --proj-rule: rgb(23 22 20 / 0.12);
+  --proj-dot: rgb(23 22 20 / 0.18);
 }
 
 :global(.dark) .section {
-  --proj-plane-a: rgb(255 118 40 / 0.065);
-  --proj-plane-mid: rgb(255 255 255 / 0.025);
-  --proj-plane-b: rgb(59 130 246 / 0.095);
-  --proj-rect: rgb(255 118 40 / 0.09);
-  --proj-rule: rgb(245 243 239 / 0.16);
-  --proj-dot: rgb(255 170 84 / 0.26);
+  --proj-plane-a: rgb(255 255 255 / 0.032);
+  --proj-plane-b: rgb(59 130 246 / 0.065);
+  --proj-rect: rgb(255 118 40 / 0.075);
+  --proj-rule: rgb(245 243 239 / 0.14);
+  --proj-dot: rgb(255 170 84 / 0.24);
 }
 
 @media (min-width: 1024px) and (max-height: 800px) {
@@ -37,93 +35,19 @@
   }
 }
 
-/* Luminous Studio Gradient Field (Orange-Amber Dominant + Restrained Sapphire Counterpoint) */
+/* Clean Architectural Studio Ground so Geometric Planes Read With Precision */
 .atmosphere {
   pointer-events: none;
   position: absolute;
   inset: 0;
   z-index: -1;
   background-color: #f4efe6;
-  background-image:
-    radial-gradient(
-      ellipse 94% 52% at 84% 12%,
-      rgb(233 99 32 / 0.23),
-      rgb(245 154 72 / 0.105) 48%,
-      transparent 78%
-    ),
-    radial-gradient(ellipse 68% 42% at 12% 30%, rgb(255 170 84 / 0.14), transparent 72%),
-    radial-gradient(ellipse 80% 46% at 16% 90%, rgb(37 99 235 / 0.13), transparent 76%),
-    linear-gradient(158deg, #fcf7ee 0%, #f3ece0 52%, #e9eef8 100%);
+  background-image: linear-gradient(158deg, #f9f6ef 0%, #f1ece2 56%, #e8edf6 100%);
 }
 
 :global(.dark) .atmosphere {
-  background-color: #13151f;
-  background-image:
-    radial-gradient(
-      ellipse 96% 52% at 84% 12%,
-      rgb(255 112 36 / 0.29),
-      rgb(233 99 32 / 0.125) 48%,
-      transparent 78%
-    ),
-    radial-gradient(ellipse 68% 42% at 12% 30%, rgb(255 170 84 / 0.125), transparent 72%),
-    radial-gradient(ellipse 80% 46% at 16% 90%, rgb(56 124 246 / 0.18), transparent 76%),
-    linear-gradient(158deg, #211512 0%, #141621 54%, #0e1628 100%);
-}
-
-@media (min-width: 768px) {
-  .atmosphere {
-    background-image:
-      radial-gradient(
-        ellipse 74% 56% at 86% 14%,
-        rgb(233 99 32 / 0.22),
-        rgb(245 154 72 / 0.1) 46%,
-        transparent 76%
-      ),
-      radial-gradient(ellipse 56% 42% at 16% 18%, rgb(255 162 76 / 0.135), transparent 70%),
-      radial-gradient(ellipse 62% 48% at 14% 88%, rgb(37 99 235 / 0.125), transparent 74%),
-      linear-gradient(148deg, #fcf7ee 0%, #f3ece0 52%, #e8eef8 100%);
-  }
-
-  :global(.dark) .atmosphere {
-    background-image:
-      radial-gradient(
-        ellipse 76% 58% at 86% 14%,
-        rgb(255 112 36 / 0.29),
-        rgb(233 99 32 / 0.125) 46%,
-        transparent 76%
-      ),
-      radial-gradient(ellipse 56% 42% at 16% 18%, rgb(255 170 84 / 0.12), transparent 70%),
-      radial-gradient(ellipse 62% 48% at 14% 88%, rgb(56 124 246 / 0.185), transparent 74%),
-      linear-gradient(148deg, #201513 0%, #131621 54%, #0e1628 100%);
-  }
-}
-
-@media (min-width: 1024px) {
-  .atmosphere {
-    background-image:
-      radial-gradient(
-        ellipse 66% 64% at 84% 18%,
-        rgb(233 99 32 / 0.24),
-        rgb(245 154 72 / 0.11) 46%,
-        transparent 76%
-      ),
-      radial-gradient(ellipse 50% 44% at 22% 14%, rgb(255 162 76 / 0.145), transparent 70%),
-      radial-gradient(ellipse 56% 54% at 12% 88%, rgb(37 99 235 / 0.13), transparent 74%),
-      linear-gradient(142deg, #fcf7ee 0%, #f3ece0 52%, #e7eef8 100%);
-  }
-
-  :global(.dark) .atmosphere {
-    background-image:
-      radial-gradient(
-        ellipse 66% 64% at 84% 18%,
-        rgb(255 112 36 / 0.3),
-        rgb(233 99 32 / 0.13) 46%,
-        transparent 76%
-      ),
-      radial-gradient(ellipse 50% 44% at 22% 14%, rgb(255 170 84 / 0.125), transparent 70%),
-      radial-gradient(ellipse 56% 54% at 12% 88%, rgb(56 124 246 / 0.19), transparent 74%),
-      linear-gradient(142deg, #211613 0%, #131621 54%, #0d1628 100%);
-  }
+  background-color: #101219;
+  background-image: linear-gradient(158deg, #16141a 0%, #10121a 56%, #0c1220 100%);
 }
 
 :global([dir='rtl']) .atmosphere {

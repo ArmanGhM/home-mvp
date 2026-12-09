@@ -31,172 +31,87 @@ const InsightsBackdrop = memo(function InsightsBackdrop() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none [contain:strict] rtl:-scale-x-100">
-      {/* Desktop & Laptop Swiss-Editorial Grid & Folio Architecture (>= 1024px) */}
-      <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false" className="hidden size-full lg:block">
+      {/* Desktop & Tablet Swiss-Editorial Publication Grid & Folio Architecture */}
+      <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false" className="hidden size-full md:block">
         <defs>
-          <linearGradient id={`${uid}-i-plate-warm`} x1="0" y1="0" x2="0.4" y2="1">
-            <stop offset="0" stopColor="#e96320" stopOpacity="0.14" />
-            <stop offset="0.55" stopColor="#f59a48" stopOpacity="0.065" />
-            <stop offset="1" stopColor="#c68a43" stopOpacity="0.015" />
-          </linearGradient>
-          <linearGradient id={`${uid}-i-plate-gold`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#f59a48" stopOpacity="0.12" />
-            <stop offset="0.65" stopColor="#c68a43" stopOpacity="0.06" />
-            <stop offset="1" stopColor="#c68a43" stopOpacity="0.01" />
-          </linearGradient>
-          <linearGradient id={`${uid}-i-arc-fill`} x1="0.2" y1="0" x2="0.8" y2="1">
-            <stop offset="0" stopColor="#ff944d" stopOpacity="0.1" />
-            <stop offset="1" stopColor="#e8b36a" stopOpacity="0.01" />
-          </linearGradient>
           <linearGradient id={`${uid}-i-bar`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#d45212" stopOpacity="0.86" />
-            <stop offset="0.65" stopColor="#f59a48" stopOpacity="0.6" />
+            <stop offset="0" stopColor="#d45212" stopOpacity="0.82" />
+            <stop offset="0.65" stopColor="#f59a48" stopOpacity="0.58" />
             <stop offset="1" stopColor="#c68a43" stopOpacity="0.18" />
           </linearGradient>
           <linearGradient id={`${uid}-i-bar-h`} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#e96320" stopOpacity="0.9" />
-            <stop offset="0.7" stopColor="#f59a48" stopOpacity="0.54" />
+            <stop offset="0" stopColor="#e96320" stopOpacity="0.86" />
+            <stop offset="0.7" stopColor="#f59a48" stopOpacity="0.5" />
             <stop offset="1" stopColor="#c68a43" stopOpacity="0" />
           </linearGradient>
           <linearGradient id={`${uid}-i-blue-plate`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#2563eb" stopOpacity="0.18" />
-            <stop offset="0.65" stopColor="#60a5fa" stopOpacity="0.08" />
-            <stop offset="1" stopColor="#60a5fa" stopOpacity="0.015" />
+            <stop offset="0" stopColor="#2563eb" stopOpacity="0.14" />
+            <stop offset="1" stopColor="#60a5fa" stopOpacity="0.04" />
           </linearGradient>
         </defs>
 
-        {/* Structured 5-Column Swiss-Editorial Grid & Horizontal Folio Baselines */}
-        <line x1="84" y1="0" x2="84" y2="760" stroke="var(--edit-line)" strokeWidth="0.9" />
-        <line x1="396" y1="0" x2="396" y2="760" stroke="var(--edit-line)" strokeWidth="0.75" strokeDasharray="4 6" />
-        <line x1="720" y1="0" x2="720" y2="760" stroke="var(--edit-line)" strokeWidth="0.65" strokeDasharray="2 8" />
-        <line x1="1044" y1="0" x2="1044" y2="760" stroke="var(--edit-line)" strokeWidth="0.75" strokeDasharray="4 6" />
-        <line x1="1356" y1="0" x2="1356" y2="760" stroke="var(--edit-line)" strokeWidth="0.9" />
+        {/* Orthogonal 4-Column Publication Grid & Horizontal Baseline Rules */}
+        <line x1="84" y1="0" x2="84" y2="760" stroke="var(--edit-line)" strokeWidth="0.85" />
+        <line x1="456" y1="0" x2="456" y2="760" stroke="var(--edit-line)" strokeWidth="0.75" strokeDasharray="4 6" />
+        <line x1="984" y1="0" x2="984" y2="760" stroke="var(--edit-line)" strokeWidth="0.75" strokeDasharray="4 6" />
+        <line x1="1356" y1="0" x2="1356" y2="760" stroke="var(--edit-line)" strokeWidth="0.85" />
 
         <line x1="0" y1="58" x2="1440" y2="58" stroke="var(--edit-line)" strokeWidth="0.8" />
-        <line x1="0" y1="166" x2="1440" y2="166" stroke="var(--edit-line-strong)" strokeWidth="0.95" />
+        <line x1="0" y1="166" x2="1440" y2="166" stroke="var(--edit-line-strong)" strokeWidth="0.9" />
         <line x1="0" y1="586" x2="1440" y2="586" stroke="var(--edit-line)" strokeWidth="0.8" />
         <line x1="0" y1="696" x2="1440" y2="696" stroke="var(--edit-line)" strokeWidth="0.8" />
 
-        {/* Offset Editorial Folio Plates with Controlled Translucent Gradients */}
-        <rect x="44" y="88" width="232" height="320" rx="2" fill={`url(#${uid}-i-plate-warm)`} stroke="var(--edit-line-strong)" strokeWidth="0.95" />
-        <rect x="44" y="88" width="6" height="128" fill={`url(#${uid}-i-bar)`} />
-        <rect x="68" y="114" width="184" height="96" rx="1" fill="var(--edit-plate-a)" stroke="var(--edit-line)" strokeWidth="0.8" />
-        <rect x="276" y="144" width="120" height="22" fill={`url(#${uid}-i-plate-gold)`} stroke="var(--edit-line)" strokeWidth="0.7" />
+        {/* Layered Offset Rectangular Publication Plates */}
+        <rect x="44" y="88" width="224" height="316" rx="2" fill="var(--edit-plate-a)" stroke="var(--edit-line-strong)" strokeWidth="0.95" />
+        <rect x="44" y="88" width="6" height="122" fill={`url(#${uid}-i-bar)`} />
+        <rect x="68" y="114" width="176" height="92" rx="1" stroke="var(--edit-line)" strokeWidth="0.75" />
 
-        <rect x="972" y="34" width="352" height="164" rx="2" fill={`url(#${uid}-i-plate-gold)`} stroke="var(--edit-line-strong)" strokeWidth="0.95" />
-        <rect x="972" y="34" width="144" height="4" fill={`url(#${uid}-i-bar-h)`} />
+        <rect x="984" y="34" width="336" height="164" rx="2" fill="var(--edit-plate-b)" stroke="var(--edit-line-strong)" strokeWidth="0.95" />
+        <rect x="984" y="34" width="138" height="4" fill={`url(#${uid}-i-bar-h)`} />
 
-        <rect x="1052" y="476" width="332" height="238" rx="2" fill="var(--edit-plate-a)" stroke="var(--edit-line-strong)" strokeWidth="0.95" />
-        <rect x="1118" y="520" width="178" height="124" rx="2" fill={`url(#${uid}-i-blue-plate)`} stroke="#3b82f6" strokeOpacity="0.38" strokeWidth="0.95" />
+        <rect x="1064" y="478" width="318" height="236" rx="2" fill="var(--edit-plate-a)" stroke="var(--edit-line-strong)" strokeWidth="0.95" />
+        <rect x="1128" y="524" width="164" height="116" rx="2" fill={`url(#${uid}-i-blue-plate)`} stroke="#3b82f6" strokeOpacity="0.34" strokeWidth="0.9" />
 
-        {/* Subtle Curved Compass Forms & Partial Quadrant Arc */}
-        <path d="M 1108 58 A 248 248 0 0 0 1356 306 L 1356 58 Z" fill={`url(#${uid}-i-arc-fill)`} />
-        <path d="M 1108 58 A 248 248 0 0 0 1356 306" stroke="var(--edit-arc)" strokeWidth="1.1" />
-        <path d="M 1180 58 A 176 176 0 0 0 1356 234" stroke="#f59a48" strokeOpacity="0.38" strokeWidth="0.95" />
-        <path d="M 84 460 A 236 236 0 0 1 320 696" stroke="var(--edit-arc)" strokeWidth="1.1" />
-        <path d="M 84 532 A 164 164 0 0 1 248 696" stroke="#60a5fa" strokeOpacity="0.34" strokeWidth="0.9" />
+        {/* Concentric Editorial Compass Arcs (Strict Visual Distinction from Projects) */}
+        <path d="M 1116 58 A 240 240 0 0 0 1356 298" stroke="var(--edit-arc)" strokeWidth="1.05" />
+        <path d="M 1188 58 A 168 168 0 0 0 1356 226" stroke="#f59a48" strokeOpacity="0.34" strokeWidth="0.9" />
+        <path d="M 84 466 A 230 230 0 0 1 314 696" stroke="var(--edit-arc)" strokeWidth="1.05" />
+        <path d="M 84 538 A 158 158 0 0 1 242 696" stroke="#60a5fa" strokeOpacity="0.3" strokeWidth="0.85" />
 
-        {/* Editorial Registration Crosshairs (+) */}
+        {/* Swiss Print Registration Crosshairs (+) */}
         <g stroke="var(--edit-crosshair)" strokeWidth="1">
           <path d="M84 157v18M75 166h18" />
           <circle cx="84" cy="166" r="4.5" />
-          <path d="M396 157v18M387 166h18" />
-          <path d="M1044 577v18M1035 586h18" />
-          <circle cx="1044" cy="586" r="4.5" />
+          <path d="M456 157v18M447 166h18" />
+          <path d="M984 577v18M975 586h18" />
+          <circle cx="984" cy="586" r="4.5" />
           <path d="M1356 157v18M1347 166h18" />
         </g>
 
-        {/* Minimal Secondary PRISM4 Triangular Folio Reference Marks */}
-        <path d="M456 140 470 166H442Z" fill="#e96320" fillOpacity="0.2" stroke="#e96320" strokeOpacity="0.62" strokeWidth="0.95" />
-        <line x1="456" y1="140" x2="456" y2="166" stroke="#f59a48" strokeOpacity="0.68" strokeWidth="0.8" />
-        <path d="M1044 598 1052 586H1036Z" fill="#e96320" fillOpacity="0.16" stroke="#f59a48" strokeOpacity="0.45" strokeWidth="0.8" />
+        {/* Modest PRISM4 Brand Reference Triangle Notch on Editorial Baseline */}
+        <path d="M456 140 470 166H442Z" fill="#e96320" fillOpacity="0.16" stroke="#e96320" strokeOpacity="0.58" strokeWidth="0.95" />
+        <line x1="456" y1="140" x2="456" y2="166" stroke="#f59a48" strokeOpacity="0.65" strokeWidth="0.75" />
 
-        {/* Calm Editorial Motion Layer (>= 768px) */}
+        {/* Calm Orthogonal Editorial Kinetic Layer (>= 768px) */}
         <g className={sectionStyles.editorialFloatA}>
-          <rect x="962" y="24" width="372" height="184" rx="2" stroke="#f59a48" strokeOpacity="0.28" strokeWidth="0.85" />
-          <path d="M 1144 58 A 212 212 0 0 0 1356 270" stroke="#e8b36a" strokeOpacity="0.32" strokeWidth="0.85" />
+          <rect x="974" y="24" width="356" height="184" rx="2" stroke="#f59a48" strokeOpacity="0.24" strokeWidth="0.8" />
+          <path d="M 1148 58 A 208 208 0 0 0 1356 266" stroke="#e8b36a" strokeOpacity="0.28" strokeWidth="0.8" />
         </g>
         <g className={sectionStyles.editorialFloatB}>
-          <rect x="1040" y="464" width="356" height="262" rx="2" stroke="#60a5fa" strokeOpacity="0.25" strokeWidth="0.85" />
-          <path d="M 84 494 A 202 202 0 0 1 286 696" stroke="#60a5fa" strokeOpacity="0.28" strokeWidth="0.8" />
-        </g>
-      </svg>
-
-      {/* Dedicated Tablet Editorial Grid Composition (768px - 1023px) */}
-      <svg viewBox="0 0 900 960" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false" className="hidden size-full md:block lg:hidden">
-        <defs>
-          <linearGradient id={`${uid}-it-plate-warm`} x1="0" y1="0" x2="0.4" y2="1">
-            <stop offset="0" stopColor="#e96320" stopOpacity="0.14" />
-            <stop offset="0.65" stopColor="#f59a48" stopOpacity="0.06" />
-            <stop offset="1" stopColor="#c68a43" stopOpacity="0.01" />
-          </linearGradient>
-          <linearGradient id={`${uid}-it-plate-gold`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#f59a48" stopOpacity="0.11" />
-            <stop offset="1" stopColor="#c68a43" stopOpacity="0.01" />
-          </linearGradient>
-          <linearGradient id={`${uid}-it-bar`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#d45212" stopOpacity="0.82" />
-            <stop offset="1" stopColor="#f59a48" stopOpacity="0.22" />
-          </linearGradient>
-          <linearGradient id={`${uid}-it-bar-h`} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#e96320" stopOpacity="0.86" />
-            <stop offset="1" stopColor="#c68a43" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id={`${uid}-it-blue`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#2563eb" stopOpacity="0.16" />
-            <stop offset="1" stopColor="#60a5fa" stopOpacity="0.02" />
-          </linearGradient>
-        </defs>
-
-        <line x1="52" y1="0" x2="52" y2="960" stroke="var(--edit-line)" strokeWidth="0.85" />
-        <line x1="450" y1="0" x2="450" y2="960" stroke="var(--edit-line)" strokeWidth="0.7" strokeDasharray="4 6" />
-        <line x1="848" y1="0" x2="848" y2="960" stroke="var(--edit-line)" strokeWidth="0.85" />
-
-        <line x1="0" y1="62" x2="900" y2="62" stroke="var(--edit-line)" strokeWidth="0.75" />
-        <line x1="0" y1="176" x2="900" y2="176" stroke="var(--edit-line-strong)" strokeWidth="0.9" />
-        <line x1="0" y1="762" x2="900" y2="762" stroke="var(--edit-line)" strokeWidth="0.75" />
-        <line x1="0" y1="888" x2="900" y2="888" stroke="var(--edit-line)" strokeWidth="0.75" />
-
-        <rect x="26" y="86" width="188" height="248" rx="2" fill={`url(#${uid}-it-plate-warm)`} stroke="var(--edit-line-strong)" strokeWidth="0.9" />
-        <rect x="26" y="86" width="5" height="98" fill={`url(#${uid}-it-bar)`} />
-
-        <rect x="598" y="40" width="246" height="136" rx="2" fill={`url(#${uid}-it-plate-gold)`} stroke="var(--edit-line-strong)" strokeWidth="0.9" />
-        <rect x="598" y="40" width="108" height="3.5" fill={`url(#${uid}-it-bar-h)`} />
-
-        <path d="M 678 62 A 170 170 0 0 0 848 232" stroke="var(--edit-arc)" strokeWidth="1" />
-        <path d="M 52 722 A 166 166 0 0 1 218 888" stroke="#60a5fa" strokeOpacity="0.32" strokeWidth="0.9" />
-
-        <g stroke="var(--edit-crosshair)" strokeWidth="0.95">
-          <path d="M52 168v16M44 176h16" />
-          <path d="M848 168v16M840 176h16" />
-          <path d="M450 754v16M442 762h16" />
-        </g>
-
-        <path d="M320 154 332 176H308Z" fill="#e96320" fillOpacity="0.18" stroke="#e96320" strokeOpacity="0.58" strokeWidth="0.9" />
-
-        <rect x="646" y="690" width="202" height="146" rx="2" fill={`url(#${uid}-it-blue)`} stroke="#3b82f6" strokeOpacity="0.34" strokeWidth="0.9" />
-
-        <g className={sectionStyles.editorialFloatA}>
-          <path d="M 708 62 A 140 140 0 0 0 848 202" stroke="#e8b36a" strokeOpacity="0.28" strokeWidth="0.8" />
-        </g>
-        <g className={sectionStyles.editorialFloatB}>
-          <rect x="636" y="680" width="222" height="166" rx="2" stroke="#60a5fa" strokeOpacity="0.22" strokeWidth="0.8" />
+          <rect x="1052" y="466" width="342" height="260" rx="2" stroke="#60a5fa" strokeOpacity="0.22" strokeWidth="0.8" />
+          <path d="M 84 498 A 198 198 0 0 1 282 696" stroke="#60a5fa" strokeOpacity="0.24" strokeWidth="0.75" />
         </g>
       </svg>
 
       {/* Clean Recomposed Mobile Swiss-Editorial Geometry (< 768px, Static) */}
       <svg viewBox="0 0 420 740" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false" className="block size-full md:hidden">
         <defs>
-          <linearGradient id={`${uid}-im-plate`} x1="0" y1="0" x2="0.5" y2="1">
-            <stop offset="0" stopColor="#e96320" stopOpacity="0.14" />
-            <stop offset="1" stopColor="#c68a43" stopOpacity="0.02" />
-          </linearGradient>
           <linearGradient id={`${uid}-im-bar`} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#e96320" stopOpacity="0.86" />
-            <stop offset="1" stopColor="#f59a48" stopOpacity="0.18" />
+            <stop offset="0" stopColor="#e96320" stopOpacity="0.82" />
+            <stop offset="1" stopColor="#f59a48" stopOpacity="0.15" />
           </linearGradient>
           <linearGradient id={`${uid}-im-blue`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#2563eb" stopOpacity="0.16" />
+            <stop offset="0" stopColor="#2563eb" stopOpacity="0.14" />
             <stop offset="1" stopColor="#60a5fa" stopOpacity="0.03" />
           </linearGradient>
         </defs>
@@ -206,19 +121,19 @@ const InsightsBackdrop = memo(function InsightsBackdrop() {
         <line x1="0" y1="148" x2="420" y2="148" stroke="var(--edit-line-strong)" strokeWidth="0.85" />
         <line x1="0" y1="628" x2="420" y2="628" stroke="var(--edit-line)" strokeWidth="0.75" />
 
-        <rect x="16" y="42" width="136" height="148" rx="2" fill={`url(#${uid}-im-plate)`} stroke="var(--edit-line-strong)" strokeWidth="0.85" />
-        <rect x="16" y="42" width="78" height="3.5" fill={`url(#${uid}-im-bar)`} />
+        <rect x="16" y="42" width="136" height="148" rx="2" fill="var(--edit-plate-a)" stroke="var(--edit-line-strong)" strokeWidth="0.85" />
+        <rect x="16" y="42" width="76" height="3.5" fill={`url(#${uid}-im-bar)`} />
 
-        <path d="M 304 42 A 92 92 0 0 0 396 134" stroke="var(--edit-arc)" strokeWidth="1" />
-        <path d="M 24 536 A 92 92 0 0 1 116 628" stroke="#60a5fa" strokeOpacity="0.3" strokeWidth="0.85" />
+        <path d="M 304 42 A 92 92 0 0 0 396 134" stroke="var(--edit-arc)" strokeWidth="0.95" />
+        <path d="M 24 536 A 92 92 0 0 1 116 628" stroke="#60a5fa" strokeOpacity="0.28" strokeWidth="0.85" />
 
-        <path d="M210 130 220 148H200Z" fill="#e96320" fillOpacity="0.18" stroke="#e96320" strokeOpacity="0.56" strokeWidth="0.85" />
+        <path d="M210 130 220 148H200Z" fill="#e96320" fillOpacity="0.16" stroke="#e96320" strokeOpacity="0.52" strokeWidth="0.85" />
         <g stroke="var(--edit-crosshair)" strokeWidth="0.9">
           <path d="M24 141v14M17 148h14" />
           <path d="M396 621v14M389 628h14" />
         </g>
 
-        <rect x="268" y="556" width="128" height="104" rx="2" fill={`url(#${uid}-im-blue)`} stroke="#3b82f6" strokeOpacity="0.32" strokeWidth="0.85" />
+        <rect x="268" y="556" width="128" height="104" rx="2" fill={`url(#${uid}-im-blue)`} stroke="#3b82f6" strokeOpacity="0.3" strokeWidth="0.85" />
       </svg>
     </div>
   )
