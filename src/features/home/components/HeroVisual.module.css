@@ -17,73 +17,13 @@
   }
 }
 
-.cardFrame {
-  position: relative;
-  border-radius: 1rem;
-  padding: 1px;
-  background: linear-gradient(
-    136deg,
-    rgb(217 74 0 / 0.36) 0%,
-    rgb(255 106 20 / 0.24) 48%,
-    rgb(23 22 20 / 0.14) 100%
-  );
-  box-shadow:
-    0 2px 6px rgb(23 22 20 / 0.05),
-    0 24px 48px -24px rgb(23 22 20 / 0.22);
-}
-
-:global(.dark) .cardFrame {
-  background: linear-gradient(
-    136deg,
-    rgb(255 106 20 / 0.5) 0%,
-    rgb(255 133 51 / 0.28) 48%,
-    rgb(245 243 239 / 0.12) 100%
-  );
-  box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.07) inset,
-    0 28px 58px -24px rgb(0 0 0 / 0.92);
-}
-
-.cardShell {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: calc(1rem - 1px);
-  background: linear-gradient(164deg, #ffffff 0%, #f5f1e8 100%);
-}
-
-:global(.dark) .cardShell {
-  background: linear-gradient(164deg, #161822 0%, #0d0f16 100%);
-}
-
-/* 1. Prismatic Visual Stage */
+/* 1. Prismatic Visual Stage (Open on Continuous Hero Background) */
 .stage {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   touch-action: pan-y;
-  background:
-    radial-gradient(
-      ellipse 74% 64% at 72% 24%,
-      color-mix(in srgb, var(--slide-accent, #ff6a14) 14%, transparent),
-      transparent 68%
-    ),
-    radial-gradient(ellipse 64% 54% at 24% 82%, rgb(217 74 0 / 0.08), transparent 68%),
-    linear-gradient(154deg, #ece7dc 0%, #e4ded1 100%);
-  transition: background 500ms ease;
-}
-
-:global(.dark) .stage {
-  background:
-    radial-gradient(
-      ellipse 78% 68% at 72% 22%,
-      color-mix(in srgb, var(--slide-accent, #ff7628) 22%, transparent),
-      transparent 68%
-    ),
-    radial-gradient(ellipse 66% 58% at 22% 84%, rgb(255 90 0 / 0.14), transparent 70%),
-    linear-gradient(154deg, #12141e 0%, #090b11 100%);
 }
 
 @media (min-width: 1024px) and (max-height: 800px) {
@@ -123,9 +63,9 @@
   z-index: 20;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 0.75rem;
-  padding: 0.75rem 1rem 0;
+  padding: 0.25rem 0 0;
 }
 
 .stageKicker {
@@ -142,18 +82,11 @@
   text-transform: none;
 }
 
-.stageCounter {
-  font-size: 0.76rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--fg);
-}
-
 .watermarkIndex {
   pointer-events: none;
   position: absolute;
-  inset-block-start: 2.1rem;
-  inset-inline-start: 1rem;
+  inset-block-start: 1.75rem;
+  inset-inline-start: 0;
   z-index: 5;
   font-size: clamp(2.8rem, 2.2rem + 2vw, 4.4rem);
   font-weight: 800;
@@ -174,6 +107,8 @@
   position: absolute;
   inset: 0;
   z-index: 10;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
 }
 
 .portraitSlide {
@@ -226,30 +161,12 @@
   object-position: bottom center;
 }
 
-.stageBottomFade {
-  pointer-events: none;
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  z-index: 15;
-  height: 2.75rem;
-  background: linear-gradient(to top, rgb(245 241 232 / 0.92) 0%, transparent 100%);
-}
-
-:global(.dark) .stageBottomFade {
-  background: linear-gradient(to top, rgb(13 15 22 / 0.94) 0%, transparent 100%);
-}
-
 /* 2. Interactive 4-Member Roster Rail */
 .rosterRail {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border-block: 1px solid var(--line);
-  background-color: rgb(23 22 20 / 0.025);
-}
-
-:global(.dark) .rosterRail {
-  background-color: rgb(255 255 255 / 0.025);
+  background-color: transparent;
 }
 
 @media (min-width: 480px) and (max-width: 767px), (min-width: 1024px) {
@@ -353,12 +270,34 @@
 
 /* 3. Editorial Readout & Controls */
 .readout {
-  padding: 0.95rem 1rem 1rem;
+  padding: 0.9rem 0 0;
 }
 
 @media (min-width: 640px) {
   .readout {
-    padding: 1.05rem 1.25rem 1.1rem;
+    padding: 1rem 0 0;
+  }
+}
+
+.memberInfoGlass {
+  border-radius: 0.75rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid rgb(233 99 32 / 0.14);
+  background: linear-gradient(148deg, rgb(255 251 246 / 0.58) 0%, rgb(250 242 232 / 0.36) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65);
+  -webkit-backdrop-filter: blur(10px) saturate(1.06);
+  backdrop-filter: blur(10px) saturate(1.06);
+}
+
+:global(.dark) .memberInfoGlass {
+  border-color: rgb(255 118 40 / 0.16);
+  background: linear-gradient(148deg, rgb(26 20 18 / 0.5) 0%, rgb(16 18 26 / 0.38) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+@media (min-width: 640px) {
+  .memberInfoGlass {
+    padding: 0.9rem 1.05rem;
   }
 }
 
@@ -413,9 +352,8 @@
 }
 
 .controlsRow {
-  margin-block-start: 0.85rem;
-  padding-block-start: 0.75rem;
-  border-block-start: 1px solid var(--line);
+  margin-block-start: 0.75rem;
+  padding-block-start: 0.1rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -517,7 +455,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage,
   .portraitSlide,
   .rosterTab,
   .profileLink,

@@ -76,171 +76,158 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
       onBlur={handlers.onBlur}
       onKeyDown={handlers.onKeyDown}
     >
-      <div className={sliderStyles.cardFrame}>
-        <div className={sliderStyles.cardShell}>
-          {/* 1. Studio Portrait Spotlight Stage */}
-          <div className={sliderStyles.stage} {...swipe}>
-            <div aria-hidden="true" className={sliderStyles.stageGrid} />
+      {/* 1. Studio Portrait Spotlight Stage */}
+      <div className={sliderStyles.stage} {...swipe}>
+        <div aria-hidden="true" className={sliderStyles.stageGrid} />
 
-            <div className={sliderStyles.prismBackdrop}>
-              <GlassPrism draw={isHigh} tone="orange" className="size-full" />
-            </div>
+        <div className={sliderStyles.prismBackdrop}>
+          <GlassPrism draw={isHigh} tone="orange" className="size-full" />
+        </div>
 
-            {!isLite ? <StageFacetLines /> : null}
+        {!isLite ? <StageFacetLines /> : null}
 
-            <div aria-hidden="true" className={sliderStyles.stageHeader}>
-              <span className={sliderStyles.stageKicker}>{t.hero.visualLabels.studio}</span>
-              <span className={sliderStyles.stageCounter}>
-                {num(index + 1)} / {num(count)}
-              </span>
-            </div>
+        <div aria-hidden="true" className={sliderStyles.stageHeader}>
+          <span className={sliderStyles.stageKicker}>{t.hero.visualLabels.studio}</span>
+        </div>
 
-            <span aria-hidden="true" className={sliderStyles.watermarkIndex}>
-              {formatNumber(index + 1, locale, 2)}
-            </span>
+        <span aria-hidden="true" className={sliderStyles.watermarkIndex}>
+          {formatNumber(index + 1, locale, 2)}
+        </span>
 
-            {/* Equal-polish spotlight portraits for all 4 slides */}
-            <div className={sliderStyles.portraitDeck}>
-              {items.map((item, i) => {
-                const active = i === index
-                return (
-                  <div key={item.slide.id} data-active={active} aria-hidden={!active} className={sliderStyles.portraitSlide}>
-                    <div className={sliderStyles.portraitFrame}>
-                      <span aria-hidden="true" className={sliderStyles.portraitGlow} />
-                      <MemberPhoto
-                        member={item.member}
-                        accent={SLIDE_ACCENTS[i % SLIDE_ACCENTS.length]}
-                        blend
-                        loading="eager"
-                        fetchPriority={i === 0 ? 'high' : 'low'}
-                        sizes="(min-width: 1024px) 28vw, (min-width: 768px) 38vw, 72vw"
-                        className={sliderStyles.portraitImg}
-                      />
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-
-            <div aria-hidden="true" className={sliderStyles.stageBottomFade} />
-          </div>
-
-          {/* 2. Integrated 4-Member Interactive Roster */}
-          <div role="group" aria-label={copy.hero.rosterLabel} className={sliderStyles.rosterRail}>
-            {items.map((item, i) => {
-              const active = i === index
-              return (
-                <button key={item.member.id} type="button" onClick={() => slider.goTo(i)} aria-pressed={active} className={sliderStyles.rosterTab}>
-                  <span className={sliderStyles.rosterNum}>{formatNumber(i + 1, locale, 2)}</span>
-                  <span className={sliderStyles.rosterName}>{item.member.name}</span>
-                  {active ? (
-                    reducedMotion || isLite ? (
-                      <span aria-hidden="true" className={sliderStyles.rosterActiveBar} />
-                    ) : (
-                      <m.span layoutId="hero-roster-active" aria-hidden="true" transition={PRISM_SNAPPY_SPRING} className={sliderStyles.rosterActiveBar} />
-                    )
-                  ) : null}
-                </button>
-              )
-            })}
-          </div>
-
-          {/* 3. Active Slide Readout & Restrained Navigation Controls */}
-          <m.div
-            key={slide.id}
-            initial={reducedMotion || isLite ? false : { opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.26, ease: PRISM_EASE }}
-            className={sliderStyles.readout}
-          >
-            <div className={sliderStyles.readoutHeader}>
-              <div className="min-w-0">
-                <p className={sliderStyles.memberName}>{member.name}</p>
-                <p className={sliderStyles.memberRole}>{member.role}</p>
+        {/* Equal-polish spotlight portraits for all 4 slides */}
+        <div className={sliderStyles.portraitDeck}>
+          {items.map((item, i) => {
+            const active = i === index
+            return (
+              <div key={item.slide.id} data-active={active} aria-hidden={!active} className={sliderStyles.portraitSlide}>
+                <div className={sliderStyles.portraitFrame}>
+                  <span aria-hidden="true" className={sliderStyles.portraitGlow} />
+                  <MemberPhoto
+                    member={item.member}
+                    accent={SLIDE_ACCENTS[i % SLIDE_ACCENTS.length]}
+                    blend
+                    loading="eager"
+                    fetchPriority={i === 0 ? 'high' : 'low'}
+                    sizes="(min-width: 1024px) 28vw, (min-width: 768px) 38vw, 72vw"
+                    className={sliderStyles.portraitImg}
+                  />
+                </div>
               </div>
-              <SmartLink href={`/team/${encodeURIComponent(member.slug)}`} className={sliderStyles.profileLink}>
-                <span>{copy.hero.viewProfile}</span>
-                <ArrowUpRightIcon size={14} className="rtl:-scale-x-100" />
-              </SmartLink>
-            </div>
-
-            <p dir="auto" className={sliderStyles.caption}>
-              {slide.caption}
-            </p>
-
-            <div className={sliderStyles.controlsRow}>
-              <ul className={sliderStyles.focusList} aria-label={t.a11y.focusAreas}>
-                {slide.focus.map((tag, tagIdx) => (
-                  <Fragment key={tag}>
-                    {tagIdx > 0 ? <li aria-hidden="true">·</li> : null}
-                    <li>{tag}</li>
-                  </Fragment>
-                ))}
-              </ul>
-
-              <div className={sliderStyles.navCluster}>
-                <IconButton label={s.previous} variant="outline" onClick={slider.prev} className="bg-surface/75 size-10 min-h-10 min-w-10 sm:size-8 sm:min-h-8 sm:min-w-8">
-                  <ChevronLeftIcon size={15} className="rtl:-scale-x-100" />
-                </IconButton>
-
-                <fieldset className={sliderStyles.dotFieldset}>
-                  <legend className="sr-only">{s.choose}</legend>
-                  {items.map((item, i) => {
-                    const isActive = i === index
-                    return (
-                      <button
-                        key={item.slide.id}
-                        type="button"
-                        onClick={() => slider.goTo(i)}
-                        aria-label={fmt(s.slideLabel, {
-                          current: num(i + 1),
-                          total: num(count),
-                          name: item.member.name,
-                        })}
-                        aria-current={isActive ? 'true' : undefined}
-                        className={sliderStyles.dotButton}
-                      >
-                        <span className={sliderStyles.dotTrack}>
-                          {isActive ? (
-                            canAutoplay && isPlaying ? (
-                              <span
-                                key={index}
-                                className={cn('slider-progress', sliderStyles.dotFill)}
-                                style={{
-                                  animationDuration: `${interval}ms`,
-                                  animationPlayState: running ? 'running' : 'paused',
-                                }}
-                              />
-                            ) : (
-                              <span className={sliderStyles.dotFill} />
-                            )
-                          ) : null}
-                        </span>
-                      </button>
-                    )
-                  })}
-                </fieldset>
-
-                <IconButton label={s.next} variant="outline" onClick={slider.next} className="bg-surface/75 size-10 min-h-10 min-w-10 sm:size-8 sm:min-h-8 sm:min-w-8">
-                  <ChevronRightIcon size={15} className="rtl:-scale-x-100" />
-                </IconButton>
-
-                {canAutoplay ? (
-                  <IconButton
-                    label={isPlaying ? s.pause : s.play}
-                    variant="ghost"
-                    aria-pressed={!isPlaying}
-                    onClick={slider.toggle}
-                    className="size-10 min-h-10 min-w-10 sm:size-8 sm:min-h-8 sm:min-w-8"
-                  >
-                    {isPlaying ? <PauseIcon size={14} fill="currentColor" /> : <PlayIcon size={14} fill="currentColor" className="ms-0.5 rtl:-scale-x-100" />}
-                  </IconButton>
-                ) : null}
-              </div>
-            </div>
-          </m.div>
+            )
+          })}
         </div>
       </div>
+
+      {/* 2. Integrated 4-Member Interactive Roster */}
+      <div role="group" aria-label={copy.hero.rosterLabel} className={sliderStyles.rosterRail}>
+        {items.map((item, i) => {
+          const active = i === index
+          return (
+            <button key={item.member.id} type="button" onClick={() => slider.goTo(i)} aria-pressed={active} className={sliderStyles.rosterTab}>
+              <span className={sliderStyles.rosterNum}>{formatNumber(i + 1, locale, 2)}</span>
+              <span className={sliderStyles.rosterName}>{item.member.name}</span>
+              {active ? (
+                reducedMotion || isLite ? (
+                  <span aria-hidden="true" className={sliderStyles.rosterActiveBar} />
+                ) : (
+                  <m.span layoutId="hero-roster-active" aria-hidden="true" transition={PRISM_SNAPPY_SPRING} className={sliderStyles.rosterActiveBar} />
+                )
+              ) : null}
+            </button>
+          )
+        })}
+      </div>
+
+      {/* 3. Active Slide Readout & Restrained Navigation Controls */}
+      <m.div
+        key={slide.id}
+        initial={reducedMotion || isLite ? false : { opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.26, ease: PRISM_EASE }}
+        className={sliderStyles.readout}
+      >
+        <div className={sliderStyles.memberInfoGlass}>
+          <div className={sliderStyles.readoutHeader}>
+            <div className="min-w-0">
+              <p className={sliderStyles.memberName}>{member.name}</p>
+              <p className={sliderStyles.memberRole}>{member.role}</p>
+            </div>
+            <SmartLink href={`/team/${encodeURIComponent(member.slug)}`} className={sliderStyles.profileLink}>
+              <span>{copy.hero.viewProfile}</span>
+              <ArrowUpRightIcon size={14} className="rtl:-scale-x-100" />
+            </SmartLink>
+          </div>
+
+          <p dir="auto" className={sliderStyles.caption}>
+            {slide.caption}
+          </p>
+        </div>
+
+        <div className={sliderStyles.controlsRow}>
+          <ul className={sliderStyles.focusList} aria-label={t.a11y.focusAreas}>
+            {slide.focus.map((tag, tagIdx) => (
+              <Fragment key={tag}>
+                {tagIdx > 0 ? <li aria-hidden="true">·</li> : null}
+                <li>{tag}</li>
+              </Fragment>
+            ))}
+          </ul>
+
+          <div className={sliderStyles.navCluster}>
+            <IconButton label={s.previous} variant="outline" onClick={slider.prev} className="bg-surface/75 size-10 min-h-10 min-w-10 sm:size-8 sm:min-h-8 sm:min-w-8">
+              <ChevronLeftIcon size={15} className="rtl:-scale-x-100" />
+            </IconButton>
+
+            <fieldset className={sliderStyles.dotFieldset}>
+              <legend className="sr-only">{s.choose}</legend>
+              {items.map((item, i) => {
+                const isActive = i === index
+                return (
+                  <button
+                    key={item.slide.id}
+                    type="button"
+                    onClick={() => slider.goTo(i)}
+                    aria-label={fmt(s.slideLabel, {
+                      current: num(i + 1),
+                      total: num(count),
+                      name: item.member.name,
+                    })}
+                    aria-current={isActive ? 'true' : undefined}
+                    className={sliderStyles.dotButton}
+                  >
+                    <span className={sliderStyles.dotTrack}>
+                      {isActive ? (
+                        canAutoplay && isPlaying ? (
+                          <span
+                            key={index}
+                            className={cn('slider-progress', sliderStyles.dotFill)}
+                            style={{
+                              animationDuration: `${interval}ms`,
+                              animationPlayState: running ? 'running' : 'paused',
+                            }}
+                          />
+                        ) : (
+                          <span className={sliderStyles.dotFill} />
+                        )
+                      ) : null}
+                    </span>
+                  </button>
+                )
+              })}
+            </fieldset>
+
+            <IconButton label={s.next} variant="outline" onClick={slider.next} className="bg-surface/75 size-10 min-h-10 min-w-10 sm:size-8 sm:min-h-8 sm:min-w-8">
+              <ChevronRightIcon size={15} className="rtl:-scale-x-100" />
+            </IconButton>
+
+            {canAutoplay ? (
+              <IconButton label={isPlaying ? s.pause : s.play} variant="ghost" aria-pressed={!isPlaying} onClick={slider.toggle} className="size-10 min-h-10 min-w-10 sm:size-8 sm:min-h-8 sm:min-w-8">
+                {isPlaying ? <PauseIcon size={14} fill="currentColor" /> : <PlayIcon size={14} fill="currentColor" className="ms-0.5 rtl:-scale-x-100" />}
+              </IconButton>
+            ) : null}
+          </div>
+        </div>
+      </m.div>
 
       <p className="sr-only" aria-live={isPlaying ? 'off' : 'polite'} aria-atomic="true">
         {fmt(s.announce, {

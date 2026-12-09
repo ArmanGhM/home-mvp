@@ -1,9 +1,7 @@
 import { useMemo, useRef, type CSSProperties } from 'react'
 import { PrismMark } from '../../../shared/prism-design/components/brand/PrismMark'
-import { ArrowRightIcon } from '../../../shared/prism-design/components/icons/index'
 import { Button } from '../../../shared/prism-design/components/ui/Button'
 import { Container } from '../../../shared/prism-design/components/ui/Container'
-import { SmartLink } from '../../../shared/prism-design/components/ui/SmartLink'
 import { useSlides, useTeam } from '../../../shared/prism-design/hooks/useContent'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 import { useMouseParallax } from '../../../shared/prism-design/hooks/useMouseParallax'
@@ -64,10 +62,6 @@ export function HeroSection() {
               <Button to="/team" variant="secondary" size="md" withArrow className={cn(styles.gradientOutlineBtn, 'w-full whitespace-nowrap min-[430px]:w-auto md:h-10 md:px-5 md:text-sm')}>
                 {copy.hero.teamCta}
               </Button>
-              <SmartLink href="/#contact" className={sectionStyles.talkLink}>
-                <span>{t.hero.ctaTalk}</span>
-                <ArrowRightIcon size={14} className="text-accent-text rtl:-scale-x-100" />
-              </SmartLink>
             </div>
           </div>
 

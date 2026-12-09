@@ -223,7 +223,7 @@ describe('Package A visual integration', () => {
 
     expect(container.querySelector('a[href="/projects"]')).not.toBeNull()
     expect(container.querySelector('a[href="/team"]')).not.toBeNull()
-    expect(container.querySelector('a[href="/#contact"]')).not.toBeNull()
+    expect(container.querySelector('a[href="/#contact"]')).toBeNull()
     expect(container.querySelectorAll('img[loading="eager"][fetchpriority="high"]')).toHaveLength(1)
 
     const roster = screen.getByRole('group', { name: 'PRISM4 team members' })

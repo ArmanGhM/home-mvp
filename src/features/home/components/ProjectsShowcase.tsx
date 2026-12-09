@@ -18,7 +18,7 @@ import { homeCopy } from '../data/homeCopy'
 import styles from '../pages/Home.module.css'
 import sectionStyles from './ProjectsShowcase.module.css'
 
-const MAX_HOME_PROJECTS = 5
+const MAX_HOME_PROJECTS = 4
 
 function formatHost(url?: string): string | null {
   if (!url) return null
