@@ -68,39 +68,31 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 w-full max-w-full md:top-3 md:px-[var(--spacing-gutter)]">
       <div
-        aria-hidden="true"
-        className={cn(
-          'pointer-events-none absolute inset-x-[14%] -top-4 -z-10 hidden h-20 rounded-full bg-[radial-gradient(closest-side,rgb(255_110_0/0.24),transparent)] transition-opacity duration-300 md:block',
-          scrolled ? 'opacity-100' : 'opacity-75',
-        )}
-      />
-
-      <div
         className={cn(
           'max-w-page relative z-10 mx-auto w-full min-w-0 transition-[box-shadow,opacity] duration-300',
           'md:header-gradient-frame md:rounded-2xl md:p-px',
-          scrolled && 'md:shadow-[0_18px_48px_-16px_rgb(0_0_0/0.42)]',
+          scrolled && 'md:shadow-[0_18px_46px_-18px_rgb(0_0_0/0.38)]',
         )}
       >
         <div
           className={cn(
-            'relative flex h-12 min-h-12 w-full min-w-0 items-center justify-between gap-2 overflow-hidden sm:gap-4',
-            'px-[var(--spacing-gutter)]',
+            'relative flex h-[3.75rem] min-h-[3.75rem] w-full min-w-0 items-center justify-between gap-3 overflow-hidden',
+            'px-4 sm:px-6',
             'transition-[background-image,box-shadow,border-color] duration-300',
             'max-md:border-b',
-            scrolled ? 'max-md:header-gradient-shell-scrolled max-md:border-line-strong/80 max-md:shadow-[0_10px_30px_-14px_rgb(0_0_0/0.45)]' : 'max-md:header-gradient-shell max-md:border-line/70',
-            'md:h-[4.1rem] md:min-h-[4.1rem]',
-            'md:rounded-[calc(1rem-1px)] md:px-4',
-            'lg:grid lg:h-[4.25rem] lg:min-h-[4.25rem]',
+            scrolled ? 'max-md:header-gradient-shell-scrolled max-md:border-line-strong/80 max-md:shadow-[0_10px_28px_-14px_rgb(0_0_0/0.4)]' : 'max-md:header-gradient-shell max-md:border-line/75',
+            'md:h-[3.875rem] md:min-h-[3.875rem]',
+            'md:rounded-[calc(1rem-1px)] md:px-5',
+            'lg:grid lg:h-[4.125rem] lg:min-h-[4.125rem]',
             'lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]',
-            'lg:items-center lg:gap-4 lg:px-5 xl:gap-6',
+            'lg:items-center lg:gap-4 lg:px-6 xl:gap-6',
             scrolled ? 'md:header-gradient-shell-scrolled' : 'md:header-gradient-shell',
           )}
         >
           <span
             aria-hidden="true"
             className={cn(
-              'pointer-events-none absolute inset-x-8 bottom-0 h-px bg-[linear-gradient(90deg,transparent,rgb(255_105_0/0.78)_30%,rgb(255_176_0/0.78)_70%,transparent)] transition-opacity duration-300 md:inset-x-10 md:top-0 md:bottom-auto',
+              'pointer-events-none absolute inset-x-8 bottom-0 h-px bg-[linear-gradient(90deg,transparent,rgb(255_90_0/0.62)_24%,rgb(255_176_0/0.72)_50%,rgb(107_124_255/0.58)_76%,transparent)] transition-opacity duration-300 md:inset-x-10 md:top-0 md:bottom-auto',
               scrolled ? 'opacity-100' : 'opacity-70',
             )}
           />
@@ -111,7 +103,7 @@ export function Navbar() {
               onClick={handleSkipToMain}
               aria-label={t.a11y.skipToContent}
               className={cn(
-                'header-skip-link group/skip order-2 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-medium whitespace-nowrap',
+                'header-skip-link group/skip order-2 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium whitespace-nowrap',
                 'text-accent-fg shadow-cta border-transparent bg-[linear-gradient(135deg,#ff5a00_0%,#ff7a14_55%,#ffb000_100%)]',
               )}
             >
@@ -125,7 +117,7 @@ export function Navbar() {
           </div>
 
           <nav aria-label={t.a11y.mainNav} className="hidden h-full items-center lg:flex lg:justify-self-center">
-            <ul className="flex items-center gap-1 xl:gap-2">
+            <ul className="border-line/70 bg-fg/[0.025] flex items-center gap-1 rounded-xl border p-1 xl:gap-1.5">
               {visibleNavItems.map((item) => {
                 const active = item.to === activeTo
 
@@ -135,8 +127,10 @@ export function Navbar() {
                       to={item.to}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'relative inline-flex h-10 shrink-0 items-center rounded-lg px-3.5 text-[0.9rem] whitespace-nowrap transition-colors duration-200 xl:px-4',
-                        active ? 'text-fg font-semibold' : 'text-fg-muted hover:text-fg font-medium',
+                        'relative inline-flex h-9 shrink-0 items-center rounded-lg px-3.5 text-[0.875rem] whitespace-nowrap transition-[color,background-color,box-shadow] duration-200 xl:px-4 xl:text-[0.9rem]',
+                        active
+                          ? 'text-fg bg-surface/90 border-line/90 dark:bg-surface-raised/90 border font-semibold shadow-[0_2px_10px_-4px_rgb(0_0_0/0.22)]'
+                          : 'text-fg-muted hover:bg-fg/[0.045] hover:text-fg border border-transparent font-medium',
                       )}
                     >
                       <span className="relative z-10">{t.nav[item.id]}</span>
@@ -145,7 +139,7 @@ export function Navbar() {
                           layoutId="desktop-nav-active-pill"
                           aria-hidden="true"
                           transition={PRISM_SPRING}
-                          className="absolute inset-x-2.5 bottom-1.5 h-[2px] rounded-full bg-[linear-gradient(90deg,#ff5a00_0%,#ff7a14_55%,#ffb000_100%)] shadow-[0_2px_10px_rgb(255_105_0/0.65)]"
+                          className="absolute inset-x-3 bottom-0.5 h-[2px] rounded-full bg-[linear-gradient(90deg,#ff5a00_0%,#ffb000_55%,#6b7cff_100%)] shadow-[0_2px_8px_rgb(255_105_0/0.45)]"
                         />
                       ) : null}
                     </Link>
@@ -155,14 +149,10 @@ export function Navbar() {
             </ul>
           </nav>
 
-          <div className="flex h-full min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5 lg:justify-self-end">
-            <div className="md:border-line/75 md:bg-canvas/45 max-md:contents md:inline-flex md:items-center md:gap-1 md:rounded-full md:border md:p-1 md:shadow-[inset_0_1px_0_rgb(255_255_255/0.07)]">
-              <LanguageSwitch className="max-sm:w-10 max-sm:justify-center max-sm:px-0 md:border-transparent md:bg-transparent md:shadow-none" />
+          <div className="flex h-full min-w-0 shrink-0 items-center gap-3 sm:gap-3.5 lg:justify-self-end lg:gap-3">
+            <LanguageSwitch />
 
-              <span aria-hidden="true" className="bg-line-strong/65 hidden h-4 w-px md:block" />
-
-              <ThemeToggle className="md:border-transparent md:bg-transparent md:shadow-none" />
-            </div>
+            <ThemeToggle />
 
             <button
               type="button"
@@ -171,10 +161,10 @@ export function Navbar() {
               aria-controls="tablet-nav-menu"
               aria-label={menuOpen ? t.a11y.closeMenu : t.a11y.openMenu}
               className={cn(
-                'relative hidden size-10 shrink-0 items-center justify-center rounded-xl transition-[color,border-color,background-color,box-shadow,transform] duration-200 active:scale-95 md:inline-flex lg:hidden',
+                'relative hidden size-11 shrink-0 items-center justify-center rounded-xl transition-[color,border-color,background-color,box-shadow,transform] duration-200 active:scale-95 md:inline-flex lg:hidden',
                 menuOpen
-                  ? 'border-accent/60 text-accent-fg border bg-[linear-gradient(135deg,#ff5a00_0%,#ff7a14_55%,#ffb000_100%)] shadow-[0_6px_18px_-4px_rgb(255_95_0/0.58)]'
-                  : 'border-line-strong/80 bg-canvas/55 text-fg hover:border-accent/60 hover:bg-accent/10 hover:text-accent-text border',
+                  ? 'border-accent/60 text-accent-fg border bg-[linear-gradient(135deg,#ff5a00_0%,#ff7a14_55%,#ffb000_100%)] shadow-[0_6px_18px_-6px_rgb(255_95_0/0.48)]'
+                  : 'border-line-strong/80 bg-surface-raised/75 text-fg hover:border-accent/55 hover:bg-accent/10 hover:text-accent-text border shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]',
               )}
             >
               <span className="relative grid size-5 place-items-center" aria-hidden="true">
@@ -190,8 +180,10 @@ export function Navbar() {
               </span>
             </button>
 
+            <span aria-hidden="true" className="bg-line-strong/65 hidden h-5 w-px lg:block" />
+
             <div className="hidden lg:block">
-              <Button to="/#contact" size="sm" withArrow className="whitespace-nowrap lg:px-3 lg:text-[0.8125rem] xl:px-4 xl:text-sm">
+              <Button to="/#contact" size="sm" withArrow className="whitespace-nowrap lg:h-10 lg:px-3.5 lg:text-[0.8125rem] xl:px-4 xl:text-sm">
                 {t.nav.join}
               </Button>
             </div>

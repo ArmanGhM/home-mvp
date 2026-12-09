@@ -66,6 +66,49 @@ describe('Package A visual integration', () => {
     expect(container.querySelectorAll('footer')).toHaveLength(1)
   })
 
+  it('renders well-spaced header utility controls, clear bilingual toggle, active route state, and interactive tablet menu', () => {
+    const { container } = renderDesign(<Navbar />)
+    const header = container.querySelector('header')
+    expect(header).not.toBeNull()
+
+    const langButton = screen.getByRole('button', { name: 'Switch language to Persian' })
+    const themeButton = screen.getByRole('button', { name: 'Switch to light theme' })
+    const menuButton = screen.getByRole('button', { name: 'Open menu' })
+
+    expect(langButton.className).toContain('h-11')
+    expect(langButton.className).not.toContain('max-sm:w-10')
+    expect(langButton.textContent).toContain('FA')
+    expect(langButton.textContent).toContain('EN')
+    expect(themeButton.className).toContain('size-11')
+    expect(menuButton.className).toContain('size-11')
+
+    const controlsGroup = langButton.parentElement
+    expect(controlsGroup?.className).toContain('gap-3')
+    expect(controlsGroup?.className).toContain('sm:gap-3.5')
+
+    const nav = screen.getByRole('navigation', { name: 'Main' })
+    const homeLink = nav.querySelector('a[href="/"]')
+    expect(homeLink?.getAttribute('aria-current')).toBe('page')
+
+    const tabletMenu = container.querySelector('#tablet-nav-menu')
+    expect(tabletMenu?.getAttribute('aria-hidden')).toBe('true')
+    expect(menuButton.getAttribute('aria-expanded')).toBe('false')
+
+    fireEvent.click(menuButton)
+    expect(menuButton.getAttribute('aria-expanded')).toBe('true')
+    expect(tabletMenu?.getAttribute('aria-hidden')).toBe('false')
+
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(menuButton.getAttribute('aria-expanded')).toBe('false')
+    expect(tabletMenu?.getAttribute('aria-hidden')).toBe('true')
+
+    fireEvent.click(menuButton)
+    const tabletProjectsLink = tabletMenu?.querySelector('a[href="/projects"]')
+    expect(tabletProjectsLink).not.toBeNull()
+    if (tabletProjectsLink) fireEvent.click(tabletProjectsLink)
+    expect(menuButton.getAttribute('aria-expanded')).toBe('false')
+  })
+
   it('uses canonical member slugs, project IDs, and full-width Team grid in Home cards', () => {
     const { container } = renderDesign(
       <>

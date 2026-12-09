@@ -107,16 +107,16 @@ html[lang='fa'] .hero-slogan-text {
 
 @utility header-gradient-shell {
   background-image: var(--header-shell-grad);
-  box-shadow: 0 1px 0 rgb(255 255 255 / 0.14) inset;
-  -webkit-backdrop-filter: blur(20px) saturate(165%);
-  backdrop-filter: blur(20px) saturate(165%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.1) inset;
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
 }
 
 @utility header-gradient-shell-scrolled {
   background-image: var(--header-shell-scrolled);
-  box-shadow: 0 1px 0 rgb(255 255 255 / 0.18) inset;
-  -webkit-backdrop-filter: blur(24px) saturate(175%);
-  backdrop-filter: blur(24px) saturate(175%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.14) inset;
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  backdrop-filter: blur(20px) saturate(155%);
 }
 
 @utility prism-frame {
