@@ -135,7 +135,7 @@ describe('Package A visual integration', () => {
     expect(contact?.textContent).toContain('Direct inquiry routing')
   })
 
-  it('renders equal-weight Projects and Insights cards without featured labels and enables mobile carousel region on small viewports', () => {
+  it('renders equal-weight Projects and Insights cards with preserved project details, omits problem/solution/review blocks, and enables mobile carousel on small viewports', () => {
     mockMatchMedia((query) => query.includes('prefers-reduced-motion') || query.includes('max-width: 767px'))
 
     const { container } = renderDesign(
@@ -146,11 +146,37 @@ describe('Package A visual integration', () => {
       'en',
     )
 
+    const projectsSection = container.querySelector('#projects')
     const projectCards = container.querySelectorAll('#projects article')
     expect(projectCards.length).toBeGreaterThan(0)
     expect(projectCards.length).toBeLessThanOrEqual(5)
-    expect(container.querySelector('#projects a[href="/projects"]')).not.toBeNull()
-    expect(container.querySelector('#projects')?.textContent).not.toContain('Featured Case Study')
+    expect(projectsSection?.querySelector('a[href="/projects"]')).not.toBeNull()
+    expect(projectsSection?.textContent).not.toContain('Featured Case Study')
+
+    const firstProject = projects[0]
+    expect(projectsSection?.textContent).toContain(firstProject.title)
+    expect(projectsSection?.textContent).toContain(firstProject.summary)
+    for (const [idx, learning] of firstProject.learnings.entries()) {
+      expect(projectsSection?.textContent).toContain(String(idx + 1).padStart(2, '0'))
+      expect(projectsSection?.textContent).toContain(learning)
+    }
+    for (const tag of firstProject.tags) {
+      expect(projectsSection?.textContent).toContain(tag)
+    }
+    expect(projectsSection?.querySelector('a[href="/team/sam-ghorbani"]')).not.toBeNull()
+    expect(projectsSection?.querySelector(`a[href="/projects/${encodeURIComponent(firstProject.id)}"]`)).not.toBeNull()
+    if (firstProject.links.live) {
+      expect(projectsSection?.querySelector(`a[href="${firstProject.links.live}"]`)).not.toBeNull()
+    }
+    if (firstProject.links.repository) {
+      expect(projectsSection?.querySelector(`a[href="${firstProject.links.repository}"]`)).not.toBeNull()
+    }
+
+    expect(projectsSection?.textContent).not.toContain(firstProject.problem)
+    expect(projectsSection?.textContent).not.toContain(firstProject.solution)
+    expect(projectsSection?.textContent).not.toContain('Problem Statement')
+    expect(projectsSection?.textContent).not.toContain('Problem Solving')
+    expect(projectsSection?.textContent).not.toContain('Problem Review')
 
     const insightRegion = container.querySelector('#insights [role="region"][aria-roledescription="carousel"]')
     expect(insightRegion).not.toBeNull()
@@ -161,7 +187,7 @@ describe('Package A visual integration', () => {
     expect(container.querySelector('#insights a[href="/blog"]')).not.toBeNull()
   })
 
-  it('renders ProjectsShowcase and InsightsPreview cleanly in Persian RTL mode', () => {
+  it('renders ProjectsShowcase and InsightsPreview cleanly with preserved details in Persian RTL mode', () => {
     const { container } = renderDesign(
       <>
         <ProjectsShowcase />
@@ -170,7 +196,22 @@ describe('Package A visual integration', () => {
       'fa',
     )
 
-    expect(container.querySelector('#projects a[href="/projects"]')).not.toBeNull()
+    const projectsSection = container.querySelector('#projects')
+    const firstProject = projects[0]
+    expect(projectsSection?.querySelector('a[href="/projects"]')).not.toBeNull()
+    expect(projectsSection?.textContent).toContain('نمونه‌کار')
+    expect(projectsSection?.textContent).toContain(firstProject.title)
+    expect(projectsSection?.textContent).toContain(firstProject.summary)
+    for (const [idx, learning] of firstProject.learnings.entries()) {
+      const persianNum = new Intl.NumberFormat('fa-IR', { minimumIntegerDigits: 2 }).format(idx + 1)
+      expect(projectsSection?.textContent).toContain(persianNum)
+      expect(projectsSection?.textContent).toContain(learning)
+    }
+    expect(projectsSection?.textContent).not.toContain(firstProject.problem)
+    expect(projectsSection?.textContent).not.toContain(firstProject.solution)
+    expect(projectsSection?.textContent).not.toContain('شرح مسئله')
+    expect(projectsSection?.textContent).not.toContain('حل مسئله')
+    expect(projectsSection?.textContent).not.toContain('مرور مسئله')
     expect(container.querySelector('#insights a[href="/blog"]')).not.toBeNull()
     expect(container.querySelectorAll('#projects article').length).toBeLessThanOrEqual(5)
     expect(container.querySelectorAll('#insights article').length).toBeLessThanOrEqual(5)

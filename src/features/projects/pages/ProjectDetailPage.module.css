@@ -1,0 +1,406 @@
+/* ============================================================================
+ * PRISM4 Project Detail Page — Dynamic Project Record Presentation
+ * Scoped strictly to src/features/projects/pages/ProjectDetailPage.tsx
+ * ============================================================================ */
+
+.page {
+  position: relative;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 1rem + 1.5vw, 2.5rem) clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  margin-block-end: 1.15rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+  transition: color 180ms ease;
+}
+
+.backLink:hover {
+  color: var(--accent-text);
+}
+
+.backIcon,
+.externalIcon {
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+:global([dir='rtl']) .backIcon,
+:global([dir='rtl']) .externalIcon {
+  transform: scaleX(-1);
+}
+
+.shellFrame {
+  position: relative;
+  border-radius: 1rem;
+  padding: 1px;
+  background: linear-gradient(
+    132deg,
+    rgb(233 99 32 / 0.38) 0%,
+    rgb(245 154 72 / 0.24) 38%,
+    rgb(99 102 241 / 0.22) 72%,
+    rgb(23 22 20 / 0.12) 100%
+  );
+  box-shadow:
+    0 1px 2px rgb(23 22 20 / 0.04),
+    0 18px 40px -24px rgb(23 22 20 / 0.18);
+}
+
+:global(.dark) .shellFrame {
+  background: linear-gradient(
+    132deg,
+    rgb(255 118 40 / 0.46) 0%,
+    rgb(255 170 84 / 0.25) 38%,
+    rgb(107 124 255 / 0.28) 74%,
+    rgb(245 243 239 / 0.1) 100%
+  );
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.05) inset,
+    0 24px 48px -26px rgb(0 0 0 / 0.88);
+}
+
+.shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: calc(1rem - 1px);
+  background: linear-gradient(155deg, #ffffff 0%, #f7f4ee 100%);
+}
+
+:global(.dark) .shell {
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 15%, rgb(255 118 40 / 0.06), transparent 65%),
+    radial-gradient(ellipse 65% 55% at 88% 88%, rgb(107 124 255 / 0.07), transparent 65%),
+    linear-gradient(156deg, #191b23 0%, #13151b 100%);
+}
+
+@media (min-width: 900px) {
+  .shell {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    align-items: stretch;
+  }
+}
+
+.mediaStage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(0.85rem, 0.65rem + 0.9vw, 1.35rem);
+  border-block-end: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 75% 65% at 22% 16%, rgb(233 99 32 / 0.11), transparent 68%),
+    radial-gradient(ellipse 65% 60% at 82% 88%, rgb(99 102 241 / 0.09), transparent 70%),
+    linear-gradient(150deg, #ede9df 0%, #e4dfd4 100%);
+}
+
+:global(.dark) .mediaStage {
+  background:
+    radial-gradient(ellipse 78% 68% at 22% 16%, rgb(255 118 40 / 0.16), transparent 68%),
+    radial-gradient(ellipse 68% 62% at 82% 88%, rgb(107 124 255 / 0.14), transparent 70%),
+    linear-gradient(150deg, #12141c 0%, #0b0c11 100%);
+}
+
+@media (min-width: 900px) {
+  .mediaStage {
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--line);
+  }
+}
+
+.viewportShell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(23 22 20 / 0.13);
+  background-color: var(--surface);
+  box-shadow: 0 10px 24px -16px rgb(23 22 20 / 0.22);
+}
+
+:global(.dark) .viewportShell {
+  border-color: rgb(245 243 239 / 0.13);
+  background-color: #161820;
+  box-shadow: 0 14px 28px -18px rgb(0 0 0 / 0.85);
+}
+
+.viewportChrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.5rem 0.75rem;
+  border-block-end: 1px solid var(--line);
+  background-color: rgb(23 22 20 / 0.03);
+}
+
+:global(.dark) .viewportChrome {
+  background-color: rgb(255 255 255 / 0.03);
+}
+
+.chromeFacet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.chromeHost {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
+.viewportMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--surface-raised);
+}
+
+.viewportImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-width: 0;
+  padding: clamp(1.15rem, 0.9rem + 1vw, 1.85rem);
+}
+
+.headerMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
+.categoryDiamond {
+  width: 0.42rem;
+  height: 0.42rem;
+  flex-shrink: 0;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, var(--accent), #f59a48);
+}
+
+.categoryLabel {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.title {
+  margin-block-start: 0.55rem;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--fg);
+}
+
+:global(html[lang='fa']) .title {
+  line-height: 1.48;
+}
+
+.summary {
+  margin-block-start: 0.65rem;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--fg-muted);
+  overflow-wrap: anywhere;
+}
+
+:global(html[lang='fa']) .summary {
+  line-height: 1.9;
+}
+
+.milestonesSection {
+  margin-block-start: 1.25rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px dashed var(--line);
+}
+
+.sectionHeading {
+  display: block;
+  margin-block-end: 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.milestonesList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.milestoneItem {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--fg);
+}
+
+:global(html[lang='fa']) .milestoneItem {
+  line-height: 1.85;
+}
+
+.milestoneNumeral {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-text);
+}
+
+.milestoneDash {
+  flex-shrink: 0;
+  color: var(--fg-subtle);
+}
+
+.milestoneText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--fg-muted);
+}
+
+.metaFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  font-size: 0.85rem;
+}
+
+.metaLabel {
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.contributorsList {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.7rem;
+}
+
+.contributorLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  color: var(--fg);
+  transition: color 180ms ease;
+}
+
+.contributorLink:hover {
+  color: var(--accent-text);
+}
+
+.techList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
+.actionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding-block-start: 0.25rem;
+}
+
+.primaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding-inline: 1.15rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ff5a00 0%, #ff7a1a 55%, #f59a48 100%);
+  color: #140800;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition:
+    transform 180ms ease,
+    filter 180ms ease;
+}
+
+.primaryAction:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding-inline: 1.05rem;
+  border-radius: 9999px;
+  border: 1px solid var(--line-strong);
+  background-color: var(--surface-raised);
+  color: var(--fg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.secondaryAction:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backLink,
+  .backIcon,
+  .contributorLink,
+  .primaryAction,
+  .secondaryAction {
+    transition: none;
+  }
+
+  .primaryAction:hover {
+    transform: none;
+  }
+}
