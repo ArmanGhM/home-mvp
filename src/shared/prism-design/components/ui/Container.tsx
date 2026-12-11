@@ -14,7 +14,7 @@ export interface ContainerProps extends ComponentPropsWithoutRef<'div'> {
 
 export function Container({ size = 'page', as = 'div', className, ...props }: ContainerProps) {
   return createElement(as, {
-    className: cn('mx-auto w-full px-gutter', WIDTHS[size], className),
+    className: cn('mx-auto box-border w-full px-gutter', WIDTHS[size], className),
     ...props,
   })
 }

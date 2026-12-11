@@ -1,16 +1,17 @@
 .byline {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 10px 14px;
   min-width: 0;
   max-width: 100%;
   flex-wrap: wrap;
   overflow-wrap: anywhere;
-  padding: 4px;
-  color: var(--article-meta, var(--color-muted));
+  color: var(--article-meta, var(--fg-subtle));
   font-size: 0.8rem;
-  line-height: 1.8;
+  line-height: 1.7;
 }
+
 .details {
   display: flex;
   flex-wrap: wrap;
@@ -18,58 +19,75 @@
   max-width: 100%;
   align-items: center;
   justify-content: flex-start;
-  gap: 12px;
+  gap: 6px 8px;
 }
+
 .byline .author {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
-  min-height: 44px;
-  color: var(--article-accent, var(--color-link));
+  min-height: 36px;
+  color: var(--fg, var(--color-text));
   font-weight: 600;
   text-decoration: none;
+  transition: color 180ms ease;
 }
+
+.byline .author:hover {
+  color: var(--article-accent, var(--accent-text));
+}
+
 .author span {
   min-width: 0;
 }
+
 .author img {
   flex-shrink: 0;
   width: 26px;
   height: 26px;
   object-fit: cover;
-  border: 1px solid currentColor;
+  border: 1px solid var(--line-strong, currentColor);
   padding: 0;
   border-radius: 50%;
 }
+
 .author:focus-visible {
-  outline: 2px solid var(--article-accent, var(--color-link));
+  outline: 2px solid var(--article-accent, var(--focus-ring));
   outline-offset: 4px;
   border-radius: 6px;
 }
-.byline time {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  color: var(--article-meta, var(--color-muted));
+
+.sep {
+  color: var(--fg-subtle, var(--article-meta));
 }
+
+.byline time,
+.readingTime {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  color: var(--article-meta, var(--fg-subtle));
+}
+
 .tags {
   display: flex;
   flex-wrap: wrap;
   min-width: 0;
   max-width: 100%;
-  gap: 8px;
+  gap: 6px;
   list-style: none;
   padding: 0;
   margin: 0;
 }
+
 .tag {
   max-width: 100%;
-  padding: 3px 8px;
-  border: 1px solid color-mix(in srgb, var(--article-accent, #ff6a00) 22%, transparent);
+  padding: 2px 8px;
+  border: 1px solid var(--line, var(--color-border));
   border-radius: 6px;
-  color: var(--article-tag, var(--color-text));
-  background: color-mix(in srgb, var(--article-accent, #ff6a00) 7%, transparent);
-  font-size: 0.75rem;
-  font-weight: 500;
+  color: var(--article-accent, var(--accent-text));
+  background: var(--surface-raised, transparent);
+  font-size: 0.74rem;
+  font-weight: 600;
   min-width: 0;
 }

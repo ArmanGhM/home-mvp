@@ -1,11 +1,20 @@
+import { impossibleStatesArticle } from './blog/impossible-states'
+import { typeSafeRouterArticle } from './blog/type-safe-router'
+import { genericDataTableArticle } from './blog/generic-data-table'
+import { readingLighthouseArticle } from './blog/reading-lighthouse'
+import { refreshingArticleLinksArticle } from './blog/refreshing-article-links'
 import { frontendBeyondFrameworksArticle } from './blog/frontend-beyond-frameworks'
 import { authenticationBasicsArticle } from './blog/authentication-basics'
 import { programmerGrowthArticle } from './blog/programmer-growth'
 import relatedCover from '../../assets/articles/related.svg'
 import type { Article } from '../types/content'
-import { previewArticles } from './blog-preview'
 
 export const articles: readonly Article[] = [
+  impossibleStatesArticle,
+  typeSafeRouterArticle,
+  genericDataTableArticle,
+  readingLighthouseArticle,
+  refreshingArticleLinksArticle,
   programmerGrowthArticle,
   authenticationBasicsArticle,
   frontendBeyondFrameworksArticle,
@@ -42,5 +51,4 @@ export const articles: readonly Article[] = [
       'برای بررسی این تصمیم، صفحه با دادهٔ موقت رندر شد. یک بار فقط مقالهٔ فعلی وجود داشت و بار دیگر نوشته‌هایی با برچسب یا نویسندهٔ مشترک اضافه شدند. بررسی آدرس لینک‌ها نشان داد که خواننده به نوشتهٔ دیگر هدایت می‌شود. جدا بودن تابع انتخاب از صفحه کمک می‌کند بعداً معیار پیشنهاد را تغییر بدهیم و همان لینک‌ها را در رابط کاربری نگه داریم.',
     ],
   },
-  ...(import.meta.env.DEV ? previewArticles : []),
 ]

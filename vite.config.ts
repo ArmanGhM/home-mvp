@@ -53,6 +53,11 @@ export default defineConfig({
               test: /node_modules[\\/](react-router|react-router-dom)[\\/]/,
               priority: 20,
             },
+            {
+              name: 'motion',
+              test: /node_modules[\\/](motion|framer-motion)[\\/]/,
+              priority: 15,
+            },
           ],
         },
       },

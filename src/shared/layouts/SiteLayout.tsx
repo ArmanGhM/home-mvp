@@ -64,8 +64,12 @@ function SiteChrome() {
   const { theme } = useTheme()
   const blog = pathname === '/blog' || pathname.startsWith('/blog/')
   const home = pathname === '/'
+  const projectsRoute = pathname === '/projects' || pathname.startsWith('/projects/')
+  const teamRoute = pathname === '/team' || pathname.startsWith('/team/')
+  const mainClassName = home ? 'prism-design prism-home-main' : projectsRoute ? 'prism-design prism-projects-main' : 'prism-page-main'
+
   return (
-    <div className="prism-layout" data-design-page={home || blog} data-theme={theme}>
+    <div className="prism-layout" data-design-page={home || blog || projectsRoute || teamRoute} data-theme={theme}>
       <div className="prism-design">
         <Navbar />
       </div>
@@ -75,7 +79,7 @@ function SiteChrome() {
             <SiteMain />
           </BlogShell>
         ) : (
-          <SiteMain className={home ? 'prism-design prism-home-main' : 'container page-content'} />
+          <SiteMain className={mainClassName} />
         )}
       </div>
       <div className="prism-design">

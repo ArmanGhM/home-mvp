@@ -1,39 +1,49 @@
-import { ArticleByline } from './ArticleByline'
+import { Link } from 'react-router'
+import defaultCover from '../../assets/articles/related.svg'
 import { articleText } from '../data/article-text'
 import { useEnglish } from '../layouts/language'
-import { Link } from 'react-router'
+import { ArticleByline } from './ArticleByline'
 import type { ArticleCardProps } from './card-contracts'
-import defaultCover from '../../assets/articles/related.svg'
 import styles from './ArticleCard.module.css'
 
-export function ArticleCard({ article, author }: ArticleCardProps) {
+export function ArticleCard({ article, author, featured = false, priorityCover = false }: ArticleCardProps & { featured?: boolean; priorityCover?: boolean }) {
   const english = useEnglish()
   const text = articleText(article, english)
+
   return (
-    <article className={styles.card}>
+    <article className={featured ? `${styles.card} ${styles.cardFeatured}` : styles.card} lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'}>
       <Link className={styles.mainLink} to={`/blog/${encodeURIComponent(article.slug)}`}>
         <div className={styles.cover}>
-          <img src={article.cover || defaultCover} alt="" width={640} height={360} loading="lazy" decoding="async" />
+          <img src={article.cover || defaultCover} alt="" width={640} height={360} loading={priorityCover ? 'eager' : 'lazy'} fetchPriority={priorityCover ? 'high' : undefined} decoding="async" />
           <span className={styles.readAction} aria-hidden="true">
-            <span className={styles.readLabel}>
-              <span className={styles.readText} lang={english ? 'en' : 'fa'}>
-                {english ? 'Read article' : 'مطالعه مقاله'}
-              </span>
-            </span>
             <span className={styles.arrow}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" focusable="false">
                 <path d={english ? 'M7 17 17 7M7 7h10v10' : 'M17 17 7 7M7 17V7h10'} />
               </svg>
             </span>
           </span>
         </div>
+
         <div className={styles.body}>
+          {text.tags.length > 0 && (
+            <p className={styles.topicLine}>
+              <span aria-hidden="true" className={styles.topicDiamond} />
+              <span>{text.tags.slice(0, 2).join(' · ')}</span>
+            </p>
+          )}
           <h2>{text.title}</h2>
-          <p>{text.summary}</p>
+          <p className={styles.summary}>{text.summary}</p>
+          {featured && (
+            <span className={styles.readCue}>
+              <span>{english ? 'Read article' : 'مطالعه مقاله'}</span>
+              <span aria-hidden="true">{english ? '→' : '←'}</span>
+            </span>
+          )}
         </div>
       </Link>
+
       <footer className={styles.meta}>
-        <ArticleByline article={article} author={author} firstTagOnly />
+        <ArticleByline article={article} author={author} firstTagOnly showReadingTime />
       </footer>
     </article>
   )

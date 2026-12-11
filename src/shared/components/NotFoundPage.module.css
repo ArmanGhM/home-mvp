@@ -5,8 +5,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  width: 100%;
   min-height: min(720px, 80svh);
-  padding: 48px 16px 64px;
+  padding: 48px var(--spacing-gutter, 1rem) 64px;
+  box-sizing: border-box;
   color: var(--color-text, #fafafa);
   background: var(--color-background, #050505);
   font-family: var(--font-body);
@@ -132,7 +134,7 @@
 @media (max-width: 480px) {
   .page {
     min-height: auto;
-    padding: 48px 0;
+    padding: 48px var(--spacing-gutter, 1rem);
   }
 
   .content {

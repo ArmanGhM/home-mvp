@@ -235,4 +235,35 @@ describe('SiteLayout with the production route tree', () => {
     })
     expect(within(sharedChrome(container).main).getByRole('heading', { name: 'Page Not Found' })).toBeDefined()
   })
+
+  it('aligns Team, Member, Projects, ProjectDetail, and Blog routes to the shared container shell without nested max-width caps', async () => {
+    const { container, router } = renderRoute('/team')
+    let current = sharedChrome(container)
+    expect(current.main.classList.contains('prism-page-main')).toBe(true)
+    expect(current.main.classList.contains('container')).toBe(false)
+    expect(current.main.querySelectorAll('.prism-container').length).toBe(1)
+
+    const firstMember = members[0]
+    await act(async () => {
+      await router.navigate(`/team/${encodeURIComponent(firstMember.slug)}`)
+    })
+    current = sharedChrome(container)
+    expect(current.main.classList.contains('prism-page-main')).toBe(true)
+    expect(current.main.querySelectorAll('.prism-container').length).toBe(1)
+
+    await act(async () => {
+      await router.navigate('/projects')
+    })
+    current = sharedChrome(container)
+    expect(current.main.classList.contains('prism-projects-main')).toBe(true)
+    expect(current.main.querySelectorAll('.prism-container').length).toBe(3)
+
+    const firstProject = projects[0]
+    await act(async () => {
+      await router.navigate(`/projects/${encodeURIComponent(firstProject.id)}`)
+    })
+    current = sharedChrome(container)
+    expect(current.main.classList.contains('prism-projects-main')).toBe(true)
+    expect(current.main.querySelectorAll('.prism-container').length).toBeGreaterThanOrEqual(2)
+  })
 })

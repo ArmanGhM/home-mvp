@@ -1,58 +1,74 @@
 .card {
+  display: flex;
+  flex-direction: column;
   height: 100%;
   min-width: 0;
   overflow: hidden;
-  background: var(--color-surface);
-  border: 1px solid rgb(255 255 255 / 12%);
+  background: var(--surface, var(--color-surface));
+  border: 1px solid var(--line, rgb(255 255 255 / 12%));
   border-radius: 16px;
+  box-shadow: var(--card-shadow, none);
   transition:
-    border-color 220ms,
-    box-shadow 220ms;
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
 }
+
 .card:hover,
 .card:focus-within {
-  border-color: var(--color-accent);
-  box-shadow: 0 18px 40px -20px rgb(255 106 0 / 45%);
+  border-color: var(--accent, var(--color-accent));
+  box-shadow:
+    var(--card-shadow, none),
+    0 18px 40px -22px rgb(255 106 0 / 35%);
 }
+
 .portrait {
   position: relative;
   display: block;
   aspect-ratio: 1.11;
   overflow: hidden;
-  color: white;
+  color: #ffffff;
   background: #0a1110;
 }
+
 .portrait::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(0deg, rgb(0 0 0 / 65%), transparent 65%);
+  background: linear-gradient(0deg, rgb(0 0 0 / 68%), transparent 64%);
+  transition: background 220ms ease;
 }
+
 .card:hover .portrait::after,
 .card:focus-within .portrait::after {
   background:
-    linear-gradient(0deg, rgb(36 16 0 / 70%), transparent 70%),
-    linear-gradient(230deg, rgb(255 106 0 / 22%), transparent 65%);
+    linear-gradient(0deg, rgb(36 16 0 / 72%), transparent 70%),
+    linear-gradient(230deg, rgb(255 106 0 / 24%), transparent 65%);
 }
+
 .avatar {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
-  transition: transform 300ms;
+  object-position: center 26%;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .card:hover .avatar {
   transform: scale(1.035);
 }
+
 .placeholder {
   display: grid;
   place-items: center;
   height: 100%;
-  font-size: 4rem;
-  color: var(--color-accent);
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--accent, var(--color-accent));
 }
+
 .arrow {
   position: absolute;
   inset-block-start: 14px;
@@ -60,112 +76,155 @@
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgb(255 255 255 / 30%);
-  border-radius: 50%;
-  background: rgb(5 5 5 / 55%);
-  font-size: 20px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 9px;
+  background: rgb(5 5 5 / 58%);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   transition:
-    background 220ms,
-    color 220ms;
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease;
 }
+
 .card:hover .arrow,
 .card:focus-within .arrow {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: #050505;
+  background: var(--accent, var(--color-accent));
+  border-color: var(--accent, var(--color-accent));
+  color: #140800;
 }
+
 .specialty {
   position: absolute;
-  inset-inline-start: 16px;
+  inset-inline-start: 14px;
   inset-block-end: 12px;
   z-index: 1;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  max-width: calc(100% - 32px);
-  padding: 4px 10px;
-  border: 1px solid rgb(255 255 255 / 15%);
-  border-radius: 99px;
-  background: rgb(5 5 5 / 85%);
-  color: #eee;
-  font-size: 0.68rem;
+  gap: 7px;
+  max-width: calc(100% - 28px);
+  padding: 5px 10px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 6px;
+  background: rgb(8 8 11 / 84%);
+  color: #f4f4f6;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.45;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
-.dot {
+
+.diamond {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
-  background: var(--color-accent);
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, var(--accent, #ff6a00), #ffb000);
   flex-shrink: 0;
 }
+
 .content {
-  padding: 20px 20px 14px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px 18px 12px;
 }
+
 .name {
   margin: 0;
-  font-size: 1.15rem;
-  line-height: 1.7;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.55;
 }
+
 .name a {
-  color: var(--color-text);
+  color: var(--fg, var(--color-text));
   text-decoration: none;
 }
-.role {
-  margin: 0 0 12px;
-  min-height: 3.6em;
-  font-size: 0.75rem;
-  line-height: 1.8;
-  color: var(--color-accent);
+
+.name a:hover {
+  color: var(--accent-text, var(--color-accent));
 }
+
+.role {
+  margin: 4px 0 12px;
+  min-height: 3.1em;
+  font-size: 0.77rem;
+  font-weight: 600;
+  line-height: 1.65;
+  color: var(--accent-text, var(--color-accent));
+}
+
 .bio {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   overflow: hidden;
-  min-height: 3.8em;
-  margin: 0 0 20px;
-  font-size: 0.85rem;
-  line-height: 1.9;
-  color: var(--color-detail-text, #d4d4d4);
+  min-height: 4.8em;
+  margin: 0 0 16px;
+  font-size: 0.84rem;
+  line-height: 1.75;
+  color: var(--fg-muted, var(--color-detail-text, #d4d4d4));
 }
+
+.card[lang='en'] .bio {
+  line-height: 1.6;
+  min-height: 4.4em;
+}
+
 .footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
+  margin-top: auto;
   padding-top: 8px;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--line, var(--color-border));
 }
+
 .socials {
   display: flex;
   flex-wrap: wrap;
   min-width: 0;
-  gap: 0;
+  gap: 2px;
 }
+
 .socials a {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  color: var(--color-muted);
+  width: 40px;
+  height: 40px;
+  color: var(--fg-muted, var(--color-muted));
   border-radius: 8px;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease;
 }
+
 .socials a:hover {
-  color: var(--color-accent);
+  color: var(--accent-text, var(--color-accent));
+  background: var(--accent-soft, rgb(255 90 0 / 0.1));
 }
+
 .brand {
-  color: var(--color-muted);
+  color: var(--fg-subtle, var(--color-muted));
   font:
-    700 0.7rem ui-monospace,
+    700 0.68rem ui-monospace,
     monospace;
+  letter-spacing: 0.08em;
+  transition: color 180ms ease;
 }
+
 .card:hover .brand,
 .card:focus-within .brand {
-  color: var(--color-accent);
+  color: var(--accent-text, var(--color-accent));
 }
+
 .portrait:focus-visible {
   outline-offset: -4px;
 }
@@ -173,9 +232,12 @@
 @media (prefers-reduced-motion: reduce) {
   .card,
   .avatar,
-  .arrow {
+  .arrow,
+  .socials a,
+  .brand {
     transition: none;
   }
+
   .card:hover .avatar {
     transform: none;
   }

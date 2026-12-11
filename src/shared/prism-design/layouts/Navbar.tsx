@@ -69,13 +69,13 @@ export function Navbar() {
       <div
         className={cn(
           'max-w-page relative z-10 mx-auto flex h-[3.75rem] min-h-[3.75rem] w-full min-w-0 items-center justify-between gap-3 overflow-hidden',
-          'px-4 sm:px-6',
+          'px-[var(--spacing-gutter)]',
           'transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300',
           'max-md:border-b',
-          'md:h-[3.875rem] md:min-h-[3.875rem] md:rounded-2xl md:border md:px-5',
+          'md:h-[3.875rem] md:min-h-[3.875rem] md:rounded-2xl md:border md:px-6',
           'lg:grid lg:h-[4.125rem] lg:min-h-[4.125rem]',
           'lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]',
-          'lg:items-center lg:gap-4 lg:px-6 xl:gap-6',
+          'lg:items-center lg:gap-4 lg:px-[var(--spacing-gutter)] xl:gap-6',
           scrolled ? 'header-glass-scrolled' : 'header-glass',
         )}
       >

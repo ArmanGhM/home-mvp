@@ -50,9 +50,7 @@
   --color-accent-hover: var(--accent-hover);
   --color-link: var(--accent-text);
 
-  /* Home-scoped layout & typographic rhythm (laptop-first, balanced across viewports) */
-  --container-page: 78rem;
-  --spacing-gutter: clamp(1rem, 0.7rem + 1.4vw, 2.25rem);
+  /* Home-scoped typographic & vertical rhythm (container & gutters inherited from tokens.css) */
   --spacing-section: clamp(2.25rem, 1.8rem + 2vw, 2.75rem);
   --text-title: clamp(1.38rem, 1.05rem + 1.05vw, 2.1rem);
   --text-heading: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);

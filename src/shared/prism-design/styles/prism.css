@@ -137,9 +137,19 @@ html::-webkit-scrollbar-thumb:hover {
   min-height: 0;
   min-width: 0;
 }
-.prism-home-main {
+.prism-home-main,
+.prism-projects-main,
+.prism-page-main {
+  width: 100%;
   background: var(--canvas);
   overflow-x: clip;
+}
+.prism-container {
+  width: 100%;
+  max-width: var(--container-page, 90rem);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter, 1rem);
+  box-sizing: border-box;
 }
 /* Preserve existing dark feature tokens; bridge light theme to the same shared palette. */
 .prism-layout[data-theme='light'] {

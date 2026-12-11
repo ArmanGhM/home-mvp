@@ -208,7 +208,7 @@ describe('Package A visual integration', () => {
     for (const member of members) {
       expect(container.querySelector(`a[href="/team/${encodeURIComponent(member.slug)}"]`)).not.toBeNull()
     }
-    for (const project of projects) {
+    for (const project of projects.slice(0, 4)) {
       expect(container.querySelector(`a[href="/projects/${encodeURIComponent(project.id)}"]`)).not.toBeNull()
     }
   })

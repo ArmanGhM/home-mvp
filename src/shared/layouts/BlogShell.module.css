@@ -1,42 +1,60 @@
 .shell {
-  --color-background: #080706;
-  --color-text: #fff;
-  --article-summary: #ddd8d3;
-  --article-meta: #b9b2ad;
-  --article-accent: #ff923c;
-  --article-tag: #ffc286;
-  --color-link: var(--article-accent);
-  --color-border: #ffffff26;
-  --glass: rgb(24 20 17 / 69%);
+  --color-background: var(--canvas, #050507);
+  --color-text: var(--fg, #fafafa);
+  --article-summary: var(--fg-muted, #c9c9d2);
+  --article-meta: var(--fg-subtle, #9b9ba8);
+  --article-accent: var(--accent-text, #ff7d2a);
+  --article-tag: var(--fg, #f4f4f6);
+  --color-link: var(--accent-text, #ff7d2a);
+  --color-border: var(--line, rgb(255 255 255 / 0.1));
+  --glass: var(--surface, #101016);
   color: var(--color-text);
   min-width: 0;
   flex: 1 0 auto;
   font-family: var(--font-body);
   background:
-    radial-gradient(ellipse 75% 34rem at 65% 0%, #ff760027, transparent),
-    linear-gradient(#8881 1px, transparent 1px) 0 0/76px 76px,
-    linear-gradient(90deg, #8881 1px, transparent 1px) 0 0/76px 76px,
+    radial-gradient(
+      ellipse 72% 32rem at 20% 0%,
+      var(--section-glow-warm, rgb(255 90 0 / 0.16)),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 56% 28rem at 85% 4%,
+      var(--section-glow-cool, rgb(107 124 255 / 0.12)),
+      transparent 72%
+    ),
+    linear-gradient(var(--grid-line, rgb(255 255 255 / 0.04)) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, var(--grid-line, rgb(255 255 255 / 0.04)) 1px, transparent 1px) 0 0 /
+      64px 64px,
     var(--color-background);
 }
+
 .shell[data-theme='light'] {
-  --color-background: #f7f5f2;
-  --color-text: #241d18;
-  --article-summary: #493e36;
-  --article-meta: #655950;
-  --article-accent: #a84300;
-  --article-tag: #873900;
-  --color-border: #422b181f;
-  --glass: rgb(255 255 255 / 78%);
+  --color-background: var(--canvas, #f7f7f9);
+  --color-text: var(--fg, #111115);
+  --article-summary: var(--fg-muted, #4f4f59);
+  --article-meta: var(--fg-subtle, #646470);
+  --article-accent: var(--accent-text, #b84400);
+  --article-tag: var(--fg, #111115);
+  --color-link: var(--accent-text, #b84400);
+  --color-border: var(--line, rgb(17 17 21 / 0.1));
+  --glass: var(--surface, #ffffff);
 }
+
 .shell main {
-  width: min(90%, 76rem);
+  width: 100%;
+  max-width: var(--container-page, 90rem);
   margin-inline: auto;
-  padding-block: clamp(2rem, 5vw, 5rem);
+  padding-inline: var(--spacing-gutter, 1rem);
+  padding-block: clamp(1.5rem, 4vw, 3.75rem) clamp(3rem, 5vw, 5rem);
+  box-sizing: border-box;
 }
+
 .shell button {
   font: inherit;
   cursor: pointer;
 }
+
 .shell a {
   color: var(--color-link);
 }
