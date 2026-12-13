@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { Link } from 'react-router'
+import { LocaleLink } from './LocaleLink'
 import { resolveProjectLinks } from '../data/project-links'
 import { projectText } from '../data/project-text'
 import { ArrowUpRightIcon, GithubIcon, LayersIcon } from '../prism-design/components/icons'
@@ -32,7 +32,7 @@ export function ProjectCard({ project, members, variant = 'standard', priorityIm
 
   return (
     <article className={isFeatured ? `${styles.card} ${styles.cardFeatured}` : styles.card}>
-      <Link to={projectPath} tabIndex={-1} aria-hidden="true" className={styles.stageLink}>
+      <LocaleLink to={projectPath} tabIndex={-1} aria-hidden="true" className={styles.stageLink}>
         <div className={styles.viewportBar}>
           <span className={styles.chromeMeta}>
             <LayersIcon size={12} />
@@ -85,7 +85,7 @@ export function ProjectCard({ project, members, variant = 'standard', priorityIm
             </div>
           )}
         </div>
-      </Link>
+      </LocaleLink>
 
       <div className={styles.body}>
         <div className={styles.headerGroup}>
@@ -98,9 +98,9 @@ export function ProjectCard({ project, members, variant = 'standard', priorityIm
           </div>
 
           <h2 className={styles.title} dir="auto">
-            <Link to={projectPath} className={styles.titleLink}>
+            <LocaleLink to={projectPath} className={styles.titleLink}>
               <span>{title}</span>
-            </Link>
+            </LocaleLink>
           </h2>
 
           <p className={styles.summary} dir="auto">
@@ -143,7 +143,7 @@ export function ProjectCard({ project, members, variant = 'standard', priorityIm
                 const avatarSrc = member.avatar?.thumbnail ?? member.avatar?.src
                 return (
                   <li key={member.id}>
-                    <Link to={`/team/${encodeURIComponent(member.slug)}`} className={styles.memberLink}>
+                    <LocaleLink to={`/team/${encodeURIComponent(member.slug)}`} className={styles.memberLink}>
                       {avatarSrc ? (
                         <img src={avatarSrc} alt="" width={24} height={24} loading="lazy" decoding="async" className={styles.avatar} />
                       ) : (
@@ -152,7 +152,7 @@ export function ProjectCard({ project, members, variant = 'standard', priorityIm
                         </span>
                       )}
                       <span className={styles.memberName}>{displayName}</span>
-                    </Link>
+                    </LocaleLink>
                   </li>
                 )
               })}

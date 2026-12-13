@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 
 const useIsomorphicLayoutEffect = typeof document !== 'undefined' ? useLayoutEffect : useEffect
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
+import { LocaleLink } from '../../components/LocaleLink'
 import { Logo } from '../components/brand/Logo'
 import { ArrowDownIcon, CloseIcon, MenuIcon } from '../components/icons/index'
 import { Button } from '../components/ui/Button'
@@ -170,7 +171,7 @@ export function Navbar() {
 
               return (
                 <li key={item.to}>
-                  <Link
+                  <LocaleLink
                     ref={(el) => {
                       if (el) linkRefs.current.set(item.to, el)
                       else linkRefs.current.delete(item.to)
@@ -195,7 +196,7 @@ export function Navbar() {
                     {active && !indicator.visible ? (
                       <span aria-hidden="true" className="nav-underline-active absolute inset-x-2.5 bottom-1 h-[2px] rounded-[1px] bg-[image:var(--header-nav-underline)]" />
                     ) : null}
-                  </Link>
+                  </LocaleLink>
                 </li>
               )
             })}

@@ -4,6 +4,7 @@ import { projectText } from '../../data/project-text'
 import { projects } from '../../data/projects'
 import { articles } from '../../data/articles'
 import { articleText } from '../../data/article-text'
+import { localizePath } from '../../seo/localePath'
 import { useI18n } from './useI18n'
 import type { Article, Member, Project, Slide, SlideBase } from '../types'
 
@@ -45,10 +46,10 @@ export function useProjects(): Project[] {
           technologies: [...project.tags],
           image: project.image?.src,
           cover: 'board',
-          href: `/projects/${encodeURIComponent(project.id)}`,
+          href: localizePath(`/projects/${encodeURIComponent(project.id)}`, locale),
         }
       }),
-    [english, t],
+    [english, locale, t],
   )
 }
 
@@ -82,7 +83,7 @@ export function useArticles(): Article[] {
             readingMinutes: Math.max(1, Math.ceil(words / 200)),
             image: article.cover,
             cover: 'editorial',
-            href: `/blog/${encodeURIComponent(article.slug)}`,
+            href: localizePath(`/blog/${encodeURIComponent(article.slug)}`, locale),
           }
         }),
     [locale, t],

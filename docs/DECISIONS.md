@@ -71,9 +71,19 @@ The following decisions describe the implementation at `f6b0a8d72073ebecc590eea6
 
 ## Required routes
 
-`/`, `/team`, `/team/:slug`, `/projects`, `/projects/:id`, `/blog`, `/blog/:slug` and 404 handling for unknown routes and entities.
+- Persian (default): `/`, `/team`, `/team/:slug`, `/projects`, `/projects/:id`, `/blog`, `/blog/:slug`
+- English (`/en` prefix): `/en`, `/en/team`, `/en/team/:slug`, `/en/projects`, `/en/projects/:id`, `/en/blog`, `/en/blog/:slug`
+- Catch-all and unknown-entity 404 handling for both language prefixes.
 
-Example filter URL: `/projects?q=shop&member=sara&tag=react`. This is a URL example, not a real member record. The member parameter uses the member slug, resolved to a canonical ID. Sharing, reload and Back/Forward must restore the same state.
+Example filter URL: `/projects?q=shop&member=sara&tag=react` (or `/en/projects?q=shop&member=sara&tag=react`). This is a URL example, not a real member record. The member parameter uses the member slug, resolved to a canonical ID. Sharing, reload and Back/Forward must restore the same state.
+
+## Multilingual SEO, hydration & performance decisions (2026-12-13)
+
+- **URL-derived locale**: `DesignProviders` derives the active locale from the URL pathname (`/` vs `/en/...`) via `extractLocaleFromPathname`, overriding `localStorage` on direct crawl/visit so English pages are independently crawlable. Language switches navigate to the reciprocal locale URL while preserving query parameters and hash fragments.
+- **Bilingual prerendering & `hreflang`**: `scripts/prerender-seo.mjs` statically renders all 98 indexable routes (49 Persian + 49 English) plus `404.html`, writing both clean `.html` and directory `index.html` outputs, injecting route-specific split CSS and modulepreloads from `.vite/manifest.json`, and emitting a bilingual `sitemap.xml` with `xhtml:link` alternates (`fa`, `en`, `x-default`).
+- **Guarded `hydrateRoot`**: `src/main.tsx` pre-resolves the matched lazy route before router creation (`resolveRoutesForLocation`) and uses `hydrateRoot` only when `#root` is populated, `document.documentElement.lang` matches the URL locale, `data-route` matches the pathname, and `window.location.search` is empty — safely falling back to `createRoot` for filtered queries or hosting 404 fallbacks.
+- **Route & feature code splitting**: All seven route pages use React Router `lazy()` loading, `CodePlayground` lazy-loads on `ArticlePage`, and `resolvePageSeo` avoids statically importing the `project-details` dossier chunk so it stays deferred to `/projects/:id`.
+- **Google Search Console verification slot**: `index.html` reserves `<!-- google-site-verification:start -->` ... `<!-- google-site-verification:end -->` outside the `<!-- seo:head:start/end -->` prerender region, populated via `GOOGLE_SITE_VERIFICATION` env or direct HTML paste without inventing tokens.
 
 ## Shared contracts
 

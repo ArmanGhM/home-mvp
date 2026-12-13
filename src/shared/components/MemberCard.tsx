@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { LocaleLink } from './LocaleLink'
 import { memberText } from '../data/member-text'
 import { useEnglish } from '../layouts/language'
 import type { MemberCardProps } from './card-contracts'
@@ -32,7 +32,7 @@ export function MemberCard({ member }: MemberCardProps) {
 
   return (
     <article className={styles.card} lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'}>
-      <Link className={styles.portrait} to={profilePath} aria-label={english ? `View ${localized.name}'s profile` : `مشاهده رزومه ${localized.name}`}>
+      <LocaleLink className={styles.portrait} to={profilePath} aria-label={english ? `View ${localized.name}'s profile` : `مشاهده رزومه ${localized.name}`}>
         {member.avatar ? (
           <img className={styles.avatar} src={member.avatar.src} alt={english ? `Portrait of ${localized.name}` : member.avatar.alt} width={600} height={720} loading="lazy" decoding="async" />
         ) : (
@@ -55,10 +55,10 @@ export function MemberCard({ member }: MemberCardProps) {
             <span>{localized.projectRole}</span>
           </span>
         )}
-      </Link>
+      </LocaleLink>
       <div className={styles.content}>
         <h2 className={styles.name}>
-          <Link to={profilePath}>{localized.name}</Link>
+          <LocaleLink to={profilePath}>{localized.name}</LocaleLink>
         </h2>
         <p className={styles.role}>{localized.role}</p>
         <p className={styles.bio}>{localized.bio}</p>

@@ -1,6 +1,11 @@
 import { createBrowserRouter } from 'react-router'
-import { routes } from './routes'
+import { resolveRoutesForLocation, routes } from './routes'
 
-export const router = createBrowserRouter(routes, {
-  basename: import.meta.env.BASE_URL,
-})
+export async function createAppRouter(
+  pathname = typeof window !== 'undefined' ? window.location.pathname : '/',
+) {
+  const resolvedRoutes = await resolveRoutesForLocation(routes, pathname)
+  return createBrowserRouter(resolvedRoutes, {
+    basename: import.meta.env.BASE_URL,
+  })
+}

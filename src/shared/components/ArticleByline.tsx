@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { LocaleLink } from './LocaleLink'
 import { articleReadingMinutes, articleText } from '../data/article-text'
 import { memberText } from '../data/member-text'
 import { useEnglish } from '../layouts/language'
@@ -34,10 +34,10 @@ export function ArticleByline({
   return (
     <div className={styles.byline}>
       <div className={styles.details}>
-        <Link className={styles.author} to={`/team/${encodeURIComponent(author.slug)}`}>
+        <LocaleLink className={styles.author} to={`/team/${encodeURIComponent(author.slug)}`}>
           {author.avatar && <img src={author.avatar.thumbnail ?? author.avatar.src} alt="" width={32} height={32} loading="lazy" decoding="async" />}
           <span>{localizedAuthor.name}</span>
-        </Link>
+        </LocaleLink>
         <span className={styles.sep} aria-hidden="true">
           ·
         </span>

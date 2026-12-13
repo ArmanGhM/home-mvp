@@ -1,5 +1,5 @@
 import { useId, useState, type KeyboardEvent } from 'react'
-import { Link } from 'react-router'
+import { LocaleLink } from '../../../shared/components/LocaleLink'
 import { LazyMotion, MotionConfig } from 'motion/react'
 import * as m from 'motion/react-m'
 import { MemberCard } from '../../../shared/components/MemberCard'
@@ -146,7 +146,7 @@ export function TeamPage() {
                     <path d="M12 5v14M6 13l6 6 6-6" />
                   </svg>
                 </a>
-                <Link className={styles.secondaryAction} to="/projects">
+                <LocaleLink className={styles.secondaryAction} to="/projects">
                   <span>{english ? 'Explore team projects' : 'مشاهده پروژه های تیم'}</span>
                   <svg
                     width="16"
@@ -162,7 +162,7 @@ export function TeamPage() {
                   >
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
-                </Link>
+                </LocaleLink>
               </div>
             </div>
 
@@ -346,7 +346,7 @@ export function TeamPage() {
                     </div>
 
                     <div className={styles.dossierActions}>
-                      <Link to={`/team/${encodeURIComponent(activeMember.slug)}`} className={styles.profileCta}>
+                      <LocaleLink to={`/team/${encodeURIComponent(activeMember.slug)}`} className={styles.profileCta}>
                         <span>{english ? `Open ${activeLocalized.name}'s full dossier` : `مشاهده پرونده کامل ${activeLocalized.name}`}</span>
                         <svg
                           width="16"
@@ -362,7 +362,7 @@ export function TeamPage() {
                         >
                           <path d="M5 12h14M13 6l6 6-6 6" />
                         </svg>
-                      </Link>
+                      </LocaleLink>
                       {activeResumeHref && (
                         <a href={activeResumeHref} download className={styles.resumeGhostLink}>
                           {english ? 'Resume PDF' : 'رزومه PDF'}
@@ -405,10 +405,10 @@ export function TeamPage() {
                             const title = english ? (t.content.projects[project.id]?.title ?? project.title) : project.title
                             return (
                               <li key={project.id}>
-                                <Link to={`/projects/${encodeURIComponent(project.id)}`} className={styles.artifactLink}>
+                                <LocaleLink to={`/projects/${encodeURIComponent(project.id)}`} className={styles.artifactLink}>
                                   <span className={styles.artifactType}>{english ? 'Project' : 'پروژه'}</span>
                                   <span>{title}</span>
-                                </Link>
+                                </LocaleLink>
                               </li>
                             )
                           })}
@@ -416,18 +416,18 @@ export function TeamPage() {
                             const localizedArticle = articleText(article, english)
                             return (
                               <li key={article.slug}>
-                                <Link to={`/blog/${encodeURIComponent(article.slug)}`} className={styles.artifactLink}>
+                                <LocaleLink to={`/blog/${encodeURIComponent(article.slug)}`} className={styles.artifactLink}>
                                   <span className={styles.artifactType}>{english ? 'Article' : 'مقاله'}</span>
                                   <span>{localizedArticle.title}</span>
-                                </Link>
+                                </LocaleLink>
                               </li>
                             )
                           })}
                         </ul>
                         {activeProjects.length > 3 && (
-                          <Link to={`/projects?member=${encodeURIComponent(activeMember.slug)}`} className={styles.moreProjectsLink}>
+                          <LocaleLink to={`/projects?member=${encodeURIComponent(activeMember.slug)}`} className={styles.moreProjectsLink}>
                             {english ? `Filter all ${fmt.format(activeProjects.length)} projects by ${activeLocalized.name}` : `مشاهده هر ${fmt.format(activeProjects.length)} پروژه در بخش پروژه ها`}
-                          </Link>
+                          </LocaleLink>
                         )}
                       </div>
                     </div>

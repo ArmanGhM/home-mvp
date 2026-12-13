@@ -123,9 +123,10 @@ npx vitest run src/app/router/SiteLayout.integration.test.tsx
 npx vitest run src/shared/prism-design/components/media/image-loading.test.tsx
 npm run test:blog
 npm run validate:blog
+npm run test:e2e
 ```
 
-`npm test` invokes `vitest run --exclude scripts/blog.test.mjs`; run `npm run test:blog` separately when not using `npm run check`. Do not remove existing tests, relax assertions without a justified behavioral reason, or disable lint/type rules. Report exact test counts from the executed revision, not the expected number of tests.
+`npm test` invokes `vitest run --exclude scripts/blog.test.mjs`; run `npm run test:blog` separately when not using `npm run check`. Run `npm run test:e2e` after `npm run build` to verify the prerendered `dist` output in headless Chromium. Do not remove existing tests, relax assertions without a justified behavioral reason, or disable lint/type rules. Report exact test counts from the executed revision, not the expected number of tests.
 
 Package C coordinates shared Vitest configuration. Sam's PR #18 review records planned post-merge consolidation of Home and Projects tests, then Blog and Resume tests when their changes are integrated. It also records the card consolidation follow-up. These are future tasks, not work completed in this PR. Keep the current commands and tests working until the coordinated migration is reviewed.
 

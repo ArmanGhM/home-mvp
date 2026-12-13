@@ -33,6 +33,21 @@ function upsertCanonical(href?: string): void {
   }
 }
 
+function upsertHreflangAlternates(alternates: PageSeoMetadata['alternates']): void {
+  document.head
+    .querySelectorAll('link[data-seo-hreflang="true"], link[rel="alternate"][hreflang]')
+    .forEach((node) => node.remove())
+
+  for (const alternate of alternates) {
+    const link = document.createElement('link')
+    link.setAttribute('rel', 'alternate')
+    link.setAttribute('hreflang', alternate.hreflang)
+    link.setAttribute('href', alternate.href)
+    link.setAttribute('data-seo-hreflang', 'true')
+    document.head.appendChild(link)
+  }
+}
+
 function appendDynamicMeta(attr: 'name' | 'property', key: string, content: string): void {
   const meta = document.createElement('meta')
   meta.setAttribute(attr, key)
@@ -61,6 +76,7 @@ export function applyDocumentSeo(seo: PageSeoMetadata): void {
   upsertMeta('name', 'description', seo.description)
   upsertMeta('name', 'robots', seo.robots)
   upsertCanonical(seo.canonical)
+  upsertHreflangAlternates(seo.alternates)
 
   upsertMeta('property', 'og:site_name', 'PRISM4')
   upsertMeta('property', 'og:type', seo.ogType)

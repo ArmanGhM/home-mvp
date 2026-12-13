@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 import type { RevealKind } from '../../animations/presets'
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
 import { cn } from '../../utils/cn'
@@ -14,6 +14,8 @@ type RevealListener = () => void
 
 let sharedObserver: IntersectionObserver | null = null
 const revealListeners = new WeakMap<Element, RevealListener>()
+
+const noopSubscribe = () => () => {}
 
 function getSharedObserver(): IntersectionObserver | null {
   if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') return null
@@ -37,21 +39,26 @@ function getSharedObserver(): IntersectionObserver | null {
 }
 
 export function Reveal({ kind = 'fadeUp', delay = 0, className, children }: RevealProps) {
+  const isHydrated = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  )
   const reducedMotion = usePrefersReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
-  const [revealed, setRevealed] = useState(() => reducedMotion || typeof IntersectionObserver === 'undefined')
+  const [revealed, setRevealed] = useState(false)
 
   useEffect(() => {
     if (reducedMotion || revealed) return
     const node = ref.current
     const observer = getSharedObserver()
     if (!node || !observer) {
-      setRevealed(true)
-      return
+      const id = window.requestAnimationFrame(() => setRevealed(true))
+      return () => window.cancelAnimationFrame(id)
     }
     if (node.getBoundingClientRect().top <= window.innerHeight * 0.96) {
-      setRevealed(true)
-      return
+      const id = window.requestAnimationFrame(() => setRevealed(true))
+      return () => window.cancelAnimationFrame(id)
     }
     revealListeners.set(node, () => setRevealed(true))
     observer.observe(node)
@@ -61,7 +68,7 @@ export function Reveal({ kind = 'fadeUp', delay = 0, className, children }: Reve
     }
   }, [reducedMotion, revealed])
 
-  if (reducedMotion) {
+  if (isHydrated && reducedMotion) {
     return <div className={className}>{children}</div>
   }
 

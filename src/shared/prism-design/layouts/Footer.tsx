@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { LocaleLink } from '../../components/LocaleLink'
 import { Logo } from '../components/brand/Logo'
 import { ArrowRightIcon, ArrowUpIcon, MailIcon, SocialIcon } from '../components/icons/index'
 import { Button } from '../components/ui/Button'
@@ -82,9 +82,9 @@ export function Footer() {
               <ul className={styles.navList}>
                 {sectionLinks.map((link) => (
                   <li key={link.to}>
-                    <Link to={link.to} className={styles.navLink}>
+                    <LocaleLink to={link.to} className={styles.navLink}>
                       {link.label}
-                    </Link>
+                    </LocaleLink>
                   </li>
                 ))}
               </ul>
@@ -94,12 +94,12 @@ export function Footer() {
               <h3 className={styles.colHeading}>{t.footer.contactTitle}</h3>
               <ul className={styles.channelList}>
                 <li>
-                  <Link to="/#contact" className={styles.channelLink}>
+                  <LocaleLink to="/#contact" className={styles.channelLink}>
                     <span className={styles.channelBadge}>
                       <MailIcon size={16} />
                     </span>
                     <span>{t.footer.connectForm}</span>
-                  </Link>
+                  </LocaleLink>
                 </li>
                 <li>
                   <a href="https://github.com/armin-panahi/PRISM4" target="_blank" rel="noopener noreferrer" className={styles.channelLink}>
@@ -110,10 +110,10 @@ export function Footer() {
                   </a>
                 </li>
               </ul>
-              <Link to="/team" className={`group ${styles.teamLink}`}>
+              <LocaleLink to="/team" className={`group ${styles.teamLink}`}>
                 <span>{t.team.viewAll}</span>
                 <ArrowRightIcon size={14} className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
-              </Link>
+              </LocaleLink>
             </div>
           </div>
         </Reveal>

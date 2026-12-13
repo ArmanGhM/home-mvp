@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { LocaleLink } from '../../../components/LocaleLink'
 import { useI18n } from '../../hooks/useI18n'
 import { cn } from '../../utils/cn'
 import { PrismMark } from './PrismMark'
@@ -11,7 +11,7 @@ interface LogoProps {
 export function Logo({ className, onClick }: LogoProps) {
   const { t } = useI18n()
   return (
-    <Link
+    <LocaleLink
       to="/"
       onClick={onClick}
       aria-label={`PRISM4, ${t.nav.home}`}
@@ -27,6 +27,6 @@ export function Logo({ className, onClick }: LogoProps) {
         <span>PRISM</span>
         <span className="text-gradient ms-[0.015em] font-extrabold">4</span>
       </span>
-    </Link>
+    </LocaleLink>
   )
 }

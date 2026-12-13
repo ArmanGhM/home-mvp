@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
-import { Link, type LinkProps } from 'react-router'
+import type { LinkProps } from 'react-router'
+import { LocaleLink } from '../../../components/LocaleLink'
 import { ArrowRightIcon } from '../icons/index'
 import { buttonStyles, type ButtonSize, type ButtonVariant } from './buttonStyles'
 
@@ -45,9 +46,9 @@ export function Button(props: ButtonProps) {
   if (rest.to !== undefined) {
     const { to, ...linkRest } = rest as Omit<AsRouterLink, keyof ButtonBase>
     return (
-      <Link to={to} className={classes} {...linkRest}>
+      <LocaleLink to={to} className={classes} {...linkRest}>
         {content}
-      </Link>
+      </LocaleLink>
     )
   }
 

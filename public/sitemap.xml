@@ -1,159 +1,609 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://home-mvp-five.vercel.app/</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/team</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/team" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/team" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/team" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/team/arman-gholamali</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/team/arman-gholamali" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/team/arman-gholamali" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/team/arman-gholamali" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/team/armin-panahi</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/team/armin-panahi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/team/armin-panahi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/team/armin-panahi" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/team/sam-ghorbani</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/team/sam-ghorbani" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/team/sam-ghorbani" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/team/sam-ghorbani" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/team/amirhossein-feizi</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/team/amirhossein-feizi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/team/amirhossein-feizi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/team/amirhossein-feizi" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/sam-market</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/sam-market" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/sam-market" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/sam-market" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/prism4</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/prism4" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/prism4" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/prism4" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/shahrava</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/shahrava" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/shahrava" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/shahrava" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/marto</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/marto" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/marto" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/marto" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/strategic-shop</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/strategic-shop" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/strategic-shop" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/strategic-shop" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/sabzkale</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/sabzkale" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/sabzkale" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/sabzkale" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/atlas-workspace</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/atlas-workspace" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/atlas-workspace" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/atlas-workspace" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/startup-portal</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/startup-portal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/startup-portal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/startup-portal" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/kargah</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/kargah" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/kargah" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/kargah" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/business-card</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/business-card" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/business-card" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/business-card" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/nasbyar</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/nasbyar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/nasbyar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/nasbyar" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/molecular-planet</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/molecular-planet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/molecular-planet" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/molecular-planet" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/neon-air-hockey</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/neon-air-hockey" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/neon-air-hockey" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/neon-air-hockey" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/beauty-clinic</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/beauty-clinic" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/beauty-clinic" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/beauty-clinic" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/safirsazan</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/safirsazan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/safirsazan" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/safirsazan" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/b2b-azad</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/b2b-azad" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/b2b-azad" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/b2b-azad" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/armin-portfolio</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/armin-portfolio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/armin-portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/armin-portfolio" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/resume-template</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/resume-template" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/resume-template" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/resume-template" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/nova-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/nova-calculator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/nova-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/nova-calculator" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/life-flow</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/life-flow" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/life-flow" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/life-flow" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/gleam-game</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/gleam-game" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/gleam-game" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/gleam-game" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/arisa-shop</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/arisa-shop" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/arisa-shop" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/arisa-shop" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/sam-portfolio</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/sam-portfolio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/sam-portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/sam-portfolio" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/data-mining</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/data-mining" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/data-mining" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/data-mining" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/computer-simulation</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/computer-simulation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/computer-simulation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/computer-simulation" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/milou-email</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/milou-email" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/milou-email" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/milou-email" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/todolist</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/todolist" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/todolist" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/todolist" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/url-shortener</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/url-shortener" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/url-shortener" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/url-shortener" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/cinema-reservation</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/cinema-reservation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/cinema-reservation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/cinema-reservation" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/skip-list</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/skip-list" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/skip-list" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/skip-list" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/autocomplete</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/autocomplete" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/autocomplete" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/autocomplete" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/projects/rss-reader</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/rss-reader" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/rss-reader" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/rss-reader" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/blog</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog" />
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/blog/impossible-states</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog/impossible-states" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog/impossible-states" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog/impossible-states" />
     <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/blog/type-safe-router</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog/type-safe-router" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog/type-safe-router" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog/type-safe-router" />
     <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/blog/generic-data-table</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog/generic-data-table" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog/generic-data-table" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog/generic-data-table" />
     <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/blog/reading-lighthouse</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog/reading-lighthouse" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog/reading-lighthouse" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog/reading-lighthouse" />
     <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/blog/refreshing-article-links</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog/refreshing-article-links" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog/refreshing-article-links" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog/refreshing-article-links" />
     <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/blog/five-mistakes-that-slow-programmer-growth</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog/five-mistakes-that-slow-programmer-growth" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog/five-mistakes-that-slow-programmer-growth" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog/five-mistakes-that-slow-programmer-growth" />
     <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/blog/cookies-sessions-and-tokens-explained</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog/cookies-sessions-and-tokens-explained" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog/cookies-sessions-and-tokens-explained" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog/cookies-sessions-and-tokens-explained" />
     <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/blog/frontend-development-beyond-javascript-and-react</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog/frontend-development-beyond-javascript-and-react" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog/frontend-development-beyond-javascript-and-react" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog/frontend-development-beyond-javascript-and-react" />
     <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://home-mvp-five.vercel.app/blog/suggesting-related-articles</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog/suggesting-related-articles" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog/suggesting-related-articles" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog/suggesting-related-articles" />
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/team</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/team" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/team" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/team" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/team/arman-gholamali</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/team/arman-gholamali" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/team/arman-gholamali" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/team/arman-gholamali" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/team/armin-panahi</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/team/armin-panahi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/team/armin-panahi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/team/armin-panahi" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/team/sam-ghorbani</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/team/sam-ghorbani" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/team/sam-ghorbani" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/team/sam-ghorbani" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/team/amirhossein-feizi</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/team/amirhossein-feizi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/team/amirhossein-feizi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/team/amirhossein-feizi" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/sam-market</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/sam-market" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/sam-market" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/sam-market" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/prism4</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/prism4" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/prism4" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/prism4" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/shahrava</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/shahrava" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/shahrava" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/shahrava" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/marto</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/marto" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/marto" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/marto" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/strategic-shop</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/strategic-shop" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/strategic-shop" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/strategic-shop" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/sabzkale</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/sabzkale" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/sabzkale" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/sabzkale" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/atlas-workspace</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/atlas-workspace" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/atlas-workspace" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/atlas-workspace" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/startup-portal</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/startup-portal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/startup-portal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/startup-portal" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/kargah</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/kargah" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/kargah" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/kargah" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/business-card</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/business-card" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/business-card" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/business-card" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/nasbyar</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/nasbyar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/nasbyar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/nasbyar" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/molecular-planet</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/molecular-planet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/molecular-planet" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/molecular-planet" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/neon-air-hockey</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/neon-air-hockey" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/neon-air-hockey" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/neon-air-hockey" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/beauty-clinic</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/beauty-clinic" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/beauty-clinic" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/beauty-clinic" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/safirsazan</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/safirsazan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/safirsazan" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/safirsazan" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/b2b-azad</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/b2b-azad" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/b2b-azad" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/b2b-azad" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/armin-portfolio</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/armin-portfolio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/armin-portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/armin-portfolio" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/resume-template</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/resume-template" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/resume-template" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/resume-template" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/nova-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/nova-calculator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/nova-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/nova-calculator" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/life-flow</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/life-flow" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/life-flow" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/life-flow" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/gleam-game</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/gleam-game" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/gleam-game" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/gleam-game" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/arisa-shop</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/arisa-shop" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/arisa-shop" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/arisa-shop" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/sam-portfolio</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/sam-portfolio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/sam-portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/sam-portfolio" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/data-mining</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/data-mining" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/data-mining" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/data-mining" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/computer-simulation</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/computer-simulation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/computer-simulation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/computer-simulation" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/milou-email</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/milou-email" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/milou-email" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/milou-email" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/todolist</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/todolist" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/todolist" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/todolist" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/url-shortener</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/url-shortener" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/url-shortener" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/url-shortener" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/cinema-reservation</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/cinema-reservation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/cinema-reservation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/cinema-reservation" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/skip-list</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/skip-list" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/skip-list" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/skip-list" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/autocomplete</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/autocomplete" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/autocomplete" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/autocomplete" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/projects/rss-reader</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/projects/rss-reader" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/projects/rss-reader" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/projects/rss-reader" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/blog</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog" />
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/blog/impossible-states</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog/impossible-states" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog/impossible-states" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog/impossible-states" />
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/blog/type-safe-router</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog/type-safe-router" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog/type-safe-router" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog/type-safe-router" />
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/blog/generic-data-table</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog/generic-data-table" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog/generic-data-table" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog/generic-data-table" />
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/blog/reading-lighthouse</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog/reading-lighthouse" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog/reading-lighthouse" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog/reading-lighthouse" />
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/blog/refreshing-article-links</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog/refreshing-article-links" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog/refreshing-article-links" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog/refreshing-article-links" />
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/blog/five-mistakes-that-slow-programmer-growth</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog/five-mistakes-that-slow-programmer-growth" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog/five-mistakes-that-slow-programmer-growth" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog/five-mistakes-that-slow-programmer-growth" />
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/blog/cookies-sessions-and-tokens-explained</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog/cookies-sessions-and-tokens-explained" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog/cookies-sessions-and-tokens-explained" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog/cookies-sessions-and-tokens-explained" />
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/blog/frontend-development-beyond-javascript-and-react</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog/frontend-development-beyond-javascript-and-react" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog/frontend-development-beyond-javascript-and-react" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog/frontend-development-beyond-javascript-and-react" />
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://home-mvp-five.vercel.app/en/blog/suggesting-related-articles</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://home-mvp-five.vercel.app/blog/suggesting-related-articles" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://home-mvp-five.vercel.app/en/blog/suggesting-related-articles" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://home-mvp-five.vercel.app/blog/suggesting-related-articles" />
     <lastmod>2026-11-29</lastmod>
   </url>
 </urlset>

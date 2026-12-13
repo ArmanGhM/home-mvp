@@ -2,19 +2,21 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { routes } from '../../../app/router/routes'
+import { resolveRoutesForLocation, routes } from '../../../app/router/routes'
 import { members } from '../../../shared/data/members'
 import { getProjectDossier } from '../../../shared/data/project-details'
 import { projects } from '../../../shared/data/projects'
 import { DesignProviders } from '../../../shared/prism-design/layouts/DesignProviders'
+import { localizePath } from '../../../shared/seo/localePath'
 import type { Project } from '../../../shared/types/content'
 import { ProjectDetailView } from '../pages/ProjectDetailPage'
 
 const routers: ReturnType<typeof createMemoryRouter>[] = []
 
-function renderProjectRoute(path: string, locale: 'fa' | 'en' = 'fa') {
-  window.localStorage.setItem('prism4-lang', locale)
-  const router = createMemoryRouter(routes, { initialEntries: [path] })
+async function renderProjectRoute(path: string, locale: 'fa' | 'en' = 'fa') {
+  const target = localizePath(path, locale)
+  const resolvedRoutes = await resolveRoutesForLocation(routes, target.split('?')[0])
+  const router = createMemoryRouter(resolvedRoutes, { initialEntries: [target] })
   routers.push(router)
   return render(<RouterProvider router={router} />)
 }
@@ -59,14 +61,14 @@ afterEach(() => {
 })
 
 describe('ProjectDetailPage', () => {
-  it('renders comprehensive Sam Market dossier sections, preview lightbox, stack explanations, and verified links', () => {
+  it('renders comprehensive Sam Market dossier sections, preview lightbox, stack explanations, and verified links', async () => {
     const samMarket = projects[0]
     const dossier = getProjectDossier(samMarket)
     const creator = members.find((m) => m.id === samMarket.memberIds[0])
     expect(samMarket).toBeDefined()
     expect(creator).toBeDefined()
 
-    const { container } = renderProjectRoute('/projects/sam-market', 'fa')
+    const { container } = await renderProjectRoute('/projects/sam-market', 'fa')
     const main = screen.getByRole('main')
 
     expect(main.querySelector('h1')?.textContent).toBe(samMarket.title)
@@ -109,12 +111,12 @@ describe('ProjectDetailPage', () => {
     expect(container.querySelector('a[href="/projects"]')).not.toBeNull()
   })
 
-  it('renders schematic specimen artwork and honest missing-source transparency notes for projects without screenshots', () => {
+  it('renders schematic specimen artwork and honest missing-source transparency notes for projects without screenshots', async () => {
     const kargah = projects.find((item) => item.id === 'kargah')
     expect(kargah).toBeDefined()
     const dossier = getProjectDossier(kargah!)
 
-    const { container } = renderProjectRoute('/projects/kargah', 'en')
+    const { container } = await renderProjectRoute('/projects/kargah', 'en')
     const main = screen.getByRole('main')
 
     expect(main.textContent).toContain('PRISM4 Schematic View')
@@ -126,7 +128,6 @@ describe('ProjectDetailPage', () => {
   })
 
   it('builds a dynamic fallback dossier for custom uncataloged project fixtures', () => {
-    window.localStorage.setItem('prism4-lang', 'en')
     const customProject: Project = {
       id: 'prism-telemetry',
       title: 'PRISM Telemetry Console',
@@ -143,7 +144,7 @@ describe('ProjectDetailPage', () => {
     }
 
     const { container } = render(
-      <MemoryRouter>
+      <MemoryRouter initialEntries={['/en']}>
         <DesignProviders>
           <ProjectDetailView project={customProject} />
         </DesignProviders>
@@ -159,15 +160,15 @@ describe('ProjectDetailPage', () => {
     expect(container.textContent).not.toContain('Development stages')
     expect(container.querySelector('figure svg')).not.toBeNull()
     expect(container.textContent).toContain('Armin Panahi')
-    expect(container.querySelector('a[href="/team/armin-panahi"]')).not.toBeNull()
+    expect(container.querySelector('a[href="/en/team/armin-panahi"]')).not.toBeNull()
     expect(container.textContent).toContain('TypeScript')
     expect(container.textContent).toContain('Vitest')
     expect(container.querySelector('a[href="https://example.com/telemetry"]')).not.toBeNull()
     expect(container.querySelector('a[href="https://github.com/example/telemetry"]')).not.toBeNull()
   })
 
-  it('renders NotFoundPage for unknown project IDs', () => {
-    renderProjectRoute('/projects/nonexistent-project', 'en')
+  it('renders NotFoundPage for unknown project IDs', async () => {
+    await renderProjectRoute('/projects/nonexistent-project', 'en')
     expect(screen.getByRole('heading', { name: 'Page Not Found' })).toBeDefined()
   })
 })

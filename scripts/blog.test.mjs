@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import process from 'node:process'
 import { test } from 'node:test'
 import { validateArticles } from '../src/shared/data/validate-articles.ts'
 import { readPreference, writePreference } from '../src/shared/layouts/preferences.ts'
@@ -70,4 +73,19 @@ test('rejects complete dot segments but allows dots inside slugs', () => {
   for (const slug of ['react.js', 'release..notes']) {
     assert.deepEqual(validateArticles([{ ...article, slug }], members), [])
   }
+})
+
+test('index.html keeps Google verification slot outside seo:head markers and article OG PNGs exist', () => {
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8')
+  const gStart = indexHtml.indexOf('<!-- google-site-verification:start -->')
+  const gEnd = indexHtml.indexOf('<!-- google-site-verification:end -->')
+  const seoStart = indexHtml.indexOf('<!-- seo:head:start -->')
+  const seoEnd = indexHtml.indexOf('<!-- seo:head:end -->')
+  assert.ok(gStart > -1 && gEnd > gStart && seoStart > gEnd && seoEnd > seoStart)
+  const uncommented = indexHtml.replace(/<!--[\s\S]*?-->/g, '')
+  assert.equal(/google-site-verification/i.test(uncommented), false)
+
+  const ogDir = path.resolve(process.cwd(), 'public', 'og', 'articles')
+  const pngs = fs.readdirSync(ogDir).filter((file) => file.endsWith('.png'))
+  assert.equal(pngs.length, 9)
 })

@@ -1,5 +1,6 @@
 import { Fragment, useCallback, useEffect, useId, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
+import { LocaleLink } from '../../../shared/components/LocaleLink'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
 import { ProjectCard } from '../../../shared/components/ProjectCard'
 import { ProjectSpecimenMotif } from '../../../shared/components/ProjectSpecimenMotif'
@@ -11,130 +12,15 @@ import { resolveProjectLinks } from '../../../shared/data/project-links'
 import { projectText } from '../../../shared/data/project-text'
 import { findProject, relatedArticlesForProject, relatedProjects } from '../../../shared/data/selectors'
 import { contributionForMember } from '../../../shared/data/team-contributions'
-import { ArrowUpRightIcon, CheckIcon, ChevronLeftIcon, CloseIcon, CodeIcon, CompassIcon, GithubIcon, LayersIcon, UsersIcon } from '../../../shared/prism-design/components/icons/index'
+import { ArrowUpRightIcon, CheckIcon, ChevronLeftIcon, CodeIcon, CompassIcon, GithubIcon, LayersIcon, UsersIcon } from '../../../shared/prism-design/components/icons/index'
 import { Avatar } from '../../../shared/prism-design/components/media/Avatar'
 import { Reveal } from '../../../shared/prism-design/components/ui/Reveal'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 import { formatNumber } from '../../../shared/prism-design/i18n/index'
 import type { Project } from '../../../shared/types/content'
+import { ProjectLightbox } from '../components/ProjectLightbox'
+import { detailCopy } from '../data/projectDetailCopy'
 import styles from './ProjectDetailPage.module.css'
-
-const detailCopy = {
-  fa: {
-    backToProjects: 'بازگشت به پروژه‌ها',
-    liveDemo: 'مشاهده نسخه آنلاین',
-    sourceCode: 'کد منبع در GitHub',
-    inspectPreview: 'بزرگ‌نمایی پیش‌نمایش',
-    closePreview: 'بستن پیش‌نمایش تصویر',
-    statusLabel: 'وضعیت انتشار',
-    contributorsLabel: 'سازندگان',
-    stackCountLabel: 'پشته فنی',
-    visualBadgeScreenshot: 'تصویر ثبت‌شده از پروژه',
-    visualBadgeSpecimen: 'نمای مهندسی PRISM4',
-    indexHeading: 'بخش‌های پرونده پروژه',
-    navOverview: 'معرفی و هدف',
-    navFeatures: 'امکانات کلیدی',
-    navStack: 'فناوری‌ها و ابزارها',
-    navImplementation: 'جزئیات پیاده‌سازی',
-    navContributors: 'سازندگان و نقش‌ها',
-    navMetadata: 'لینک‌ها و شناسنامه',
-    overviewEyebrow: 'معرفی و هدف پروژه',
-    overviewHeading: 'چرا و برای چه نیازی ساخته شده است',
-    purposeTitle: 'مسئله و نیاز اصلی',
-    audienceTitle: 'مخاطبان و کاربرد واقعی',
-    highlightLabel: 'نقطه تمایز و تمرکز طراحی',
-    featuresEyebrow: 'قابلیت‌ها و عملکرد',
-    featuresHeading: 'امکانات کلیدی و بخش‌های اصلی',
-    stackEyebrow: 'فناوری‌ها و ابزارها',
-    stackHeading: 'نقش هر فناوری در پیاده‌سازی پروژه',
-    stackLead: 'کلیک روی هر برچسب، سایر پروژه‌های تیم با همان فناوری را در صفحه پروژه‌ها فیلتر می‌کند.',
-    stackColTool: 'ابزار / فناوری',
-    stackColRole: 'کاربرد و نقش در این پروژه',
-    stackFilterAction: 'فیلتر پروژه‌ها',
-    implEyebrow: 'معماری و مهندسی',
-    implHeading: 'جزئیات فنی و ساختار پیاده‌سازی',
-    implArchTitle: 'ساختار و معماری پروژه',
-    implDataTitle: 'داده‌ها، مسیریابی و جریان تعامل',
-    implUiTitle: 'رابط کاربری و محدودیت‌های مستند',
-    creatorsEyebrow: 'تیم و مسئولیت‌ها',
-    creatorsHeading: 'سازندگان و نقش هر عضو در این پروژه',
-    viewProfile: 'پروفایل کامل',
-    memberProjects: 'پروژه‌های این عضو',
-    metadataEyebrow: 'شناسنامه و مستندات',
-    metadataHeading: 'اطلاعات تکمیلی، لینک‌ها و محدودیت‌های ثبت‌شده',
-    metaCategory: 'دسته‌بندی',
-    metaDelivery: 'وضعیت دسترسی',
-    metaVisual: 'پوشش بصری',
-    metaVisualScreenshot: 'دارای اسکرین‌شات بهینه‌شده WebP در مخزن پروژه',
-    metaVisualSpecimen: 'نمای شماتیک PRISM4 (بدون اسکرین‌شات ثابت در مخزن)',
-    metaLive: 'نسخه آنلاین',
-    metaRepo: 'مخزن کد',
-    metaNoLive: 'پیش‌نمایش آنلاین در داده‌های پروژه ثبت نشده است',
-    metaNoRepo: 'مخزن کد عمومی در داده‌های پروژه ثبت نشده است',
-    sourceTransparencyTitle: 'شفافیت داده‌ها و موارد ثبت‌نشده',
-    relatedHeading: 'پروژه‌های مرتبط',
-    viewAllProjects: 'مشاهده همه پروژه‌ها',
-    relatedArticlesHeading: 'مقاله‌های فنی مرتبط در وبلاگ PRISM4',
-    viewAllArticles: 'مشاهده همه مقاله‌ها',
-  },
-  en: {
-    backToProjects: 'Back to projects',
-    liveDemo: 'Live demo',
-    sourceCode: 'Source on GitHub',
-    inspectPreview: 'Inspect full preview',
-    closePreview: 'Close image preview',
-    statusLabel: 'Delivery Status',
-    contributorsLabel: 'Contributors',
-    stackCountLabel: 'Verified Stack',
-    visualBadgeScreenshot: 'Verified Screenshot Asset',
-    visualBadgeSpecimen: 'PRISM4 Schematic View',
-    indexHeading: 'Dossier Sections',
-    navOverview: 'Overview & Purpose',
-    navFeatures: 'Key Features',
-    navStack: 'Stack Explained',
-    navImplementation: 'Implementation',
-    navContributors: 'Contributors & Roles',
-    navMetadata: 'Links & Metadata',
-    overviewEyebrow: 'Overview & Purpose',
-    overviewHeading: 'Why this project exists and what it solves',
-    purposeTitle: 'Problem & Need Addressed',
-    audienceTitle: 'Target Audience & Use Case',
-    highlightLabel: 'Distinctive Engineering Focus',
-    featuresEyebrow: 'Features & Functionality',
-    featuresHeading: 'Primary capabilities & workflows',
-    stackEyebrow: 'Technologies & Tools',
-    stackHeading: 'How every technology is used in this project',
-    stackLead: 'Selecting any technology opens the Projects catalog filtered to all matching team builds.',
-    stackColTool: 'Technology / Tool',
-    stackColRole: 'Role & Usage in This Project',
-    stackFilterAction: 'Filter',
-    implEyebrow: 'Implementation & Architecture',
-    implHeading: 'Technical structure and verified build details',
-    implArchTitle: 'Architecture & Structure',
-    implDataTitle: 'Data, Routing & Interaction',
-    implUiTitle: 'Interface & Documented Scope',
-    creatorsEyebrow: 'Contributors & Roles',
-    creatorsHeading: 'Team members and project-specific responsibilities',
-    viewProfile: 'Member profile',
-    memberProjects: 'Member projects',
-    metadataEyebrow: 'Links & Metadata',
-    metadataHeading: 'Verified references, status, and scope notes',
-    metaCategory: 'Category',
-    metaDelivery: 'Delivery Status',
-    metaVisual: 'Visual Asset Coverage',
-    metaVisualScreenshot: 'Repository WebP screenshot verified',
-    metaVisualSpecimen: 'Architectural specimen rendered (no static screenshot stored)',
-    metaLive: 'Live Demo',
-    metaRepo: 'Source Repository',
-    metaNoLive: 'No live deployment URL recorded in repository data',
-    metaNoRepo: 'No public repository link recorded in repository data',
-    sourceTransparencyTitle: 'Recorded Scope & Missing Source Artifacts',
-    relatedHeading: 'Related projects',
-    viewAllProjects: 'View all projects',
-    relatedArticlesHeading: 'Related engineering articles',
-    viewAllArticles: 'View all articles',
-  },
-} as const
 
 function ExpandIcon() {
   return (
@@ -221,10 +107,10 @@ export function ProjectDetailView({ project }: { project: Project }) {
         </svg>
 
         <div className={`${styles.heroInner} prism-container`}>
-          <Link to="/projects" className={styles.backLink}>
+          <LocaleLink to="/projects" className={styles.backLink}>
             <ChevronLeftIcon size={16} className={styles.backIcon} />
             <span>{copy.backToProjects}</span>
-          </Link>
+          </LocaleLink>
 
           <div className={styles.heroSplit}>
             <div className={styles.heroCopy}>
@@ -489,10 +375,10 @@ export function ProjectDetailView({ project }: { project: Project }) {
                           return (
                             <li key={tag} className={styles.stackSpecRow}>
                               <div className={styles.stackSpecTool}>
-                                <Link to={`/projects?tag=${encodeURIComponent(tag)}`} dir="ltr" className={styles.techFilterLink}>
+                                <LocaleLink to={`/projects?tag=${encodeURIComponent(tag)}`} dir="ltr" className={styles.techFilterLink}>
                                   <span>{tag}</span>
                                   <span className={styles.techFilterTagCue}>{copy.stackFilterAction}</span>
-                                </Link>
+                                </LocaleLink>
                               </div>
                               <p dir="auto" className={styles.stackSpecRole}>
                                 {explanation}
@@ -573,9 +459,9 @@ export function ProjectDetailView({ project }: { project: Project }) {
                               )}
                               <div className={styles.creatorIdentity}>
                                 <h3 className={styles.creatorName}>
-                                  <Link to={`/team/${encodeURIComponent(creator.slug)}`} className={styles.creatorNameLink}>
+                                  <LocaleLink to={`/team/${encodeURIComponent(creator.slug)}`} className={styles.creatorNameLink}>
                                     {localizedMember.name}
-                                  </Link>
+                                  </LocaleLink>
                                 </h3>
                                 <p className={styles.creatorRole}>{localizedMember.role}</p>
                               </div>
@@ -586,12 +472,12 @@ export function ProjectDetailView({ project }: { project: Project }) {
                             </p>
 
                             <div className={styles.creatorFooter}>
-                              <Link to={`/team/${encodeURIComponent(creator.slug)}`} className={styles.creatorActionLink}>
+                              <LocaleLink to={`/team/${encodeURIComponent(creator.slug)}`} className={styles.creatorActionLink}>
                                 {copy.viewProfile}
-                              </Link>
-                              <Link to={`/projects?member=${encodeURIComponent(creator.slug)}`} className={styles.creatorActionLink}>
+                              </LocaleLink>
+                              <LocaleLink to={`/projects?member=${encodeURIComponent(creator.slug)}`} className={styles.creatorActionLink}>
                                 {copy.memberProjects}
-                              </Link>
+                              </LocaleLink>
                             </div>
                           </li>
                         )
@@ -680,9 +566,9 @@ export function ProjectDetailView({ project }: { project: Project }) {
                   <h2 id="related-projects-heading" className={styles.relatedTitle}>
                     {copy.relatedHeading}
                   </h2>
-                  <Link to="/projects" className={styles.relatedAllLink}>
+                  <LocaleLink to="/projects" className={styles.relatedAllLink}>
                     {copy.viewAllProjects}
-                  </Link>
+                  </LocaleLink>
                 </div>
                 <ul className={styles.relatedGrid}>
                   {related.map((item) => (
@@ -701,9 +587,9 @@ export function ProjectDetailView({ project }: { project: Project }) {
                     <h2 id="related-articles-heading" className={styles.relatedTitle}>
                       {copy.relatedArticlesHeading}
                     </h2>
-                    <Link to="/blog" className={styles.relatedAllLink}>
+                    <LocaleLink to="/blog" className={styles.relatedAllLink}>
                       {copy.viewAllArticles}
-                    </Link>
+                    </LocaleLink>
                   </div>
                   <ul className={styles.relatedArticlesGrid}>
                     {relatedArticles.map((article) => {
@@ -713,7 +599,7 @@ export function ProjectDetailView({ project }: { project: Project }) {
                       const readMins = formatNumber(articleReadingMinutes(article, english), locale)
                       return (
                         <li key={article.slug} className={styles.relatedItem}>
-                          <Link to={`/blog/${encodeURIComponent(article.slug)}`} className={styles.relatedArticleCard}>
+                          <LocaleLink to={`/blog/${encodeURIComponent(article.slug)}`} className={styles.relatedArticleCard}>
                             <div className={styles.relatedArticleMeta}>
                               <span>{authorName}</span>
                               <span aria-hidden="true">·</span>
@@ -722,7 +608,7 @@ export function ProjectDetailView({ project }: { project: Project }) {
                             <h3 className={styles.relatedArticleTitle}>{localizedArticle.title}</h3>
                             <p className={styles.relatedArticleSummary}>{localizedArticle.summary}</p>
                             <span className={styles.relatedArticleTags}>{localizedArticle.tags.slice(0, 3).join(' · ')}</span>
-                          </Link>
+                          </LocaleLink>
                         </li>
                       )
                     })}
@@ -736,33 +622,16 @@ export function ProjectDetailView({ project }: { project: Project }) {
 
       {/* Accessible Full-Resolution Preview Lightbox */}
       {previewOpen && project.image && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby={lightboxTitleId}
-          className={styles.lightboxBackdrop}
-          onClick={(event) => {
-            if (event.target === event.currentTarget) closePreview()
-          }}
-        >
-          <div className={styles.lightboxPanel}>
-            <div className={styles.lightboxHeader}>
-              <div className={styles.lightboxTitleWrap}>
-                <span aria-hidden="true" className={styles.categoryDiamond} />
-                <span id={lightboxTitleId} className={styles.lightboxTitle}>
-                  {title}
-                </span>
-              </div>
-              <button ref={closeButtonRef} type="button" onClick={closePreview} aria-label={copy.closePreview} className={styles.lightboxClose}>
-                <CloseIcon size={18} />
-              </button>
-            </div>
-            <div className={styles.lightboxImageWrap}>
-              <img src={project.image.src} alt={imageAlt} className={styles.lightboxImage} />
-            </div>
-            <p className={styles.lightboxCaption}>{dossier.visualPresentation.caption[locale]}</p>
-          </div>
-        </div>
+        <ProjectLightbox
+          title={title}
+          imageSrc={project.image.src}
+          imageAlt={imageAlt}
+          caption={dossier.visualPresentation.caption[locale]}
+          closeLabel={copy.closePreview}
+          lightboxTitleId={lightboxTitleId}
+          closeButtonRef={closeButtonRef}
+          onClose={closePreview}
+        />
       )}
     </article>
   )

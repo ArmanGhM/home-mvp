@@ -1,6 +1,7 @@
 import { Fragment } from 'react'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import { ArticleCard } from '../../../shared/components/ArticleCard'
+import { LocaleLink } from '../../../shared/components/LocaleLink'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
 import { localizeExperiences, memberText } from '../../../shared/data/member-text'
 import { adjacentMembers, articlesForMember, findMember, projectsForMember } from '../../../shared/data/selectors'
@@ -62,7 +63,7 @@ export function MemberPage() {
 
       <div className="prism-container">
         <div className={styles.topBar}>
-          <Link to="/team" className={styles.backLink}>
+          <LocaleLink to="/team" className={styles.backLink}>
             <svg
               width="16"
               height="16"
@@ -78,7 +79,7 @@ export function MemberPage() {
               <path d="m15 18-6-6 6-6" />
             </svg>
             <span>{english ? 'Back to team' : 'بازگشت به اعضا'}</span>
-          </Link>
+          </LocaleLink>
 
           {contrib && (
             <p className={styles.topPackageTag}>
@@ -288,9 +289,9 @@ export function MemberPage() {
                     <span aria-hidden="true" className={styles.sectionMarker} />
                     <span>{english ? 'Projects' : 'پروژه‌ها'}</span>
                   </h2>
-                  <Link to={`/projects?member=${encodeURIComponent(member.slug)}`} className={styles.filterProjectsLink}>
+                  <LocaleLink to={`/projects?member=${encodeURIComponent(member.slug)}`} className={styles.filterProjectsLink}>
                     {english ? `Filter all ${projectCount} projects` : `مشاهده ${projectCount} پروژه در کاتالوگ`}
-                  </Link>
+                  </LocaleLink>
                 </div>
 
                 <div className={styles.projectsList}>
@@ -302,11 +303,11 @@ export function MemberPage() {
                       <div key={project.id} className={styles.projectCard}>
                         <div className={styles.projectTop}>
                           <h3 className={styles.projectTitle}>
-                            <Link to={`/projects/${encodeURIComponent(project.id)}`}>{title}</Link>
+                            <LocaleLink to={`/projects/${encodeURIComponent(project.id)}`}>{title}</LocaleLink>
                           </h3>
-                          <Link to={`/projects/${encodeURIComponent(project.id)}`} className={styles.projectDetailLink}>
+                          <LocaleLink to={`/projects/${encodeURIComponent(project.id)}`} className={styles.projectDetailLink}>
                             {english ? 'View project' : 'مشاهده پروژه'}
-                          </Link>
+                          </LocaleLink>
                         </div>
                         <p className={styles.projectSummary}>{summary}</p>
                         {project.tags.length > 0 && (
@@ -417,7 +418,7 @@ export function MemberPage() {
           <Reveal kind="fadeUp">
             <nav className={styles.memberNav} aria-label={english ? 'Other team members' : 'سایر اعضای تیم'}>
               {previous && prevLocalized ? (
-                <Link to={`/team/${encodeURIComponent(previous.slug)}`} className={styles.navCard}>
+                <LocaleLink to={`/team/${encodeURIComponent(previous.slug)}`} className={styles.navCard}>
                   <span className={styles.navLabel}>
                     <span aria-hidden="true">{english ? '←' : '→'}</span>
                     <span>{english ? 'Previous member' : 'عضو قبلی'}</span>
@@ -426,13 +427,13 @@ export function MemberPage() {
                     {previous.avatar && <img src={previous.avatar.thumbnail ?? previous.avatar.src} alt="" width={36} height={36} loading="lazy" decoding="async" />}
                     <span className={styles.navName}>{prevLocalized.name}</span>
                   </span>
-                </Link>
+                </LocaleLink>
               ) : (
                 <span />
               )}
 
               {next && nextLocalized ? (
-                <Link to={`/team/${encodeURIComponent(next.slug)}`} className={`${styles.navCard} ${styles.navCardEnd}`}>
+                <LocaleLink to={`/team/${encodeURIComponent(next.slug)}`} className={`${styles.navCard} ${styles.navCardEnd}`}>
                   <span className={styles.navLabel}>
                     <span>{english ? 'Next member' : 'عضو بعدی'}</span>
                     <span aria-hidden="true">{english ? '→' : '←'}</span>
@@ -441,7 +442,7 @@ export function MemberPage() {
                     {next.avatar && <img src={next.avatar.thumbnail ?? next.avatar.src} alt="" width={36} height={36} loading="lazy" decoding="async" />}
                     <span className={styles.navName}>{nextLocalized.name}</span>
                   </span>
-                </Link>
+                </LocaleLink>
               ) : (
                 <span />
               )}

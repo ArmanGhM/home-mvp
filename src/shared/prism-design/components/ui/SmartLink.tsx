@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes } from 'react'
-import { Link } from 'react-router'
+import { LocaleLink } from '../../../components/LocaleLink'
 
 export function SmartLink({ href, children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
   if (/^https?:\/\//.test(href)) {
@@ -10,8 +10,8 @@ export function SmartLink({ href, children, ...props }: AnchorHTMLAttributes<HTM
     )
   }
   return (
-    <Link to={href} {...props}>
+    <LocaleLink to={href} {...props}>
       {children}
-    </Link>
+    </LocaleLink>
   )
 }

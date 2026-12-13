@@ -19,9 +19,8 @@ import ContactForm, { FORMSPREE_ENDPOINT } from '../components/ContactForm'
 import { mockMatchMedia } from '../hooks/mockMatchMedia'
 
 function renderDesign(children: ReactNode, locale = 'en') {
-  window.localStorage.setItem('prism4-lang', locale)
   return render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[locale === 'en' ? '/en' : '/']}>
       <DesignProviders>{children}</DesignProviders>
     </MemoryRouter>,
   )
@@ -62,7 +61,7 @@ describe('Package A visual integration', () => {
         <Footer />
       </>,
     )
-    for (const to of ['/', '/team', '/projects', '/blog', '/#contact']) {
+    for (const to of ['/en', '/en/team', '/en/projects', '/en/blog', '/en#contact']) {
       expect(container.querySelector(`a[href="${to}"]`)).not.toBeNull()
     }
     const footer = container.querySelector('footer')
@@ -71,7 +70,7 @@ describe('Package A visual integration', () => {
     expect(footerHeadings).not.toContain('Explore')
     expect(footerHeadings).not.toContain('پیمایش')
     expect(footerHeadings).toEqual(['On this page', 'Connect with PRISM4'])
-    expect(footer?.querySelector('a[href="/#contact"]')).not.toBeNull()
+    expect(footer?.querySelector('a[href="/en#contact"]')).not.toBeNull()
     expect(footer?.querySelector('a[href="https://github.com/armin-panahi/PRISM4"]')).not.toBeNull()
     expect(container.querySelectorAll('header')).toHaveLength(1)
     expect(container.querySelectorAll('footer')).toHaveLength(1)
@@ -98,8 +97,8 @@ describe('Package A visual integration', () => {
     expect(controlsGroup?.className).toContain('sm:gap-3.5')
 
     const nav = screen.getByRole('navigation', { name: 'Main' })
-    const homeLink = nav.querySelector('a[href="/"]')
-    const projectsLink = nav.querySelector('a[href="/projects"]')
+    const homeLink = nav.querySelector('a[href="/en"]')
+    const projectsLink = nav.querySelector('a[href="/en/projects"]')
     expect(homeLink?.getAttribute('aria-current')).toBe('page')
     expect(homeLink?.className).not.toContain('bg-fg/')
     expect(projectsLink?.className).not.toContain('hover:bg-')
@@ -128,7 +127,7 @@ describe('Package A visual integration', () => {
     expect(tabletMenu?.getAttribute('aria-hidden')).toBe('true')
 
     fireEvent.click(menuButton)
-    const tabletProjectsLink = tabletMenu?.querySelector('a[href="/projects"]')
+    const tabletProjectsLink = tabletMenu?.querySelector('a[href="/en/projects"]')
     expect(tabletProjectsLink).not.toBeNull()
     if (tabletProjectsLink) fireEvent.click(tabletProjectsLink)
     expect(menuButton.getAttribute('aria-expanded')).toBe('false')
@@ -235,10 +234,10 @@ describe('Package A visual integration', () => {
     }
 
     for (const member of members) {
-      expect(container.querySelector(`a[href="/team/${encodeURIComponent(member.slug)}"]`)).not.toBeNull()
+      expect(container.querySelector(`a[href="/en/team/${encodeURIComponent(member.slug)}"]`)).not.toBeNull()
     }
     for (const project of projects.slice(0, 6)) {
-      expect(container.querySelector(`a[href="/projects/${encodeURIComponent(project.id)}"]`)).not.toBeNull()
+      expect(container.querySelector(`a[href="/en/projects/${encodeURIComponent(project.id)}"]`)).not.toBeNull()
     }
   })
 
@@ -253,9 +252,9 @@ describe('Package A visual integration', () => {
     expect(hero?.textContent).not.toContain('04 Perspectives')
     expect(hero?.querySelector('dl')).toBeNull()
 
-    expect(container.querySelector('a[href="/projects"]')).not.toBeNull()
-    expect(container.querySelector('a[href="/team"]')).not.toBeNull()
-    expect(container.querySelector('a[href="/#contact"]')).toBeNull()
+    expect(container.querySelector('a[href="/en/projects"]')).not.toBeNull()
+    expect(container.querySelector('a[href="/en/team"]')).not.toBeNull()
+    expect(container.querySelector('a[href="/en#contact"]')).toBeNull()
     expect(container.querySelectorAll('img[loading="eager"][fetchpriority="high"]')).toHaveLength(1)
 
     const heroPortraits = Array.from(hero?.querySelectorAll('img') ?? []).map((img) => img.getAttribute('src'))
@@ -311,7 +310,7 @@ describe('Package A visual integration', () => {
     const about = container.querySelector('#about')
     expect(about).not.toBeNull()
     expect(about?.querySelectorAll('button, [role="button"], [tabindex="0"]')).toHaveLength(0)
-    expect(about?.querySelector('a[href="/team"]')).not.toBeNull()
+    expect(about?.querySelector('a[href="/en/team"]')).not.toBeNull()
     expect(about?.textContent).toContain('One team, multiple dimensions')
     expect(about?.textContent).toContain('Four people. Four perspectives. One unified team.')
     for (const principle of ['Design', 'Engineering', 'Experience']) {
@@ -323,7 +322,7 @@ describe('Package A visual integration', () => {
     for (const member of members) {
       const enName = memberText(member, true).name
       expect(about?.textContent).toContain(enName)
-      expect(about?.querySelector(`a[href="/team/${encodeURIComponent(member.slug)}"]`)).not.toBeNull()
+      expect(about?.querySelector(`a[href="/en/team/${encodeURIComponent(member.slug)}"]`)).not.toBeNull()
     }
     for (const layerPath of ['src/shared/data', 'prism-design', 'src/app/router']) {
       expect(about?.textContent).toContain(layerPath)
@@ -336,7 +335,7 @@ describe('Package A visual integration', () => {
     expect(insightCards.length).toBeGreaterThan(0)
     expect(insightCards.length).toBeLessThanOrEqual(4)
     expect(insightCards.length).toBe(Math.min(articles.length, 4))
-    expect(container.querySelector('#insights a[href="/blog"]')).not.toBeNull()
+    expect(container.querySelector('#insights a[href="/en/blog"]')).not.toBeNull()
 
     const contact = container.querySelector('#contact')
     expect(contact?.textContent).not.toContain('Team on GitHub')
@@ -367,7 +366,7 @@ describe('Package A visual integration', () => {
     const projectCards = container.querySelectorAll('#projects article')
     expect(projectCards.length).toBeGreaterThan(0)
     expect(projectCards.length).toBeLessThanOrEqual(6)
-    expect(projectsSection?.querySelector('a[href="/projects"]')).not.toBeNull()
+    expect(projectsSection?.querySelector('a[href="/en/projects"]')).not.toBeNull()
     expect(projectsSection?.textContent).not.toContain('Featured Case Study')
     expect(projectsSection?.textContent).not.toContain('Development stages')
 
@@ -382,8 +381,8 @@ describe('Package A visual integration', () => {
       expect(projectsSection?.textContent).toContain(tag)
     }
     expect(projectsSection?.textContent).toContain(`+${firstProject.tags.length - 4}`)
-    expect(projectsSection?.querySelector('a[href="/team/sam-ghorbani"]')).not.toBeNull()
-    expect(projectsSection?.querySelector(`a[href="/projects/${encodeURIComponent(firstProject.id)}"]`)).not.toBeNull()
+    expect(projectsSection?.querySelector('a[href="/en/team/sam-ghorbani"]')).not.toBeNull()
+    expect(projectsSection?.querySelector(`a[href="/en/projects/${encodeURIComponent(firstProject.id)}"]`)).not.toBeNull()
     if (firstProject.links.live) {
       expect(projectsSection?.querySelector(`a[href="${firstProject.links.live}"]`)).not.toBeNull()
     }
@@ -402,9 +401,9 @@ describe('Package A visual integration', () => {
       const links = Array.from(actionsBar?.querySelectorAll('a') ?? [])
       if (hasLive) {
         expect(links[0]?.getAttribute('aria-label')).toMatch(/Open live demo of/i)
-        expect(links[1]?.getAttribute('href')).toMatch(/^\/projects\//)
+        expect(links[1]?.getAttribute('href')).toMatch(/^\/en\/projects\//)
       } else {
-        expect(links[0]?.getAttribute('href')).toMatch(/^\/projects\//)
+        expect(links[0]?.getAttribute('href')).toMatch(/^\/en\/projects\//)
         expect(card.querySelector('a[aria-label*="Open live demo"]')).toBeNull()
       }
       if (actionsBar?.getAttribute('data-has-repo') === 'true') {
@@ -426,7 +425,7 @@ describe('Package A visual integration', () => {
     expect(slides?.length).toBe(insightCards.length)
     expect(insightCards.length).toBe(Math.min(articles.length, 4))
     expect(container.querySelector('#insights')?.textContent).not.toContain('Lead Essay')
-    expect(container.querySelector('#insights a[href="/blog"]')).not.toBeNull()
+    expect(container.querySelector('#insights a[href="/en/blog"]')).not.toBeNull()
     expect(container.querySelector('#insights')?.textContent).toContain('Make impossible states unrepresentable')
     expect(container.querySelector('#insights')?.textContent).toContain('Arman Gholamali')
   })

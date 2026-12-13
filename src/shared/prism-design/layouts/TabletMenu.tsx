@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Link } from 'react-router'
+import { LocaleLink } from '../../components/LocaleLink'
 import { ArrowUpRightIcon, BookOpenIcon, HomeIcon, LayersIcon, UsersIcon } from '../components/icons/index'
 import { Button } from '../components/ui/Button'
 import { formatNumber } from '../i18n/index'
@@ -66,7 +66,7 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
                       open ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0',
                     )}
                   >
-                    <Link
+                    <LocaleLink
                       to={item.to}
                       onClick={onClose}
                       aria-current={active ? 'page' : undefined}
@@ -104,7 +104,7 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
                             : 'text-fg-subtle group-hover:text-accent-text opacity-60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 rtl:group-hover:-translate-x-0.5',
                         )}
                       />
-                    </Link>
+                    </LocaleLink>
                   </li>
                 )
               })}

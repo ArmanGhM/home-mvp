@@ -1,16 +1,18 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { routes } from '../../../app/router/routes'
+import { resolveRoutesForLocation, routes } from '../../../app/router/routes'
 import { articleText } from '../../../shared/data/article-text'
 import { articles } from '../../../shared/data/articles'
+import { localizePath } from '../../../shared/seo/localePath'
 
 const routers: ReturnType<typeof createMemoryRouter>[] = []
 
-function renderBlogRoute(path: string, locale: 'fa' | 'en' = 'fa') {
-  window.localStorage.setItem('prism4-lang', locale)
-  const router = createMemoryRouter(routes, { initialEntries: [path] })
+async function renderBlogRoute(path: string, locale: 'fa' | 'en' = 'fa') {
+  const target = localizePath(path, locale)
+  const resolvedRoutes = await resolveRoutesForLocation(routes, target.split('?')[0])
+  const router = createMemoryRouter(resolvedRoutes, { initialEntries: [target] })
   routers.push(router)
   return render(<RouterProvider router={router} />)
 }
@@ -42,8 +44,8 @@ afterEach(() => {
 })
 
 describe('Blog listing and article detail pages', () => {
-  it('renders paginated articles (6 per page) by default and supports explicit search submit, author filtering, topic filtering, pagination controls, and reset', () => {
-    renderBlogRoute('/blog', 'en')
+  it('renders paginated articles (6 per page) by default and supports explicit search submit, author filtering, topic filtering, pagination controls, and reset', async () => {
+    await renderBlogRoute('/blog', 'en')
     const main = screen.getByRole('main')
 
     expect(articles).toHaveLength(9)
@@ -109,9 +111,9 @@ describe('Blog listing and article detail pages', () => {
     expect(screen.queryByRole('button', { name: /Remove author filter Armin Panahi/ })).toBeNull()
   })
 
-  it('renders every migrated article detail page with full sections, code example, interactive playgrounds, sources, and bilingual content', () => {
+  it('renders every migrated article detail page with full sections, code example, interactive playgrounds, sources, and bilingual content', async () => {
     for (const article of articles) {
-      const faView = renderBlogRoute(`/blog/${encodeURIComponent(article.slug)}`, 'fa')
+      const faView = await renderBlogRoute(`/blog/${encodeURIComponent(article.slug)}`, 'fa')
       const faMain = screen.getByRole('main')
       expect(faMain.querySelector('h1')?.textContent).toBe(article.title)
       expect(faMain.querySelector('[class*="storyBody"]')).not.toBeNull()
@@ -128,7 +130,9 @@ describe('Blog listing and article detail pages', () => {
         expect(faMain.querySelector('pre code')?.textContent).toBe(article.codeExample.code)
       }
       if (article.playgrounds && article.playgrounds.length > 0) {
-        expect(screen.getAllByRole('button', { name: 'اجرای کد' })).toHaveLength(article.playgrounds.length)
+        await waitFor(() => {
+          expect(screen.getAllByRole('button', { name: 'اجرای کد' })).toHaveLength(article.playgrounds!.length)
+        })
       }
       for (const source of article.sources ?? []) {
         expect(faMain.querySelector(`a[href="${source.url}"]`)).not.toBeNull()
@@ -136,13 +140,15 @@ describe('Blog listing and article detail pages', () => {
       faView.unmount()
       cleanup()
 
-      const enView = renderBlogRoute(`/blog/${encodeURIComponent(article.slug)}`, 'en')
+      const enView = await renderBlogRoute(`/blog/${encodeURIComponent(article.slug)}`, 'en')
       const enMain = screen.getByRole('main')
       const localized = articleText(article, true)
       expect(enMain.querySelector('h1')?.textContent).toBe(localized.title)
       expect(enMain.textContent).toContain(localized.summary)
       if (article.playgrounds && article.playgrounds.length > 0) {
-        expect(screen.getAllByRole('button', { name: 'Run Code' })).toHaveLength(article.playgrounds.length)
+        await waitFor(() => {
+          expect(screen.getAllByRole('button', { name: 'Run Code' })).toHaveLength(article.playgrounds!.length)
+        })
       }
       enView.unmount()
       cleanup()

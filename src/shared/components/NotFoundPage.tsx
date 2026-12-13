@@ -1,12 +1,19 @@
-import { useEffect, useRef } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { useNavigate } from 'react-router'
 import { useEnglish } from '../layouts/language'
+import { LocaleLink } from './LocaleLink'
 import styles from './NotFoundPage.module.css'
+
+const noopSubscribe = () => () => {}
+
+function getCanGoBackSnapshot(): boolean {
+  return typeof window !== 'undefined' && typeof window.history.state?.idx === 'number' && window.history.state.idx > 0
+}
 
 export function NotFoundPage() {
   const english = useEnglish()
   const navigate = useNavigate()
-  const canGoBack = typeof window !== 'undefined' && typeof window.history.state?.idx === 'number' && window.history.state.idx > 0
+  const canGoBack = useSyncExternalStore(noopSubscribe, getCanGoBackSnapshot, () => false)
   const headingRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
@@ -27,12 +34,12 @@ export function NotFoundPage() {
         <p className={styles.description}>{english ? "The page you're looking for may have moved or no longer exists." : 'این صفحه پیدا نشد؛ شاید آدرس تغییر کرده باشد.'}</p>
 
         <div className={styles.actions}>
-          <Link className={styles.primary} to="/">
+          <LocaleLink className={styles.primary} to="/">
             {english ? 'Back to Home' : 'بازگشت به خانه'}
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m9 5-7 7 7 7M3 12h18" />
             </svg>
-          </Link>
+          </LocaleLink>
 
           {canGoBack && (
             <button className={styles.secondary} type="button" onClick={() => navigate(-1)}>

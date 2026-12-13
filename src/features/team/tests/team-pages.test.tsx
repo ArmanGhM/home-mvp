@@ -2,17 +2,19 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { routes } from '../../../app/router/routes'
+import { resolveRoutesForLocation, routes } from '../../../app/router/routes'
 import { memberText } from '../../../shared/data/member-text'
 import { members } from '../../../shared/data/members'
 import { articlesForMember, projectsForMember } from '../../../shared/data/selectors'
 import { contributionForMember } from '../../../shared/data/team-contributions'
+import { localizePath } from '../../../shared/seo/localePath'
 
 const routers: ReturnType<typeof createMemoryRouter>[] = []
 
-function renderTeamRoute(path: string, locale: 'fa' | 'en' = 'fa') {
-  window.localStorage.setItem('prism4-lang', locale)
-  const router = createMemoryRouter(routes, { initialEntries: [path] })
+async function renderTeamRoute(path: string, locale: 'fa' | 'en' = 'fa') {
+  const target = localizePath(path, locale)
+  const resolvedRoutes = await resolveRoutesForLocation(routes, target.split('?')[0])
+  const router = createMemoryRouter(resolvedRoutes, { initialEntries: [target] })
   routers.push(router)
   return render(<RouterProvider router={router} />)
 }
@@ -44,8 +46,8 @@ afterEach(() => {
 })
 
 describe('Team directory and member profile pages', () => {
-  it('renders the studio group hero, all 4 canonical members, and bilingual directory content on /team', () => {
-    const faView = renderTeamRoute('/team', 'fa')
+  it('renders the studio group hero, all 4 canonical members, and bilingual directory content on /team', async () => {
+    const faView = await renderTeamRoute('/team', 'fa')
     const faMain = screen.getByRole('main')
     expect(faMain.querySelector('h1')?.textContent).toContain('توسعه دهندگان')
     const faHeroImgs = faMain.querySelectorAll<HTMLImageElement>('[data-testid="team-hero-stage"] img')
@@ -65,16 +67,17 @@ describe('Team directory and member profile pages', () => {
     }
     faView.unmount()
 
-    renderTeamRoute('/team', 'en')
+    await renderTeamRoute('/team', 'en')
     const enMain = screen.getByRole('main')
     expect(enMain.querySelector('h1')?.textContent).toContain('developers')
     for (const member of members) {
       expect(enMain.textContent).toContain(memberText(member, true).name)
+      expect(enMain.querySelector(`a[href="/en/team/${encodeURIComponent(member.slug)}"]`)).not.toBeNull()
     }
   })
 
-  it('switches between all 4 team members in the interactive contribution explorer via click and keyboard', () => {
-    renderTeamRoute('/team', 'en')
+  it('switches between all 4 team members in the interactive contribution explorer via click and keyboard', async () => {
+    await renderTeamRoute('/team', 'en')
     const tabs = screen.getAllByRole('tab')
     expect(tabs).toHaveLength(members.length)
     expect(tabs[0]?.getAttribute('aria-selected')).toBe('true')
@@ -98,9 +101,9 @@ describe('Team directory and member profile pages', () => {
     expect(screen.getByRole('tabpanel').textContent).toContain('Package D')
   })
 
-  it('renders complete member profile, verified contributions, PDF resume, skills, experience, education, and omits empty sections for every teammate', () => {
+  it('renders complete member profile, verified contributions, PDF resume, skills, experience, education, and omits empty sections for every teammate', async () => {
     for (const member of members) {
-      const view = renderTeamRoute(`/team/${encodeURIComponent(member.slug)}`, 'fa')
+      const view = await renderTeamRoute(`/team/${encodeURIComponent(member.slug)}`, 'fa')
       const main = screen.getByRole('main')
       expect(main.querySelector('h1')?.textContent).toBe(member.name)
       expect(main.textContent).toContain(member.bio)
@@ -146,9 +149,9 @@ describe('Team directory and member profile pages', () => {
     }
   })
 
-  it('renders localized English member profiles and NotFoundPage on unknown member slugs', () => {
+  it('renders localized English member profiles and NotFoundPage on unknown member slugs', async () => {
     const arman = members[0]
-    const view = renderTeamRoute(`/team/${encodeURIComponent(arman.slug)}`, 'en')
+    const view = await renderTeamRoute(`/team/${encodeURIComponent(arman.slug)}`, 'en')
     const main = screen.getByRole('main')
     const localized = memberText(arman, true)
     const masthead = main.querySelector('article > div.prism-container > header')
@@ -164,7 +167,7 @@ describe('Team directory and member profile pages', () => {
     view.unmount()
     cleanup()
 
-    renderTeamRoute('/team/unknown-member', 'en')
+    await renderTeamRoute('/team/unknown-member', 'en')
     expect(screen.getByRole('heading', { name: 'Page Not Found' })).toBeDefined()
   })
 })

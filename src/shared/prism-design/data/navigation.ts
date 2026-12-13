@@ -1,3 +1,4 @@
+import { stripLocalePrefix } from '../../seo/localePath'
 import type { NavItem } from '../types/index'
 
 export const navItems: NavItem[] = [
@@ -17,9 +18,10 @@ export function getActiveNavTo(
   pathname: string,
   hash: string,
 ): string | undefined {
+  const basePath = stripLocalePrefix(pathname)
   const byHash = items.find((item) => {
     const t = splitTo(item.to)
-    return t.hash !== '' && t.path === pathname && t.hash === hash
+    return t.hash !== '' && t.path === basePath && t.hash === hash
   })
   if (byHash) return byHash.to
 
@@ -28,8 +30,8 @@ export function getActiveNavTo(
       const t = splitTo(item.to)
       if (t.hash !== '') return false
       return t.path === '/'
-        ? pathname === '/'
-        : pathname === t.path || pathname.startsWith(`${t.path}/`)
+        ? basePath === '/'
+        : basePath === t.path || basePath.startsWith(`${t.path}/`)
     })
     .sort((a, b) => b.to.length - a.to.length)[0]?.to
 }

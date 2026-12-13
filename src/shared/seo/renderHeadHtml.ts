@@ -27,6 +27,12 @@ export function renderSeoHeadTags(seo: PageSeoMetadata): string {
     tags.push(`<link rel="canonical" href="${escapeHtmlAttr(seo.canonical)}" />`)
   }
 
+  for (const alternate of seo.alternates) {
+    tags.push(
+      `<link rel="alternate" hreflang="${escapeHtmlAttr(alternate.hreflang)}" href="${escapeHtmlAttr(alternate.href)}" data-seo-hreflang="true" />`,
+    )
+  }
+
   tags.push(
     `<meta property="og:site_name" content="PRISM4" />`,
     `<meta property="og:type" content="${escapeHtmlAttr(seo.ogType)}" />`,

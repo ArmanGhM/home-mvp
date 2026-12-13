@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useSyncExternalStore } from 'react'
 import { useMediaQuery, usePrefersReducedMotion } from './useMediaQuery'
 
 export type PerformanceTier = 'high' | 'balanced' | 'lite'
@@ -21,15 +21,19 @@ interface NavigatorHints {
   }
 }
 
+const DEFAULT_SIGNALS = {
+  lowCpu: false,
+  modestCpu: false,
+  lowMem: false,
+  modestMem: false,
+  saveData: false,
+}
+
+const noopSubscribe = () => () => {}
+
 function readHardwareSignals() {
   if (typeof navigator === 'undefined') {
-    return {
-      lowCpu: false,
-      modestCpu: false,
-      lowMem: false,
-      modestMem: false,
-      saveData: false,
-    }
+    return DEFAULT_SIGNALS
   }
   const nav = navigator as Navigator & NavigatorHints
   const cores = typeof nav.hardwareConcurrency === 'number' ? nav.hardwareConcurrency : undefined
@@ -49,9 +53,14 @@ function readHardwareSignals() {
 
 /**
  * Adaptive, non-blocking rendering profile tailored for desktop, standard tablets,
- * and low-powered devices without delaying initial Hero paint.
+ * and low-powered devices without delaying initial Hero paint or causing hydration mismatches.
  */
 export function usePerformanceProfile(): PerformanceProfile {
+  const isHydrated = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  )
   const reducedMotion = usePrefersReducedMotion()
   const isDesktop = useMediaQuery('(min-width: 1024px)')
   const isTabletUp = useMediaQuery('(min-width: 768px)')
@@ -59,7 +68,9 @@ export function usePerformanceProfile(): PerformanceProfile {
   const isMobile = !isTabletUp
 
   return useMemo(() => {
-    const { lowCpu, modestCpu, lowMem, modestMem, saveData } = readHardwareSignals()
+    const { lowCpu, modestCpu, lowMem, modestMem, saveData } = isHydrated
+      ? readHardwareSignals()
+      : DEFAULT_SIGNALS
 
     let tier: PerformanceTier = 'high'
     if (reducedMotion || saveData || lowCpu || lowMem || isMobile) {
@@ -78,5 +89,5 @@ export function usePerformanceProfile(): PerformanceProfile {
       isMobile,
       saveData,
     }
-  }, [isDesktop, isMobile, isTablet, reducedMotion])
+  }, [isDesktop, isHydrated, isMobile, isTablet, reducedMotion])
 }

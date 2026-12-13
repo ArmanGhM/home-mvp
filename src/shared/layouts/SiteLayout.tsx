@@ -4,6 +4,7 @@ import { LazyMotion, MotionConfig } from 'motion/react'
 import * as m from 'motion/react-m'
 import { BlogShell } from './BlogShell'
 import { SeoHead } from '../seo/SeoHead'
+import { stripLocalePrefix } from '../seo/localePath'
 import motionFeatures from '../prism-design/animations/motionFeatures'
 import { PRISM_DURATION, PRISM_EASE } from '../prism-design/animations/presets'
 import { DesignProviders } from '../prism-design/layouts/DesignProviders'
@@ -66,10 +67,11 @@ function SiteMain({ className }: { className?: string }) {
 function SiteChrome() {
   const { pathname } = useLocation()
   const { theme } = useTheme()
-  const blog = pathname === '/blog' || pathname.startsWith('/blog/')
-  const home = pathname === '/'
-  const projectsRoute = pathname === '/projects' || pathname.startsWith('/projects/')
-  const teamRoute = pathname === '/team' || pathname.startsWith('/team/')
+  const basePath = stripLocalePrefix(pathname)
+  const blog = basePath === '/blog' || basePath.startsWith('/blog/')
+  const home = basePath === '/'
+  const projectsRoute = basePath === '/projects' || basePath.startsWith('/projects/')
+  const teamRoute = basePath === '/team' || basePath.startsWith('/team/')
   const mainClassName = home ? 'prism-design prism-home-main' : projectsRoute ? 'prism-design prism-projects-main' : 'prism-page-main'
 
   return (

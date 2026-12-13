@@ -1,5 +1,5 @@
 import { Fragment, useCallback, useEffect, useId, useRef, useState, type CSSProperties } from 'react'
-import { Link } from 'react-router'
+import { LocaleLink } from '../../../shared/components/LocaleLink'
 import { MemberCard } from '../../../shared/components/MemberCard'
 import { memberText } from '../../../shared/data/member-text'
 import { members } from '../../../shared/data/members'
@@ -201,10 +201,10 @@ export function TeamPreview() {
                 ) : null}
 
                 <div className="border-line/70 flex flex-wrap items-center justify-between gap-2 border-t pt-2">
-                  <Link to={`/team/${encodeURIComponent(activeMember.slug)}`} className="text-accent-text hover:text-fg inline-flex items-center gap-1.5 text-xs font-bold transition-colors">
+                  <LocaleLink to={`/team/${encodeURIComponent(activeMember.slug)}`} className="text-accent-text hover:text-fg inline-flex items-center gap-1.5 text-xs font-bold transition-colors">
                     <span>{copy.team.openDossierLabel}</span>
                     <ArrowRightIcon size={13} aria-hidden="true" className="rtl:-scale-x-100" />
-                  </Link>
+                  </LocaleLink>
                   {activeContrib.leadershipNote ? <span className="text-fg-subtle text-[11px] font-semibold">{activeContrib.leadershipNote[locale]}</span> : null}
                 </div>
               </div>
@@ -258,7 +258,7 @@ export function TeamPreview() {
 
                     <div className="border-line/65 hidden items-center justify-between gap-2 border-t pt-1.5 sm:flex md:border-t-0 md:pt-0 lg:border-t lg:pt-1.5">
                       <span className="text-fg-muted min-w-0 truncate text-[11px] md:hidden lg:block">{localized.projectRole || localized.role}</span>
-                      <Link
+                      <LocaleLink
                         to={`/team/${encodeURIComponent(member.slug)}`}
                         onFocus={() => setActiveSlide(i)}
                         aria-label={english ? `View ${localized.name}'s profile` : `پروفایل ${localized.name}`}
@@ -266,7 +266,7 @@ export function TeamPreview() {
                       >
                         <span className="md:hidden lg:inline">{copy.hero.viewProfile}</span>
                         <ArrowRightIcon size={12} aria-hidden="true" className="rtl:-scale-x-100" />
-                      </Link>
+                      </LocaleLink>
                     </div>
                   </li>
                 )

@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { Link } from 'react-router'
+import { LocaleLink } from '../../../components/LocaleLink'
 import { ArrowRightIcon, GithubIcon, LinkedinIcon } from '../icons/index'
 import { MemberPhoto } from '../media/MemberPhoto'
 import { IconButton } from '../ui/IconButton'
@@ -67,9 +67,13 @@ export function MemberCard({ member, index, showBio = false, className, imageLoa
       <div className="flex min-w-0 flex-1 flex-col px-4 pt-4 pb-4.5 sm:px-5 sm:pt-5 sm:pb-5">
         <div className="flex items-start justify-between gap-2">
           <h3 className="text-heading text-fg group-hover:text-accent-text min-w-0 font-semibold break-words transition-colors duration-200">
-            <Link to={`/team/${encodeURIComponent(member.slug)}`} aria-label={fmt(t.team.profile, { name: member.name })} className="outline-none after:absolute after:inset-0 after:content-['']">
+            <LocaleLink
+              to={`/team/${encodeURIComponent(member.slug)}`}
+              aria-label={fmt(t.team.profile, { name: member.name })}
+              className="outline-none after:absolute after:inset-0 after:content-['']"
+            >
               {member.name}
-            </Link>
+            </LocaleLink>
           </h3>
           {index !== undefined ? <span className="text-fg-subtle shrink-0 pt-1 text-xs font-semibold tabular-nums">{formatNumber(index + 1, locale, 2)}</span> : null}
         </div>

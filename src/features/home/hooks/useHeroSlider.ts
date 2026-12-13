@@ -3,6 +3,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type FocusEvent,
   type KeyboardEvent,
   type PointerEvent,
@@ -14,6 +15,16 @@ interface HeroSliderOptions {
   interval?: number
   autoplay?: boolean
   rtl?: boolean
+}
+
+function subscribeDocumentVisibility(onStoreChange: () => void) {
+  if (typeof document === 'undefined') return () => {}
+  document.addEventListener('visibilitychange', onStoreChange)
+  return () => document.removeEventListener('visibilitychange', onStoreChange)
+}
+
+function getDocumentHidden(): boolean {
+  return typeof document !== 'undefined' && document.hidden
 }
 
 export function normalizeSlideIndex(index: number, count: number): number {
@@ -49,8 +60,10 @@ export function useHeroSlider({
   const [userPaused, setUserPaused] = useState(!autoplay)
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
-  const [pageHidden, setPageHidden] = useState(
-    () => typeof document !== 'undefined' && document.hidden,
+  const pageHidden = useSyncExternalStore(
+    subscribeDocumentVisibility,
+    getDocumentHidden,
+    () => false,
   )
 
   const canAutoplay = count > 1 && !reducedMotion
@@ -86,12 +99,6 @@ export function useHeroSlider({
     [count],
   )
   const toggle = useCallback(() => setUserPaused((paused) => !paused), [])
-
-  useEffect(() => {
-    const onVisibility = () => setPageHidden(document.hidden)
-    document.addEventListener('visibilitychange', onVisibility)
-    return () => document.removeEventListener('visibilitychange', onVisibility)
-  }, [])
 
   // Cleanup records elapsed time; a new slide/count/interval starts a new countdown.
   const timer = useRef({ key: '', remaining: interval })

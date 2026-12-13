@@ -28,8 +28,9 @@ To inspect the implementation in PR #18 before it is merged, use its existing `f
 - `npm test`: run Vitest unit and component/integration tests; the separate Node blog test file is excluded.
 - `npm run test:blog`: run `scripts/blog.test.mjs` with the Node test runner.
 - `npm run validate:blog`: validate article data, including development fixtures.
-- `npm run build`: validate blog data, compile TypeScript and create the production build in `dist`.
+- `npm run build`: validate blog data, compile TypeScript, create the production build in `dist`, and prerender 98 bilingual static routes + `404.html` + `sitemap.xml`.
 - `npm run preview`: serve the existing production build locally.
+- `npm run test:e2e`: run the headless Chromium Playwright suite against the production preview (`dist`).
 - `npm run check`: run formatting, lint, type checking, Vitest, blog tests and the production build in sequence.
 
 ### Production bundle report
@@ -54,8 +55,9 @@ The report reads `dist/.vite/manifest.json` and traverses entry chunks and their
 - `src/shared/components`: canonical reusable cards and shared components.
 - `src/shared/layouts`: `SiteLayout`, `BlogShell`, language context and preference helpers. `SiteLayout` owns the shared page shell; `BlogShell` only provides the blog reading surface.
 - `src/shared/prism-design`: integrated visual components, animation presets, hooks, translation dictionaries, design providers and scoped styles. Some Home card adapters are transitional and are scheduled for consolidation after PR #18.
+- `src/shared/seo`: bilingual URL locale helpers, page SEO & Schema.org JSON-LD resolution, `SeoHead`, and HTML head rendering.
 - `src/shared/styles/tokens.css`: base tokens used by existing feature styles.
-- `scripts`: blog validation/tests and production bundle reporting.
+- `scripts`: blog validation/tests, static SEO prerendering, Playwright E2E checks, and production bundle reporting.
 - `public/resumes`: real member PDFs only; do not add fabricated resumes.
 - `.github/workflows/ci.yml`: quality checks on pushes to and PRs targeting `main` or `features`.
 
@@ -63,11 +65,11 @@ See [startup tasks](docs/STARTUP.md) for historical setup context, [decisions](d
 
 ## Routes
 
-The existing routes are `/`, `/team`, `/team/:slug`, `/projects`, `/projects/:id`, `/blog` and `/blog/:slug`, with catch-all and unknown-entity handling. The Home contact section is reachable at `/#contact`. No separate Contact route is required.
+The Persian canonical routes are `/`, `/team`, `/team/:slug`, `/projects`, `/projects/:id`, `/blog` and `/blog/:slug`. English equivalents live under `/en` (`/en`, `/en/team`, `/en/team/:slug`, `/en/projects`, `/en/projects/:id`, `/en/blog` and `/en/blog/:slug`), with catch-all and unknown-entity 404 handling. The Home contact section is reachable at `/#contact` (or `/en#contact`).
 
 ## Shared layout and appearance
 
-`SiteLayout` wraps the router outlet in `DesignProviders` and renders one shared Header, Footer and mobile navigation. Blog routes add `BlogShell` around the main reading content, not a second application shell. Language and theme preferences use the existing `prism4-lang` and `prism4-theme` local storage keys, with in-memory behavior if storage is unavailable. The default locale is Persian and the default theme is dark.
+`SiteLayout` wraps the router outlet in `DesignProviders` and renders one shared Header, Footer and mobile navigation. Blog routes add `BlogShell` around the main reading content, not a second application shell. Active language (`fa` or `en`) is derived from the URL pathname (`/` vs `/en/...`) and synchronized to `prism4-lang`, while theme preferences continue to use `prism4-theme` (`dark` default).
 
 Home uses the canonical `MemberCard` from `src/shared/components`. Home's project and article cards currently use visual adapters in `src/shared/prism-design/components/cards`; the canonical feature cards remain in place. See the documented follow-up in [decisions](docs/DECISIONS.md).
 

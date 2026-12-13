@@ -1,9 +1,8 @@
-import { articleReadingMinutes, articleText } from '../data/article-text'
+import { articleText } from '../data/article-text'
 import { articles } from '../data/articles'
-import { localizeExperiences, memberText } from '../data/member-text'
+import { memberText } from '../data/member-text'
 import { members } from '../data/members'
-import { getProjectDossier } from '../data/project-details'
-import { resolveProjectLinks } from '../data/project-links'
+import { getProjectCategory } from '../data/project-categories'
 import { projectText } from '../data/project-text'
 import { projects } from '../data/projects'
 import {
@@ -14,18 +13,35 @@ import {
   projectsForMember,
 } from '../data/selectors'
 import { contributionForMember } from '../data/team-contributions'
-import type { Article, Member, Project } from '../types/content'
+import {
+  extractLocaleFromPathname,
+  getAlternateLocalePaths,
+  localizePath,
+  stripLocalePrefix,
+} from './localePath'
+import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  buildMemberPersonSchema,
+  buildOrganizationSchema,
+  buildProjectSchema,
+  buildWebsiteSchema,
+} from './schemaBuilders'
 import {
   DEFAULT_OG_IMAGE_HEIGHT,
   DEFAULT_OG_IMAGE_PATH,
   DEFAULT_OG_IMAGE_WIDTH,
-  PRISM4_REPO_URL,
   getSiteOrigin,
   normalizeCanonicalPath,
   toAbsoluteUrl,
 } from './siteOrigin'
 
 export type SeoLocale = 'fa' | 'en'
+
+export interface HreflangAlternate {
+  readonly hreflang: 'fa' | 'en' | 'x-default'
+  readonly href: string
+}
 
 export interface PageSeoMetadata {
   readonly routeKey: string
@@ -35,6 +51,7 @@ export interface PageSeoMetadata {
   readonly title: string
   readonly description: string
   readonly canonical?: string
+  readonly alternates: readonly HreflangAlternate[]
   readonly robots: string
   readonly ogType: 'website' | 'profile' | 'article'
   readonly ogTitle: string
@@ -118,244 +135,40 @@ function resolvePublicImage(
   return toAbsoluteUrl(mapped, origin)
 }
 
-function buildOrganizationSchema(origin: string, locale: SeoLocale) {
-  const english = locale === 'en'
-  const orgId = `${origin}/#organization`
-  return {
-    '@type': 'Organization',
-    '@id': orgId,
-    name: 'PRISM4',
-    alternateName: english
-      ? 'تیم طراحی و مهندسی فرانت اند PRISM4'
-      : 'PRISM4 Frontend Engineering Team',
-    url: origin,
-    logo: {
-      '@type': 'ImageObject',
-      url: toAbsoluteUrl('/favicon.svg', origin),
-    },
-    image: toAbsoluteUrl(DEFAULT_OG_IMAGE_PATH, origin),
-    description: english
-      ? 'PRISM4 is a collaborative four-engineer frontend team featuring Arman Gholamali, Armin Panahi, Sam Ghorbani, and Amirhossein Feizi.'
-      : 'PRISM4 تیم مهندسی فرانت‌اند چهارنفره متشکل از آرمان غلامعلی، آرمین پناهی، سام قربانی و امیرحسین فیضی.',
-    sameAs: [PRISM4_REPO_URL],
-    member: members.map((member) => {
-      const local = memberText(member, english)
-      const alt = memberText(member, !english)
-      return {
-        '@type': 'Person',
-        '@id': `${origin}/team/${encodeURIComponent(member.slug)}#person`,
-        name: local.name,
-        alternateName: alt.name,
-        url: `${origin}/team/${encodeURIComponent(member.slug)}`,
-      }
-    }),
-  }
-}
-
-function buildWebsiteSchema(origin: string, locale: SeoLocale) {
-  return {
-    '@type': 'WebSite',
-    '@id': `${origin}/#website`,
-    url: origin,
-    name: 'PRISM4',
-    inLanguage: ['fa', 'en'],
-    publisher: { '@id': `${origin}/#organization` },
-    description:
-      locale === 'en'
-        ? 'Collaborative frontend engineering portfolio, member resumes, 32 projects, and technical articles by PRISM4.'
-        : 'پورتفولیوی تیمی PRISM4 شامل پروفایل و رزومه ۴ عضو، ۳۲ پروژه وب و نرم‌افزار و مقالات فنی.',
-  }
-}
-
-function buildBreadcrumbSchema(
-  origin: string,
-  items: ReadonlyArray<{ readonly name: string; readonly path: string }>,
-) {
-  return {
-    '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, idx) => ({
-      '@type': 'ListItem',
-      position: idx + 1,
-      name: item.name,
-      item: toAbsoluteUrl(item.path, origin),
-    })),
-  }
-}
-
-function buildMemberPersonSchema(
-  member: Member,
-  origin: string,
-  locale: SeoLocale,
-  resolveAssetUrl?: (url: string) => string,
-) {
-  const english = locale === 'en'
-  const local = memberText(member, english)
-  const alt = memberText(member, !english)
-  const memberUrl = `${origin}/team/${encodeURIComponent(member.slug)}`
-  const personId = `${memberUrl}#person`
-  const education = localizeExperiences(member.education, english)
-  const experience = localizeExperiences(member.experience, english)
-
-  const uniqueSchools = [...new Set(education.map((item) => item.organization).filter(Boolean))]
-  const uniqueOrgs = [...new Set(experience.map((item) => item.organization).filter(Boolean))]
-  const sameAs = [member.links.github, member.links.linkedin].filter((href): href is string =>
-    Boolean(href),
-  )
-
-  const person: Record<string, unknown> = {
-    '@type': 'Person',
-    '@id': personId,
-    name: local.name,
-    alternateName: alt.name,
-    url: memberUrl,
-    mainEntityOfPage: memberUrl,
-    jobTitle: local.role,
-    description: local.bio,
-    knowsAbout: [...member.skills],
-    worksFor: { '@id': `${origin}/#organization` },
-    memberOf: { '@id': `${origin}/#organization` },
-  }
-
-  if (member.avatar?.src) {
-    const mappedImage = resolveAssetUrl ? resolveAssetUrl(member.avatar.src) : member.avatar.src
-    person.image = {
-      '@type': 'ImageObject',
-      url: toAbsoluteUrl(mappedImage, origin),
-      width: 600,
-      height: 720,
-      caption: english ? `Portrait of ${local.name}` : member.avatar.alt,
-    }
-  }
-
-  if (sameAs.length > 0) person.sameAs = sameAs
-  if (uniqueSchools.length > 0) {
-    person.alumniOf = uniqueSchools.map((school) => ({
-      '@type': 'EducationalOrganization',
-      name: school,
-    }))
-  }
-  if (uniqueOrgs.length > 0) {
-    person.affiliation = uniqueOrgs.map((org) => ({
-      '@type': 'Organization',
-      name: org,
-    }))
-  }
-
-  return person
-}
-
-function buildProjectSchema(
-  project: Project,
-  origin: string,
-  locale: SeoLocale,
-  resolveAssetUrl?: (url: string) => string,
-) {
-  const english = locale === 'en'
-  const localized = projectText(project, english)
-  const alt = projectText(project, !english)
-  const dossier = getProjectDossier(project)
-  const { liveUrl, repoUrl } = resolveProjectLinks(project.links)
-  const projectUrl = `${origin}/projects/${encodeURIComponent(project.id)}`
-  const creators = members.filter((m) => project.memberIds.includes(m.id))
-
-  const schema: Record<string, unknown> = {
-    '@type': repoUrl ? ['SoftwareSourceCode', 'CreativeWork'] : 'CreativeWork',
-    '@id': `${projectUrl}#project`,
-    name: localized.title,
-    ...(alt.title !== localized.title ? { alternateName: alt.title } : {}),
-    description: localized.summary,
-    url: projectUrl,
-    inLanguage: english ? 'en' : 'fa',
-    keywords: project.tags.join(', '),
-    genre: dossier.category[locale],
-    creator: creators.map((c) => ({
-      '@id': `${origin}/team/${encodeURIComponent(c.slug)}#person`,
-    })),
-    author: creators.map((c) => ({ '@id': `${origin}/team/${encodeURIComponent(c.slug)}#person` })),
-    publisher: { '@id': `${origin}/#organization` },
-  }
-
-  if (repoUrl) {
-    schema.codeRepository = repoUrl
-    schema.programmingLanguage = project.tags.filter((tag) =>
-      ['TypeScript', 'JavaScript', 'Python', 'C++', 'Java', 'HTML', 'CSS', 'SQL'].includes(tag),
-    )
-  }
-  if (liveUrl) {
-    schema.sameAs = [liveUrl]
-  }
-  if (project.image?.src) {
-    const mapped = resolveAssetUrl ? resolveAssetUrl(project.image.src) : project.image.src
-    schema.image = toAbsoluteUrl(mapped, origin)
-  }
-
-  return schema
-}
-
-function buildArticleSchema(article: Article, origin: string, locale: SeoLocale) {
-  const english = locale === 'en'
-  const text = articleText(article, english)
-  const altText = articleText(article, !english)
-  const author = findMember(article.authorId)
-  const articleUrl = `${origin}/blog/${encodeURIComponent(article.slug)}`
-  const wordCount = [
-    text.title,
-    text.summary,
-    ...text.paragraphs,
-    ...(text.sections?.flatMap((s) => [s.title, ...s.paragraphs]) ?? []),
+function buildAlternates(basePath: string, origin: string): readonly HreflangAlternate[] {
+  const { faPath, enPath } = getAlternateLocalePaths(basePath)
+  const faUrl = toAbsoluteUrl(faPath, origin)
+  const enUrl = toAbsoluteUrl(enPath, origin)
+  return [
+    { hreflang: 'fa', href: faUrl },
+    { hreflang: 'en', href: enUrl },
+    { hreflang: 'x-default', href: faUrl },
   ]
-    .join(' ')
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean).length
-
-  return {
-    '@type': 'TechArticle',
-    '@id': `${articleUrl}#article`,
-    headline: text.title,
-    ...(altText.title !== text.title ? { alternativeHeadline: altText.title } : {}),
-    description: text.summary,
-    datePublished: article.publishedAt,
-    inLanguage: english ? 'en' : 'fa',
-    ...(text.tags[0] ? { articleSection: text.tags[0] } : {}),
-    keywords: text.tags.join(', '),
-    about: text.tags.map((tag) => ({ '@type': 'Thing', name: tag })),
-    wordCount,
-    timeRequired: `PT${articleReadingMinutes(article, english)}M`,
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': articleUrl,
-    },
-    image: toAbsoluteUrl(DEFAULT_OG_IMAGE_PATH, origin),
-    author: author
-      ? { '@id': `${origin}/team/${encodeURIComponent(author.slug)}#person` }
-      : { '@id': `${origin}/#organization` },
-    publisher: { '@id': `${origin}/#organization` },
-    isPartOf: { '@id': `${origin}/#website` },
-  }
 }
 
 export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
   const origin = (options.origin ?? getSiteOrigin()).replace(/\/+$/, '')
-  const locale: SeoLocale = options.locale === 'en' ? 'en' : 'fa'
+  const rawPathname = normalizeCanonicalPath(options.pathname)
+  const urlLocale = extractLocaleFromPathname(rawPathname)
+  const locale: SeoLocale = urlLocale === 'en' ? 'en' : options.locale === 'en' ? 'en' : 'fa'
   const english = locale === 'en'
   const dir: 'rtl' | 'ltr' = english ? 'ltr' : 'rtl'
-  const pathname = normalizeCanonicalPath(options.pathname)
+  const basePath = stripLocalePrefix(rawPathname)
   const search = options.search ?? ''
   const defaultOgImage = toAbsoluteUrl(DEFAULT_OG_IMAGE_PATH, origin)
 
   const orgNode = buildOrganizationSchema(origin, locale)
   const websiteNode = buildWebsiteSchema(origin, locale)
 
-  // 1. Home
-  if (pathname === '/') {
+  // 1. Home (/ or /en)
+  if (basePath === '/') {
     const title = english
       ? 'PRISM4 | Frontend Engineering & Design Capstone Team'
       : 'PRISM4 | تیم طراحی و مهندسی فرانت‌اند و محصولات دیجیتال'
     const description = english
       ? 'PRISM4 is a four-engineer frontend team—Arman Gholamali, Armin Panahi, Sam Ghorbani, and Amirhossein Feizi—featuring 32 projects, articles, and resumes.'
       : 'تیم چهارنفره PRISM4 با حضور آرمان غلامعلی، آرمین پناهی، سام قربانی و امیرحسین فیضی؛ طراحی رابط کاربری، ۳۲ پروژه وب و فول‌استک، مقالات فنی و رزومه‌ها.'
-    const canonical = `${origin}/`
+    const canonical = toAbsoluteUrl(localizePath('/', locale), origin)
 
     return {
       routeKey: 'home',
@@ -365,6 +178,7 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
       title,
       description,
       canonical,
+      alternates: buildAlternates('/', origin),
       robots: 'index, follow',
       ogType: 'website',
       ogTitle: title,
@@ -404,15 +218,15 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
     }
   }
 
-  // 2. Team directory
-  if (pathname === '/team') {
+  // 2. Team directory (/team or /en/team)
+  if (basePath === '/team') {
     const title = english
       ? 'PRISM4 Team | Engineers, Package Roles & Resumes'
       : 'تیم PRISM4 | معرفی اعضا، نقش‌ها و رزومه‌ها'
     const description = english
       ? 'Meet the PRISM4 engineers: Arman Gholamali, Armin Panahi (Team Lead), Sam Ghorbani, and Amirhossein Feizi—explore package ownership, projects, and PDF resumes.'
       : 'آشنایی با اعضای تیم PRISM4: آرمان غلامعلی، آرمین پناهی، سام قربانی و امیرحسین فیضی؛ بررسی مالکیت پکیج‌ها، پروژه‌ها، مقالات فنی و رزومه PDF هر عضو.'
-    const canonical = `${origin}/team`
+    const canonical = toAbsoluteUrl(localizePath('/team', locale), origin)
 
     return {
       routeKey: 'team',
@@ -422,6 +236,7 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
       title,
       description,
       canonical,
+      alternates: buildAlternates('/team', origin),
       robots: 'index, follow',
       ogType: 'website',
       ogTitle: title,
@@ -456,14 +271,16 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
               itemListElement: members.map((member, index) => ({
                 '@type': 'ListItem',
                 position: index + 1,
-                item: { '@id': `${origin}/team/${encodeURIComponent(member.slug)}#person` },
+                item: {
+                  '@id': `${toAbsoluteUrl(localizePath(`/team/${encodeURIComponent(member.slug)}`, locale), origin)}#person`,
+                },
               })),
             },
           },
           ...members.map((member) =>
             buildMemberPersonSchema(member, origin, locale, options.resolveAssetUrl),
           ),
-          buildBreadcrumbSchema(origin, [
+          buildBreadcrumbSchema(origin, locale, [
             { name: english ? 'Home' : 'خانه', path: '/' },
             { name: english ? 'Team' : 'تیم', path: '/team' },
           ]),
@@ -472,9 +289,9 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
     }
   }
 
-  // 3. Individual Member Profile & Resume (/team/:slug)
-  if (pathname.startsWith('/team/')) {
-    const rawSlug = pathname.slice('/team/'.length)
+  // 3. Individual Member Profile & Resume (/team/:slug or /en/team/:slug)
+  if (basePath.startsWith('/team/')) {
+    const rawSlug = basePath.slice('/team/'.length)
     let decodedSlug: string
     try {
       decodedSlug = decodeURIComponent(rawSlug)
@@ -488,7 +305,8 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
       const contrib = contributionForMember(member.id)
       const memberProjects = projectsForMember(member.id)
       const memberArticles = articlesForMember(member.id)
-      const canonical = `${origin}/team/${encodeURIComponent(member.slug)}`
+      const canonicalPath = `/team/${encodeURIComponent(member.slug)}`
+      const canonical = toAbsoluteUrl(localizePath(canonicalPath, locale), origin)
       const title = MEMBER_SEO_TITLES[member.slug]?.[locale] ?? `${local.name} | PRISM4`
       const description = clampMetaDescription(
         english
@@ -508,6 +326,8 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
 
       const nameParts = alt.name.split(/\s+/)
       const englishNameParts = (english ? local.name : alt.name).split(/\s+/)
+      const ogImage = resolvePublicImage(member.avatar?.src, origin, options.resolveAssetUrl)
+      const usesPortrait = Boolean(member.avatar?.src) && ogImage !== defaultOgImage
 
       return {
         routeKey: `member:${member.slug}`,
@@ -517,17 +337,18 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
         title,
         description,
         canonical,
+        alternates: buildAlternates(canonicalPath, origin),
         robots: 'index, follow',
         ogType: 'profile',
         ogTitle: title,
         ogDescription: description,
         ogUrl: canonical,
-        ogImage: defaultOgImage,
+        ogImage,
         ogImageAlt: english
           ? `${local.name} — PRISM4 Profile & Resume`
           : `${local.name} (${alt.name}) — پروفایل و رزومه در PRISM4`,
-        ogImageWidth: DEFAULT_OG_IMAGE_WIDTH,
-        ogImageHeight: DEFAULT_OG_IMAGE_HEIGHT,
+        ogImageWidth: usesPortrait ? 600 : DEFAULT_OG_IMAGE_WIDTH,
+        ogImageHeight: usesPortrait ? 720 : DEFAULT_OG_IMAGE_HEIGHT,
         ogLocale: english ? 'en_US' : 'fa_IR',
         ogLocaleAlternate: english ? 'fa_IR' : 'en_US',
         twitterCard: 'summary_large_image',
@@ -552,10 +373,10 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
               mainEntity: { '@id': `${canonical}#person` },
             },
             personNode,
-            buildBreadcrumbSchema(origin, [
+            buildBreadcrumbSchema(origin, locale, [
               { name: english ? 'Home' : 'خانه', path: '/' },
               { name: english ? 'Team' : 'تیم', path: '/team' },
-              { name: local.name, path: `/team/${encodeURIComponent(member.slug)}` },
+              { name: local.name, path: canonicalPath },
             ]),
           ],
         },
@@ -563,8 +384,8 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
     }
   }
 
-  // 4. Projects catalog
-  if (pathname === '/projects') {
+  // 4. Projects catalog (/projects or /en/projects)
+  if (basePath === '/projects') {
     const params = new URLSearchParams(search)
     const hasFilterQuery = Boolean(
       (params.get('q') ?? '').trim() ||
@@ -578,7 +399,7 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
     const description = english
       ? 'Browse 32 real engineering projects built by the PRISM4 team across React, TypeScript, WebGL, FastAPI, and Django with live demos, dossiers, and GitHub source.'
       : 'مرور ۳۲ پروژه واقعی اعضای PRISM4 در حوزه‌های React، TypeScript، فروشگاه آنلاین، گرافیک سه‌بعدی WebGL، FastAPI و Django همراه با دمو آنلاین و کد منبع.'
-    const canonical = `${origin}/projects`
+    const canonical = toAbsoluteUrl(localizePath('/projects', locale), origin)
 
     return {
       routeKey: 'projects',
@@ -588,6 +409,7 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
       title,
       description,
       canonical,
+      alternates: buildAlternates('/projects', origin),
       robots: hasFilterQuery ? 'noindex, follow' : 'index, follow',
       ogType: 'website',
       ogTitle: title,
@@ -621,12 +443,15 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
               itemListElement: projects.map((project, index) => ({
                 '@type': 'ListItem',
                 position: index + 1,
-                url: `${origin}/projects/${encodeURIComponent(project.id)}`,
+                url: toAbsoluteUrl(
+                  localizePath(`/projects/${encodeURIComponent(project.id)}`, locale),
+                  origin,
+                ),
                 name: projectText(project, english).title,
               })),
             },
           },
-          buildBreadcrumbSchema(origin, [
+          buildBreadcrumbSchema(origin, locale, [
             { name: english ? 'Home' : 'خانه', path: '/' },
             { name: english ? 'Projects' : 'پروژه‌ها', path: '/projects' },
           ]),
@@ -635,9 +460,9 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
     }
   }
 
-  // 5. Project detail (/projects/:id)
-  if (pathname.startsWith('/projects/')) {
-    const rawId = pathname.slice('/projects/'.length)
+  // 5. Project detail (/projects/:id or /en/projects/:id)
+  if (basePath.startsWith('/projects/')) {
+    const rawId = basePath.slice('/projects/'.length)
     let decodedId: string
     try {
       decodedId = decodeURIComponent(rawId)
@@ -652,8 +477,9 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
       const creatorNames = creators
         .map((c) => memberText(c, english).name)
         .join(english ? ', ' : '، ')
-      const canonical = `${origin}/projects/${encodeURIComponent(project.id)}`
-      const dossier = getProjectDossier(project)
+      const canonicalPath = `/projects/${encodeURIComponent(project.id)}`
+      const canonical = toAbsoluteUrl(localizePath(canonicalPath, locale), origin)
+      const category = getProjectCategory(project)
       const titleSuffix = english ? ' | PRISM4 Project' : ' | پروژه PRISM4'
       const bilingualLead =
         !english && alt.title !== local.title ? `${local.title} (${alt.title})` : local.title
@@ -662,7 +488,7 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
           ? `${bilingualLead}${titleSuffix}`
           : `${local.title}${titleSuffix}`
       if (title.length < 36) {
-        const enriched = `${local.title} — ${dossier.category[locale]}${titleSuffix}`
+        const enriched = `${local.title} — ${category[locale]}${titleSuffix}`
         if (enriched.length <= 66) {
           title = enriched
         }
@@ -671,8 +497,7 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
       const baseDesc = english
         ? `${local.summary} Built by ${creatorNames} with ${project.tags.slice(0, 4).join(', ')}.`
         : `${local.summary} ساخته شده توسط ${creatorNames} با ${techSlice}.`
-      const expandedDesc =
-        baseDesc.length < 110 ? `${baseDesc} ${dossier.overview.purposeAndNeed[locale]}` : baseDesc
+      const expandedDesc = baseDesc.length < 110 ? `${baseDesc} ${local.problem}` : baseDesc
       const description = clampMetaDescription(expandedDesc)
       const ogImage = resolvePublicImage(project.image?.src, origin, options.resolveAssetUrl)
       const usesCustomProjectShot = ogImage !== defaultOgImage
@@ -685,6 +510,7 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
         title,
         description,
         canonical,
+        alternates: buildAlternates(canonicalPath, origin),
         robots: 'index, follow',
         ogType: 'website',
         ogTitle: title,
@@ -713,10 +539,10 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
               mainEntity: { '@id': `${canonical}#project` },
             },
             buildProjectSchema(project, origin, locale, options.resolveAssetUrl),
-            buildBreadcrumbSchema(origin, [
+            buildBreadcrumbSchema(origin, locale, [
               { name: english ? 'Home' : 'خانه', path: '/' },
               { name: english ? 'Projects' : 'پروژه‌ها', path: '/projects' },
-              { name: local.title, path: `/projects/${encodeURIComponent(project.id)}` },
+              { name: local.title, path: canonicalPath },
             ]),
           ],
         },
@@ -724,8 +550,8 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
     }
   }
 
-  // 6. Blog listing
-  if (pathname === '/blog') {
+  // 6. Blog listing (/blog or /en/blog)
+  if (basePath === '/blog') {
     const params = new URLSearchParams(search)
     const pageParam = Number.parseInt(params.get('page') ?? '1', 10)
     const hasFilterOrExtraPage = Boolean(
@@ -741,7 +567,7 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
     const description = english
       ? 'Read technical articles by PRISM4 engineers covering TypeScript patterns, React Router, Lighthouse performance, authentication, and team web architecture.'
       : 'وبلاگ فنی تیم PRISM4؛ مقالات کاربردی درباره تایپ‌اسکریپت، مسیریابی React Router، سنجش عملکرد Lighthouse، احراز هویت و مهندسی فرانت‌اند.'
-    const canonical = `${origin}/blog`
+    const canonical = toAbsoluteUrl(localizePath('/blog', locale), origin)
 
     return {
       routeKey: 'blog',
@@ -751,6 +577,7 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
       title,
       description,
       canonical,
+      alternates: buildAlternates('/blog', origin),
       robots: hasFilterOrExtraPage ? 'noindex, follow' : 'index, follow',
       ogType: 'website',
       ogTitle,
@@ -776,15 +603,21 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
             description,
             inLanguage: ['fa', 'en'],
             publisher: { '@id': `${origin}/#organization` },
-            blogPost: articles.map((article) => ({
-              '@type': 'BlogPosting',
-              '@id': `${origin}/blog/${encodeURIComponent(article.slug)}#article`,
-              headline: articleText(article, english).title,
-              url: `${origin}/blog/${encodeURIComponent(article.slug)}`,
-              datePublished: article.publishedAt,
-            })),
+            blogPost: articles.map((article) => {
+              const articleUrl = toAbsoluteUrl(
+                localizePath(`/blog/${encodeURIComponent(article.slug)}`, locale),
+                origin,
+              )
+              return {
+                '@type': 'BlogPosting',
+                '@id': `${articleUrl}#article`,
+                headline: articleText(article, english).title,
+                url: articleUrl,
+                datePublished: article.publishedAt,
+              }
+            }),
           },
-          buildBreadcrumbSchema(origin, [
+          buildBreadcrumbSchema(origin, locale, [
             { name: english ? 'Home' : 'خانه', path: '/' },
             { name: english ? 'Blog' : 'وبلاگ', path: '/blog' },
           ]),
@@ -793,9 +626,9 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
     }
   }
 
-  // 7. Blog article (/blog/:slug)
-  if (pathname.startsWith('/blog/')) {
-    const rawSlug = pathname.slice('/blog/'.length)
+  // 7. Blog article (/blog/:slug or /en/blog/:slug)
+  if (basePath.startsWith('/blog/')) {
+    const rawSlug = basePath.slice('/blog/'.length)
     let decodedSlug: string
     try {
       decodedSlug = decodeURIComponent(rawSlug)
@@ -806,10 +639,14 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
     if (article) {
       const text = articleText(article, english)
       const author = findMember(article.authorId)
-      const authorUrl = author ? `${origin}/team/${encodeURIComponent(author.slug)}` : origin
-      const canonical = `${origin}/blog/${encodeURIComponent(article.slug)}`
+      const authorUrl = author
+        ? toAbsoluteUrl(localizePath(`/team/${encodeURIComponent(author.slug)}`, locale), origin)
+        : origin
+      const canonicalPath = `/blog/${encodeURIComponent(article.slug)}`
+      const canonical = toAbsoluteUrl(localizePath(canonicalPath, locale), origin)
       const title = `${text.title} | PRISM4`
       const description = clampMetaDescription(text.summary)
+      const ogImage = toAbsoluteUrl(`/og/articles/${encodeURIComponent(article.slug)}.png`, origin)
 
       return {
         routeKey: `article:${article.slug}`,
@@ -819,15 +656,16 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
         title,
         description,
         canonical,
+        alternates: buildAlternates(canonicalPath, origin),
         robots: 'index, follow',
         ogType: 'article',
         ogTitle: title,
         ogDescription: description,
         ogUrl: canonical,
-        ogImage: defaultOgImage,
+        ogImage,
         ogImageAlt: text.title,
-        ogImageWidth: DEFAULT_OG_IMAGE_WIDTH,
-        ogImageHeight: DEFAULT_OG_IMAGE_HEIGHT,
+        ogImageWidth: 1200,
+        ogImageHeight: 630,
         ogLocale: english ? 'en_US' : 'fa_IR',
         ogLocaleAlternate: english ? 'fa_IR' : 'en_US',
         twitterCard: 'summary_large_image',
@@ -845,10 +683,10 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
             ...(author
               ? [buildMemberPersonSchema(author, origin, locale, options.resolveAssetUrl)]
               : []),
-            buildBreadcrumbSchema(origin, [
+            buildBreadcrumbSchema(origin, locale, [
               { name: english ? 'Home' : 'خانه', path: '/' },
               { name: english ? 'Blog' : 'وبلاگ', path: '/blog' },
-              { name: text.title, path: `/blog/${encodeURIComponent(article.slug)}` },
+              { name: text.title, path: canonicalPath },
             ]),
           ],
         },
@@ -861,7 +699,7 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
   const notFoundDesc = english
     ? 'The page or resource requested could not be found on PRISM4.'
     : 'صفحه یا مسیر درخواستی در وب‌سایت PRISM4 پیدا نشد.'
-  const notFoundUrl = toAbsoluteUrl(pathname, origin)
+  const notFoundUrl = toAbsoluteUrl(rawPathname, origin)
 
   return {
     routeKey: '404',
@@ -871,6 +709,7 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
     title: notFoundTitle,
     description: notFoundDesc,
     canonical: undefined,
+    alternates: [],
     robots: 'noindex, nofollow',
     ogType: 'website',
     ogTitle: notFoundTitle,
@@ -890,8 +729,8 @@ export function resolvePageSeo(options: ResolveSeoOptions): PageSeoMetadata {
   }
 }
 
-export function getAllIndexableRoutes(): readonly string[] {
-  return [
+export function getAllIndexableRoutes(scope: 'all' | 'fa' | 'en' = 'all'): readonly string[] {
+  const faRoutes = [
     '/',
     '/team',
     ...members.map((member) => `/team/${encodeURIComponent(member.slug)}`),
@@ -900,4 +739,8 @@ export function getAllIndexableRoutes(): readonly string[] {
     '/blog',
     ...articles.map((article) => `/blog/${encodeURIComponent(article.slug)}`),
   ]
+  if (scope === 'fa') return faRoutes
+  const enRoutes = faRoutes.map((route) => localizePath(route, 'en'))
+  if (scope === 'en') return enRoutes
+  return [...faRoutes, ...enRoutes]
 }

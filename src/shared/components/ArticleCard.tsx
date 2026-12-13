@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { LocaleLink } from './LocaleLink'
 import defaultCover from '../../assets/articles/related.svg'
 import { articleCoverAlt, articleText } from '../data/article-text'
 import { useEnglish } from '../layouts/language'
@@ -13,7 +13,7 @@ export function ArticleCard({ article, author, featured = false, priorityCover =
 
   return (
     <article className={featured ? `${styles.card} ${styles.cardFeatured}` : styles.card} lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'}>
-      <Link className={styles.mainLink} to={`/blog/${encodeURIComponent(article.slug)}`}>
+      <LocaleLink className={styles.mainLink} to={`/blog/${encodeURIComponent(article.slug)}`}>
         <div className={styles.cover}>
           <img
             src={article.cover || defaultCover}
@@ -49,7 +49,7 @@ export function ArticleCard({ article, author, featured = false, priorityCover =
             </span>
           )}
         </div>
-      </Link>
+      </LocaleLink>
 
       <footer className={styles.meta}>
         <ArticleByline article={article} author={author} hideTags showReadingTime />

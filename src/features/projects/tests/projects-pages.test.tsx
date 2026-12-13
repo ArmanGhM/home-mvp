@@ -1,19 +1,21 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { routes } from '../../../app/router/routes'
+import { resolveRoutesForLocation, routes } from '../../../app/router/routes'
 import { members } from '../../../shared/data/members'
 import { englishProjects } from '../../../shared/data/project-text'
 import { projects } from '../../../shared/data/projects'
+import { localizePath } from '../../../shared/seo/localePath'
 
 const PERSIAN_SCRIPT_RE = /[\u0600-\u06FF]/
 
 const routers: ReturnType<typeof createMemoryRouter>[] = []
 
-function renderRoute(path: string, locale: 'fa' | 'en' = 'fa') {
-  window.localStorage.setItem('prism4-lang', locale)
-  const router = createMemoryRouter(routes, { initialEntries: [path] })
+async function renderRoute(path: string, locale: 'fa' | 'en' = 'fa') {
+  const target = localizePath(path, locale)
+  const resolvedRoutes = await resolveRoutesForLocation(routes, target.split('?')[0])
+  const router = createMemoryRouter(resolvedRoutes, { initialEntries: [target] })
   routers.push(router)
   return { ...render(<RouterProvider router={router} />), router }
 }
@@ -73,8 +75,8 @@ describe('Projects catalog and detail experience', () => {
     expect(projects.filter((p) => Boolean(p.links.live))).toHaveLength(15)
   })
 
-  it('renders 6 projects initially in a full-width shell on /projects, supports loading all 32 projects, category/member/tag/search filtering across all 32, theme artwork, and reset in FA and EN', () => {
-    const { container, router } = renderRoute('/projects', 'fa')
+  it('renders 6 projects initially in a full-width shell on /projects, supports loading all 32 projects, category/member/tag/search filtering across all 32, theme artwork, and reset in FA and EN', async () => {
+    const { container, router } = await renderRoute('/projects', 'fa')
     const main = screen.getByRole('main')
     expect(main.classList.contains('prism-projects-main')).toBe(true)
     expect(main.classList.contains('container')).toBe(false)
@@ -163,7 +165,7 @@ describe('Projects catalog and detail experience', () => {
 
     // English mode + URL tag query opens drawer automatically with localized English title
     cleanup()
-    const enView = renderRoute('/projects?tag=Three.js', 'en')
+    const enView = await renderRoute('/projects?tag=Three.js', 'en')
     const enMain = screen.getByRole('main')
     expect(enMain.classList.contains('prism-projects-main')).toBe(true)
     expect(enMain.querySelector('h1')?.textContent).toContain('PRISM4 projects')
@@ -172,21 +174,26 @@ describe('Projects catalog and detail experience', () => {
     expect(enMain.textContent).toContain('Molecular Planet')
     expect(enMain.textContent).not.toMatch(PERSIAN_SCRIPT_RE)
     expect(container).toBeDefined()
+    expect(enView.router.state.location.pathname).toBe('/en/projects')
     expect(enView.router.state.location.search).toBe('?tag=Three.js')
   })
 
-  it('localizes all 32 projects to English on /projects without leaking Persian text and supports live FA/EN toggling and English search', () => {
-    renderRoute('/projects', 'fa')
+  it('localizes all 32 projects to English on /en/projects without leaking Persian text and supports live FA/EN toggling and English search', async () => {
+    const { router } = await renderRoute('/projects', 'fa')
     const langBtn = screen.getByRole('button', { name: /تغییر زبان به انگلیسی/i })
     fireEvent.click(langBtn)
 
-    expect(document.documentElement.lang).toBe('en')
-    expect(document.documentElement.dir).toBe('ltr')
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/en/projects')
+      expect(document.documentElement.lang).toBe('en')
+      expect(document.documentElement.dir).toBe('ltr')
+    })
 
+    const showAllBtn = await screen.findByRole('button', { name: /Show all 32 projects/i })
     const main = screen.getByRole('main')
     expect(main.textContent).not.toMatch(PERSIAN_SCRIPT_RE)
 
-    fireEvent.click(screen.getByRole('button', { name: /Show all 32 projects/i }))
+    fireEvent.click(showAllBtn)
     expect(main.querySelectorAll('article')).toHaveLength(32)
     expect(main.textContent).not.toMatch(PERSIAN_SCRIPT_RE)
 
@@ -216,7 +223,7 @@ describe('Projects catalog and detail experience', () => {
     const { getProjectDossier } = await import('../../../shared/data/project-details')
     for (const project of projects) {
       const dossier = getProjectDossier(project)
-      const { unmount } = renderRoute(`/projects/${encodeURIComponent(project.id)}`, 'fa')
+      const { unmount } = await renderRoute(`/projects/${encodeURIComponent(project.id)}`, 'fa')
       const main = screen.getByRole('main')
       expect(main.classList.contains('prism-projects-main')).toBe(true)
       expect(main.classList.contains('container')).toBe(false)
@@ -247,7 +254,7 @@ describe('Projects catalog and detail experience', () => {
 
       // Verify full English dossier localization with zero leftover Persian characters
       const enText = englishProjects[project.id]
-      const enView = renderRoute(`/projects/${encodeURIComponent(project.id)}`, 'en')
+      const enView = await renderRoute(`/projects/${encodeURIComponent(project.id)}`, 'en')
       const enMain = screen.getByRole('main')
       expect(enMain.querySelector('h1')?.textContent).toBe(enText.title)
       expect(enMain.textContent).toContain(enText.summary)
@@ -263,9 +270,9 @@ describe('Projects catalog and detail experience', () => {
     }
   }, 15000)
 
-  it('renders localized English project titles without Persian leakage on Home, Team, and Member pages', () => {
+  it('renders localized English project titles without Persian leakage on Home, Team, and Member pages', async () => {
     for (const path of ['/', '/team', ...members.map((m) => `/team/${m.slug}`)]) {
-      const { unmount } = renderRoute(path, 'en')
+      const { unmount } = await renderRoute(path, 'en')
       const main = screen.getByRole('main')
       expect(main.textContent).not.toMatch(PERSIAN_SCRIPT_RE)
       for (const img of Array.from(main.querySelectorAll('img'))) {

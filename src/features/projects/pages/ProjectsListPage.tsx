@@ -11,10 +11,11 @@ import { projects } from '../../../shared/data/projects'
 import { findMember, projectsForMember } from '../../../shared/data/selectors'
 import { useEnglish } from '../../../shared/layouts/language'
 import motionFeatures from '../../../shared/prism-design/animations/motionFeatures'
-import { PRISM_DURATION, PRISM_EASE, computeNewBatchDelay, dropdownMenu, fadeIn, modalSheet } from '../../../shared/prism-design/animations/presets'
+import { PRISM_DURATION, PRISM_EASE, computeNewBatchDelay, dropdownMenu, fadeIn } from '../../../shared/prism-design/animations/presets'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 import { useTheme } from '../../../shared/prism-design/hooks/useTheme'
 import { formatNumber } from '../../../shared/prism-design/i18n'
+import { MobileProjectsFilterSheet, type ProjectDeliveryFilter } from '../components/MobileProjectsFilterSheet'
 import { updateFilterParam, updateTagParams } from '../project-filter-params'
 import { filterProjects, searchProjects } from '../projects-filters'
 import styles from './ProjectsListPage.module.css'
@@ -22,8 +23,6 @@ import styles from './ProjectsListPage.module.css'
 const INITIAL_VISIBLE_COUNT = 6
 const LOAD_MORE_STEP = 6
 const COLLAPSED_TAG_LIMIT = 14
-
-type ProjectDeliveryFilter = '' | 'live' | 'repo'
 
 const allUniqueTags = [...new Set(projects.flatMap((project) => project.tags))]
 
@@ -880,124 +879,33 @@ export function ProjectsPage() {
 
           {/* Mobile Filter Drawer / Bottom Sheet */}
           {mobileSheetOpen && (
-            <m.div className={styles.sheetBackdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: PRISM_DURATION.fast, ease: PRISM_EASE }} onClick={closeMobileSheet}>
-              <m.form
-                id="mobile-projects-filter-dialog"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="mobile-projects-filter-title"
-                variants={modalSheet}
-                initial="hidden"
-                animate="visible"
-                className={styles.mobileSheet}
-                onClick={(e) => e.stopPropagation()}
-                onSubmit={applyMobileSheet}
-              >
-                <div className={styles.sheetHeader}>
-                  <h2 id="mobile-projects-filter-title" className={styles.sheetTitle}>
-                    {english ? 'Filter Projects' : 'فیلتر پروژه ها'}
-                  </h2>
-                  <button ref={mobileSheetCloseRef} type="button" onClick={closeMobileSheet} aria-label={english ? 'Close filters' : 'بستن فیلترها'} className={styles.sheetCloseBtn}>
-                    ×
-                  </button>
-                </div>
-
-                <div className={styles.sheetBody}>
-                  <div className={styles.sheetGroup}>
-                    <label htmlFor="mobile-project-search" className={styles.sheetLabel}>
-                      {english ? 'Keyword search' : 'جستجوی کلیدواژه'}
-                    </label>
-                    <input
-                      id="mobile-project-search"
-                      type="search"
-                      value={sheetQuery}
-                      onChange={(e) => setSheetQuery(e.target.value)}
-                      placeholder={english ? 'Search all 32 projects…' : 'جستجو در همه ۳۲ پروژه…'}
-                      className={styles.sheetInput}
-                    />
-                  </div>
-
-                  <div className={styles.sheetGroup}>
-                    <span className={styles.sheetLabel}>{english ? 'Project type' : 'نوع پروژه'}</span>
-                    <div className={styles.sheetChipGrid}>
-                      <button type="button" aria-pressed={sheetType === ''} onClick={() => setSheetType('')} className={styles.sheetChip}>
-                        {english ? 'All' : 'همه'}
-                      </button>
-                      <button type="button" aria-pressed={sheetType === 'live'} onClick={() => setSheetType(sheetType === 'live' ? '' : 'live')} className={styles.sheetChip}>
-                        {english ? 'Live Apps' : 'نسخه آنلاین'}
-                      </button>
-                      <button type="button" aria-pressed={sheetType === 'repo'} onClick={() => setSheetType(sheetType === 'repo' ? '' : 'repo')} className={styles.sheetChip}>
-                        {english ? 'Repositories' : 'مخازن کد'}
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className={styles.sheetGroup}>
-                    <span className={styles.sheetLabel}>{english ? 'Team member' : 'عضو تیم'}</span>
-                    <div className={styles.sheetChipGrid}>
-                      <button type="button" aria-pressed={sheetMemberSlug === ''} onClick={() => setSheetMemberSlug('')} className={styles.sheetChip}>
-                        <span>{english ? 'All members' : 'همه اعضا'}</span>
-                        <span className={styles.sheetChipCount}>{totalCountText}</span>
-                      </button>
-                      {members.map((item) => {
-                        const displayName = (english ? t.content.team[item.id]?.name : undefined) ?? item.name
-                        const memberProjectsCount = formatNumber(projectsForMember(item.id).length, locale)
-                        return (
-                          <button
-                            key={item.id}
-                            type="button"
-                            aria-pressed={sheetMemberSlug === item.slug}
-                            onClick={() => setSheetMemberSlug(sheetMemberSlug === item.slug ? '' : item.slug)}
-                            className={styles.sheetChip}
-                          >
-                            {item.avatar?.src && <img src={item.avatar.src} alt="" width={22} height={22} loading="lazy" decoding="async" className={styles.sheetChipAvatar} />}
-                            <span>{displayName}</span>
-                            <span className={styles.sheetChipCount}>{memberProjectsCount}</span>
-                          </button>
-                        )
-                      })}
-                    </div>
-                  </div>
-
-                  <div className={styles.sheetGroup}>
-                    <span className={styles.sheetLabel}>{english ? 'Top technologies' : 'فناوری های پرتکرار'}</span>
-                    <div className={styles.sheetTagList}>
-                      {sortedAllTags.slice(0, 14).map((tag) => {
-                        const active = sheetTags.some((item) => item.trim().toLowerCase() === tag.trim().toLowerCase())
-                        return (
-                          <button
-                            key={tag}
-                            type="button"
-                            aria-pressed={active}
-                            onClick={() => setSheetTags((prev) => (active ? prev.filter((item) => item.trim().toLowerCase() !== tag.trim().toLowerCase()) : [...prev, tag]))}
-                            className={styles.sheetChip}
-                          >
-                            <bdi dir="ltr">{tag}</bdi>
-                          </button>
-                        )
-                      })}
-                    </div>
-                  </div>
-                </div>
-
-                <div className={styles.sheetFooter}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      resetAllFilters()
-                      setMobileSheetOpen(false)
-                      lastSheetTriggerRef.current?.focus()
-                    }}
-                    className={styles.clearBtn}
-                  >
-                    {english ? 'Reset' : 'پاک کردن'}
-                  </button>
-                  <button type="submit" className={styles.sheetApplyBtn}>
-                    {english ? 'Apply Filters' : 'اعمال فیلترها'}
-                  </button>
-                </div>
-              </m.form>
-            </m.div>
+            <MobileProjectsFilterSheet
+              english={english}
+              locale={locale}
+              totalCountText={totalCountText}
+              topTags={sortedAllTags.slice(0, 14)}
+              teamTranslations={t.content.team}
+              sheetQuery={sheetQuery}
+              sheetMemberSlug={sheetMemberSlug}
+              sheetType={sheetType}
+              sheetTags={sheetTags}
+              closeButtonRef={mobileSheetCloseRef}
+              onQueryChange={setSheetQuery}
+              onMemberSlugChange={setSheetMemberSlug}
+              onTypeChange={setSheetType}
+              onToggleTag={(tag) =>
+                setSheetTags((prev) =>
+                  prev.some((item) => item.trim().toLowerCase() === tag.trim().toLowerCase()) ? prev.filter((item) => item.trim().toLowerCase() !== tag.trim().toLowerCase()) : [...prev, tag],
+                )
+              }
+              onClose={closeMobileSheet}
+              onReset={() => {
+                resetAllFilters()
+                setMobileSheetOpen(false)
+                lastSheetTriggerRef.current?.focus()
+              }}
+              onApply={applyMobileSheet}
+            />
           )}
         </section>
       </MotionConfig>

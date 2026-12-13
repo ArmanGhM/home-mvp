@@ -1,4 +1,5 @@
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
+import { LocaleLink } from '../../components/LocaleLink'
 import { BookOpenIcon, HomeIcon, LayersIcon, UsersIcon } from '../components/icons/index'
 import { getActiveNavTo, navItems } from '../data/navigation'
 import { useI18n } from '../hooks/useI18n'
@@ -49,7 +50,7 @@ export function MobileBottomNav() {
                 return (
                   <li key={item.to} className="min-w-0 px-0.5">
                     <div className="transition-transform duration-150 active:scale-[0.93] motion-reduce:transform-none">
-                      <Link
+                      <LocaleLink
                         to={item.to}
                         aria-current={active ? 'page' : undefined}
                         className={cn(
@@ -66,7 +67,7 @@ export function MobileBottomNav() {
                           <Icon size={18} strokeWidth={active ? 2.3 : 1.75} aria-hidden="true" />
                         </span>
                         <span className={cn('relative z-10 max-w-full truncate text-[11px] leading-tight whitespace-nowrap', active ? 'font-semibold' : 'font-medium')}>{t.nav[item.id]}</span>
-                      </Link>
+                      </LocaleLink>
                     </div>
                   </li>
                 )

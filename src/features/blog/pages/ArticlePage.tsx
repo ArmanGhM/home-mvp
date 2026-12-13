@@ -1,8 +1,9 @@
-import { useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { lazy, Suspense, useState } from 'react'
+import { useParams } from 'react-router'
 import defaultCover from '../../../assets/articles/related.svg'
 import { ArticleByline } from '../../../shared/components/ArticleByline'
 import { ArticleCard } from '../../../shared/components/ArticleCard'
+import { LocaleLink } from '../../../shared/components/LocaleLink'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
 import { articleText } from '../../../shared/data/article-text'
 import { memberText } from '../../../shared/data/member-text'
@@ -13,9 +14,10 @@ import { useEnglish } from '../../../shared/layouts/language'
 import { Reveal } from '../../../shared/prism-design/components/ui/Reveal'
 import { useTheme } from '../../../shared/prism-design/hooks/useTheme'
 import { formatDate, formatNumber } from '../../../shared/prism-design/i18n'
-import { CodePlayground } from '../components/CodePlayground'
 import { StaticCodeBlock } from '../components/StaticCodeBlock'
 import styles from './Blog.module.css'
+
+const CodePlayground = lazy(() => import('../components/CodePlayground').then((m) => ({ default: m.CodePlayground })))
 
 function estimateReadingMinutes(text: string): number {
   const words = text.trim().split(/\s+/).filter(Boolean).length
@@ -62,15 +64,15 @@ export function ArticlePage() {
     <div className={styles.articleLayout}>
       <div className={styles.articleTopRow}>
         <nav aria-label={english ? 'Breadcrumb' : 'مسیر صفحه'} className={styles.breadcrumb}>
-          <Link to="/" className={styles.breadcrumbLink}>
+          <LocaleLink to="/" className={styles.breadcrumbLink}>
             {english ? 'Home' : 'خانه'}
-          </Link>
+          </LocaleLink>
           <span aria-hidden="true" className={styles.breadcrumbSep}>
             /
           </span>
-          <Link to="/blog" className={styles.breadcrumbLink}>
+          <LocaleLink to="/blog" className={styles.breadcrumbLink}>
             {english ? 'Blog' : 'وبلاگ'}
-          </Link>
+          </LocaleLink>
           {text.tags[0] && (
             <>
               <span aria-hidden="true" className={styles.breadcrumbSep}>
@@ -81,7 +83,7 @@ export function ArticlePage() {
           )}
         </nav>
 
-        <Link to="/blog" className={styles.backToBlog}>
+        <LocaleLink to="/blog" className={styles.backToBlog}>
           <svg
             width="16"
             height="16"
@@ -97,7 +99,7 @@ export function ArticlePage() {
             <path d="m15 18-6-6 6-6" />
           </svg>
           <span>{english ? 'Back to blog' : 'بازگشت به وبلاگ'}</span>
-        </Link>
+        </LocaleLink>
       </div>
 
       <article className={styles.story} aria-labelledby="page-title">
@@ -107,9 +109,9 @@ export function ArticlePage() {
             {text.tags.length > 0 && (
               <div className={styles.storyTopicRow}>
                 {text.tags.map((tag) => (
-                  <Link key={tag} to={`/blog?tag=${encodeURIComponent(tag)}`} className={styles.storyTopicLink}>
+                  <LocaleLink key={tag} to={`/blog?tag=${encodeURIComponent(tag)}`} className={styles.storyTopicLink}>
                     {tag}
-                  </Link>
+                  </LocaleLink>
                 ))}
               </div>
             )}
@@ -158,9 +160,13 @@ export function ArticlePage() {
               />
             )}
 
-            {article.playgrounds?.map((example) => (
-              <CodePlayground key={example.id} example={example} english={english} theme={theme} />
-            ))}
+            {article.playgrounds && article.playgrounds.length > 0 && (
+              <Suspense fallback={null}>
+                {article.playgrounds.map((example) => (
+                  <CodePlayground key={example.id} example={example} english={english} theme={theme} />
+                ))}
+              </Suspense>
+            )}
 
             {article.sources && article.sources.length > 0 && (
               <section className={styles.sourcesSection} aria-labelledby="article-sources">
@@ -209,10 +215,10 @@ export function ArticlePage() {
                 </div>
               </div>
               <p className={styles.authorSpotlightBio}>{localizedAuthor.bio}</p>
-              <Link to={`/team/${encodeURIComponent(author.slug)}`} className={styles.authorProfileLink}>
+              <LocaleLink to={`/team/${encodeURIComponent(author.slug)}`} className={styles.authorProfileLink}>
                 <span>{english ? 'View member profile & resume' : 'مشاهده پروفایل و رزومه عضو'}</span>
                 <span aria-hidden="true">{english ? '→' : '←'}</span>
-              </Link>
+              </LocaleLink>
             </section>
 
             <section className={styles.sidebarCard} aria-label={english ? 'Article metadata' : 'مشخصات مقاله'}>
@@ -244,25 +250,25 @@ export function ArticlePage() {
         <Reveal kind="fadeUp">
           <nav className={styles.articlePager} aria-label={english ? 'Previous and next articles' : 'مقاله قبلی و بعدی'}>
             {previous ? (
-              <Link to={`/blog/${encodeURIComponent(previous.slug)}`} className={styles.pagerCard}>
+              <LocaleLink to={`/blog/${encodeURIComponent(previous.slug)}`} className={styles.pagerCard}>
                 <span className={styles.pagerLabel}>
                   <span aria-hidden="true">{english ? '←' : '→'}</span>
                   <span>{english ? 'Newer article' : 'مقاله جدیدتر'}</span>
                 </span>
                 <span className={styles.pagerTitle}>{articleText(previous, english).title}</span>
-              </Link>
+              </LocaleLink>
             ) : (
               <span />
             )}
 
             {next ? (
-              <Link to={`/blog/${encodeURIComponent(next.slug)}`} className={`${styles.pagerCard} ${styles.pagerCardEnd}`}>
+              <LocaleLink to={`/blog/${encodeURIComponent(next.slug)}`} className={`${styles.pagerCard} ${styles.pagerCardEnd}`}>
                 <span className={styles.pagerLabel}>
                   <span>{english ? 'Older article' : 'مقاله قبلی'}</span>
                   <span aria-hidden="true">{english ? '→' : '←'}</span>
                 </span>
                 <span className={styles.pagerTitle}>{articleText(next, english).title}</span>
-              </Link>
+              </LocaleLink>
             ) : (
               <span />
             )}
@@ -277,16 +283,16 @@ export function ArticlePage() {
               <h2 id="related-projects" className={styles.relatedHeading}>
                 {english ? 'Related PRISM4 builds' : 'پروژه‌های مرتبط PRISM4'}
               </h2>
-              <Link to="/projects" className={styles.relatedAllLink}>
+              <LocaleLink to="/projects" className={styles.relatedAllLink}>
                 {english ? 'All 32 projects' : 'مشاهده همه پروژه‌ها'}
-              </Link>
+              </LocaleLink>
             </div>
             <ul className={styles.relatedProjectsGrid}>
               {linkedProjects.map((project) => {
                 const localizedProject = projectText(project, english)
                 return (
                   <li key={project.id} className={styles.relatedProjectItem}>
-                    <Link to={`/projects/${encodeURIComponent(project.id)}`} className={styles.relatedProjectCard}>
+                    <LocaleLink to={`/projects/${encodeURIComponent(project.id)}`} className={styles.relatedProjectCard}>
                       <span className={styles.relatedProjectTags} dir="ltr">
                         {project.tags.slice(0, 3).join(' · ')}
                       </span>
@@ -296,7 +302,7 @@ export function ArticlePage() {
                         <span>{english ? 'Inspect project dossier' : 'بررسی پرونده پروژه'}</span>
                         <span aria-hidden="true">{english ? '→' : '←'}</span>
                       </span>
-                    </Link>
+                    </LocaleLink>
                   </li>
                 )
               })}
