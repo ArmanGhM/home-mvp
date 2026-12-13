@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   quality:
-    name: Quality checks
+    name: Quality checks & E2E
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,3 +25,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - name: Install Playwright Chromium headless shell
+        run: npx playwright-core install --with-deps --only-shell chromium
+      - name: Run browser E2E against production preview
+        run: npm run test:e2e

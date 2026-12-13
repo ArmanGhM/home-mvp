@@ -1,37 +1,44 @@
 # PRISM4
 
-PRISM4 is a four-person frontend bootcamp capstone: a collaborative team portfolio built with React, strict TypeScript, Vite, and React Router. The application includes a Home page, team directory and member details, project directory and details, a blog and article details, and 404 handling. The shared visual shell supports Persian (RTL), English (LTR), and light and dark themes. Individual feature content may have different translation coverage.
+PRISM4 is a four-person frontend bootcamp capstone: a collaborative team portfolio built with React, strict TypeScript, Vite, and React Router. The application includes a Home page, team directory and member details with downloadable PDF resumes, a 32-project directory and rich dossiers, a technical blog with interactive code playgrounds, and 404 handling. The shared visual shell supports Persian (RTL, default `/`) and English (LTR, `/en`), light and dark themes, and build-time static SEO prerendering across 98 localized routes.
 
-This documentation describes the implementation in [PR #18](https://github.com/armin-panahi/PRISM4/pull/18), based on commit `f6b0a8d72073ebecc590eea67189b79bb91d9ad4`. The PR is under review and is not a statement that these changes have already been merged into `features`.
+- **Repository:** [`ArmanGhM/home-mvp`](https://github.com/ArmanGhM/home-mvp)
+- **Production:** [https://home-mvp-five.vercel.app/](https://home-mvp-five.vercel.app/)
+
+For historical implementation context from earlier team milestones and PRs, see [decisions](docs/DECISIONS.md) and [AI usage](AI-USAGE.md).
 
 ## Getting started
 
-Install Node.js 24 and npm. The supported Node major version is recorded in `.nvmrc`; use the committed lockfile with `npm ci`.
+Install Node.js 24 (recorded in `.nvmrc`; `package.json` supports `>=22`) and npm, then install from the committed `package-lock.json` using `npm ci`:
 
 ```sh
-git clone https://github.com/armin-panahi/PRISM4.git
-cd PRISM4
-git switch features
+git clone https://github.com/ArmanGhM/home-mvp.git
+cd home-mvp
 npm ci
 npm run dev
 ```
 
-To inspect the implementation in PR #18 before it is merged, use its existing `fix/pr-6-home` branch instead of `features`. Do not commit directly to shared branches.
+`main` is the production deployment branch. For ongoing team development, create task branches from `features`, send PRs to `features`, and merge `features` into `main` via release PRs. Do not commit directly to shared branches.
+
+Optional build-time environment variables (see `.env.example`):
+
+- `GOOGLE_SITE_VERIFICATION`: optional Google Search Console verification token injected at build time into the protected slot in `index.html`. Leave unset unless supplying a real owner token; ownership verification remains pending until a real token is configured and deployed.
+- `VITE_SITE_URL`: optional canonical site origin override (defaults to `https://home-mvp-five.vercel.app`).
 
 ## Commands
 
-- `npm run dev`: start the Vite development server.
-- `npm run typecheck`: check TypeScript.
+- `npm run dev`: start the Vite development server on port `3000`.
+- `npm run typecheck`: run strict TypeScript checking (`tsc -b`).
 - `npm run lint`: run ESLint with zero warnings allowed.
 - `npm run format`: format files with Prettier.
 - `npm run format:check`: check formatting without writing files.
-- `npm test`: run Vitest unit and component/integration tests; the separate Node blog test file is excluded.
-- `npm run test:blog`: run `scripts/blog.test.mjs` with the Node test runner.
-- `npm run validate:blog`: validate article data, including development fixtures.
-- `npm run build`: validate blog data, compile TypeScript, create the production build in `dist`, and prerender 98 bilingual static routes + `404.html` + `sitemap.xml`.
+- `npm test`: run Vitest unit and component/integration tests (currently 19 files / 101 tests; `scripts/blog.test.mjs` is excluded).
+- `npm run test:blog`: run `scripts/blog.test.mjs` (6 tests) with the Node test runner.
+- `npm run validate:blog`: validate article data, including development fixtures (9 articles).
+- `npm run build`: validate blog data, compile TypeScript, build `dist`, and prerender 98 bilingual static routes + `404.html` + `sitemap.xml`.
 - `npm run preview`: serve the existing production build locally.
-- `npm run test:e2e`: run the headless Chromium Playwright suite against the production preview (`dist`).
-- `npm run check`: run formatting, lint, type checking, Vitest, blog tests and the production build in sequence.
+- `npm run test:e2e`: run the headless Chromium Playwright suite (`scripts/e2e-browser.mjs`) against the production preview (`dist`).
+- `npm run check`: run `format:check`, `lint`, `typecheck`, `test`, `test:blog`, and `build` in sequence.
 
 ### Production bundle report
 
@@ -42,56 +49,55 @@ npm run build
 node scripts/report-bundle.mjs
 ```
 
-The report reads `dist/.vite/manifest.json` and traverses entry chunks and their static imports. It reports initial static JavaScript and CSS, in raw and gzip-compressed decimal kB. It excludes dynamic imports, images, fonts and actual network/cache effects. Do not equate the largest individual chunk with the total initial download or use this report as a substitute for browser performance measurements. See [Contributing](CONTRIBUTING.md) for the full verification workflow.
+The report reads `dist/.vite/manifest.json` and traverses entry chunks and their static imports. It reports initial static JavaScript and CSS in raw and gzip-compressed decimal kB, excluding dynamic imports, images, fonts, and network/cache effects. See [Contributing](CONTRIBUTING.md) for the full verification workflow.
 
 ## Structure and ownership
 
 - `src/app`: application composition and routing; package B. The production route tree is in `src/app/router/routes.tsx`.
-- `src/features/home`: Home, team identity, slider, section previews and contact form; package A.
-- `src/features/team`: team directory, member details and resumes; package B.
-- `src/features/projects`: projects, search and URL-backed filters; package C.
-- `src/features/blog`: blog listing and article details; package D.
-- `src/shared/data` and `src/shared/types`: canonical records, selectors and domain types.
+- `src/features/home`: Home, team identity, slider, section previews, and contact form; package A.
+- `src/features/team`: team directory, member details, and resumes; package B.
+- `src/features/projects`: projects directory, dossiers, search, and URL-backed filters; package C.
+- `src/features/blog`: blog listing, article details, and interactive `CodePlayground`; package D.
+- `src/shared/data` and `src/shared/types`: canonical records, selectors, and domain types.
 - `src/shared/components`: canonical reusable cards and shared components.
-- `src/shared/layouts`: `SiteLayout`, `BlogShell`, language context and preference helpers. `SiteLayout` owns the shared page shell; `BlogShell` only provides the blog reading surface.
-- `src/shared/prism-design`: integrated visual components, animation presets, hooks, translation dictionaries, design providers and scoped styles. Some Home card adapters are transitional and are scheduled for consolidation after PR #18.
+- `src/shared/layouts`: `SiteLayout`, `BlogShell`, language context, and preference helpers. `SiteLayout` owns the shared page shell; `BlogShell` provides the blog reading surface.
+- `src/shared/prism-design`: integrated visual components, animation presets, hooks, translation dictionaries (`fa.ts`, `en.ts`), design providers, and scoped styles.
 - `src/shared/seo`: bilingual URL locale helpers, page SEO & Schema.org JSON-LD resolution, `SeoHead`, and HTML head rendering.
 - `src/shared/styles/tokens.css`: base tokens used by existing feature styles.
-- `scripts`: blog validation/tests, static SEO prerendering, Playwright E2E checks, and production bundle reporting.
+- `scripts`: blog validation/tests, static SEO prerendering (`prerender-seo.mjs`), Playwright E2E checks (`e2e-browser.mjs`), and production bundle reporting (`report-bundle.mjs`).
 - `public/resumes`: real member PDFs only; do not add fabricated resumes.
-- `.github/workflows/ci.yml`: quality checks on pushes to and PRs targeting `main` or `features`.
+- `.github/workflows/ci.yml`: runs `npm ci`, `npm run check`, Playwright Chromium headless-shell installation, and `npm run test:e2e` on pushes to and PRs targeting `main` or `features`.
 
-See [startup tasks](docs/STARTUP.md) for historical setup context, [decisions](docs/DECISIONS.md) for implementation choices and [shared contracts](docs/CONTRACTS.md) for architecture and data rules.
+See [startup tasks](docs/STARTUP.md) for historical setup context, [decisions](docs/DECISIONS.md) for implementation choices, [shared contracts](docs/CONTRACTS.md) for architecture and data rules, and [the production SEO & engineering report](docs/PRODUCTION-SEO-ENGINEERING-REPORT.md) for the latest audit results.
 
 ## Routes
 
-The Persian canonical routes are `/`, `/team`, `/team/:slug`, `/projects`, `/projects/:id`, `/blog` and `/blog/:slug`. English equivalents live under `/en` (`/en`, `/en/team`, `/en/team/:slug`, `/en/projects`, `/en/projects/:id`, `/en/blog` and `/en/blog/:slug`), with catch-all and unknown-entity 404 handling. The Home contact section is reachable at `/#contact` (or `/en#contact`).
+The Persian canonical routes are `/`, `/team`, `/team/:slug`, `/projects`, `/projects/:id`, `/blog`, and `/blog/:slug`. English equivalents live under `/en` (`/en`, `/en/team`, `/en/team/:slug`, `/en/projects`, `/en/projects/:id`, `/en/blog`, and `/en/blog/:slug`), with catch-all and unknown-entity 404 handling. The Home contact section is reachable at `/#contact` (or `/en#contact`).
 
-## Shared layout and appearance
+## Shared layout, appearance, and contact form
 
-`SiteLayout` wraps the router outlet in `DesignProviders` and renders one shared Header, Footer and mobile navigation. Blog routes add `BlogShell` around the main reading content, not a second application shell. Active language (`fa` or `en`) is derived from the URL pathname (`/` vs `/en/...`) and synchronized to `prism4-lang`, while theme preferences continue to use `prism4-theme` (`dark` default).
+`SiteLayout` wraps the router outlet in `DesignProviders` and renders one shared Header, Footer, and mobile navigation. Blog routes add `BlogShell` around the main reading content, not a second application shell. Active language (`fa` or `en`) is derived from the URL pathname (`/` vs `/en/...`) and synchronized to `prism4-lang`, while theme preferences continue to use `prism4-theme` (`dark` default).
 
-Home uses the canonical `MemberCard` from `src/shared/components`. Home's project and article cards currently use visual adapters in `src/shared/prism-design/components/cards`; the canonical feature cards remain in place. See the documented follow-up in [decisions](docs/DECISIONS.md).
-
-The contact form provides local validation and an optional submission callback. It is not connected to Formspree or another delivery service. No message is sent when a submission callback is not configured.
+`ContactForm` (`src/features/home/components/ContactForm.tsx`) validates `name`, `email`, `subject`, and `message` locally, focuses the first invalid field, prevents duplicate submissions, and renders accessible localized feedback. It accepts an optional async `onSubmit` callback (used for testing or custom overrides); when `onSubmit` is not provided, form submissions send a JSON `POST` request to the configured Formspree endpoint (`https://formspree.io/f/mgayvndb`) and display inline success or server error feedback.
 
 ## Branch workflow
 
-Create task branches from `features` and target `features` in development PRs. Release PRs go from `features` to `main`. Production deployment uses `main`. See [CONTRIBUTING.md](CONTRIBUTING.md).
+`main` is the production deployment branch for `https://home-mvp-five.vercel.app/`. Create task branches from `features` and target `features` in development PRs. Release PRs go from `features` to `main`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Team responsibilities
 
-Assignments describe ownership, not completed contributions or review approval. Each member must record their actual contribution links. Latin spellings of member names should be confirmed by the members.
+Assignments describe package ownership:
 
-- A — Arman Gholamali: Home, design system, layout and theme. Original Home visual implementation: [PR #6](https://github.com/armin-panahi/PRISM4/pull/6).
-- B — Armin Panahi (team lead): Team, resumes, routing, 404 and optional print resumes. Home/shared-layout integration and review follow-up: [PR #18](https://github.com/armin-panahi/PRISM4/pull/18).
-- C — Sam Ghorbani: Projects, search, filters, Vitest setup and optional command palette.
-- D — Amirhossein Feizi: Blog, Docker, CI, deployment and Lighthouse coordination.
+- A — Arman Gholamali: Home, design system, layout, and theme.
+- B — Armin Panahi (team lead): Team, resumes, routing, 404, and optional print resumes.
+- C — Sam Ghorbani: Projects, search, filters, Vitest setup, and optional command palette.
+- D — Amirhossein Feizi: Blog, Docker, CI, deployment, and Lighthouse coordination.
 
-## Delivery and verification status
+## Verification status
 
-The [CI run for commit `f6b0a8d`](https://github.com/armin-panahi/PRISM4/actions/runs/48011925017) succeeded on 2026-12-08: dependency installation reported zero vulnerabilities, `npm run check` passed, 57 Vitest tests in 11 files and 5 Node blog tests passed, and the production build succeeded. Seven articles were validated, including development fixtures; this is not a count of published production articles.
+Local verification on the current revision confirms:
 
-PR #18 still requires review approval. Sam's [review](https://github.com/armin-panahi/PRISM4/pull/18#pullrequestreview-6236396371) requests documentation updates before merge and assigns test/card consolidation to post-merge follow-up. Complete visual QA, deployment, actual resume PDFs, final production article coverage and final delivery criteria must be verified separately; a passing CI run does not certify them.
-
-Required features include Home, member list, shared resume template, project list and details, blog list and details, 404 handling, responsive layouts, accessibility and shareable URL filters. Each member provides one article of about 250 words and their own resume PDF. The hero slider is a team choice. Dark mode, print resumes, Vitest, command palette, bilingual support, extra articles and Lighthouse scores are bonus work, not substitutes for core requirements. Confirm the final deadline with the mentor.
+- Clean `npm ci` from `package-lock.json` and `npm ls --depth=0` succeed with zero missing or invalid direct dependencies.
+- `npm run check` passes (`format:check`, `lint`, `typecheck`, 19 Vitest files / 101 tests, 6 Node blog tests, validation of 9 articles including development fixtures, and `npm run build` producing 98 prerendered routes + `404.html` + `sitemap.xml`).
+- `npm run test:e2e` passes in headless Chromium against the production preview (`dist`).
+- Google Search Console ownership verification remains pending a real owner token, and live Vercel deployment verification on `https://home-mvp-five.vercel.app/` must be confirmed externally after pushing and deploying.

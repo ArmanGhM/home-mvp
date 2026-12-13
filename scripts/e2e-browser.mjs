@@ -17,13 +17,21 @@ const SITE_ORIGIN = 'https://home-mvp-five.vercel.app'
 const PERSIAN_RE = /[\u0600-\u06FF]/
 
 function resolveBrowserExecutable() {
+  if (
+    process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH &&
+    fs.existsSync(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH)
+  ) {
+    return process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+  }
+  if (process.env.CI) {
+    return undefined
+  }
   const candidates = [
-    process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
     '/ms-playwright/chrome-headless-shell-linux64/chrome-headless-shell',
     '/usr/bin/chromium',
     '/usr/bin/chromium-browser',
     '/usr/bin/google-chrome',
-  ].filter(Boolean)
+  ]
 
   for (const candidate of candidates) {
     if (fs.existsSync(candidate)) return candidate
