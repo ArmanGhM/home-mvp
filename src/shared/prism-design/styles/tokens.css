@@ -77,7 +77,7 @@
 :root {
   color-scheme: light;
   --dir: 1;
-  --header-height: 3.75rem;
+  --header-height: 3.5rem;
 
   --canvas: #f7f7f9;
   --canvas-alt: #efeff3;
@@ -108,25 +108,26 @@
   --glass-shadow: 0 14px 40px -16px rgb(17 17 21 / 0.16), 0 1px 0 rgb(255 255 255 / 0.9) inset;
   --glass-capsule-shadow:
     0 18px 44px -14px rgb(17 17 21 / 0.22), 0 1px 0 rgb(255 255 255 / 0.95) inset;
-  --header-glass-bg: rgb(252 249 245 / 0.78);
-  --header-glass-bg-scrolled: rgb(255 253 250 / 0.88);
-  --header-glass-fallback: rgb(253 251 247 / 0.96);
-  --header-glass-border: rgb(233 99 32 / 0.14);
-  --header-glass-border-scrolled: rgb(17 17 21 / 0.12);
+  --header-glass-bg: rgb(252 248 242 / 0.82);
+  --header-glass-bg-scrolled: rgb(255 253 249 / 0.92);
+  --header-glass-fallback: rgb(253 251 247 / 0.97);
+  --header-glass-border: rgb(233 99 32 / 0.2);
+  --header-glass-border-scrolled: rgb(233 99 32 / 0.26);
   --header-glass-shadow:
-    0 12px 30px -18px rgb(17 17 21 / 0.15), 0 1px 0 rgb(255 255 255 / 0.9) inset;
-  --header-grad-orange: rgb(233 99 32 / 0.13);
-  --header-grad-orange-soft: rgb(245 154 72 / 0.08);
-  --header-grad-blue: rgb(37 99 235 / 0.05);
+    0 14px 34px -18px rgb(17 17 21 / 0.16), 0 4px 18px -14px rgb(233 99 32 / 0.16),
+    0 1px 0 rgb(255 255 255 / 0.94) inset;
+  --header-grad-orange: rgb(233 99 32 / 0.16);
+  --header-grad-orange-soft: rgb(245 154 72 / 0.11);
+  --header-grad-blue: rgb(198 138 67 / 0.08);
   --header-top-sheen: linear-gradient(
     90deg,
     transparent 6%,
-    rgb(233 99 32 / 0.36) 32%,
-    rgb(245 154 72 / 0.24) 62%,
-    rgb(37 99 235 / 0.14) 84%,
+    rgb(233 99 32 / 0.52) 28%,
+    rgb(245 154 72 / 0.42) 56%,
+    rgb(233 99 32 / 0.16) 84%,
     transparent 96%
   );
-  --header-nav-underline: linear-gradient(90deg, #d94a00 0%, #ff6a14 100%);
+  --header-nav-underline: linear-gradient(90deg, #d94a00 0%, #ff7628 55%, #f59a48 100%);
   --header-progress-track: rgb(17 17 21 / 0.06);
   --header-progress-fill: linear-gradient(90deg, #d45212 0%, #e96320 55%, #f59a48 100%);
   --header-blue: #2563eb;
@@ -200,24 +201,26 @@
   --glass-capsule-shadow:
     0 20px 50px -12px rgb(0 0 0 / 0.86), 0 0 24px -10px rgb(255 90 0 / 0.25),
     0 1px 0 rgb(255 255 255 / 0.1) inset;
-  --header-glass-bg: rgb(12 13 18 / 0.72);
-  --header-glass-bg-scrolled: rgb(14 15 22 / 0.84);
-  --header-glass-fallback: rgb(14 15 22 / 0.96);
-  --header-glass-border: rgb(255 118 40 / 0.18);
-  --header-glass-border-scrolled: rgb(255 255 255 / 0.14);
-  --header-glass-shadow: 0 16px 38px -18px rgb(0 0 0 / 0.74), 0 1px 0 rgb(255 255 255 / 0.08) inset;
-  --header-grad-orange: rgb(255 118 40 / 0.17);
-  --header-grad-orange-soft: rgb(255 148 77 / 0.09);
-  --header-grad-blue: rgb(59 130 246 / 0.075);
+  --header-glass-bg: rgb(14 14 19 / 0.78);
+  --header-glass-bg-scrolled: rgb(16 17 22 / 0.9);
+  --header-glass-fallback: rgb(14 15 22 / 0.97);
+  --header-glass-border: rgb(255 118 40 / 0.24);
+  --header-glass-border-scrolled: rgb(255 148 77 / 0.28);
+  --header-glass-shadow:
+    0 18px 42px -18px rgb(0 0 0 / 0.82), 0 6px 24px -16px rgb(255 118 40 / 0.22),
+    0 1px 0 rgb(255 255 255 / 0.1) inset;
+  --header-grad-orange: rgb(255 118 40 / 0.21);
+  --header-grad-orange-soft: rgb(255 170 84 / 0.12);
+  --header-grad-blue: rgb(232 179 106 / 0.08);
   --header-top-sheen: linear-gradient(
     90deg,
     transparent 6%,
-    rgb(255 118 40 / 0.46) 32%,
-    rgb(255 170 84 / 0.28) 62%,
-    rgb(96 165 250 / 0.18) 84%,
+    rgb(255 118 40 / 0.6) 28%,
+    rgb(255 170 84 / 0.44) 56%,
+    rgb(232 179 106 / 0.2) 84%,
     transparent 96%
   );
-  --header-nav-underline: linear-gradient(90deg, #ff5a00 0%, #ff8533 100%);
+  --header-nav-underline: linear-gradient(90deg, #ff5a00 0%, #ff8533 55%, #ffaa54 100%);
   --header-progress-track: rgb(255 255 255 / 0.075);
   --header-progress-fill: linear-gradient(90deg, #ff6a14 0%, #ff7a28 55%, #ff944d 100%);
   --header-blue: #60a5fa;
@@ -264,13 +267,13 @@
 }
 @media (min-width: 768px) {
   :root {
-    --header-height: 4.75rem;
+    --header-height: 4.25rem;
     --spacing-gutter: 1.5rem;
   }
 }
 @media (min-width: 1024px) {
   :root {
-    --header-height: 5rem;
+    --header-height: 4.5rem;
     --spacing-gutter: clamp(1.5rem, 0.2308rem + 1.9231vw, 2rem);
   }
 }
@@ -285,12 +288,12 @@ html[dir='rtl'] {
   --header-top-sheen: linear-gradient(
     270deg,
     transparent 6%,
-    rgb(233 99 32 / 0.36) 32%,
-    rgb(245 154 72 / 0.24) 62%,
-    rgb(37 99 235 / 0.14) 84%,
+    rgb(233 99 32 / 0.52) 28%,
+    rgb(245 154 72 / 0.42) 56%,
+    rgb(233 99 32 / 0.16) 84%,
     transparent 96%
   );
-  --header-nav-underline: linear-gradient(270deg, #d94a00 0%, #ff6a14 100%);
+  --header-nav-underline: linear-gradient(270deg, #d94a00 0%, #ff7628 55%, #f59a48 100%);
   --header-progress-fill: linear-gradient(270deg, #d45212 0%, #e96320 55%, #f59a48 100%);
 }
 
@@ -298,12 +301,12 @@ html[dir='rtl'].dark {
   --header-top-sheen: linear-gradient(
     270deg,
     transparent 6%,
-    rgb(255 118 40 / 0.46) 32%,
-    rgb(255 170 84 / 0.28) 62%,
-    rgb(96 165 250 / 0.18) 84%,
+    rgb(255 118 40 / 0.6) 28%,
+    rgb(255 170 84 / 0.44) 56%,
+    rgb(232 179 106 / 0.2) 84%,
     transparent 96%
   );
-  --header-nav-underline: linear-gradient(270deg, #ff5a00 0%, #ff8533 100%);
+  --header-nav-underline: linear-gradient(270deg, #ff5a00 0%, #ff8533 55%, #ffaa54 100%);
   --header-progress-fill: linear-gradient(270deg, #ff6a14 0%, #ff7a28 55%, #ff944d 100%);
 }
 

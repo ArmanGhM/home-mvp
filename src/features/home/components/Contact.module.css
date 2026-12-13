@@ -204,6 +204,14 @@
   font-size: 0.72rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease;
+}
+
+.highlightItem:hover .highlightMarker {
+  transform: translateY(-1px);
+  border-color: rgb(233 99 32 / 0.72);
 }
 
 :global(.dark) .highlightMarker {
@@ -246,6 +254,10 @@
   transform: translateY(-1px);
   filter: brightness(1.06);
   box-shadow: 0 16px 30px -12px rgb(255 120 20 / 0.8);
+}
+
+.introActionBtn:active {
+  transform: scale(0.985);
 }
 
 .introActionBtn:focus-visible {
@@ -420,6 +432,14 @@
   color: #1a0b00 !important;
   font-weight: 800;
   box-shadow: 0 12px 24px -14px rgb(255 90 0 / 0.72);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.submit:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 .statusRegion {
@@ -460,13 +480,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .highlightMarker,
   .input,
   .introActionBtn,
+  .submit,
   .ctaArrow {
     transition: none;
   }
 
-  .introActionBtn:hover {
+  .highlightItem:hover .highlightMarker,
+  .introActionBtn:hover,
+  .introActionBtn:active,
+  .submit:active:not(:disabled) {
     transform: none;
   }
 }

@@ -297,164 +297,164 @@ export function TeamPage() {
                   transition={{ duration: PRISM_DURATION.fast, ease: PRISM_EASE }}
                   className={styles.dossierPanel}
                 >
-              <div className={styles.dossierIdentity}>
-                <div className={styles.dossierHeader}>
-                  {activeMember.avatar ? (
-                    <div className={styles.dossierPortraitWrap}>
-                      <img
-                        src={activeMember.avatar.src}
-                        alt={english ? `Portrait of ${activeLocalized.name}` : activeMember.avatar.alt}
-                        width={600}
-                        height={720}
-                        loading="eager"
-                        decoding="async"
-                        className={styles.dossierPortrait}
-                      />
+                  <div className={styles.dossierIdentity}>
+                    <div className={styles.dossierHeader}>
+                      {activeMember.avatar ? (
+                        <div className={styles.dossierPortraitWrap}>
+                          <img
+                            src={activeMember.avatar.src}
+                            alt={english ? `Portrait of ${activeLocalized.name}` : activeMember.avatar.alt}
+                            width={600}
+                            height={720}
+                            loading="eager"
+                            decoding="async"
+                            className={styles.dossierPortrait}
+                          />
+                        </div>
+                      ) : null}
+                      <div className={styles.dossierTitles}>
+                        <p className={styles.packageLabel}>
+                          <span aria-hidden="true" className={styles.packageSquare}>
+                            {activeContrib.packageCode}
+                          </span>
+                          <span>{activeContrib.packageTitle[lang]}</span>
+                        </p>
+                        <h3 className={styles.dossierName}>{activeLocalized.name}</h3>
+                        <p className={styles.dossierProfession}>{activeLocalized.role}</p>
+                        {activeContrib.leadershipNote && <p className={styles.leadershipNote}>{activeContrib.leadershipNote[lang]}</p>}
+                      </div>
                     </div>
-                  ) : null}
-                  <div className={styles.dossierTitles}>
-                    <p className={styles.packageLabel}>
-                      <span aria-hidden="true" className={styles.packageSquare}>
-                        {activeContrib.packageCode}
-                      </span>
-                      <span>{activeContrib.packageTitle[lang]}</span>
-                    </p>
-                    <h3 className={styles.dossierName}>{activeLocalized.name}</h3>
-                    <p className={styles.dossierProfession}>{activeLocalized.role}</p>
-                    {activeContrib.leadershipNote && <p className={styles.leadershipNote}>{activeContrib.leadershipNote[lang]}</p>}
+
+                    <p className={styles.dossierSummary}>{activeContrib.studioSummary[lang]}</p>
+
+                    <dl className={styles.memberCounts}>
+                      <div className={styles.countCell}>
+                        <dt>{english ? 'Cataloged projects' : 'پروژه در کاتالوگ'}</dt>
+                        <dd>{fmt.format(activeProjects.length)}</dd>
+                      </div>
+                      <div className={styles.countCell}>
+                        <dt>{english ? 'Published articles' : 'مقاله منتشرشده'}</dt>
+                        <dd>{fmt.format(activeArticles.length)}</dd>
+                      </div>
+                      <div className={styles.countCell}>
+                        <dt>{english ? 'Core skills' : 'مهارت ثبت شده'}</dt>
+                        <dd>{fmt.format(activeMember.skills.length)}</dd>
+                      </div>
+                    </dl>
+
+                    <div className={styles.focusRow}>
+                      <h4 className={styles.subLabel}>{english ? 'Primary focus areas' : 'حوزه های تمرکز اصلی'}</h4>
+                      <ul className={styles.focusGrid}>
+                        {activeContrib.focusAreas.map((focus) => (
+                          <li key={focus.en} className={styles.focusItem}>
+                            <span aria-hidden="true" className={styles.focusDot} />
+                            <span>{focus[lang]}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className={styles.dossierActions}>
+                      <Link to={`/team/${encodeURIComponent(activeMember.slug)}`} className={styles.profileCta}>
+                        <span>{english ? `Open ${activeLocalized.name}'s full dossier` : `مشاهده پرونده کامل ${activeLocalized.name}`}</span>
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.9"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                          className={styles.linkArrow}
+                        >
+                          <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                      </Link>
+                      {activeResumeHref && (
+                        <a href={activeResumeHref} download className={styles.resumeGhostLink}>
+                          {english ? 'Resume PDF' : 'رزومه PDF'}
+                        </a>
+                      )}
+                    </div>
                   </div>
-                </div>
 
-                <p className={styles.dossierSummary}>{activeContrib.studioSummary[lang]}</p>
+                  <div className={styles.dossierEvidence}>
+                    <div className={styles.evidenceBlock}>
+                      <h4 className={styles.evidenceHeading}>{english ? 'Confirmed responsibilities' : 'مسئولیت های تاییدشده'}</h4>
+                      <div className={styles.respGroups}>
+                        {activeContrib.confirmedResponsibilities.map((group) => (
+                          <div key={group.category.en} className={styles.respGroup}>
+                            <h5 className={styles.respCategory}>{group.category[lang]}</h5>
+                            <ul className={styles.bulletList}>
+                              {group.items.map((item) => (
+                                <li key={item.en}>{item[lang]}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
 
-                <dl className={styles.memberCounts}>
-                  <div className={styles.countCell}>
-                    <dt>{english ? 'Cataloged projects' : 'پروژه در کاتالوگ'}</dt>
-                    <dd>{fmt.format(activeProjects.length)}</dd>
-                  </div>
-                  <div className={styles.countCell}>
-                    <dt>{english ? 'Published articles' : 'مقاله منتشرشده'}</dt>
-                    <dd>{fmt.format(activeArticles.length)}</dd>
-                  </div>
-                  <div className={styles.countCell}>
-                    <dt>{english ? 'Core skills' : 'مهارت ثبت شده'}</dt>
-                    <dd>{fmt.format(activeMember.skills.length)}</dd>
-                  </div>
-                </dl>
-
-                <div className={styles.focusRow}>
-                  <h4 className={styles.subLabel}>{english ? 'Primary focus areas' : 'حوزه های تمرکز اصلی'}</h4>
-                  <ul className={styles.focusGrid}>
-                    {activeContrib.focusAreas.map((focus) => (
-                      <li key={focus.en} className={styles.focusItem}>
-                        <span aria-hidden="true" className={styles.focusDot} />
-                        <span>{focus[lang]}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className={styles.dossierActions}>
-                  <Link to={`/team/${encodeURIComponent(activeMember.slug)}`} className={styles.profileCta}>
-                    <span>{english ? `Open ${activeLocalized.name}'s full dossier` : `مشاهده پرونده کامل ${activeLocalized.name}`}</span>
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.9"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                      className={styles.linkArrow}
-                    >
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </Link>
-                  {activeResumeHref && (
-                    <a href={activeResumeHref} download className={styles.resumeGhostLink}>
-                      {english ? 'Resume PDF' : 'رزومه PDF'}
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              <div className={styles.dossierEvidence}>
-                <div className={styles.evidenceBlock}>
-                  <h4 className={styles.evidenceHeading}>{english ? 'Confirmed responsibilities' : 'مسئولیت های تاییدشده'}</h4>
-                  <div className={styles.respGroups}>
-                    {activeContrib.confirmedResponsibilities.map((group) => (
-                      <div key={group.category.en} className={styles.respGroup}>
-                        <h5 className={styles.respCategory}>{group.category[lang]}</h5>
+                    <div className={styles.evidenceColumns}>
+                      <div className={styles.evidenceBlock}>
+                        <h4 className={styles.evidenceHeading}>{english ? 'Verified deliverables' : 'خروجی های واقعی در مخزن'}</h4>
                         <ul className={styles.bulletList}>
-                          {group.items.map((item) => (
+                          {activeContrib.verifiedDeliverables.map((item) => (
                             <li key={item.en}>{item[lang]}</li>
                           ))}
                         </ul>
                       </div>
-                    ))}
-                  </div>
-                </div>
 
-                <div className={styles.evidenceColumns}>
-                  <div className={styles.evidenceBlock}>
-                    <h4 className={styles.evidenceHeading}>{english ? 'Verified deliverables' : 'خروجی های واقعی در مخزن'}</h4>
-                    <ul className={styles.bulletList}>
-                      {activeContrib.verifiedDeliverables.map((item) => (
-                        <li key={item.en}>{item[lang]}</li>
-                      ))}
-                    </ul>
-                  </div>
+                      <div className={styles.evidenceBlock}>
+                        <h4 className={styles.evidenceHeading}>{english ? 'Related projects & articles' : 'پروژه ها و مقاله های مرتبط'}</h4>
+                        <ul className={styles.linkedArtifacts}>
+                          {activeProjects.slice(0, 3).map((project) => {
+                            const title = english ? (t.content.projects[project.id]?.title ?? project.title) : project.title
+                            return (
+                              <li key={project.id}>
+                                <Link to={`/projects/${encodeURIComponent(project.id)}`} className={styles.artifactLink}>
+                                  <span className={styles.artifactType}>{english ? 'Project' : 'پروژه'}</span>
+                                  <span>{title}</span>
+                                </Link>
+                              </li>
+                            )
+                          })}
+                          {activeArticles.slice(0, 2).map((article) => {
+                            const localizedArticle = articleText(article, english)
+                            return (
+                              <li key={article.slug}>
+                                <Link to={`/blog/${encodeURIComponent(article.slug)}`} className={styles.artifactLink}>
+                                  <span className={styles.artifactType}>{english ? 'Article' : 'مقاله'}</span>
+                                  <span>{localizedArticle.title}</span>
+                                </Link>
+                              </li>
+                            )
+                          })}
+                        </ul>
+                        {activeProjects.length > 3 && (
+                          <Link to={`/projects?member=${encodeURIComponent(activeMember.slug)}`} className={styles.moreProjectsLink}>
+                            {english ? `Filter all ${fmt.format(activeProjects.length)} projects by ${activeLocalized.name}` : `مشاهده هر ${fmt.format(activeProjects.length)} پروژه در بخش پروژه ها`}
+                          </Link>
+                        )}
+                      </div>
+                    </div>
 
-                  <div className={styles.evidenceBlock}>
-                    <h4 className={styles.evidenceHeading}>{english ? 'Related projects & articles' : 'پروژه ها و مقاله های مرتبط'}</h4>
-                    <ul className={styles.linkedArtifacts}>
-                      {activeProjects.slice(0, 3).map((project) => {
-                        const title = english ? (t.content.projects[project.id]?.title ?? project.title) : project.title
-                        return (
-                          <li key={project.id}>
-                            <Link to={`/projects/${encodeURIComponent(project.id)}`} className={styles.artifactLink}>
-                              <span className={styles.artifactType}>{english ? 'Project' : 'پروژه'}</span>
-                              <span>{title}</span>
-                            </Link>
-                          </li>
-                        )
-                      })}
-                      {activeArticles.slice(0, 2).map((article) => {
-                        const localizedArticle = articleText(article, english)
-                        return (
-                          <li key={article.slug}>
-                            <Link to={`/blog/${encodeURIComponent(article.slug)}`} className={styles.artifactLink}>
-                              <span className={styles.artifactType}>{english ? 'Article' : 'مقاله'}</span>
-                              <span>{localizedArticle.title}</span>
-                            </Link>
-                          </li>
-                        )
-                      })}
-                    </ul>
-                    {activeProjects.length > 3 && (
-                      <Link to={`/projects?member=${encodeURIComponent(activeMember.slug)}`} className={styles.moreProjectsLink}>
-                        {english ? `Filter all ${fmt.format(activeProjects.length)} projects by ${activeLocalized.name}` : `مشاهده هر ${fmt.format(activeProjects.length)} پروژه در بخش پروژه ها`}
-                      </Link>
-                    )}
+                    <div className={styles.transparencyBox}>
+                      <h4 className={styles.transparencyHeading}>{english ? 'Scope boundaries & undocumented areas' : 'مرزهای مسئولیت و موارد ثبت نشده'}</h4>
+                      <ul className={styles.transparencyList}>
+                        {activeContrib.unassignedOrUndocumented.map((item) => (
+                          <li key={item.en}>{item[lang]}</li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
-                </div>
-
-                <div className={styles.transparencyBox}>
-                  <h4 className={styles.transparencyHeading}>{english ? 'Scope boundaries & undocumented areas' : 'مرزهای مسئولیت و موارد ثبت نشده'}</h4>
-                  <ul className={styles.transparencyList}>
-                    {activeContrib.unassignedOrUndocumented.map((item) => (
-                      <li key={item.en}>{item[lang]}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </m.div>
-          </MotionConfig>
-        </LazyMotion>
-      </div>
-    </section>
+                </m.div>
+              </MotionConfig>
+            </LazyMotion>
+          </div>
+        </section>
       )}
 
       {/* Band 3: Full-Width Canonical Team Directory (preserves #team-members article contract) */}

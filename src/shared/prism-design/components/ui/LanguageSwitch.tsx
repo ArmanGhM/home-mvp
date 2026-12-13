@@ -30,7 +30,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
         <span
           aria-hidden="true"
           style={{ transform: `translate3d(${offsetPct}%, 0, 0)` }}
-          className="bg-accent pointer-events-none absolute inset-y-0 inset-inline-start-0 w-1/2 rounded-lg shadow-xs transition-transform duration-250 ease-[var(--ease-out-expo)] will-change-transform motion-reduce:transition-none"
+          className="pointer-events-none absolute inset-y-0 inset-inline-start-0 w-1/2 rounded-lg bg-[linear-gradient(135deg,var(--accent),var(--accent-bright))] shadow-[0_2px_8px_-2px_rgb(255_90_0/0.45)] transition-transform duration-250 ease-[var(--ease-out-expo)] will-change-transform motion-reduce:transition-none"
         />
         <span lang="fa" aria-hidden="true" className={cn(chipBase, !isEn ? chipActive : chipIdle)}>
           FA

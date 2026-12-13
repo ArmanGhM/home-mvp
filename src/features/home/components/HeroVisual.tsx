@@ -25,12 +25,7 @@ function StagePrismFrame({ uid, activeIndex, animateTransitions }: { uid: string
   const shiftX = animateTransitions ? (activeIndex - 1.5) * 4 : 0
 
   return (
-    <div
-      aria-hidden="true"
-      data-slide-index={activeIndex}
-      style={{ transform: `translate3d(${shiftX}px, 0, 0)` }}
-      className={sliderStyles.stagePrism}
-    >
+    <div aria-hidden="true" data-slide-index={activeIndex} style={{ transform: `translate3d(${shiftX}px, 0, 0)` }} className={sliderStyles.stagePrism}>
       <svg viewBox="0 0 440 296" preserveAspectRatio="xMidYMax meet" fill="none" focusable="false" className="size-full">
         <defs>
           <linearGradient id={`${uid}-s-tri-l`} x1="0.22" y1="0" x2="0.88" y2="1">
@@ -90,7 +85,7 @@ function StagePrismFrame({ uid, activeIndex, animateTransitions }: { uid: string
       </svg>
 
       {/* Subtle Parallax Aperture Echo (GPU transform only on high-tier desktop) */}
-      <div className="prism-ambient-float hidden size-full md:block">
+      <div className="hidden size-full md:block">
         <svg viewBox="0 0 440 296" preserveAspectRatio="xMidYMax meet" fill="none" focusable="false" style={{ '--k': '5px' } as CSSProperties} className="px-layer absolute inset-0 size-full">
           <path d="M220 0 388 286H52Z" stroke="#fbbf24" strokeOpacity="0.26" strokeWidth="0.85" />
           <path d="M220 128 296 262H144Z" stroke="#ffaa54" strokeOpacity="0.32" strokeWidth="0.85" />
@@ -129,7 +124,7 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
   return (
     <LazyMotion features={motionFeatures}>
       <MotionConfig reducedMotion="user">
-        <section
+        <div
           aria-roledescription="carousel"
           aria-label={s.label}
           style={
@@ -162,7 +157,7 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
                       initial={animateTransitions ? { opacity: 0, y: 7 } : false}
                       animate={{ opacity: 1, y: 0 }}
                       exit={animateTransitions ? { opacity: 0, y: -7 } : undefined}
-                      transition={{ duration: animateTransitions ? 0.2 : 0, ease: PRISM_EASE }}
+                      transition={{ duration: animateTransitions ? 0.24 : 0, ease: PRISM_EASE }}
                       className={sliderStyles.stageCounterActive}
                     >
                       {formatNumber(index + 1, locale, 2)}
@@ -209,7 +204,7 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
                   initial={animateTransitions ? { opacity: 0, x: travelOffset } : false}
                   animate={{ opacity: 1, x: 0 }}
                   exit={animateTransitions ? { opacity: 0, x: -travelOffset * 0.65 } : undefined}
-                  transition={{ duration: animateTransitions ? 0.28 : 0, ease: PRISM_EASE }}
+                  transition={{ duration: animateTransitions ? 0.3 : 0, ease: PRISM_EASE }}
                   className={sliderStyles.memberSlideContent}
                 >
                   <div className={sliderStyles.readoutHeader}>
@@ -313,7 +308,7 @@ export function HeroVisual({ items, tier = 'high' }: { items: HeroItem[]; tier?:
               role: member.role,
             })}
           </p>
-        </section>
+        </div>
       </MotionConfig>
     </LazyMotion>
   )

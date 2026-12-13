@@ -309,550 +309,543 @@ export function BlogPage() {
     <LazyMotion features={motionFeatures}>
       <MotionConfig reducedMotion="user">
         <section aria-labelledby="page-title" className={styles.blogPage}>
-      <meta
-        name="description"
-        content={
-          english
-            ? 'Read the PRISM4 team journal: experiences, ideas and practical articles about web development, React and interface design.'
-            : 'وبلاگ تیم PRISM4؛ تجربه ها، ایده ها و مقاله های کاربردی درباره توسعه وب، ری اکت و طراحی رابط کاربری.'
-        }
-      />
+          <meta
+            name="description"
+            content={
+              english
+                ? 'Read the PRISM4 team journal: experiences, ideas and practical articles about web development, React and interface design.'
+                : 'وبلاگ تیم PRISM4؛ تجربه ها، ایده ها و مقاله های کاربردی درباره توسعه وب، ری اکت و طراحی رابط کاربری.'
+            }
+          />
 
-      <header className={styles.intro}>
-        <div className={styles.introText}>
-          <p className={styles.eyebrow}>
-            <span aria-hidden="true" className={styles.eyebrowDiamond} />
-            <span aria-hidden="true" className={styles.eyebrowRule} />
-            <span>{english ? 'From the team journal' : 'از نوشته های تیم ما بخوانید'}</span>
-          </p>
-          <h1 className={styles.listTitle} id="page-title" tabIndex={-1} data-document-title={english ? 'Blog | PRISM4' : 'وبلاگ | PRISM4'}>
-            {english ? (
-              <>
-                Ideas and experiences in <br className={styles.titleBreak} />
-                <span>development</span> and <span>design</span>.
-              </>
-            ) : (
-              <>
-                از تجربه ها و ایده ها <br className={styles.titleBreak} />
-                تا <span>توسعه وب</span> و <span>طراحی</span>.
-              </>
-            )}
-          </h1>
-          <p className={styles.introLead}>
-            {english
-              ? 'Notes from the PRISM4 engineers on TypeScript design patterns, routing contracts, web performance, and team workflows.'
-              : 'یادداشت های فنی اعضای PRISM4 درباره تایپ اسکریپت، مسیریابی، کارایی وب، طراحی سیستم ها و تجربه یادگیری برنامه نویسی.'}
-          </p>
-        </div>
+          <header className={styles.intro}>
+            <div className={styles.introText}>
+              <p className={styles.eyebrow}>
+                <span aria-hidden="true" className={styles.eyebrowDiamond} />
+                <span aria-hidden="true" className={styles.eyebrowRule} />
+                <span>{english ? 'From the team journal' : 'از نوشته های تیم ما بخوانید'}</span>
+              </p>
+              <h1 className={styles.listTitle} id="page-title" tabIndex={-1} data-document-title={english ? 'Blog | PRISM4' : 'وبلاگ | PRISM4'}>
+                {english ? (
+                  <>
+                    Ideas and experiences in <br className={styles.titleBreak} />
+                    <span>development</span> and <span>design</span>.
+                  </>
+                ) : (
+                  <>
+                    از تجربه ها و ایده ها <br className={styles.titleBreak} />
+                    تا <span>توسعه وب</span> و <span>طراحی</span>.
+                  </>
+                )}
+              </h1>
+              <p className={styles.introLead}>
+                {english
+                  ? 'Notes from the PRISM4 engineers on TypeScript design patterns, routing contracts, web performance, and team workflows.'
+                  : 'یادداشت های فنی اعضای PRISM4 درباره تایپ اسکریپت، مسیریابی، کارایی وب، طراحی سیستم ها و تجربه یادگیری برنامه نویسی.'}
+              </p>
+            </div>
 
-        <div className={styles.introStats}>
-          <p className={styles.countSummary} aria-live="polite">
-            <span className={styles.countHighlight}>{countLabel}</span>
-            <span>{isFiltered ? (english ? `of ${totalLabel} articles` : `از ${totalLabel} مقاله`) : english ? 'published articles' : 'مقاله منتشرشده'}</span>
-          </p>
-          <p className={styles.pageMeta}>{english ? `Page ${numFmt.format(currentPage)} of ${numFmt.format(totalPages)}` : `صفحه ${numFmt.format(currentPage)} از ${numFmt.format(totalPages)}`}</p>
-        </div>
-      </header>
+            <div className={styles.introStats}>
+              <p className={styles.countSummary} aria-live="polite">
+                <span className={styles.countHighlight}>{countLabel}</span>
+                <span>{isFiltered ? (english ? `of ${totalLabel} articles` : `از ${totalLabel} مقاله`) : english ? 'published articles' : 'مقاله منتشرشده'}</span>
+              </p>
+              <p className={styles.pageMeta}>{english ? `Page ${numFmt.format(currentPage)} of ${numFmt.format(totalPages)}` : `صفحه ${numFmt.format(currentPage)} از ${numFmt.format(totalPages)}`}</p>
+            </div>
+          </header>
 
-      <div ref={controlsSentinelRef} aria-hidden="true" className={styles.controlsSentinel} />
+          <div ref={controlsSentinelRef} aria-hidden="true" className={styles.controlsSentinel} />
 
-      {/* Mobile Compact Sticky Filter Trigger (< 900px) */}
-      <div className={styles.mobileTriggerBar}>
-        <div className={styles.mobileTriggerActions}>
-          <button
-            type="button"
-            onClick={(e) => openMobileSheet(e.currentTarget)}
-            className={activeFilterCount > 0 ? `${styles.mobileTriggerBtn} ${styles.mobileTriggerBtnActive}` : styles.mobileTriggerBtn}
-            aria-expanded={mobileSheetOpen}
-            aria-controls="mobile-blog-filter-dialog"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <path d="M4 6h16M7 12h10M10 18h4" />
-            </svg>
-            <span>{english ? 'Filters' : 'فیلترها'}</span>
-            {activeFilterCount > 0 && <span className={styles.mobileFilterBadge}>{numFmt.format(activeFilterCount)}</span>}
-          </button>
-
-          {isFiltered && (
-            <button type="button" onClick={resetAllFilters} className={styles.clearInlineBtn}>
-              {english ? 'Clear filters' : 'پاک کردن'}
-            </button>
-          )}
-        </div>
-
-        <span className={styles.mobileResultCount} aria-live="polite">
-          {isFiltered ? (english ? `${countLabel} of ${totalLabel}` : `${countLabel} از ${totalLabel} مقاله`) : english ? `${totalLabel} articles` : `${totalLabel} مقاله`}
-        </span>
-      </div>
-
-      {/* Selected Filter Chips Displayed Near Mobile Listing (< 900px) */}
-      {isFiltered && (
-        <div className={styles.mobileAppliedStrip} aria-label={english ? 'Applied filters' : 'فیلترهای فعال'}>
-          <span className={styles.activeFilterStatus}>{english ? `Showing ${countLabel} matching articles` : `نمایش ${countLabel} مقاله منطبق`}</span>
-          <div className={styles.activeChipGroup}>
-            {appliedQuery.trim() && (
+          {/* Mobile Compact Sticky Filter Trigger (< 900px) */}
+          <div className={styles.mobileTriggerBar}>
+            <div className={styles.mobileTriggerActions}>
               <button
                 type="button"
-                aria-label={english ? `Remove query filter ${appliedQuery.trim()}` : `حذف فیلتر جستجو ${appliedQuery.trim()}`}
-                onClick={() => {
-                  setDraftQuery('')
-                  commitFilters('', appliedAuthorId, selectedTag)
-                }}
-                className={styles.activeChipBtn}
+                onClick={(e) => openMobileSheet(e.currentTarget)}
+                className={activeFilterCount > 0 ? `${styles.mobileTriggerBtn} ${styles.mobileTriggerBtnActive}` : styles.mobileTriggerBtn}
+                aria-expanded={mobileSheetOpen}
+                aria-controls="mobile-blog-filter-dialog"
               >
-                <span aria-hidden="true">×</span>
-                <span>
-                  {english ? 'Query: ' : 'جستجو: '}
-                  {appliedQuery.trim()}
-                </span>
-              </button>
-            )}
-            {selectedAuthor && (
-              <button
-                type="button"
-                aria-label={english ? `Remove author filter ${memberText(selectedAuthor, english).name}` : `حذف فیلتر نویسنده ${memberText(selectedAuthor, english).name}`}
-                onClick={() => commitFilters(appliedQuery, '', selectedTag)}
-                className={styles.activeChipBtn}
-              >
-                <span aria-hidden="true">×</span>
-                <span>{memberText(selectedAuthor, english).name}</span>
-              </button>
-            )}
-            {selectedTag && (
-              <button
-                type="button"
-                aria-label={english ? `Remove topic filter ${selectedTag}` : `حذف فیلتر موضوع ${selectedTag}`}
-                onClick={() => commitFilters(appliedQuery, appliedAuthorId, null)}
-                className={styles.activeChipBtn}
-              >
-                <span aria-hidden="true">×</span>
-                <span>{selectedTag}</span>
-              </button>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Desktop Filter Bar (>= 900px) */}
-      <div className={styles.controlsBar} role="region" aria-label={english ? 'Filter articles' : 'فیلتر مقاله ها'}>
-        <div className={styles.controlsTopRow}>
-          <form onSubmit={handleDesktopSubmit} className={styles.searchForm}>
-            <label className={styles.searchField}>
-              <span className={styles.srOnly}>{english ? 'Search articles' : 'جستجو در مقاله ها'}</span>
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className={styles.searchIcon}
-              >
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
-              </svg>
-              <input
-                type="search"
-                value={draftQuery}
-                onChange={(event) => setDraftQuery(event.target.value)}
-                placeholder={english ? 'Search titles, topics, or authors…' : 'جستجو در عنوان، موضوع یا نویسنده…'}
-                className={styles.searchInput}
-              />
-            </label>
-            <button type="submit" className={hasDraftQueryChanges ? `${styles.searchSubmitBtn} ${styles.searchSubmitBtnDirty}` : styles.searchSubmitBtn}>
-              {english ? 'Search' : 'جستجو'}
-            </button>
-          </form>
-
-          {publishingMembers.length > 0 && (
-            <div ref={authorWrapRef} className={styles.authorSelectWrap}>
-              <button
-                ref={authorTriggerRef}
-                id="blog-author-filter"
-                type="button"
-                aria-label={english ? 'Filter by author' : 'فیلتر بر اساس نویسنده'}
-                aria-haspopup="listbox"
-                aria-expanded={authorMenuOpen}
-                onClick={() => setAuthorMenuOpen((open) => !open)}
-                onKeyDown={(event) => {
-                  if (!authorMenuOpen && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
-                    event.preventDefault()
-                    setAuthorMenuOpen(true)
-                  }
-                }}
-                className={appliedAuthorId ? `${styles.authorTrigger} ${styles.authorTriggerActive}` : styles.authorTrigger}
-              >
-                <span className={styles.authorTriggerAvatarWrap} aria-hidden="true">
-                  {selectedAuthor?.avatar?.src ? (
-                    <img src={selectedAuthor.avatar.src} alt="" width={28} height={28} loading="eager" decoding="async" className={styles.authorTriggerThumb} />
-                  ) : (
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                      <circle cx="9" cy="7" r="4" />
-                      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                    </svg>
-                  )}
-                </span>
-                <span className={styles.authorTriggerLabel}>{selectedAuthor ? memberText(selectedAuthor, english).name : allAuthorsLabel}</span>
-                <span className={styles.authorTriggerCount}>{numFmt.format(selectedAuthor ? (authorArticleCounts.get(selectedAuthor.id) ?? 0) : articles.length)}</span>
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.1"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className={authorMenuOpen ? `${styles.authorChevron} ${styles.authorChevronOpen}` : styles.authorChevron}
-                >
-                  <path d="m6 9 6 6 6-6" />
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M4 6h16M7 12h10M10 18h4" />
                 </svg>
+                <span>{english ? 'Filters' : 'فیلترها'}</span>
+                {activeFilterCount > 0 && <span className={styles.mobileFilterBadge}>{numFmt.format(activeFilterCount)}</span>}
               </button>
 
-              {authorMenuOpen && (
-                <m.div
-                  role="listbox"
-                  aria-label={english ? 'Select an author' : 'انتخاب نویسنده'}
-                  className={styles.authorMenu}
-                  variants={dropdownMenu}
-                  initial="hidden"
-                  animate="visible"
-                >
+              {isFiltered && (
+                <button type="button" onClick={resetAllFilters} className={styles.clearInlineBtn}>
+                  {english ? 'Clear filters' : 'پاک کردن'}
+                </button>
+              )}
+            </div>
+
+            <span className={styles.mobileResultCount} aria-live="polite">
+              {isFiltered ? (english ? `${countLabel} of ${totalLabel}` : `${countLabel} از ${totalLabel} مقاله`) : english ? `${totalLabel} articles` : `${totalLabel} مقاله`}
+            </span>
+          </div>
+
+          {/* Selected Filter Chips Displayed Near Mobile Listing (< 900px) */}
+          {isFiltered && (
+            <div className={styles.mobileAppliedStrip} aria-label={english ? 'Applied filters' : 'فیلترهای فعال'}>
+              <span className={styles.activeFilterStatus}>{english ? `Showing ${countLabel} matching articles` : `نمایش ${countLabel} مقاله منطبق`}</span>
+              <div className={styles.activeChipGroup}>
+                {appliedQuery.trim() && (
                   <button
-                    ref={(el) => {
-                      authorOptionRefs.current[0] = el
-                    }}
                     type="button"
-                    role="option"
-                    aria-selected={appliedAuthorId === ''}
-                    onClick={() => selectDesktopAuthor('')}
-                    onKeyDown={(event) => handleOptionKeyDown(event, 0)}
-                    className={appliedAuthorId === '' ? `${styles.authorOption} ${styles.authorOptionSelected}` : styles.authorOption}
+                    aria-label={english ? `Remove query filter ${appliedQuery.trim()}` : `حذف فیلتر جستجو ${appliedQuery.trim()}`}
+                    onClick={() => {
+                      setDraftQuery('')
+                      commitFilters('', appliedAuthorId, selectedTag)
+                    }}
+                    className={styles.activeChipBtn}
                   >
-                    <span className={styles.authorOptionThumbWrap} aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <polygon points="12 3 21 19 3 19" />
-                      </svg>
+                    <span aria-hidden="true">×</span>
+                    <span>
+                      {english ? 'Query: ' : 'جستجو: '}
+                      {appliedQuery.trim()}
                     </span>
-                    <span className={styles.authorOptionText}>
-                      <span className={styles.authorOptionName}>{allAuthorsLabel}</span>
-                      <span className={styles.authorOptionMeta}>{english ? 'All published voices' : 'نمایش نوشته های تمام اعضا'}</span>
-                    </span>
-                    <span className={styles.authorOptionEnd}>
-                      <span className={styles.authorOptionCount}>{totalLabel}</span>
-                      {appliedAuthorId === '' && (
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="m5 12 5 5L20 7" />
+                  </button>
+                )}
+                {selectedAuthor && (
+                  <button
+                    type="button"
+                    aria-label={english ? `Remove author filter ${memberText(selectedAuthor, english).name}` : `حذف فیلتر نویسنده ${memberText(selectedAuthor, english).name}`}
+                    onClick={() => commitFilters(appliedQuery, '', selectedTag)}
+                    className={styles.activeChipBtn}
+                  >
+                    <span aria-hidden="true">×</span>
+                    <span>{memberText(selectedAuthor, english).name}</span>
+                  </button>
+                )}
+                {selectedTag && (
+                  <button
+                    type="button"
+                    aria-label={english ? `Remove topic filter ${selectedTag}` : `حذف فیلتر موضوع ${selectedTag}`}
+                    onClick={() => commitFilters(appliedQuery, appliedAuthorId, null)}
+                    className={styles.activeChipBtn}
+                  >
+                    <span aria-hidden="true">×</span>
+                    <span>{selectedTag}</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Desktop Filter Bar (>= 900px) */}
+          <div className={styles.controlsBar} role="region" aria-label={english ? 'Filter articles' : 'فیلتر مقاله ها'}>
+            <div className={styles.controlsTopRow}>
+              <form onSubmit={handleDesktopSubmit} className={styles.searchForm}>
+                <label className={styles.searchField}>
+                  <span className={styles.srOnly}>{english ? 'Search articles' : 'جستجو در مقاله ها'}</span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    className={styles.searchIcon}
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  <input
+                    type="search"
+                    value={draftQuery}
+                    onChange={(event) => setDraftQuery(event.target.value)}
+                    placeholder={english ? 'Search titles, topics, or authors…' : 'جستجو در عنوان، موضوع یا نویسنده…'}
+                    className={styles.searchInput}
+                  />
+                </label>
+                <button type="submit" className={hasDraftQueryChanges ? `${styles.searchSubmitBtn} ${styles.searchSubmitBtnDirty}` : styles.searchSubmitBtn}>
+                  {english ? 'Search' : 'جستجو'}
+                </button>
+              </form>
+
+              {publishingMembers.length > 0 && (
+                <div ref={authorWrapRef} className={styles.authorSelectWrap}>
+                  <button
+                    ref={authorTriggerRef}
+                    id="blog-author-filter"
+                    type="button"
+                    aria-label={english ? 'Filter by author' : 'فیلتر بر اساس نویسنده'}
+                    aria-haspopup="listbox"
+                    aria-expanded={authorMenuOpen}
+                    onClick={() => setAuthorMenuOpen((open) => !open)}
+                    onKeyDown={(event) => {
+                      if (!authorMenuOpen && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+                        event.preventDefault()
+                        setAuthorMenuOpen(true)
+                      }
+                    }}
+                    className={appliedAuthorId ? `${styles.authorTrigger} ${styles.authorTriggerActive}` : styles.authorTrigger}
+                  >
+                    <span className={styles.authorTriggerAvatarWrap} aria-hidden="true">
+                      {selectedAuthor?.avatar?.src ? (
+                        <img src={selectedAuthor.avatar.src} alt="" width={28} height={28} loading="eager" decoding="async" className={styles.authorTriggerThumb} />
+                      ) : (
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                          <circle cx="9" cy="7" r="4" />
+                          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                         </svg>
                       )}
                     </span>
+                    <span className={styles.authorTriggerLabel}>{selectedAuthor ? memberText(selectedAuthor, english).name : allAuthorsLabel}</span>
+                    <span className={styles.authorTriggerCount}>{numFmt.format(selectedAuthor ? (authorArticleCounts.get(selectedAuthor.id) ?? 0) : articles.length)}</span>
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.1"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className={authorMenuOpen ? `${styles.authorChevron} ${styles.authorChevronOpen}` : styles.authorChevron}
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
                   </button>
 
-                  {publishingMembers.map((member, index) => {
-                    const localized = memberText(member, english)
-                    const selected = appliedAuthorId === member.id
-                    const count = authorArticleCounts.get(member.id) ?? 0
-                    return (
+                  {authorMenuOpen && (
+                    <m.div role="listbox" aria-label={english ? 'Select an author' : 'انتخاب نویسنده'} className={styles.authorMenu} variants={dropdownMenu} initial="hidden" animate="visible">
                       <button
-                        key={member.id}
                         ref={(el) => {
-                          authorOptionRefs.current[index + 1] = el
+                          authorOptionRefs.current[0] = el
                         }}
                         type="button"
                         role="option"
-                        aria-selected={selected}
-                        onClick={() => selectDesktopAuthor(member.id)}
-                        onKeyDown={(event) => handleOptionKeyDown(event, index + 1)}
-                        className={selected ? `${styles.authorOption} ${styles.authorOptionSelected}` : styles.authorOption}
+                        aria-selected={appliedAuthorId === ''}
+                        onClick={() => selectDesktopAuthor('')}
+                        onKeyDown={(event) => handleOptionKeyDown(event, 0)}
+                        className={appliedAuthorId === '' ? `${styles.authorOption} ${styles.authorOptionSelected}` : styles.authorOption}
                       >
                         <span className={styles.authorOptionThumbWrap} aria-hidden="true">
-                          {member.avatar ? (
-                            <img src={member.avatar.src} alt="" width={34} height={34} loading="lazy" decoding="async" className={styles.authorOptionThumb} />
-                          ) : (
-                            <span>{localized.name.slice(0, 1)}</span>
-                          )}
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <polygon points="12 3 21 19 3 19" />
+                          </svg>
                         </span>
                         <span className={styles.authorOptionText}>
-                          <span className={styles.authorOptionName}>{localized.name}</span>
-                          <span className={styles.authorOptionMeta}>{localized.projectRole || localized.role}</span>
+                          <span className={styles.authorOptionName}>{allAuthorsLabel}</span>
+                          <span className={styles.authorOptionMeta}>{english ? 'All published voices' : 'نمایش نوشته های تمام اعضا'}</span>
                         </span>
                         <span className={styles.authorOptionEnd}>
-                          <span className={styles.authorOptionCount}>{numFmt.format(count)}</span>
-                          {selected && (
+                          <span className={styles.authorOptionCount}>{totalLabel}</span>
+                          {appliedAuthorId === '' && (
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="m5 12 5 5L20 7" />
                             </svg>
                           )}
                         </span>
                       </button>
-                    )
-                  })}
-                </m.div>
+
+                      {publishingMembers.map((member, index) => {
+                        const localized = memberText(member, english)
+                        const selected = appliedAuthorId === member.id
+                        const count = authorArticleCounts.get(member.id) ?? 0
+                        return (
+                          <button
+                            key={member.id}
+                            ref={(el) => {
+                              authorOptionRefs.current[index + 1] = el
+                            }}
+                            type="button"
+                            role="option"
+                            aria-selected={selected}
+                            onClick={() => selectDesktopAuthor(member.id)}
+                            onKeyDown={(event) => handleOptionKeyDown(event, index + 1)}
+                            className={selected ? `${styles.authorOption} ${styles.authorOptionSelected}` : styles.authorOption}
+                          >
+                            <span className={styles.authorOptionThumbWrap} aria-hidden="true">
+                              {member.avatar ? (
+                                <img src={member.avatar.src} alt="" width={34} height={34} loading="lazy" decoding="async" className={styles.authorOptionThumb} />
+                              ) : (
+                                <span>{localized.name.slice(0, 1)}</span>
+                              )}
+                            </span>
+                            <span className={styles.authorOptionText}>
+                              <span className={styles.authorOptionName}>{localized.name}</span>
+                              <span className={styles.authorOptionMeta}>{localized.projectRole || localized.role}</span>
+                            </span>
+                            <span className={styles.authorOptionEnd}>
+                              <span className={styles.authorOptionCount}>{numFmt.format(count)}</span>
+                              {selected && (
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                  <path d="m5 12 5 5L20 7" />
+                                </svg>
+                              )}
+                            </span>
+                          </button>
+                        )
+                      })}
+                    </m.div>
+                  )}
+                </div>
               )}
             </div>
-          )}
-        </div>
 
-        {allTags.length > 0 && (
-          <div className={styles.tagFilterRow} role="group" aria-label={english ? 'Filter by topic' : 'فیلتر بر اساس موضوع'}>
-            <button
-              type="button"
-              aria-pressed={selectedTag === null}
-              onClick={() => selectDesktopTag(null)}
-              className={selectedTag === null ? `${styles.filterTab} ${styles.filterTabActive}` : styles.filterTab}
-            >
-              {english ? 'All topics' : 'همه موضوعات'}
-            </button>
-            {allTags.map((tag) => {
-              const active = selectedTag === tag
-              return (
-                <button
-                  key={tag}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => selectDesktopTag(active ? null : tag)}
-                  className={active ? `${styles.filterTab} ${styles.filterTabActive}` : styles.filterTab}
-                >
-                  {tag}
-                </button>
-              )
-            })}
-          </div>
-        )}
-
-        {isFiltered && (
-          <div className={styles.activeFilterStrip}>
-            <span className={styles.activeFilterStatus}>{english ? `Showing ${countLabel} matching articles` : `نمایش ${countLabel} مقاله منطبق`}</span>
-            <div className={styles.activeChipGroup}>
-              {appliedQuery.trim() && (
+            {allTags.length > 0 && (
+              <div className={styles.tagFilterRow} role="group" aria-label={english ? 'Filter by topic' : 'فیلتر بر اساس موضوع'}>
                 <button
                   type="button"
-                  onClick={() => {
-                    setDraftQuery('')
-                    commitFilters('', appliedAuthorId, selectedTag)
-                  }}
-                  className={styles.activeChipBtn}
+                  aria-pressed={selectedTag === null}
+                  onClick={() => selectDesktopTag(null)}
+                  className={selectedTag === null ? `${styles.filterTab} ${styles.filterTabActive}` : styles.filterTab}
                 >
-                  <span aria-hidden="true">×</span>
-                  <span>
-                    {english ? 'Query: ' : 'جستجو: '}
-                    {appliedQuery.trim()}
-                  </span>
+                  {english ? 'All topics' : 'همه موضوعات'}
                 </button>
-              )}
-              {selectedAuthor && (
-                <button type="button" onClick={() => commitFilters(appliedQuery, '', selectedTag)} className={styles.activeChipBtn}>
-                  <span aria-hidden="true">×</span>
-                  <span>{memberText(selectedAuthor, english).name}</span>
-                </button>
-              )}
-              {selectedTag && (
-                <button type="button" onClick={() => commitFilters(appliedQuery, appliedAuthorId, null)} className={styles.activeChipBtn}>
-                  <span aria-hidden="true">×</span>
-                  <span>{selectedTag}</span>
-                </button>
-              )}
-              <button type="button" onClick={resetAllFilters} className={styles.clearInlineBtn}>
-                {english ? 'Clear filters' : 'پاک کردن فیلترها'}
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {filteredArticles.length === 0 ? (
-        <m.div className={styles.emptyState} variants={fadeIn} initial="hidden" animate="visible">
-          <p>
-            {articles.length === 0
-              ? english
-                ? 'No posts have been published yet.'
-                : 'هنوز نوشته ای منتشر نشده است.'
-              : english
-                ? 'No articles match your current search or topic filter.'
-                : 'مقاله ای مطابق با جستجو یا موضوع انتخاب شده پیدا نشد.'}
-          </p>
-          {isFiltered && (
-            <button type="button" className={styles.resetButton} onClick={resetAllFilters}>
-              {english ? 'Reset filters' : 'پاک کردن فیلترها'}
-            </button>
-          )}
-        </m.div>
-      ) : (
-        <m.div
-          key={`${currentPage}-${appliedAuthorId}-${selectedTag ?? ''}-${normalizedQuery}`}
-          initial={{ opacity: 0.9, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: PRISM_DURATION.base, ease: PRISM_EDITORIAL_EASE }}
-          className={styles.listing}
-        >
-          <div className={styles.grid}>
-            {displayedArticles.map((article, index) => {
-              const author = memberMap.get(article.authorId)
-              if (!author) throw new Error('نویسندهٔ مقاله در فهرست اعضا پیدا نشد.')
-              return <ArticleCard key={article.slug} article={article} author={author} priorityCover={index < 3 && currentPage === 1 && !isFiltered} />
-            })}
-          </div>
-
-          {totalPages > 1 && (
-            <nav aria-label={english ? 'Article pagination' : 'صفحه بندی مقاله ها'} className={styles.paginationNav}>
-              <button type="button" disabled={currentPage <= 1} onClick={() => goToPage(currentPage - 1)} className={styles.pageBtn}>
-                {english ? 'Previous' : 'قبلی'}
-              </button>
-
-              <div className={styles.pageNumberList}>
-                {pageNumbers.map((pageNumber) => {
-                  const isCurrent = pageNumber === currentPage
+                {allTags.map((tag) => {
+                  const active = selectedTag === tag
                   return (
                     <button
-                      key={pageNumber}
+                      key={tag}
                       type="button"
-                      aria-label={english ? `Page ${pageNumber}` : `صفحه ${numFmt.format(pageNumber)}`}
-                      aria-current={isCurrent ? 'page' : undefined}
-                      onClick={() => goToPage(pageNumber)}
-                      className={isCurrent ? `${styles.pageNumberBtn} ${styles.pageNumberBtnActive}` : styles.pageNumberBtn}
+                      aria-pressed={active}
+                      onClick={() => selectDesktopTag(active ? null : tag)}
+                      className={active ? `${styles.filterTab} ${styles.filterTabActive}` : styles.filterTab}
                     >
-                      {numFmt.format(pageNumber)}
+                      {tag}
                     </button>
                   )
                 })}
               </div>
+            )}
 
-              <button type="button" disabled={currentPage >= totalPages} onClick={() => goToPage(currentPage + 1)} className={styles.pageBtn}>
-                {english ? 'Next' : 'بعدی'}
-              </button>
-            </nav>
-          )}
-        </m.div>
-      )}
+            {isFiltered && (
+              <div className={styles.activeFilterStrip}>
+                <span className={styles.activeFilterStatus}>{english ? `Showing ${countLabel} matching articles` : `نمایش ${countLabel} مقاله منطبق`}</span>
+                <div className={styles.activeChipGroup}>
+                  {appliedQuery.trim() && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDraftQuery('')
+                        commitFilters('', appliedAuthorId, selectedTag)
+                      }}
+                      className={styles.activeChipBtn}
+                    >
+                      <span aria-hidden="true">×</span>
+                      <span>
+                        {english ? 'Query: ' : 'جستجو: '}
+                        {appliedQuery.trim()}
+                      </span>
+                    </button>
+                  )}
+                  {selectedAuthor && (
+                    <button type="button" onClick={() => commitFilters(appliedQuery, '', selectedTag)} className={styles.activeChipBtn}>
+                      <span aria-hidden="true">×</span>
+                      <span>{memberText(selectedAuthor, english).name}</span>
+                    </button>
+                  )}
+                  {selectedTag && (
+                    <button type="button" onClick={() => commitFilters(appliedQuery, appliedAuthorId, null)} className={styles.activeChipBtn}>
+                      <span aria-hidden="true">×</span>
+                      <span>{selectedTag}</span>
+                    </button>
+                  )}
+                  <button type="button" onClick={resetAllFilters} className={styles.clearInlineBtn}>
+                    {english ? 'Clear filters' : 'پاک کردن فیلترها'}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
 
-      {showFloatingFilterBtn && (
-        <m.button
-          type="button"
-          initial={{ opacity: 0, y: 12, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: PRISM_DURATION.fast, ease: PRISM_EASE }}
-          onClick={(e) => openMobileSheet(e.currentTarget)}
-          className={styles.mobileFloatingFilter}
-          aria-label={english ? 'Open article filters' : 'باز کردن فیلتر مقاله ها'}
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-            <path d="M4 6h16M7 12h10M10 18h4" />
-          </svg>
-          <span>
-            {english ? 'Filters' : 'فیلترها'}
-            {activeFilterCount > 0 ? ` (${numFmt.format(activeFilterCount)})` : ''}
-          </span>
-        </m.button>
-      )}
-
-      {mobileSheetOpen && (
-        <m.div className={styles.sheetBackdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: PRISM_DURATION.fast, ease: PRISM_EASE }} onClick={closeMobileSheet}>
-          <m.form
-            id="mobile-blog-filter-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="mobile-blog-filter-title"
-            variants={modalSheet}
-            initial="hidden"
-            animate="visible"
-            className={styles.mobileSheet}
-            onClick={(e) => e.stopPropagation()}
-            onSubmit={applyMobileSheet}
-          >
-            <div className={styles.sheetHeader}>
-              <h2 id="mobile-blog-filter-title" className={styles.sheetTitle}>
-                {english ? 'Filter Articles' : 'فیلتر مقاله ها'}
-              </h2>
-              <button ref={mobileSheetCloseRef} type="button" onClick={closeMobileSheet} aria-label={english ? 'Close filters' : 'بستن فیلترها'} className={styles.sheetCloseBtn}>
-                ×
-              </button>
-            </div>
-
-            <div className={styles.sheetBody}>
-              <div className={styles.sheetGroup}>
-                <label htmlFor="mobile-blog-search" className={styles.sheetLabel}>
-                  {english ? 'Search' : 'جستجو'}
-                </label>
-                <input
-                  id="mobile-blog-search"
-                  type="search"
-                  value={sheetDraftQuery}
-                  onChange={(event) => setSheetDraftQuery(event.target.value)}
-                  placeholder={english ? 'Search titles, topics, or authors…' : 'جستجو در عنوان، موضوع یا نویسنده…'}
-                  className={styles.sheetInput}
-                />
+          {filteredArticles.length === 0 ? (
+            <m.div className={styles.emptyState} variants={fadeIn} initial="hidden" animate="visible">
+              <p>
+                {articles.length === 0
+                  ? english
+                    ? 'No posts have been published yet.'
+                    : 'هنوز نوشته ای منتشر نشده است.'
+                  : english
+                    ? 'No articles match your current search or topic filter.'
+                    : 'مقاله ای مطابق با جستجو یا موضوع انتخاب شده پیدا نشد.'}
+              </p>
+              {isFiltered && (
+                <button type="button" className={styles.resetButton} onClick={resetAllFilters}>
+                  {english ? 'Reset filters' : 'پاک کردن فیلترها'}
+                </button>
+              )}
+            </m.div>
+          ) : (
+            <m.div
+              key={`${currentPage}-${appliedAuthorId}-${selectedTag ?? ''}-${normalizedQuery}`}
+              initial={{ opacity: 0.9, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: PRISM_DURATION.base, ease: PRISM_EDITORIAL_EASE }}
+              className={styles.listing}
+            >
+              <div className={styles.grid}>
+                {displayedArticles.map((article, index) => {
+                  const author = memberMap.get(article.authorId)
+                  if (!author) throw new Error('نویسندهٔ مقاله در فهرست اعضا پیدا نشد.')
+                  return <ArticleCard key={article.slug} article={article} author={author} priorityCover={index < 3 && currentPage === 1 && !isFiltered} />
+                })}
               </div>
 
-              {publishingMembers.length > 0 && (
-                <div className={styles.sheetGroup}>
-                  <span className={styles.sheetLabel}>{english ? 'Author' : 'نویسنده'}</span>
-                  <div className={styles.sheetChipList}>
-                    <button type="button" aria-pressed={sheetDraftAuthorId === ''} onClick={() => setSheetDraftAuthorId('')} className={styles.sheetChip}>
-                      <span>{allAuthorsLabel}</span>
-                      <span className={styles.sheetChipCount}>{totalLabel}</span>
-                    </button>
-                    {publishingMembers.map((member) => {
-                      const localized = memberText(member, english)
-                      const count = authorArticleCounts.get(member.id) ?? 0
+              {totalPages > 1 && (
+                <nav aria-label={english ? 'Article pagination' : 'صفحه بندی مقاله ها'} className={styles.paginationNav}>
+                  <button type="button" disabled={currentPage <= 1} onClick={() => goToPage(currentPage - 1)} className={styles.pageBtn}>
+                    {english ? 'Previous' : 'قبلی'}
+                  </button>
+
+                  <div className={styles.pageNumberList}>
+                    {pageNumbers.map((pageNumber) => {
+                      const isCurrent = pageNumber === currentPage
                       return (
                         <button
-                          key={member.id}
+                          key={pageNumber}
                           type="button"
-                          aria-pressed={sheetDraftAuthorId === member.id}
-                          onClick={() => setSheetDraftAuthorId(sheetDraftAuthorId === member.id ? '' : member.id)}
-                          className={styles.sheetChip}
+                          aria-label={english ? `Page ${pageNumber}` : `صفحه ${numFmt.format(pageNumber)}`}
+                          aria-current={isCurrent ? 'page' : undefined}
+                          onClick={() => goToPage(pageNumber)}
+                          className={isCurrent ? `${styles.pageNumberBtn} ${styles.pageNumberBtnActive}` : styles.pageNumberBtn}
                         >
-                          {member.avatar?.src && <img src={member.avatar.src} alt="" width={22} height={22} loading="lazy" decoding="async" className={styles.sheetChipAvatar} />}
-                          <span>{localized.name}</span>
-                          <span className={styles.sheetChipCount}>{numFmt.format(count)}</span>
+                          {numFmt.format(pageNumber)}
                         </button>
                       )
                     })}
                   </div>
-                </div>
-              )}
 
-              <div className={styles.sheetGroup}>
-                <span className={styles.sheetLabel}>{english ? 'Topics' : 'موضوعات'}</span>
-                <div className={styles.sheetChipList}>
-                  <button type="button" aria-pressed={sheetDraftTag === null} onClick={() => setSheetDraftTag(null)} className={styles.sheetChip}>
-                    {english ? 'All topics' : 'همه'}
+                  <button type="button" disabled={currentPage >= totalPages} onClick={() => goToPage(currentPage + 1)} className={styles.pageBtn}>
+                    {english ? 'Next' : 'بعدی'}
                   </button>
-                  {allTags.map((tag) => (
-                    <button key={tag} type="button" aria-pressed={sheetDraftTag === tag} onClick={() => setSheetDraftTag(sheetDraftTag === tag ? null : tag)} className={styles.sheetChip}>
-                      {tag}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
+                </nav>
+              )}
+            </m.div>
+          )}
 
-            <div className={styles.sheetFooter}>
-              <button
-                type="button"
-                onClick={() => {
-                  resetAllFilters()
-                  setMobileSheetOpen(false)
-                  lastSheetTriggerRef.current?.focus()
-                }}
-                className={styles.clearInlineBtn}
+          {showFloatingFilterBtn && (
+            <m.button
+              type="button"
+              initial={{ opacity: 0, y: 12, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: PRISM_DURATION.fast, ease: PRISM_EASE }}
+              onClick={(e) => openMobileSheet(e.currentTarget)}
+              className={styles.mobileFloatingFilter}
+              aria-label={english ? 'Open article filters' : 'باز کردن فیلتر مقاله ها'}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="M4 6h16M7 12h10M10 18h4" />
+              </svg>
+              <span>
+                {english ? 'Filters' : 'فیلترها'}
+                {activeFilterCount > 0 ? ` (${numFmt.format(activeFilterCount)})` : ''}
+              </span>
+            </m.button>
+          )}
+
+          {mobileSheetOpen && (
+            <m.div className={styles.sheetBackdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: PRISM_DURATION.fast, ease: PRISM_EASE }} onClick={closeMobileSheet}>
+              <m.form
+                id="mobile-blog-filter-dialog"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="mobile-blog-filter-title"
+                variants={modalSheet}
+                initial="hidden"
+                animate="visible"
+                className={styles.mobileSheet}
+                onClick={(e) => e.stopPropagation()}
+                onSubmit={applyMobileSheet}
               >
-                {english ? 'Reset' : 'پاک کردن'}
-              </button>
-              <button type="submit" className={styles.sheetApplyBtn}>
-                {english ? 'Apply Filters' : 'اعمال فیلترها'}
-              </button>
-            </div>
-          </m.form>
-        </m.div>
-      )}
-    </section>
+                <div className={styles.sheetHeader}>
+                  <h2 id="mobile-blog-filter-title" className={styles.sheetTitle}>
+                    {english ? 'Filter Articles' : 'فیلتر مقاله ها'}
+                  </h2>
+                  <button ref={mobileSheetCloseRef} type="button" onClick={closeMobileSheet} aria-label={english ? 'Close filters' : 'بستن فیلترها'} className={styles.sheetCloseBtn}>
+                    ×
+                  </button>
+                </div>
+
+                <div className={styles.sheetBody}>
+                  <div className={styles.sheetGroup}>
+                    <label htmlFor="mobile-blog-search" className={styles.sheetLabel}>
+                      {english ? 'Search' : 'جستجو'}
+                    </label>
+                    <input
+                      id="mobile-blog-search"
+                      type="search"
+                      value={sheetDraftQuery}
+                      onChange={(event) => setSheetDraftQuery(event.target.value)}
+                      placeholder={english ? 'Search titles, topics, or authors…' : 'جستجو در عنوان، موضوع یا نویسنده…'}
+                      className={styles.sheetInput}
+                    />
+                  </div>
+
+                  {publishingMembers.length > 0 && (
+                    <div className={styles.sheetGroup}>
+                      <span className={styles.sheetLabel}>{english ? 'Author' : 'نویسنده'}</span>
+                      <div className={styles.sheetChipList}>
+                        <button type="button" aria-pressed={sheetDraftAuthorId === ''} onClick={() => setSheetDraftAuthorId('')} className={styles.sheetChip}>
+                          <span>{allAuthorsLabel}</span>
+                          <span className={styles.sheetChipCount}>{totalLabel}</span>
+                        </button>
+                        {publishingMembers.map((member) => {
+                          const localized = memberText(member, english)
+                          const count = authorArticleCounts.get(member.id) ?? 0
+                          return (
+                            <button
+                              key={member.id}
+                              type="button"
+                              aria-pressed={sheetDraftAuthorId === member.id}
+                              onClick={() => setSheetDraftAuthorId(sheetDraftAuthorId === member.id ? '' : member.id)}
+                              className={styles.sheetChip}
+                            >
+                              {member.avatar?.src && <img src={member.avatar.src} alt="" width={22} height={22} loading="lazy" decoding="async" className={styles.sheetChipAvatar} />}
+                              <span>{localized.name}</span>
+                              <span className={styles.sheetChipCount}>{numFmt.format(count)}</span>
+                            </button>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className={styles.sheetGroup}>
+                    <span className={styles.sheetLabel}>{english ? 'Topics' : 'موضوعات'}</span>
+                    <div className={styles.sheetChipList}>
+                      <button type="button" aria-pressed={sheetDraftTag === null} onClick={() => setSheetDraftTag(null)} className={styles.sheetChip}>
+                        {english ? 'All topics' : 'همه'}
+                      </button>
+                      {allTags.map((tag) => (
+                        <button key={tag} type="button" aria-pressed={sheetDraftTag === tag} onClick={() => setSheetDraftTag(sheetDraftTag === tag ? null : tag)} className={styles.sheetChip}>
+                          {tag}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className={styles.sheetFooter}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      resetAllFilters()
+                      setMobileSheetOpen(false)
+                      lastSheetTriggerRef.current?.focus()
+                    }}
+                    className={styles.clearInlineBtn}
+                  >
+                    {english ? 'Reset' : 'پاک کردن'}
+                  </button>
+                  <button type="submit" className={styles.sheetApplyBtn}>
+                    {english ? 'Apply Filters' : 'اعمال فیلترها'}
+                  </button>
+                </div>
+              </m.form>
+            </m.div>
+          )}
+        </section>
       </MotionConfig>
     </LazyMotion>
   )

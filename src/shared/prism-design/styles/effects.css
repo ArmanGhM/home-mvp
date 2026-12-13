@@ -126,8 +126,8 @@ html[lang='fa'] .hero-slogan-text {
     radial-gradient(ellipse 38% 110% at 88% 100%, var(--header-grad-blue), transparent 74%);
   border-color: var(--header-glass-border);
   box-shadow: none;
-  -webkit-backdrop-filter: blur(6px) saturate(112%);
-  backdrop-filter: blur(6px) saturate(112%);
+  -webkit-backdrop-filter: blur(14px) saturate(124%);
+  backdrop-filter: blur(14px) saturate(124%);
 }
 
 .header-glass-scrolled {
@@ -137,8 +137,8 @@ html[lang='fa'] .hero-slogan-text {
     radial-gradient(ellipse 36% 105% at 88% 100%, var(--header-grad-blue), transparent 74%);
   border-color: var(--header-glass-border-scrolled);
   box-shadow: var(--header-glass-shadow);
-  -webkit-backdrop-filter: blur(12px) saturate(125%);
-  backdrop-filter: blur(12px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(124%);
+  backdrop-filter: blur(14px) saturate(124%);
 }
 
 .header-glass::before,
@@ -150,7 +150,11 @@ html[lang='fa'] .hero-slogan-text {
   height: 1px;
   pointer-events: none;
   background-image: var(--header-top-sheen);
-  opacity: 0.78;
+  opacity: 0.85;
+}
+
+.header-glass-scrolled::before {
+  opacity: 1;
 }
 
 html[dir='rtl'] .header-glass {
@@ -171,6 +175,8 @@ html[dir='rtl'] .header-glass-scrolled {
       radial-gradient(ellipse 46% 145% at 12% 0%, var(--header-grad-orange), transparent 70%),
       radial-gradient(ellipse 40% 115% at 52% 0%, var(--header-grad-orange-soft), transparent 72%),
       radial-gradient(ellipse 34% 120% at 90% 100%, var(--header-grad-blue), transparent 72%);
+    -webkit-backdrop-filter: blur(16px) saturate(128%);
+    backdrop-filter: blur(16px) saturate(128%);
   }
 
   .header-glass-scrolled {
@@ -178,8 +184,8 @@ html[dir='rtl'] .header-glass-scrolled {
       radial-gradient(ellipse 44% 140% at 12% 0%, var(--header-grad-orange), transparent 70%),
       radial-gradient(ellipse 38% 110% at 52% 0%, var(--header-grad-orange-soft), transparent 72%),
       radial-gradient(ellipse 32% 115% at 90% 100%, var(--header-grad-blue), transparent 72%);
-    -webkit-backdrop-filter: blur(16px) saturate(130%);
-    backdrop-filter: blur(16px) saturate(130%);
+    -webkit-backdrop-filter: blur(16px) saturate(128%);
+    backdrop-filter: blur(16px) saturate(128%);
   }
 
   html[dir='rtl'] .header-glass {
@@ -288,73 +294,14 @@ html[dir='rtl'] .header-glass-scrolled {
   transform: translate3d(420%, 0, 0) skewX(-18deg);
 }
 
-@keyframes prism-orbit {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-.prism-orbit-slow {
-  animation: prism-orbit 46s linear infinite;
-}
-
-@keyframes prism-float-slow {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -6px, 0);
-  }
-}
-
-@keyframes prism-float-reverse {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, 5px, 0);
-  }
-}
-
-@keyframes prism-beam-pulse {
-  0%,
-  100% {
-    opacity: 0.42;
-  }
-  50% {
-    opacity: 0.85;
-  }
-}
-
-.prism-ambient-float {
-  animation: prism-float-slow 14s ease-in-out infinite;
-  will-change: transform;
-}
-
-.prism-ambient-float-reverse {
-  animation: prism-float-reverse 17s ease-in-out infinite;
-  will-change: transform;
-}
-
+.prism-orbit-slow,
+.prism-ambient-float,
+.prism-ambient-float-reverse,
 .prism-beam-pulse {
-  animation: prism-beam-pulse 7s ease-in-out infinite;
-}
-
-[data-perf='lite'] :is(.prism-orbit-slow, .prism-ambient-float, .prism-ambient-float-reverse, .prism-beam-pulse),
-[data-perf='balanced'] :is(.prism-ambient-float, .prism-ambient-float-reverse) {
   animation: none;
-  will-change: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .prism-orbit-slow,
-  .prism-ambient-float,
-  .prism-ambient-float-reverse,
-  .prism-beam-pulse,
   .btn-prism-sheen::after {
     animation: none;
     transition: none;
@@ -645,26 +592,70 @@ html[dir='rtl'] .header-glass-scrolled {
   animation: nav-underline-in 260ms var(--ease-out-expo) both;
 }
 
+.header-nav-link::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0.625rem;
+  bottom: 0.25rem;
+  height: 1.5px;
+  border-radius: 1px;
+  background-image: var(--header-nav-underline);
+  opacity: 0;
+  transform: scaleX(0.35);
+  transform-origin: center;
+  transition:
+    opacity 220ms var(--ease-out-expo),
+    transform 240ms var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.header-nav-link:not([aria-current='page']):hover::after,
+.header-nav-link:not([aria-current='page']):focus-visible::after {
+  opacity: 0.65;
+  transform: scaleX(0.75);
+}
+
 .prism-reveal {
   opacity: 0;
-  transform: translate3d(0, 6px, 0);
+  transform: translate3d(0, 20px, 0);
   transition:
-    opacity 140ms var(--ease-out-expo) var(--reveal-delay, 0ms),
-    transform 140ms var(--ease-out-expo) var(--reveal-delay, 0ms);
+    opacity 540ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+    transform 560ms var(--ease-out-expo) var(--reveal-delay, 0ms);
 }
 
 .prism-reveal[data-reveal='fadeIn'] {
   transform: none;
+  transition-duration: 460ms;
 }
 
-.prism-reveal[data-reveal='scaleIn'],
+.prism-reveal[data-reveal='scaleIn'] {
+  transform: translate3d(0, 10px, 0) scale(0.965);
+  transition-duration: 520ms;
+}
+
 .prism-reveal[data-reveal='prismRise'] {
-  transform: translate3d(0, 8px, 0) scale(0.992);
+  transform: translate3d(0, 22px, 0) scale(0.985);
+  transition-duration: 580ms;
+}
+
+.prism-reveal[data-reveal='clipReveal'] {
+  transform: translate3d(0, 16px, 0);
+  transition-duration: 560ms;
 }
 
 .prism-reveal[data-revealed='true'] {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+}
+
+[data-perf='balanced'] .prism-reveal {
+  transition-duration: 380ms;
+  transition-delay: calc(var(--reveal-delay, 0ms) * 0.7);
+}
+
+[data-perf='lite'] .prism-reveal {
+  transition-duration: 180ms;
+  transition-delay: 0ms;
 }
 
 @media (prefers-reduced-motion: reduce) {

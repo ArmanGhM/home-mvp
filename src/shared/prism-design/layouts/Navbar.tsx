@@ -61,7 +61,7 @@ export function Navbar() {
         return
       }
 
-      const inset = 12
+      const inset = 10
       const x = itemRect.left - listRect.left + inset
       const width = Math.max(12, itemRect.width - inset * 2)
 
@@ -116,17 +116,17 @@ export function Navbar() {
   }, [])
 
   return (
-    <header data-scrolled={scrolled ? 'true' : 'false'} className="fixed inset-x-0 top-0 z-50 w-full max-w-full md:top-3 md:px-[var(--spacing-gutter)]">
+    <header data-scrolled={scrolled ? 'true' : 'false'} className="fixed inset-x-0 top-0 z-50 w-full max-w-full md:top-2.5 md:px-3 lg:px-4">
       <div
         className={cn(
-          'max-w-page relative z-10 mx-auto flex h-[3.75rem] min-h-[3.75rem] w-full min-w-0 items-center justify-between gap-3 overflow-hidden',
-          'px-[var(--spacing-gutter)]',
-          'transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300',
+          'max-w-page relative z-10 mx-auto flex h-[3.5rem] min-h-[3.5rem] w-full min-w-0 items-center justify-between gap-2.5 overflow-hidden',
+          'px-3 sm:px-3.5',
+          'transition-[background-color,border-color,box-shadow] duration-300',
           'max-md:border-b',
-          'md:h-[3.875rem] md:min-h-[3.875rem] md:rounded-2xl md:border md:px-6',
-          'lg:grid lg:h-[4.125rem] lg:min-h-[4.125rem]',
+          'md:h-[3.625rem] md:min-h-[3.625rem] md:rounded-2xl md:border md:px-4',
+          'lg:grid lg:h-[3.875rem] lg:min-h-[3.875rem]',
           'lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]',
-          'lg:items-center lg:gap-4 lg:px-[var(--spacing-gutter)] xl:gap-6',
+          'lg:items-center lg:gap-3 lg:px-5 xl:gap-5',
           scrolled ? 'header-glass-scrolled' : 'header-glass',
         )}
       >
@@ -150,7 +150,7 @@ export function Navbar() {
         </div>
 
         <nav aria-label={t.a11y.mainNav} className="relative z-10 hidden h-full items-center lg:flex lg:justify-self-center">
-          <ul ref={navListRef} className="relative flex items-center gap-1.5 xl:gap-2">
+          <ul ref={navListRef} className="relative flex items-center gap-0.5 xl:gap-1">
             {indicator.visible ? (
               <li
                 aria-hidden="true"
@@ -158,7 +158,7 @@ export function Navbar() {
                   transform: `translate3d(${indicator.x}px, 0, 0) scaleX(${indicator.width})`,
                   transitionProperty: indicator.animate ? 'transform, opacity' : 'none',
                 }}
-                className="pointer-events-none absolute bottom-1 left-0 h-[2px] w-px origin-left rounded-full bg-[image:var(--header-nav-underline)] duration-300 ease-[var(--ease-out-expo)] will-change-transform motion-reduce:transition-none"
+                className="pointer-events-none absolute bottom-1 left-0 h-[2px] w-px origin-left rounded-[1px] bg-[image:var(--header-nav-underline)] shadow-[0_0_8px_rgb(255_118_40/0.28)] duration-300 ease-[var(--ease-out-expo)] will-change-transform motion-reduce:transition-none"
               />
             ) : null}
 
@@ -176,7 +176,7 @@ export function Navbar() {
                     to={item.to}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'group/nav relative inline-flex h-10 shrink-0 items-center gap-1.5 px-3.5 text-[0.875rem] whitespace-nowrap transition-colors duration-200 xl:px-4 xl:text-[0.90625rem]',
+                      'header-nav-link group/nav relative inline-flex h-10 shrink-0 items-center gap-1.5 px-2.5 text-[0.875rem] whitespace-nowrap transition-colors duration-200 xl:px-3 xl:text-[0.90625rem]',
                       active ? 'text-fg font-semibold' : 'text-fg-muted hover:text-accent-text font-medium',
                     )}
                   >
@@ -190,7 +190,9 @@ export function Navbar() {
                       {navNumber}
                     </span>
                     <span>{t.nav[item.id]}</span>
-                    {active && !indicator.visible ? <span aria-hidden="true" className="nav-underline-active absolute inset-x-3 bottom-1 h-[2px] rounded-full bg-[image:var(--header-nav-underline)]" /> : null}
+                    {active && !indicator.visible ? (
+                      <span aria-hidden="true" className="nav-underline-active absolute inset-x-2.5 bottom-1 h-[2px] rounded-[1px] bg-[image:var(--header-nav-underline)]" />
+                    ) : null}
                   </Link>
                 </li>
               )
@@ -198,7 +200,7 @@ export function Navbar() {
           </ul>
         </nav>
 
-        <div className="relative z-10 flex h-full min-w-0 shrink-0 items-center gap-3 sm:gap-3.5 lg:justify-self-end lg:gap-3">
+        <div className="relative z-10 flex h-full min-w-0 shrink-0 items-center gap-3 sm:gap-3.5 lg:justify-self-end lg:gap-2.5">
           <LanguageSwitch />
 
           <ThemeToggle />
@@ -229,7 +231,7 @@ export function Navbar() {
           <span aria-hidden="true" className="bg-line-strong/65 hidden h-5 w-px lg:block" />
 
           <div className="hidden lg:block">
-            <Button to="/#contact" size="sm" withArrow className="whitespace-nowrap lg:h-10 lg:px-3.5 lg:text-[0.8125rem] xl:px-4 xl:text-sm">
+            <Button to="/#contact" size="sm" withArrow className="whitespace-nowrap lg:h-9.5 lg:px-3.5 lg:text-[0.8125rem] xl:px-4 xl:text-sm">
               {t.nav.join}
             </Button>
           </div>

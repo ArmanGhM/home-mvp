@@ -10,20 +10,20 @@ export const SectionBackdrop = memo(function SectionBackdrop({ variant }: { vari
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
           <div className="absolute inset-x-0 top-0 h-[34rem] bg-[radial-gradient(ellipse_75%_60%_at_30%_0%,var(--section-glow-warm),transparent)] opacity-85 dark:opacity-100" />
           <div className="absolute end-0 bottom-0 h-[28rem] w-[min(36rem,100vw)] bg-[radial-gradient(ellipse_75%_65%_at_85%_90%,var(--section-glow-cool),transparent)] opacity-75 dark:opacity-95" />
-          <svg viewBox="0 0 1200 700" preserveAspectRatio="none" fill="none" className="absolute inset-0 hidden size-full opacity-55 md:block">
+          <svg viewBox="0 0 1200 700" preserveAspectRatio="none" fill="none" strokeLinecap="round" strokeLinejoin="round" className="absolute inset-0 hidden size-full opacity-50 md:block">
             <defs>
               <linearGradient id="ab-beam" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stopColor="#ff7200" stopOpacity="0" />
-                <stop offset="0.45" stopColor="#ffb000" stopOpacity="0.34" />
-                <stop offset="0.75" stopColor="#7a8bff" stopOpacity="0.2" />
+                <stop offset="0.45" stopColor="#ffb000" stopOpacity="0.32" />
+                <stop offset="0.78" stopColor="#3b82f6" stopOpacity="0.2" />
                 <stop offset="1" stopColor="#ff5a00" stopOpacity="0" />
               </linearGradient>
             </defs>
-            <line x1="-80" y1="540" x2="720" y2="-60" stroke="url(#ab-beam)" strokeWidth="1" />
-            <line x1="180" y1="740" x2="980" y2="40" stroke="url(#ab-beam)" strokeWidth="0.75" />
-            <line x1="420" y1="740" x2="1220" y2="120" stroke="url(#ab-beam)" strokeWidth="0.6" />
+            <path d="M-80 540 C260 390, 480 180, 760 -40" stroke="url(#ab-beam)" strokeWidth="1" />
+            <path d="M180 720 C440 520, 700 320, 1040 40" stroke="url(#ab-beam)" strokeWidth="0.75" />
+            <path d="M850 560 Q980 290 1110 560 Q980 584 850 560 Z" stroke="url(#ab-beam)" strokeOpacity="0.4" strokeWidth="1" />
           </svg>
-          <GlassPrism className="absolute -start-40 -bottom-24 w-[34rem] opacity-25 max-lg:hidden" />
+          <GlassPrism className="absolute -start-40 -bottom-24 w-[34rem] opacity-20 max-lg:hidden" />
           <span className="prism-seam absolute inset-x-[15%] bottom-0 h-px opacity-50" />
         </div>
       )
@@ -31,14 +31,27 @@ export const SectionBackdrop = memo(function SectionBackdrop({ variant }: { vari
     case 'team':
       return (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
-          <div className="absolute start-0 -top-28 h-[32rem] w-[min(42rem,100vw)] bg-[radial-gradient(closest-side,var(--section-glow-warm),transparent)] opacity-85 dark:opacity-100" />
-          <div className="absolute end-0 -bottom-28 h-[32rem] w-[min(38rem,100vw)] bg-[radial-gradient(closest-side,var(--section-glow-cool),transparent)] opacity-75 dark:opacity-95" />
-          <div className="absolute end-[22%] top-1/2 size-[28rem] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,var(--section-glow-amber),transparent)] opacity-65 max-md:hidden dark:opacity-95" />
-          <svg viewBox="0 0 1200 720" fill="none" className="absolute inset-0 hidden size-full opacity-45 md:block">
-            <circle cx="960" cy="230" r="240" className="stroke-line-strong" strokeDasharray="4 8" />
-            <circle cx="960" cy="230" r="365" className="stroke-line" />
-            <circle cx="210" cy="560" r="195" className="stroke-accent/22" />
-            <circle cx="210" cy="560" r="275" className="stroke-indigo-400/18" strokeDasharray="2 10" />
+          <div className="absolute start-0 -top-24 h-[26rem] w-[min(36rem,100vw)] bg-[radial-gradient(closest-side,var(--section-glow-warm),transparent)] opacity-80 dark:opacity-95" />
+          <div className="absolute end-0 -bottom-24 h-[26rem] w-[min(32rem,100vw)] bg-[radial-gradient(closest-side,var(--section-glow-cool),transparent)] opacity-65 dark:opacity-90" />
+          <svg
+            viewBox="0 0 1200 680"
+            preserveAspectRatio="xMidYMin slice"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="absolute inset-x-0 top-0 hidden h-[24rem] w-full opacity-40 md:block lg:h-[28rem]"
+          >
+            <defs>
+              <linearGradient id="tm-prism-axis" x1="0" y1="0" x2="1" y2="0.6">
+                <stop offset="0" stopColor="#ff7628" stopOpacity="0" />
+                <stop offset="0.35" stopColor="#ff7628" stopOpacity="0.4" />
+                <stop offset="0.68" stopColor="#f59a48" stopOpacity="0.26" />
+                <stop offset="1" stopColor="#3b82f6" stopOpacity="0.22" />
+              </linearGradient>
+            </defs>
+            <path d="M180 520 Q410 110 640 520 Q410 554 180 520 Z" stroke="url(#tm-prism-axis)" strokeWidth="0.95" />
+            <path d="M475 130 Q760 565 1045 130 Q760 98 475 130 Z" stroke="url(#tm-prism-axis)" strokeOpacity="0.52" strokeWidth="0.85" />
+            <path d="M60 220 Q600 185 1140 220" stroke="url(#tm-prism-axis)" strokeOpacity="0.32" strokeDasharray="4 9" />
           </svg>
           <span className="prism-seam absolute inset-x-[15%] bottom-0 h-px opacity-45" />
         </div>
@@ -117,20 +130,20 @@ export const SectionBackdrop = memo(function SectionBackdrop({ variant }: { vari
 
             {/* Bottom-start large cropped filled + outlined interlocking PRISM4 triangles */}
             <polygon points="-120,540 285,95 495,540" fill="url(#ft-tri-orange)" stroke="url(#ft-stroke-warm)" strokeWidth="1.25" />
-            <g className="prism-ambient-float">
+            <g>
               <polygon points="-25,540 265,205 425,540" stroke="#ffb000" strokeOpacity="0.34" strokeWidth="1" />
               <line x1="285" y1="95" x2="195" y2="540" stroke="#ff7a1a" strokeOpacity="0.24" strokeWidth="0.9" />
             </g>
 
             {/* Top-end inverted partially cropped prism wedge */}
             <polygon points="1030,-40 1510,-40 1285,390" fill="url(#ft-tri-amber)" stroke="url(#ft-stroke-warm)" strokeWidth="1.2" />
-            <g className="prism-ambient-float-reverse">
+            <g>
               <polygon points="940,485 1170,185 1410,485" stroke="#ff6a16" strokeOpacity="0.36" strokeWidth="1.15" />
               <polygon points="1035,445 1170,265 1305,445" stroke="#ffb000" strokeOpacity="0.22" strokeWidth="0.9" />
             </g>
 
             {/* Refined angled architectural rectangles & diagonal beams */}
-            <g className="prism-ambient-float">
+            <g>
               <rect x="545" y="32" width="128" height="128" rx="6" transform="rotate(28 609 96)" fill="url(#ft-rect-glass)" stroke="url(#ft-stroke-warm)" strokeWidth="0.95" />
               <rect x="772" y="310" width="88" height="88" rx="4" transform="rotate(-24 816 354)" stroke="#ffb000" strokeOpacity="0.26" strokeWidth="0.95" />
               <polygon points="640,425 715,295 790,425" stroke="url(#ft-stroke-warm)" strokeOpacity="0.45" strokeWidth="1" />

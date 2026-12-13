@@ -19,11 +19,14 @@ export function ThemeToggle({ className }: { className?: string }) {
         'group relative inline-flex size-11 shrink-0 items-center justify-center rounded-xl lg:size-10',
         'border-line-strong/80 bg-surface/85 dark:bg-surface-raised/80 text-fg-muted border shadow-[inset_0_1px_0_rgb(255_255_255/0.12)]',
         'transition-[color,border-color,background-color,transform] duration-200 active:scale-95 motion-reduce:transition-none motion-reduce:transform-none',
-        isDark ? 'hover:border-accent/45 hover:bg-accent/10 hover:text-accent-text' : 'hover:border-[var(--header-blue)]/40 hover:bg-[var(--header-blue)]/8 hover:text-[var(--header-blue)]',
+        'hover:border-accent/45 hover:bg-accent/10 hover:text-accent-text',
         className,
       )}
     >
-      <span className="relative grid size-[18px] place-items-center transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:rotate-12 motion-reduce:transition-none motion-reduce:transform-none" aria-hidden="true">
+      <span
+        className="relative grid size-[18px] place-items-center transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:rotate-12 motion-reduce:transition-none motion-reduce:transform-none"
+        aria-hidden="true"
+      >
         <SunIcon
           size={18}
           className={cn(

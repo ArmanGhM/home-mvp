@@ -37,8 +37,8 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
         aria-hidden="true"
         onClick={onClose}
         className={cn(
-          'bg-canvas/70 fixed inset-0 z-0 transition-opacity duration-200 motion-reduce:transition-none',
-          open ? 'pointer-events-auto visible opacity-100 backdrop-blur-[6px]' : 'pointer-events-none invisible opacity-0',
+          'bg-canvas/85 fixed inset-0 z-0 transition-opacity duration-200 motion-reduce:transition-none',
+          open ? 'pointer-events-auto visible opacity-100' : 'pointer-events-none invisible opacity-0',
         )}
       />
 
@@ -47,7 +47,7 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
         ref={panelRef}
         aria-hidden={!open}
         className={cn(
-          'pointer-events-none absolute inset-x-[var(--spacing-gutter)] top-full z-10 origin-top pt-3 transition-[opacity,transform,visibility] duration-250 ease-[var(--ease-out-expo)] will-change-transform motion-reduce:transition-none motion-reduce:transform-none',
+          'pointer-events-none absolute inset-x-3 top-full z-10 origin-top pt-2.5 transition-[opacity,transform,visibility] duration-250 ease-[var(--ease-out-expo)] will-change-transform motion-reduce:transition-none motion-reduce:transform-none',
           open ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible -translate-y-2.5 scale-[0.985] opacity-0',
         )}
       >
@@ -113,7 +113,7 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
 
           <div className="border-line/70 relative z-10 mt-4 flex flex-wrap items-center justify-between gap-4 border-t pt-4">
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold text-[var(--header-blue)]">{t.hero.visualLabels.studio}</p>
+              <p className="text-accent-text text-[11px] font-semibold tracking-wider uppercase">{t.hero.visualLabels.studio}</p>
               <p className="text-fg-muted mt-0.5 text-xs font-medium">{t.hero.visualLabels.vision}</p>
             </div>
             <Button to="/#contact" size="sm" withArrow onClick={onClose} className="shrink-0 whitespace-nowrap">

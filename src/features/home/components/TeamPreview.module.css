@@ -1,0 +1,483 @@
+/* ============================================================================
+ * PRISM4 Home TeamPreview — Collective Four-Package Hub + Connected 4-Member Stage
+ * Responsive architecture across every viewport:
+ * - Mobile (<600px): Soft-rounded Four-Package Hub + snap-x carousel synced 2 ways
+ * - Small Tablet (600px–767px): Full-width Four-Package Hub + 2x2 connected quartet
+ * - Tablet (768px–1023px): Editorial 2-col split (Studio Hub + Active Spotlight | 2x2 Quartet)
+ * - Desktop (>=1024px): 12-col Four-Package Canopy flowing into 4-col balanced gallery
+ * ============================================================================ */
+
+.sectionLayout {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sectionLayout {
+    display: grid;
+    grid-template-columns: minmax(16.75rem, 0.45fr) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sectionLayout {
+    gap: 1.5rem;
+  }
+}
+
+/* ============================================================================
+ * "همیار چهارپک · همگرایی چهار پکیج" (Four-Package Collective Hub)
+ * ============================================================================ */
+
+.collectiveHub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.05rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--line-strong);
+  background:
+    radial-gradient(ellipse 90% 52% at 15% 0%, rgb(233 99 32 / 0.085), transparent 72%),
+    radial-gradient(ellipse 75% 48% at 92% 100%, rgb(37 99 235 / 0.055), transparent 72%),
+    color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+:global(.dark) .collectiveHub {
+  background:
+    radial-gradient(ellipse 90% 52% at 15% 0%, rgb(255 118 40 / 0.14), transparent 72%),
+    radial-gradient(ellipse 75% 48% at 92% 100%, rgb(59 130 246 / 0.085), transparent 72%),
+    color-mix(in srgb, var(--surface) 88%, transparent);
+}
+
+.collectiveHub::before {
+  content: '';
+  position: absolute;
+  inset-inline: 1.75rem;
+  top: 0;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(233 99 32 / 0.72) 28%,
+    rgb(245 154 72 / 0.64) 62%,
+    rgb(59 130 246 / 0.4) 85%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .collectiveHub {
+    border-radius: 1.75rem;
+    padding: 1.25rem;
+    gap: 1.05rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .collectiveHub {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.2fr);
+    align-items: stretch;
+    gap: 1.45rem;
+    padding: 1.35rem 1.5rem;
+  }
+}
+
+.hubIntroPane {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.hubHeaderRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.hubEyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.hubHeading {
+  margin-top: 0.35rem;
+  font-size: clamp(1.06rem, 0.94rem + 0.42vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--fg);
+}
+
+.hubSummary {
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  line-height: 1.72;
+  color: var(--fg-muted);
+}
+
+/* Interactive 4-Package Selector List (<ol>) */
+.rosterPane {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .rosterPane {
+    border-top: 1px solid var(--line);
+    padding-top: 0.8rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .rosterPane {
+    border-top: 1px solid var(--line);
+    padding-top: 0.8rem;
+  }
+}
+
+.rosterHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+}
+
+.rosterLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--fg-subtle);
+}
+
+.rosterMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
+.rosterGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+@media (min-width: 600px) and (max-width: 767px) {
+  .rosterGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .rosterGrid {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rosterGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+.rosterItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0.58rem 0.65rem;
+  border-radius: 1.05rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-raised) 68%, transparent);
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    transform 220ms var(--ease-out-expo),
+    box-shadow 200ms ease;
+}
+
+@media (min-width: 600px) {
+  .rosterItem {
+    padding: 0.65rem 0.75rem;
+    border-radius: 1.15rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .rosterItem {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.42rem 0.5rem 0.42rem 0.65rem;
+    border-radius: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rosterItem {
+    padding: 0.8rem 0.9rem;
+    border-radius: 1.25rem;
+  }
+}
+
+.rosterItem[data-active='true'],
+.rosterItem:hover {
+  border-color: color-mix(in srgb, var(--pkg-accent, var(--accent)) 56%, transparent);
+  background:
+    radial-gradient(
+      ellipse 85% 70% at 10% 0%,
+      color-mix(in srgb, var(--pkg-accent, var(--accent)) 14%, transparent),
+      transparent 72%
+    ),
+    color-mix(in srgb, var(--surface) 95%, transparent);
+  box-shadow: 0 10px 24px -18px
+    color-mix(in srgb, var(--pkg-accent, var(--accent)) 42%, transparent);
+}
+
+.rosterSelectBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.4rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .rosterSelectBtn {
+    width: auto;
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    gap: 0.55rem;
+  }
+}
+
+.rosterProfileLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--fg);
+  border-radius: 0.75rem;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .rosterProfileLink {
+    width: 2.25rem;
+    height: 2.25rem;
+    color: var(--fg-muted);
+    background: color-mix(in srgb, var(--surface) 75%, transparent);
+    border: 1px solid var(--line);
+  }
+}
+
+.rosterProfileLink:hover {
+  color: var(--accent-text);
+}
+
+/* Live Active Package Spotlight Card inside <aside> */
+.spotlightPanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 1.3rem;
+  border: 1px solid color-mix(in srgb, var(--pkg-accent, var(--accent)) 36%, var(--line));
+  background:
+    radial-gradient(
+      ellipse 85% 65% at 0% 0%,
+      color-mix(in srgb, var(--pkg-accent, var(--accent)) 12%, transparent),
+      transparent 74%
+    ),
+    color-mix(in srgb, var(--surface-raised) 76%, transparent);
+}
+
+@media (max-width: 599px) {
+  .spotlightPanel {
+    order: 3;
+    padding: 0.8rem 0.85rem;
+    border-radius: 1.2rem;
+  }
+}
+
+.spotlightTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.spotlightCounts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+ * Connected Optical Convergence & 4-Member Exhibition Stage
+ * ============================================================================ */
+
+.stageColumn {
+  position: relative;
+  min-width: 0;
+}
+
+.stageConvergenceSvg {
+  pointer-events: none;
+  display: none;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .stageConvergenceSvg {
+    display: block;
+    position: absolute;
+    inset: 4% 5%;
+    z-index: -1;
+    width: 90%;
+    height: 92%;
+    opacity: 0.78;
+  }
+}
+
+@media (min-width: 1024px) {
+  .stageConvergenceSvg {
+    display: block;
+    position: absolute;
+    inset-inline: 2%;
+    top: -1.55rem;
+    z-index: -1;
+    width: 96%;
+    height: 3.5rem;
+    opacity: 0.85;
+  }
+}
+
+.memberList {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 0.85rem;
+  margin-inline: calc(var(--spacing-gutter, 1rem) * -1);
+  padding-inline: var(--spacing-gutter, 1rem);
+  padding-block: 0.25rem 0.5rem;
+  min-width: 0;
+}
+
+.memberItem {
+  min-width: 0;
+  width: min(76vw, 17.5rem);
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  transition: transform 240ms var(--ease-out-expo);
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .memberList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.95rem;
+    overflow: visible;
+    scroll-snap-type: none;
+    margin-inline: 0;
+    padding-inline: 0;
+    padding-block: 0;
+  }
+
+  .memberItem {
+    width: auto;
+    flex-shrink: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .memberList {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.2rem;
+    overflow: visible;
+    scroll-snap-type: none;
+    margin-inline: 0;
+    padding-inline: 0;
+    padding-block: 0;
+  }
+
+  .memberItem {
+    width: auto;
+    flex-shrink: 1;
+  }
+}
+
+.memberItem[data-highlighted='true'] :global(.canonical-member-card) {
+  border-radius: 1.35rem;
+  box-shadow:
+    0 0 0 1.5px rgb(233 99 32 / 0.58),
+    0 18px 36px -20px rgb(233 99 32 / 0.34);
+}
+
+.mobileSwipeHint {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--fg-subtle);
+}
+
+@media (min-width: 600px) {
+  .mobileSwipeHint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memberItem,
+  .rosterItem {
+    transition: none;
+  }
+}

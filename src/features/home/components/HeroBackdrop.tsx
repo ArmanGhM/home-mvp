@@ -88,8 +88,8 @@ function DesktopGeometry({ uid }: { uid: string }) {
         <rect x="44" y="534" width="128" height="4" rx="1" fill={`url(#${uid}-d-blue)`} />
       </svg>
 
-      {/* Lightweight GPU Counter-Parallax & Restrained Ambient Drift (Desktop High-Tier Only) */}
-      <div className="prism-ambient-float absolute inset-0 size-full">
+      {/* Lightweight GPU Counter-Parallax (Desktop High-Tier Only) */}
+      <div className="absolute inset-0 size-full">
         <svg
           viewBox="0 0 1440 780"
           preserveAspectRatio="xMidYMid slice"
@@ -104,7 +104,7 @@ function DesktopGeometry({ uid }: { uid: string }) {
           <line x1="654" y1="68" x2="1068" y2="44" stroke="#ff8533" strokeOpacity="0.2" strokeWidth="0.75" />
         </svg>
       </div>
-      <div className="prism-ambient-float-reverse absolute inset-0 size-full">
+      <div className="absolute inset-0 size-full">
         <svg
           viewBox="0 0 1440 780"
           preserveAspectRatio="xMidYMid slice"

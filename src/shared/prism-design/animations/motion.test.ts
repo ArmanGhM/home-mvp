@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { buildRevealVariants, computeNewBatchDelay, getDirectionalOffset, getMotionCapabilities } from './presets'
+import {
+  buildRevealVariants,
+  computeNewBatchDelay,
+  getDirectionalOffset,
+  getMotionCapabilities,
+} from './presets'
 
 describe('PRISM4 motion system helpers', () => {
   it('disables ambient, parallax, and hover lift for reducedMotion and lite tier', () => {

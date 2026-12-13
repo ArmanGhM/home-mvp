@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { routes } from '../../../app/router/routes'
 import { members } from '../../../shared/data/members'
+import { getProjectDossier } from '../../../shared/data/project-details'
 import { projects } from '../../../shared/data/projects'
 import { DesignProviders } from '../../../shared/prism-design/layouts/DesignProviders'
 import type { Project } from '../../../shared/types/content'
@@ -31,6 +32,19 @@ beforeEach(() => {
     removeEventListener: vi.fn(),
     dispatchEvent: vi.fn(() => true),
   }))
+  if (typeof IntersectionObserver === 'undefined') {
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+        takeRecords() {
+          return []
+        }
+      },
+    )
+  }
 })
 
 afterEach(() => {
@@ -45,8 +59,9 @@ afterEach(() => {
 })
 
 describe('ProjectDetailPage', () => {
-  it('displays all Sam Market project details, creator link, tags, and live/repo links while omitting development stages and problem/solution/review sections', () => {
+  it('renders comprehensive Sam Market dossier sections, preview lightbox, stack explanations, and verified links', () => {
     const samMarket = projects[0]
+    const dossier = getProjectDossier(samMarket)
     const creator = members.find((m) => m.id === samMarket.memberIds[0])
     expect(samMarket).toBeDefined()
     expect(creator).toBeDefined()
@@ -55,21 +70,35 @@ describe('ProjectDetailPage', () => {
     const main = screen.getByRole('main')
 
     expect(main.querySelector('h1')?.textContent).toBe(samMarket.title)
-    expect(main.textContent).toContain('نمونه‌کار')
+    expect(main.textContent).toContain(dossier.category.fa)
+    expect(main.textContent).toContain(dossier.deliveryStatus.fa)
     expect(main.textContent).toContain(samMarket.summary)
 
-    expect(main.textContent).not.toContain('مراحل توسعه')
-    expect(main.querySelector('#project-development-stages')).toBeNull()
-    for (const stage of samMarket.learnings) {
-      expect(main.textContent).not.toContain(stage)
+    for (const id of ['project-overview', 'project-features', 'project-stack', 'project-implementation', 'project-contributors', 'project-metadata']) {
+      expect(main.querySelector(`#${id}`)).not.toBeNull()
     }
 
-    expect(main.textContent).toContain(creator!.name)
+    expect(main.textContent).toContain(dossier.overview.purposeAndNeed.fa)
+    expect(main.textContent).toContain(dossier.overview.audienceAndUseCase.fa)
+    expect(main.textContent).toContain(dossier.overview.distinctiveHighlight.fa)
+    expect(main.textContent).toContain(dossier.features[0]?.title.fa)
+    expect(main.textContent).toContain(dossier.implementation.architecture.fa)
+    expect(main.textContent).toContain(dossier.contributorRoles[creator!.id]?.fa)
+    expect(main.textContent).not.toContain('مراحل توسعه')
+
     expect(main.querySelector(`a[href="/team/${encodeURIComponent(creator!.slug)}"]`)).not.toBeNull()
+    expect(main.querySelector(`a[href="/projects?member=${encodeURIComponent(creator!.slug)}"]`)).not.toBeNull()
 
     for (const tag of samMarket.tags) {
-      expect(main.textContent).toContain(tag)
+      expect(main.querySelector(`a[href="/projects?tag=${encodeURIComponent(tag)}"]`)).not.toBeNull()
+      expect(main.textContent).toContain(dossier.technologiesExplained[tag]?.fa)
     }
+
+    const inspectButton = screen.getByRole('button', { name: /بزرگ‌نمایی پیش‌نمایش/ })
+    fireEvent.click(inspectButton)
+    expect(screen.getByRole('dialog')).toBeDefined()
+    fireEvent.keyDown(window, { key: 'Escape' })
+    expect(screen.queryByRole('dialog')).toBeNull()
 
     const liveLink = main.querySelector<HTMLAnchorElement>(`a[href="${samMarket.links.live}"]`)
     const repoLink = main.querySelector<HTMLAnchorElement>(`a[href="${samMarket.links.repository}"]`)
@@ -77,24 +106,34 @@ describe('ProjectDetailPage', () => {
     expect(repoLink).not.toBeNull()
     expect(liveLink?.getAttribute('target')).toBe('_blank')
     expect(repoLink?.getAttribute('target')).toBe('_blank')
-
-    expect(main.textContent).not.toContain(samMarket.problem)
-    expect(main.textContent).not.toContain(samMarket.solution)
-    expect(main.textContent).not.toContain('شرح مسئله')
-    expect(main.textContent).not.toContain('حل مسئله')
-    expect(main.textContent).not.toContain('مرور مسئله')
     expect(container.querySelector('a[href="/projects"]')).not.toBeNull()
   })
 
-  it('renders another project record dynamically with bespoke specimen artwork and without development stages', () => {
+  it('renders schematic specimen artwork and honest missing-source transparency notes for projects without screenshots', () => {
+    const kargah = projects.find((item) => item.id === 'kargah')
+    expect(kargah).toBeDefined()
+    const dossier = getProjectDossier(kargah!)
+
+    const { container } = renderProjectRoute('/projects/kargah', 'en')
+    const main = screen.getByRole('main')
+
+    expect(main.textContent).toContain('PRISM4 Schematic View')
+    expect(main.textContent).toContain(dossier.overview.introduction.en)
+    expect(main.textContent).toContain(dossier.visualPresentation.caption.en)
+    expect(main.textContent).toContain('Recorded Scope & Missing Source Artifacts')
+    expect(main.textContent).toContain(dossier.sourceGapsNote?.en)
+    expect(container.querySelector('figure svg')).not.toBeNull()
+  })
+
+  it('builds a dynamic fallback dossier for custom uncataloged project fixtures', () => {
     window.localStorage.setItem('prism4-lang', 'en')
     const customProject: Project = {
       id: 'prism-telemetry',
       title: 'PRISM Telemetry Console',
       summary: 'A dynamic observability dashboard for distributed frontend telemetry.',
-      problem: 'Problem statement text that must stay hidden.',
-      solution: 'Solution text that must stay hidden.',
-      learnings: ['Configured event ingestion pipeline', 'Built real-time metrics filtering'],
+      problem: 'Frontend teams lacked unified per-route client timing visibility.',
+      solution: 'Aggregated structured browser metrics into typed queryable tables.',
+      learnings: ['Event ingestion pipeline', 'Real-time metrics filtering'],
       tags: ['TypeScript', 'Vite', 'Vitest'],
       memberIds: ['armin-panahi'],
       links: {
@@ -112,21 +151,19 @@ describe('ProjectDetailPage', () => {
     )
 
     expect(container.querySelector('h1')?.textContent).toBe('PRISM Telemetry Console')
-    expect(container.textContent).toContain('Selected Work')
+    expect(container.textContent).toContain('Cataloged Project')
     expect(container.textContent).toContain(customProject.summary)
+    expect(container.textContent).toContain(customProject.problem)
+    expect(container.textContent).toContain(customProject.solution)
+    expect(container.textContent).toContain('Event ingestion pipeline')
     expect(container.textContent).not.toContain('Development stages')
-    expect(container.textContent).not.toContain('Configured event ingestion pipeline')
-    expect(container.textContent).not.toContain('Built real-time metrics filtering')
-    expect(container.querySelector('svg')).not.toBeNull()
+    expect(container.querySelector('figure svg')).not.toBeNull()
     expect(container.textContent).toContain('Armin Panahi')
     expect(container.querySelector('a[href="/team/armin-panahi"]')).not.toBeNull()
     expect(container.textContent).toContain('TypeScript')
     expect(container.textContent).toContain('Vitest')
     expect(container.querySelector('a[href="https://example.com/telemetry"]')).not.toBeNull()
     expect(container.querySelector('a[href="https://github.com/example/telemetry"]')).not.toBeNull()
-    expect(container.textContent).not.toContain('Problem statement text that must stay hidden.')
-    expect(container.textContent).not.toContain('Solution text that must stay hidden.')
-    expect(container.textContent).not.toContain('سام مارکت')
   })
 
   it('renders NotFoundPage for unknown project IDs', () => {

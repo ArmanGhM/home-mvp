@@ -197,111 +197,111 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
     <LazyMotion features={motionFeatures}>
       <MotionConfig reducedMotion="user">
         <form action={FORMSPREE_ENDPOINT} method="POST" noValidate onSubmit={handleSubmit} aria-label={f.label} aria-busy={status === 'sending'} className={styles.form}>
-      <div className={styles.rowTwo}>
-        <Field id="name" label={f.name} error={fieldError('name')}>
-          <input
-            ref={nameRef}
-            id="name"
-            name="name"
-            type="text"
-            dir="auto"
-            autoComplete="name"
-            required
-            disabled={status === 'sending'}
-            placeholder={f.namePlaceholder}
-            value={values.name}
-            onChange={update('name')}
-            aria-invalid={Boolean(fieldError('name'))}
-            aria-describedby={describe('name')}
-            className={styles.input}
-          />
-        </Field>
+          <div className={styles.rowTwo}>
+            <Field id="name" label={f.name} error={fieldError('name')}>
+              <input
+                ref={nameRef}
+                id="name"
+                name="name"
+                type="text"
+                dir="auto"
+                autoComplete="name"
+                required
+                disabled={status === 'sending'}
+                placeholder={f.namePlaceholder}
+                value={values.name}
+                onChange={update('name')}
+                aria-invalid={Boolean(fieldError('name'))}
+                aria-describedby={describe('name')}
+                className={styles.input}
+              />
+            </Field>
 
-        <Field id="email" label={f.email} error={fieldError('email')}>
-          <input
-            ref={emailRef}
-            id="email"
-            name="email"
-            type="email"
-            dir="ltr"
-            autoComplete="email"
-            required
-            disabled={status === 'sending'}
-            placeholder={f.emailPlaceholder}
-            value={values.email}
-            onChange={update('email')}
-            aria-invalid={Boolean(fieldError('email'))}
-            aria-describedby={describe('email')}
-            className={styles.input}
-          />
-        </Field>
-      </div>
+            <Field id="email" label={f.email} error={fieldError('email')}>
+              <input
+                ref={emailRef}
+                id="email"
+                name="email"
+                type="email"
+                dir="ltr"
+                autoComplete="email"
+                required
+                disabled={status === 'sending'}
+                placeholder={f.emailPlaceholder}
+                value={values.email}
+                onChange={update('email')}
+                aria-invalid={Boolean(fieldError('email'))}
+                aria-describedby={describe('email')}
+                className={styles.input}
+              />
+            </Field>
+          </div>
 
-      <Field id="subject" label={f.subject} error={fieldError('subject')}>
-        <input
-          ref={subjectRef}
-          id="subject"
-          name="subject"
-          type="text"
-          dir="auto"
-          required
-          disabled={status === 'sending'}
-          placeholder={f.subjectPlaceholder}
-          value={values.subject}
-          onChange={update('subject')}
-          aria-invalid={Boolean(fieldError('subject'))}
-          aria-describedby={describe('subject')}
-          className={styles.input}
-        />
-      </Field>
+          <Field id="subject" label={f.subject} error={fieldError('subject')}>
+            <input
+              ref={subjectRef}
+              id="subject"
+              name="subject"
+              type="text"
+              dir="auto"
+              required
+              disabled={status === 'sending'}
+              placeholder={f.subjectPlaceholder}
+              value={values.subject}
+              onChange={update('subject')}
+              aria-invalid={Boolean(fieldError('subject'))}
+              aria-describedby={describe('subject')}
+              className={styles.input}
+            />
+          </Field>
 
-      <Field id="message" label={f.message} meta={charCountLabel} error={fieldError('message')}>
-        <textarea
-          ref={messageRef}
-          id="message"
-          name="message"
-          rows={3}
-          dir="auto"
-          required
-          disabled={status === 'sending'}
-          placeholder={f.messagePlaceholder}
-          value={values.message}
-          onChange={update('message')}
-          aria-invalid={Boolean(fieldError('message'))}
-          aria-describedby={describe('message')}
-          className={`${styles.input} ${styles.textarea}`}
-        />
-      </Field>
+          <Field id="message" label={f.message} meta={charCountLabel} error={fieldError('message')}>
+            <textarea
+              ref={messageRef}
+              id="message"
+              name="message"
+              rows={3}
+              dir="auto"
+              required
+              disabled={status === 'sending'}
+              placeholder={f.messagePlaceholder}
+              value={values.message}
+              onChange={update('message')}
+              aria-invalid={Boolean(fieldError('message'))}
+              aria-describedby={describe('message')}
+              className={`${styles.input} ${styles.textarea}`}
+            />
+          </Field>
 
-      <div className={styles.actions}>
-        <div className="max-[420px]:w-full">
-          <Button type="submit" size="md" withArrow={status !== 'sending'} disabled={status === 'sending'} className={`${styles.submit} ${pageStyles.gradientPrimaryBtn}`}>
-            {status === 'sending' ? (
-              <span className="inline-flex items-center gap-2">
-                <span aria-hidden="true" className={pageStyles.spinner} />
-                <span>{f.sending}</span>
-              </span>
-            ) : (
-              f.submit
-            )}
-          </Button>
-        </div>
-      </div>
+          <div className={styles.actions}>
+            <div className="max-[420px]:w-full">
+              <Button type="submit" size="md" withArrow={status !== 'sending'} disabled={status === 'sending'} className={`${styles.submit} ${pageStyles.gradientPrimaryBtn}`}>
+                {status === 'sending' ? (
+                  <span className="inline-flex items-center gap-2">
+                    <span aria-hidden="true" className={pageStyles.spinner} />
+                    <span>{f.sending}</span>
+                  </span>
+                ) : (
+                  f.submit
+                )}
+              </Button>
+            </div>
+          </div>
 
-      <output aria-live="polite" className={styles.statusRegion}>
-        <FormStatus
-          status={status}
-          successTitle={f.sentTitle}
-          successBody={f.sentResult}
-          errorTitle={f.errorTitle}
-          errorBody={serverErrorMessage ?? f.error}
-          retryLabel={f.retry}
-          resetLabel={f.sendAnother}
-          onRetry={() => void executeSubmit()}
-          onReset={handleReset}
-        />
-      </output>
-    </form>
+          <output aria-live="polite" className={styles.statusRegion}>
+            <FormStatus
+              status={status}
+              successTitle={f.sentTitle}
+              successBody={f.sentResult}
+              errorTitle={f.errorTitle}
+              errorBody={serverErrorMessage ?? f.error}
+              retryLabel={f.retry}
+              resetLabel={f.sendAnother}
+              onRetry={() => void executeSubmit()}
+              onReset={handleReset}
+            />
+          </output>
+        </form>
       </MotionConfig>
     </LazyMotion>
   )

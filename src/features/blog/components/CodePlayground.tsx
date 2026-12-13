@@ -303,132 +303,134 @@ function CodePlaygroundRunner({ example, english, theme }: CodePlaygroundProps) 
             </div>
           </header>
 
-      <div className={styles.editorShell}>
-        <div className={styles.gutter} aria-hidden="true">
-          {Array.from({ length: lineCount }, (_, idx) => (
-            <span key={idx}>{idx + 1}</span>
-          ))}
-        </div>
+          <div className={styles.editorShell}>
+            <div className={styles.gutter} aria-hidden="true">
+              {Array.from({ length: lineCount }, (_, idx) => (
+                <span key={idx}>{idx + 1}</span>
+              ))}
+            </div>
 
-        <div className={styles.codeStack}>
-          <pre ref={highlightRef} aria-hidden="true" className={styles.highlightLayer}>
-            {tokenizedLines.map((line, lIdx) => (
-              <span key={lIdx}>
-                {line.map((tok, tIdx) => (
-                  <span key={tIdx} className={TOKEN_CLASSES[tok.kind]}>
-                    {tok.text}
+            <div className={styles.codeStack}>
+              <pre ref={highlightRef} aria-hidden="true" className={styles.highlightLayer}>
+                {tokenizedLines.map((line, lIdx) => (
+                  <span key={lIdx}>
+                    {line.map((tok, tIdx) => (
+                      <span key={tIdx} className={TOKEN_CLASSES[tok.kind]}>
+                        {tok.text}
+                      </span>
+                    ))}
+                    {lIdx < tokenizedLines.length - 1 ? '\n' : ''}
                   </span>
                 ))}
-                {lIdx < tokenizedLines.length - 1 ? '\n' : ''}
-              </span>
-            ))}
-          </pre>
+              </pre>
 
-          <textarea
-            ref={textareaRef}
-            aria-label={english ? `Editable code for ${title}` : `ویرایشگر کد برای ${title}`}
-            value={code}
-            onChange={(event) => setCode(event.target.value)}
-            onScroll={syncScroll}
-            spellCheck={false}
-            autoCapitalize="off"
-            autoComplete="off"
-            autoCorrect="off"
-            className={styles.editorInput}
-          />
-        </div>
-      </div>
-
-      {isPreviewMode ? (
-        <div className={`${styles.panelsGrid} ${styles.panelsGridDual}`}>
-          <div className={styles.previewPane}>
-            <div className={styles.paneHeader}>
-              <span>{english ? 'Live preview' : 'پیش نمایش زنده'}</span>
-              <span>{hasRun ? (english ? 'Sandboxed iframe' : 'محیط ایزوله') : english ? 'Press Run Code' : 'دکمه اجرا را بزنید'}</span>
+              <textarea
+                ref={textareaRef}
+                aria-label={english ? `Editable code for ${title}` : `ویرایشگر کد برای ${title}`}
+                value={code}
+                onChange={(event) => setCode(event.target.value)}
+                onScroll={syncScroll}
+                spellCheck={false}
+                autoCapitalize="off"
+                autoComplete="off"
+                autoCorrect="off"
+                className={styles.editorInput}
+              />
             </div>
-            {hasRun && srcDoc ? (
-              <iframe key={sandboxKey} ref={iframeRef} title={english ? `Live preview: ${title}` : `پیش نمایش: ${title}`} sandbox="allow-scripts" srcDoc={srcDoc} className={styles.previewFrame} />
-            ) : (
-              <div className={styles.consoleBody}>
-                <p className={styles.consolePlaceholder}>{english ? 'Click "Run Code" to render the live HTML/CSS/JS output safely.' : 'برای مشاهده خروجی HTML/CSS/JS روی «اجرای کد» کلیک کنید.'}</p>
+          </div>
+
+          {isPreviewMode ? (
+            <div className={`${styles.panelsGrid} ${styles.panelsGridDual}`}>
+              <div className={styles.previewPane}>
+                <div className={styles.paneHeader}>
+                  <span>{english ? 'Live preview' : 'پیش نمایش زنده'}</span>
+                  <span>{hasRun ? (english ? 'Sandboxed iframe' : 'محیط ایزوله') : english ? 'Press Run Code' : 'دکمه اجرا را بزنید'}</span>
+                </div>
+                {hasRun && srcDoc ? (
+                  <iframe key={sandboxKey} ref={iframeRef} title={english ? `Live preview: ${title}` : `پیش نمایش: ${title}`} sandbox="allow-scripts" srcDoc={srcDoc} className={styles.previewFrame} />
+                ) : (
+                  <div className={styles.consoleBody}>
+                    <p className={styles.consolePlaceholder}>
+                      {english ? 'Click "Run Code" to render the live HTML/CSS/JS output safely.' : 'برای مشاهده خروجی HTML/CSS/JS روی «اجرای کد» کلیک کنید.'}
+                    </p>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
 
-          <div className={styles.consolePane}>
-            <div className={styles.paneHeader}>
-              <span>{english ? 'Console output' : 'خروجی کنسول'}</span>
-              <span>{logs.length > 0 ? `${logs.length}` : '0'}</span>
+              <div className={styles.consolePane}>
+                <div className={styles.paneHeader}>
+                  <span>{english ? 'Console output' : 'خروجی کنسول'}</span>
+                  <span>{logs.length > 0 ? `${logs.length}` : '0'}</span>
+                </div>
+                <div className={styles.consoleBody} aria-live="polite">
+                  {!hasRun ? (
+                    <p className={styles.consolePlaceholder}>{english ? 'Console output will appear here.' : 'خروجی console.log اینجا نمایش داده می شود.'}</p>
+                  ) : logs.length === 0 ? (
+                    <p className={styles.consolePlaceholder}>
+                      {isRunning ? (english ? 'Executing…' : 'در حال اجرا…') : english ? 'Execution completed with no console output.' : 'اجرا بدون خروجی متنی به پایان رسید.'}
+                    </p>
+                  ) : (
+                    logs.map((entry) => (
+                      <m.div
+                        key={entry.id}
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: PRISM_DURATION.micro, ease: PRISM_EASE }}
+                        className={entry.level === 'error' ? `${styles.logLine} ${styles.logError}` : entry.level === 'warn' ? `${styles.logLine} ${styles.logWarn}` : styles.logLine}
+                      >
+                        <span className={styles.logTag}>{entry.level}</span>
+                        <span>{entry.text}</span>
+                      </m.div>
+                    ))
+                  )}
+                </div>
+              </div>
             </div>
-            <div className={styles.consoleBody} aria-live="polite">
-              {!hasRun ? (
-                <p className={styles.consolePlaceholder}>{english ? 'Console output will appear here.' : 'خروجی console.log اینجا نمایش داده می شود.'}</p>
-              ) : logs.length === 0 ? (
-                <p className={styles.consolePlaceholder}>
-                  {isRunning ? (english ? 'Executing…' : 'در حال اجرا…') : english ? 'Execution completed with no console output.' : 'اجرا بدون خروجی متنی به پایان رسید.'}
-                </p>
-              ) : (
-                logs.map((entry) => (
-                  <m.div
-                    key={entry.id}
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: PRISM_DURATION.micro, ease: PRISM_EASE }}
-                    className={entry.level === 'error' ? `${styles.logLine} ${styles.logError}` : entry.level === 'warn' ? `${styles.logLine} ${styles.logWarn}` : styles.logLine}
-                  >
-                    <span className={styles.logTag}>{entry.level}</span>
-                    <span>{entry.text}</span>
-                  </m.div>
-                ))
+          ) : (
+            <div className={styles.panelsGrid}>
+              {hasRun && srcDoc && (
+                <iframe
+                  key={sandboxKey}
+                  ref={iframeRef}
+                  title={english ? `Execution sandbox: ${title}` : `محیط اجرای ایزوله: ${title}`}
+                  sandbox="allow-scripts"
+                  srcDoc={srcDoc}
+                  className={styles.runnerIframeHidden}
+                />
               )}
+              <div className={styles.consolePane}>
+                <div className={styles.paneHeader}>
+                  <span>{english ? 'Console output' : 'خروجی کنسول'}</span>
+                  <span>{logs.length > 0 ? `${logs.length}` : '0'}</span>
+                </div>
+                <div className={styles.consoleBody} aria-live="polite">
+                  {!hasRun ? (
+                    <p className={styles.consolePlaceholder}>
+                      {english ? 'Edit the snippet above and click "Run Code" to inspect the output.' : 'کد بالا را ویرایش کنید و «اجرای کد» را بزنید تا خروجی را ببینید.'}
+                    </p>
+                  ) : logs.length === 0 ? (
+                    <p className={styles.consolePlaceholder}>
+                      {isRunning ? (english ? 'Executing…' : 'در حال اجرا…') : english ? 'Execution finished with no console output.' : 'اجرا بدون خروجی متنی تمام شد.'}
+                    </p>
+                  ) : (
+                    logs.map((entry) => (
+                      <m.div
+                        key={entry.id}
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: PRISM_DURATION.micro, ease: PRISM_EASE }}
+                        className={entry.level === 'error' ? `${styles.logLine} ${styles.logError}` : entry.level === 'warn' ? `${styles.logLine} ${styles.logWarn}` : styles.logLine}
+                      >
+                        <span className={styles.logTag}>{entry.level}</span>
+                        <span>{entry.text}</span>
+                      </m.div>
+                    ))
+                  )}
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      ) : (
-        <div className={styles.panelsGrid}>
-          {hasRun && srcDoc && (
-            <iframe
-              key={sandboxKey}
-              ref={iframeRef}
-              title={english ? `Execution sandbox: ${title}` : `محیط اجرای ایزوله: ${title}`}
-              sandbox="allow-scripts"
-              srcDoc={srcDoc}
-              className={styles.runnerIframeHidden}
-            />
           )}
-          <div className={styles.consolePane}>
-            <div className={styles.paneHeader}>
-              <span>{english ? 'Console output' : 'خروجی کنسول'}</span>
-              <span>{logs.length > 0 ? `${logs.length}` : '0'}</span>
-            </div>
-            <div className={styles.consoleBody} aria-live="polite">
-              {!hasRun ? (
-                <p className={styles.consolePlaceholder}>
-                  {english ? 'Edit the snippet above and click "Run Code" to inspect the output.' : 'کد بالا را ویرایش کنید و «اجرای کد» را بزنید تا خروجی را ببینید.'}
-                </p>
-              ) : logs.length === 0 ? (
-                <p className={styles.consolePlaceholder}>
-                  {isRunning ? (english ? 'Executing…' : 'در حال اجرا…') : english ? 'Execution finished with no console output.' : 'اجرا بدون خروجی متنی تمام شد.'}
-                </p>
-              ) : (
-                logs.map((entry) => (
-                  <m.div
-                    key={entry.id}
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: PRISM_DURATION.micro, ease: PRISM_EASE }}
-                    className={entry.level === 'error' ? `${styles.logLine} ${styles.logError}` : entry.level === 'warn' ? `${styles.logLine} ${styles.logWarn}` : styles.logLine}
-                  >
-                    <span className={styles.logTag}>{entry.level}</span>
-                    <span>{entry.text}</span>
-                  </m.div>
-                ))
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-    </section>
+        </section>
       </MotionConfig>
     </LazyMotion>
   )

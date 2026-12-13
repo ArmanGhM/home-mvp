@@ -170,18 +170,21 @@ describe('Projects catalog and detail experience', () => {
     expect(enView.router.state.location.search).toBe('?tag=Three.js')
   })
 
-  it('renders every migrated project detail page with creators, stack filter links, and related projects while omitting development stages', () => {
+  it('renders every migrated project detail page with rich dossier sections, contributors, explained stack links, and verified URLs', async () => {
+    const { getProjectDossier } = await import('../../../shared/data/project-details')
     for (const project of projects) {
+      const dossier = getProjectDossier(project)
       const { unmount } = renderRoute(`/projects/${encodeURIComponent(project.id)}`, 'fa')
       const main = screen.getByRole('main')
       expect(main.classList.contains('prism-projects-main')).toBe(true)
       expect(main.classList.contains('container')).toBe(false)
       expect(main.querySelector('h1')?.textContent).toBe(project.title)
       expect(main.textContent).toContain(project.summary)
-
+      expect(main.textContent).toContain(dossier.overview.purposeAndNeed.fa)
+      expect(main.textContent).toContain(dossier.features[0]?.title.fa)
       expect(main.textContent).not.toContain('مراحل توسعه')
       expect(main.textContent).not.toContain('Development stages')
-      expect(main.querySelector('#project-development-stages')).toBeNull()
+
       for (const memberId of project.memberIds) {
         const member = members.find((m) => m.id === memberId)
         expect(member).toBeDefined()
@@ -197,8 +200,6 @@ describe('Projects catalog and detail experience', () => {
         expect(main.querySelector(`a[href="${project.links.live}"]`)).not.toBeNull()
       }
 
-      expect(main.textContent).not.toContain(project.problem)
-      expect(main.textContent).not.toContain(project.solution)
       unmount()
       cleanup()
     }

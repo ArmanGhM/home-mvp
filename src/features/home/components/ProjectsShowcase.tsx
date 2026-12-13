@@ -1,4 +1,4 @@
-import { Fragment, memo, useEffect, useId, useRef, type CSSProperties } from 'react'
+import { Fragment, useEffect, useRef, type CSSProperties } from 'react'
 import { LazyMotion, MotionConfig } from 'motion/react'
 import * as m from 'motion/react-m'
 import { projects as canonicalProjects } from '../../../shared/data/projects'
@@ -62,195 +62,6 @@ function LiveSignalIcon() {
     </svg>
   )
 }
-
-/** Custom lightweight PRISM4 studio refractive prism artwork (replaces heavy/generic decorative visuals). */
-const ProjectsPrismArtwork = memo(function ProjectsPrismArtwork() {
-  const uid = useId().replace(/:/g, '')
-
-  return (
-    <div aria-hidden="true" className={sectionStyles.headerArtwork}>
-      <svg viewBox="0 0 260 156" fill="none" focusable="false" className={sectionStyles.headerArtworkSvg}>
-        <defs>
-          <linearGradient id={`${uid}-art-l`} x1="0.1" y1="0" x2="0.9" y2="1">
-            <stop offset="0" stopColor="#ff6a14" stopOpacity="0.46" />
-            <stop offset="0.65" stopColor="#ff944d" stopOpacity="0.2" />
-            <stop offset="1" stopColor="#ffb35c" stopOpacity="0.04" />
-          </linearGradient>
-          <linearGradient id={`${uid}-art-r`} x1="0.15" y1="0" x2="0.95" y2="1">
-            <stop offset="0" stopColor="#ffb35c" stopOpacity="0.54" />
-            <stop offset="0.55" stopColor="#e96320" stopOpacity="0.28" />
-            <stop offset="1" stopColor="#b84510" stopOpacity="0.06" />
-          </linearGradient>
-          <linearGradient id={`${uid}-art-blue`} x1="0" y1="0.1" x2="1" y2="0.9">
-            <stop offset="0" stopColor="#3b82f6" stopOpacity="0.32" />
-            <stop offset="1" stopColor="#60a5fa" stopOpacity="0.04" />
-          </linearGradient>
-          <linearGradient id={`${uid}-art-edge`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#ffaa54" stopOpacity="0.88" />
-            <stop offset="0.6" stopColor="#ff7628" stopOpacity="0.52" />
-            <stop offset="1" stopColor="#60a5fa" stopOpacity="0.35" />
-          </linearGradient>
-        </defs>
-
-        {/* Precision Studio Grid Plane & Architectural Framing */}
-        <rect x="18" y="18" width="224" height="120" rx="10" stroke="var(--proj-rule)" strokeWidth="0.85" />
-        <line x1="18" y1="58" x2="242" y2="58" stroke="var(--proj-rule)" strokeWidth="0.65" strokeDasharray="3 5" />
-        <line x1="18" y1="102" x2="242" y2="102" stroke="var(--proj-rule)" strokeWidth="0.65" strokeDasharray="3 5" />
-        <line x1="130" y1="8" x2="130" y2="148" stroke="var(--proj-rule)" strokeWidth="0.75" />
-
-        {/* Secondary Blue Refraction Facet (Restrained Cobalt Accent) */}
-        <polygon points="82,128 130,36 46,96" fill={`url(#${uid}-art-blue)`} stroke="#60a5fa" strokeOpacity="0.38" strokeWidth="0.95" />
-
-        {/* Layered Primary Warm Orange / Amber Split Prism */}
-        <g className="prism-ambient-float">
-          <polygon points="130,18 130,130 66,130" fill={`url(#${uid}-art-l)`} />
-          <polygon points="130,18 198,130 130,130" fill={`url(#${uid}-art-r)`} />
-          <polygon points="130,18 198,130 66,130" stroke={`url(#${uid}-art-edge)`} strokeWidth="1.25" />
-
-          {/* Inner Refracted Aperture Triangle & Diagonal Light Beam */}
-          <polygon points="130,62 160,112 100,112" fill="var(--surface)" fillOpacity="0.32" stroke="#ffb35c" strokeOpacity="0.72" strokeWidth="1" />
-          <line x1="34" y1="126" x2="224" y2="28" stroke={`url(#${uid}-art-edge)`} strokeOpacity="0.62" strokeWidth="0.95" />
-          <circle cx="130" cy="18" r="2.6" fill="#ff944d" />
-          <circle cx="198" cy="130" r="2.2" fill="#f59a48" />
-          <circle cx="66" cy="130" r="2.2" fill="#60a5fa" />
-        </g>
-      </svg>
-    </div>
-  )
-})
-
-const ProjectsBackdrop = memo(function ProjectsBackdrop() {
-  const uid = useId().replace(/:/g, '')
-
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none [contain:strict] rtl:-scale-x-100">
-      {/* Desktop & Tablet Energetic PRISM4 Triangular Studio Geometry (Static, Zero Continuous Drift) */}
-      <svg viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false" className="hidden size-full md:block">
-        <defs>
-          <linearGradient id={`${uid}-p-plane`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="var(--proj-plane-a)" />
-            <stop offset="1" stopColor="var(--proj-plane-b)" />
-          </linearGradient>
-          <linearGradient id={`${uid}-p-tri-l`} x1="0.1" y1="0" x2="0.88" y2="1">
-            <stop offset="0" stopColor="#e96320" stopOpacity="0.28" />
-            <stop offset="0.58" stopColor="#ff7628" stopOpacity="0.14" />
-            <stop offset="1" stopColor="#ff944d" stopOpacity="0.02" />
-          </linearGradient>
-          <linearGradient id={`${uid}-p-tri-r`} x1="0.05" y1="0" x2="0.92" y2="1">
-            <stop offset="0" stopColor="#ffb35c" stopOpacity="0.38" />
-            <stop offset="0.52" stopColor="#e96320" stopOpacity="0.18" />
-            <stop offset="1" stopColor="#ff7628" stopOpacity="0.02" />
-          </linearGradient>
-          <linearGradient id={`${uid}-p-bar`} x1="0" y1="0" x2="1" y2="0.4">
-            <stop offset="0" stopColor="#e96320" stopOpacity="0.3" />
-            <stop offset="0.65" stopColor="#ffb35c" stopOpacity="0.18" />
-            <stop offset="1" stopColor="#ff7628" stopOpacity="0.02" />
-          </linearGradient>
-          <linearGradient id={`${uid}-p-stroke`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#ff944d" stopOpacity="0.68" />
-            <stop offset="0.6" stopColor="#e96320" stopOpacity="0.32" />
-            <stop offset="1" stopColor="#e96320" stopOpacity="0.05" />
-          </linearGradient>
-          <linearGradient id={`${uid}-p-blue`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#2563eb" stopOpacity="0.2" />
-            <stop offset="0.65" stopColor="#60a5fa" stopOpacity="0.08" />
-            <stop offset="1" stopColor="#3b82f6" stopOpacity="0.01" />
-          </linearGradient>
-          <pattern id={`${uid}-p-dots`} width="14" height="14" patternUnits="userSpaceOnUse">
-            <circle cx="3" cy="3" r="1.15" fill="var(--proj-dot)" />
-          </pattern>
-          <mask id={`${uid}-p-aperture`}>
-            <rect width="1440" height="860" fill="#fff" />
-            <path d="M1204 216 1324 430H1084Z" fill="#000" />
-          </mask>
-          <mask id={`${uid}-p-dot-wedge`}>
-            <path d="M1204 -42 1204 494H894Z" fill="#fff" />
-            <path d="M1204 216 1324 430H1084Z" fill="#000" />
-          </mask>
-        </defs>
-
-        {/* Diagonal Architectural Structural Plane & Bold Dividing Vector */}
-        <polygon points="-40,660 1480,144 1480,880 -40,880" fill={`url(#${uid}-p-plane)`} />
-        <line x1="-40" y1="660" x2="1480" y2="144" stroke="var(--proj-rule)" strokeWidth="1.1" />
-        <line x1="0" y1="184" x2="1440" y2="184" stroke="var(--proj-rule)" strokeWidth="0.8" />
-        <line x1="654" y1="42" x2="1204" y2="42" stroke={`url(#${uid}-p-stroke)`} strokeWidth="0.9" />
-
-        {/* Back Cropped Supporting Triangle Silhouette for Architectural Depth */}
-        <path d="M1076 -72 1396 494H756Z" stroke="var(--proj-rule)" strokeWidth="0.95" />
-        <line x1="1076" y1="-72" x2="1076" y2="494" stroke="var(--proj-rule)" strokeWidth="0.7" />
-
-        {/* Monumental 3-Facet Upper-End PRISM4 Split Triangle + Masked Dot-Matrix Facet */}
-        <g mask={`url(#${uid}-p-dot-wedge)`}>
-          <rect x="880" y="-48" width="340" height="550" fill={`url(#${uid}-p-dots)`} />
-        </g>
-        <g mask={`url(#${uid}-p-aperture)`}>
-          <path d="M1204 -42 1204 494H894Z" fill={`url(#${uid}-p-tri-l)`} />
-          <path d="M1204 -42 1514 494H1204Z" fill={`url(#${uid}-p-tri-r)`} />
-        </g>
-        <path d="M1204 -42 1514 494H894Z" stroke={`url(#${uid}-p-stroke)`} strokeWidth="1.35" />
-        <line x1="1204" y1="-42" x2="1204" y2="494" stroke={`url(#${uid}-p-stroke)`} strokeWidth="1" opacity="0.8" />
-        <path d="M1204 216 1324 430H1084Z" stroke={`url(#${uid}-p-stroke)`} strokeWidth="1.1" />
-
-        {/* Diagonal Tilted Bar & Architectural Square/Column Anchors */}
-        <polygon points="884,186 1054,126 1072,174 902,234" fill={`url(#${uid}-p-bar)`} stroke="#ff944d" strokeOpacity="0.45" strokeWidth="0.9" />
-        <rect x="52" y="84" width="106" height="328" rx="2" fill="var(--proj-rect)" stroke="var(--proj-rule)" strokeWidth="0.95" />
-        <rect x="122" y="132" width="84" height="84" rx="1.5" stroke={`url(#${uid}-p-stroke)`} strokeWidth="1.05" />
-        <rect x="122" y="132" width="12" height="12" fill="#e96320" fillOpacity="0.7" />
-        <rect x="194" y="204" width="12" height="12" fill="#f59a48" fillOpacity="0.58" />
-
-        {/* Lower-Start Sapphire Diagonal Wedge & Counterpoint Split Triangle */}
-        <polygon points="-24,876 346,568 486,876" fill={`url(#${uid}-p-blue)`} />
-        <path d="M156 544 294 792H18Z" fill={`url(#${uid}-p-blue)`} stroke="#3b82f6" strokeOpacity="0.38" strokeWidth="1.1" />
-        <path d="M156 628 224 750H88Z" stroke="#60a5fa" strokeOpacity="0.34" strokeWidth="0.9" />
-        <line x1="156" y1="544" x2="432" y2="544" stroke="#60a5fa" strokeOpacity="0.32" strokeWidth="0.85" />
-      </svg>
-
-      {/* Recomposed Mobile Architectural Geometry (< 768px, Static) */}
-      <svg viewBox="0 0 420 760" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false" className="block size-full md:hidden">
-        <defs>
-          <linearGradient id={`${uid}-pm-plane`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="var(--proj-plane-a)" />
-            <stop offset="1" stopColor="var(--proj-plane-b)" />
-          </linearGradient>
-          <linearGradient id={`${uid}-pm-warm`} x1="0.12" y1="0" x2="0.88" y2="1">
-            <stop offset="0" stopColor="#e96320" stopOpacity="0.28" />
-            <stop offset="0.68" stopColor="#ff8533" stopOpacity="0.11" />
-            <stop offset="1" stopColor="#ff8533" stopOpacity="0.01" />
-          </linearGradient>
-          <linearGradient id={`${uid}-pm-stroke`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#ff944d" stopOpacity="0.58" />
-            <stop offset="1" stopColor="#e96320" stopOpacity="0.08" />
-          </linearGradient>
-          <linearGradient id={`${uid}-pm-blue`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#2563eb" stopOpacity="0.18" />
-            <stop offset="1" stopColor="#3b82f6" stopOpacity="0.02" />
-          </linearGradient>
-          <pattern id={`${uid}-pm-dots`} width="12" height="12" patternUnits="userSpaceOnUse">
-            <circle cx="2.5" cy="2.5" r="1" fill="var(--proj-dot)" />
-          </pattern>
-          <mask id={`${uid}-pm-dot-wedge`}>
-            <path d="M324 -20 324 252H172Z" fill="#fff" />
-          </mask>
-        </defs>
-
-        <polygon points="-20,560 440,260 440,780 -20,780" fill={`url(#${uid}-pm-plane)`} />
-        <line x1="-20" y1="560" x2="440" y2="260" stroke="var(--proj-rule)" strokeWidth="0.95" />
-
-        <g mask={`url(#${uid}-pm-dot-wedge)`}>
-          <rect x="170" y="-24" width="160" height="280" fill={`url(#${uid}-pm-dots)`} />
-        </g>
-        <path d="M324 -20 476 252H172Z" fill={`url(#${uid}-pm-warm)`} stroke={`url(#${uid}-pm-stroke)`} strokeWidth="1.05" />
-        <line x1="324" y1="-20" x2="324" y2="252" stroke={`url(#${uid}-pm-stroke)`} strokeWidth="0.85" opacity="0.68" />
-        <path d="M324 102 378 198H270Z" stroke={`url(#${uid}-pm-stroke)`} strokeWidth="0.95" opacity="0.84" />
-
-        <rect x="20" y="68" width="56" height="56" rx="1.5" stroke={`url(#${uid}-pm-stroke)`} strokeWidth="0.9" opacity="0.54" />
-        <rect x="20" y="68" width="9" height="9" fill="#e96320" fillOpacity="0.62" />
-
-        <path d="M88 564 184 736H-8Z" fill={`url(#${uid}-pm-blue)`} stroke="#3b82f6" strokeOpacity="0.32" strokeWidth="0.95" />
-      </svg>
-    </div>
-  )
-})
 
 export function ProjectsShowcase() {
   const { t, dir, locale } = useI18n()
@@ -316,7 +127,6 @@ export function ProjectsShowcase() {
   return (
     <Section id="projects" labelledBy="projects-title" tone="alt" className={cn('isolate', sectionStyles.section)}>
       <div ref={sectionWrapRef} aria-hidden="true" className={sectionStyles.atmosphere} />
-      <ProjectsBackdrop />
       <span aria-hidden="true" className={cn(styles.spectralHairline, 'pointer-events-none absolute inset-x-0 top-0 opacity-90')} />
 
       <Reveal kind="clipReveal" className="min-w-0">
@@ -342,13 +152,10 @@ export function ProjectsShowcase() {
             <p className={sectionStyles.sectionSubtitle}>{t.projects.description}</p>
           </div>
 
-          <div className={sectionStyles.headerEndGroup}>
-            <ProjectsPrismArtwork />
-            <div className="shrink-0">
-              <Button to="/projects" variant="secondary" size="sm" withArrow className={styles.gradientOutlineBtn}>
-                {t.projects.viewAll}
-              </Button>
-            </div>
+          <div className="shrink-0">
+            <Button to="/projects" variant="secondary" size="sm" withArrow className={styles.gradientOutlineBtn}>
+              {t.projects.viewAll}
+            </Button>
           </div>
         </div>
       </Reveal>

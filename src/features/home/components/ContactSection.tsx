@@ -50,7 +50,7 @@ export function ContactSection() {
             <polygon points="180,118 326,374 34,374" stroke="#fbbf24" strokeOpacity="0.24" strokeWidth="0.9" />
             <line x1="180" y1="24" x2="180" y2="418" stroke="#f59a48" strokeOpacity="0.24" strokeWidth="0.9" />
 
-            <g className="prism-ambient-float">
+            <g>
               <polygon points="1030,40 1220,350 840,350" fill="url(#contact-prism-yellow)" stroke="url(#contact-prism-stroke)" strokeWidth="1" />
               <polygon points="945,170 1055,365 835,365" stroke="#ff7a1a" strokeOpacity="0.28" strokeWidth="0.95" />
               <rect x="524" y="64" width="66" height="66" rx="3" transform="rotate(45 557 97)" stroke="#fbbf24" strokeOpacity="0.22" strokeWidth="0.9" />

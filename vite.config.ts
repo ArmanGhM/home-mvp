@@ -72,6 +72,11 @@ export default defineConfig({
               test: /src[\\/]shared[\\/]data[\\/]blog[\\/]/,
               priority: 10,
             },
+            {
+              name: 'project-dossiers',
+              test: /src[\\/]shared[\\/]data[\\/]project-details/,
+              priority: 10,
+            },
           ],
         },
       },

@@ -58,10 +58,7 @@ export interface MotionCapabilities {
  * Computes conservative motion capability flags for a given performance tier and
  * user reduced-motion preference.
  */
-export function getMotionCapabilities(
-  tier: PerfTier,
-  reducedMotion: boolean,
-): MotionCapabilities {
+export function getMotionCapabilities(tier: PerfTier, reducedMotion: boolean): MotionCapabilities {
   if (reducedMotion || tier === 'lite') {
     return {
       allowAmbient: false,

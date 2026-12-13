@@ -287,6 +287,14 @@
   min-width: 0;
 }
 
+@media (min-width: 640px) and (max-width: 1023px) {
+  .heroVisual {
+    width: 100%;
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+}
+
 /* Open Geometric Studio Stage — No Generic Box/Card */
 .heroStage {
   position: relative;

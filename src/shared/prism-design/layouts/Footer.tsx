@@ -57,7 +57,7 @@ export function Footer() {
           </div>
         </Reveal>
 
-        <Reveal kind="fadeUp" delay={45}>
+        <Reveal kind="fadeUp" delay={75}>
           <div className={styles.columnsGrid}>
             <div className={styles.brandCol}>
               <Logo />
@@ -110,9 +110,9 @@ export function Footer() {
                   </a>
                 </li>
               </ul>
-              <Link to="/team" className={styles.teamLink}>
+              <Link to="/team" className={`group ${styles.teamLink}`}>
                 <span>{t.team.viewAll}</span>
-                <ArrowRightIcon size={14} className="rtl:-scale-x-100" />
+                <ArrowRightIcon size={14} className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
               </Link>
             </div>
           </div>

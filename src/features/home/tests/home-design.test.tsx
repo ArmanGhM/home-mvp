@@ -108,6 +108,10 @@ describe('Package A visual integration', () => {
     expect(projectsLink?.textContent).toContain('Projects')
     expect(homeLink?.textContent).toContain('01')
     expect(homeLink?.innerHTML).toContain('--header-nav-underline')
+    expect(header?.className).toContain('md:px-3')
+    expect(header?.className).toContain('lg:px-4')
+    expect(header?.className).not.toContain('--spacing-gutter')
+    expect(header?.firstElementChild?.className).not.toContain('lg:px-[var(--spacing-gutter)]')
     expect(header?.querySelector('.header-logo-tile')).toBeNull()
 
     const tabletMenu = container.querySelector('#tablet-nav-menu')
@@ -207,6 +211,28 @@ describe('Package A visual integration', () => {
     const teamList = container.querySelector('#team ul')
     expect(teamList).not.toBeNull()
     expect(teamList?.className).not.toContain('--content-width')
+
+    const tabletStudioAside = container.querySelector('#team aside')
+    expect(tabletStudioAside).not.toBeNull()
+    const rosterItems = tabletStudioAside?.querySelectorAll('ol > li') ?? []
+    expect(rosterItems).toHaveLength(members.length)
+
+    if (rosterItems[2]) {
+      fireEvent.mouseEnter(rosterItems[2])
+      expect(rosterItems[2].getAttribute('data-active')).toBe('true')
+      expect(teamList?.querySelectorAll(':scope > li')[2]?.getAttribute('data-highlighted')).toBe('true')
+      expect(tabletStudioAside?.textContent).toContain('Package C')
+
+      const packageButton = rosterItems[3]?.querySelector('button')
+      expect(packageButton).not.toBeNull()
+      if (packageButton) {
+        fireEvent.click(packageButton)
+        expect(rosterItems[3]?.getAttribute('data-active')).toBe('true')
+        expect(teamList?.querySelectorAll(':scope > li')[3]?.getAttribute('data-highlighted')).toBe('true')
+        expect(tabletStudioAside?.textContent).toContain('Package D')
+      }
+    }
+
     for (const member of members) {
       expect(container.querySelector(`a[href="/team/${encodeURIComponent(member.slug)}"]`)).not.toBeNull()
     }
@@ -286,12 +312,24 @@ describe('Package A visual integration', () => {
     expect(about?.querySelectorAll('button, [role="button"], [tabindex="0"]')).toHaveLength(0)
     expect(about?.querySelector('a[href="/team"]')).not.toBeNull()
     expect(about?.textContent).toContain('One team, multiple dimensions')
+    expect(about?.textContent).toContain('Four people. Four perspectives. One unified team.')
     for (const principle of ['Design', 'Engineering', 'Experience']) {
       expect(about?.textContent).toContain(principle)
     }
     for (const scope of ['Home & Design System', 'Team & Routing', 'Projects & Testing', 'Blog & Deployment']) {
       expect(about?.textContent).toContain(scope)
     }
+    for (const member of members) {
+      const enName = memberText(member, true).name
+      expect(about?.textContent).toContain(enName)
+      expect(about?.querySelector(`a[href="/team/${encodeURIComponent(member.slug)}"]`)).not.toBeNull()
+    }
+    for (const layerPath of ['src/shared/data', 'prism-design', 'src/app/router']) {
+      expect(about?.textContent).toContain(layerPath)
+    }
+    expect(about?.textContent).toContain('12 projects')
+    expect(about?.textContent).toContain('0 articles')
+    expect(about?.textContent).toContain('Team Lead')
 
     const insightCards = container.querySelectorAll('#insights article')
     expect(insightCards.length).toBeGreaterThan(0)
@@ -304,6 +342,13 @@ describe('Package A visual integration', () => {
     expect(contact?.textContent).toContain('Direct inquiry routing')
     expect(screen.getByRole('form', { name: 'PRISM4 contact form' })).toBeDefined()
     expect(screen.getByRole('button', { name: 'Send Message' })).toBeDefined()
+
+    cleanup()
+    const faAboutView = renderDesign(<AboutSection />, 'fa')
+    const faAbout = faAboutView.container.querySelector('#about')
+    expect(faAbout?.textContent).toContain('یک تیم در چهار بُعد')
+    expect(faAbout?.textContent).toContain('چهار نفر. چهار نگاه. یک تیم یکپارچه.')
+    expect(faAbout?.querySelectorAll('button, [role="button"], [tabindex="0"]')).toHaveLength(0)
   })
 
   it('renders equal-weight Projects and Insights cards with preserved project details, omits problem/solution/review blocks, and enables mobile carousel on small viewports', () => {

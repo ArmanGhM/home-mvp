@@ -64,27 +64,27 @@ export function StaticCodeBlock({ caption, code, copied, english, onCopy }: Stat
               </AnimatePresence>
             </button>
           </div>
-      <div className={styles.staticCodeWrap}>
-        <div className={styles.gutter} aria-hidden="true">
-          {tokenizedLines.map((_, idx) => (
-            <span key={idx}>{idx + 1}</span>
-          ))}
-        </div>
-        <pre dir="ltr" tabIndex={0} className={styles.staticPre}>
-          <code>
-            {tokenizedLines.map((line, lIdx) => (
-              <span key={lIdx}>
-                {line.map((tok, tIdx) => (
-                  <span key={tIdx} className={TOKEN_CLASSES[tok.kind]}>
-                    {tok.text}
+          <div className={styles.staticCodeWrap}>
+            <div className={styles.gutter} aria-hidden="true">
+              {tokenizedLines.map((_, idx) => (
+                <span key={idx}>{idx + 1}</span>
+              ))}
+            </div>
+            <pre dir="ltr" tabIndex={0} className={styles.staticPre}>
+              <code>
+                {tokenizedLines.map((line, lIdx) => (
+                  <span key={lIdx}>
+                    {line.map((tok, tIdx) => (
+                      <span key={tIdx} className={TOKEN_CLASSES[tok.kind]}>
+                        {tok.text}
+                      </span>
+                    ))}
+                    {lIdx < tokenizedLines.length - 1 ? '\n' : ''}
                   </span>
                 ))}
-                {lIdx < tokenizedLines.length - 1 ? '\n' : ''}
-              </span>
-            ))}
-          </code>
-        </pre>
-      </div>
+              </code>
+            </pre>
+          </div>
         </figure>
       </MotionConfig>
     </LazyMotion>
