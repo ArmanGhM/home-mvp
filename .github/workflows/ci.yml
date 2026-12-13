@@ -23,7 +23,14 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Pin npm@10.9.9
+        run: |
+          npm install -g npm@10.9.9
+          node --version
+          npm --version
+          test "$(npm --version)" = "10.9.9"
       - run: npm ci
+      - run: npm ls --depth=0
       - run: npm run check
       - name: Install Playwright Chromium headless shell
         run: npx playwright-core install --with-deps --only-shell chromium
