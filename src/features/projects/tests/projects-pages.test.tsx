@@ -4,7 +4,10 @@ import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { routes } from '../../../app/router/routes'
 import { members } from '../../../shared/data/members'
+import { englishProjects } from '../../../shared/data/project-text'
 import { projects } from '../../../shared/data/projects'
+
+const PERSIAN_SCRIPT_RE = /[\u0600-\u06FF]/
 
 const routers: ReturnType<typeof createMemoryRouter>[] = []
 
@@ -64,6 +67,7 @@ describe('Projects catalog and detail experience', () => {
         expect(memberIds.has(id)).toBe(true)
       }
       expect(project.links.repository).toBeTruthy()
+      expect(englishProjects[project.id]).toBeDefined()
     }
     expect(projects.filter((p) => Boolean(p.image?.src))).toHaveLength(23)
     expect(projects.filter((p) => Boolean(p.links.live))).toHaveLength(15)
@@ -157,7 +161,7 @@ describe('Projects catalog and detail experience', () => {
     expect(main.querySelectorAll('article').length).toBeGreaterThan(0)
     expect(main.querySelectorAll('article').length).toBeLessThan(32)
 
-    // English mode + URL tag query opens drawer automatically
+    // English mode + URL tag query opens drawer automatically with localized English title
     cleanup()
     const enView = renderRoute('/projects?tag=Three.js', 'en')
     const enMain = screen.getByRole('main')
@@ -165,12 +169,50 @@ describe('Projects catalog and detail experience', () => {
     expect(enMain.querySelector('h1')?.textContent).toContain('PRISM4 projects')
     expect(enMain.querySelector('#projects-tag-drawer')).not.toBeNull()
     expect(enMain.querySelectorAll('article')).toHaveLength(1)
-    expect(enMain.textContent).toContain('سیاره مولکولی')
+    expect(enMain.textContent).toContain('Molecular Planet')
+    expect(enMain.textContent).not.toMatch(PERSIAN_SCRIPT_RE)
     expect(container).toBeDefined()
     expect(enView.router.state.location.search).toBe('?tag=Three.js')
   })
 
-  it('renders every migrated project detail page with rich dossier sections, contributors, explained stack links, and verified URLs', async () => {
+  it('localizes all 32 projects to English on /projects without leaking Persian text and supports live FA/EN toggling and English search', () => {
+    renderRoute('/projects', 'fa')
+    const langBtn = screen.getByRole('button', { name: /تغییر زبان به انگلیسی/i })
+    fireEvent.click(langBtn)
+
+    expect(document.documentElement.lang).toBe('en')
+    expect(document.documentElement.dir).toBe('ltr')
+
+    const main = screen.getByRole('main')
+    expect(main.textContent).not.toMatch(PERSIAN_SCRIPT_RE)
+
+    fireEvent.click(screen.getByRole('button', { name: /Show all 32 projects/i }))
+    expect(main.querySelectorAll('article')).toHaveLength(32)
+    expect(main.textContent).not.toMatch(PERSIAN_SCRIPT_RE)
+
+    for (const project of projects) {
+      const en = englishProjects[project.id]
+      expect(main.textContent).toContain(en.title)
+      if (en.title !== project.title) {
+        expect(main.textContent).not.toContain(project.title)
+      }
+      if (project.image?.src) {
+        const imgs = Array.from(main.querySelectorAll('img')).map((img) => img.getAttribute('alt') ?? '')
+        for (const alt of imgs) {
+          expect(alt).not.toMatch(PERSIAN_SCRIPT_RE)
+        }
+      }
+    }
+
+    // Searching by an English keyword finds Persian-canonical projects like Sam Market and Sabzkale
+    const searchInput = screen.getByLabelText('Search')
+    fireEvent.change(searchInput, { target: { value: 'grocery' } })
+    expect(main.textContent).toContain('Sam Market')
+    expect(main.textContent).toContain('Sabzkale')
+    expect(main.textContent).not.toMatch(PERSIAN_SCRIPT_RE)
+  })
+
+  it('renders every migrated project detail page with rich dossier sections, contributors, explained stack links, and verified URLs in FA and EN', async () => {
     const { getProjectDossier } = await import('../../../shared/data/project-details')
     for (const project of projects) {
       const dossier = getProjectDossier(project)
@@ -200,6 +242,35 @@ describe('Projects catalog and detail experience', () => {
         expect(main.querySelector(`a[href="${project.links.live}"]`)).not.toBeNull()
       }
 
+      unmount()
+      cleanup()
+
+      // Verify full English dossier localization with zero leftover Persian characters
+      const enText = englishProjects[project.id]
+      const enView = renderRoute(`/projects/${encodeURIComponent(project.id)}`, 'en')
+      const enMain = screen.getByRole('main')
+      expect(enMain.querySelector('h1')?.textContent).toBe(enText.title)
+      expect(enMain.textContent).toContain(enText.summary)
+      expect(enMain.textContent).toContain(dossier.overview.purposeAndNeed.en)
+      expect(enMain.textContent).toContain(dossier.features[0]?.title.en)
+      expect(enMain.textContent).not.toMatch(PERSIAN_SCRIPT_RE)
+      for (const img of Array.from(enMain.querySelectorAll('img'))) {
+        expect(img.getAttribute('alt') ?? '').not.toMatch(PERSIAN_SCRIPT_RE)
+      }
+
+      enView.unmount()
+      cleanup()
+    }
+  })
+
+  it('renders localized English project titles without Persian leakage on Home, Team, and Member pages', () => {
+    for (const path of ['/', '/team', ...members.map((m) => `/team/${m.slug}`)]) {
+      const { unmount } = renderRoute(path, 'en')
+      const main = screen.getByRole('main')
+      expect(main.textContent).not.toMatch(PERSIAN_SCRIPT_RE)
+      for (const img of Array.from(main.querySelectorAll('img'))) {
+        expect(img.getAttribute('alt') ?? '').not.toMatch(PERSIAN_SCRIPT_RE)
+      }
       unmount()
       cleanup()
     }

@@ -1538,6 +1538,71 @@
   }
 }
 
+@media (min-width: 768px) and (max-width: 899px) {
+  .mobileFloatingFilter {
+    inset-block-end: 1.25rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .blogPage {
+    gap: 18px;
+  }
+
+  .mobileTriggerBar {
+    padding: 6px 8px;
+  }
+
+  .mobileTriggerBtn {
+    padding: 0 12px;
+    font-size: 0.82rem;
+  }
+
+  .storyHero {
+    padding: 0.9rem;
+    border-radius: 16px;
+    gap: 1rem;
+  }
+
+  .storyBody {
+    padding: 1rem 0.95rem;
+    border-radius: 16px;
+  }
+
+  .storyBody > p,
+  .articleSection p {
+    font-size: 0.98rem;
+    margin-block-end: 16px;
+  }
+
+  .storyBody > p.leadParagraph {
+    font-size: 1.05rem;
+    margin-block-end: 20px;
+    padding-bottom: 16px;
+  }
+
+  .paginationNav {
+    gap: 6px;
+  }
+
+  .pageBtn,
+  .pageNumberBtn {
+    min-height: 44px;
+    min-width: 40px;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .sheetHeader,
+  .sheetBody {
+    padding: 14px;
+  }
+
+  .sheetFooter {
+    padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .searchInput,
   .searchSubmitBtn,

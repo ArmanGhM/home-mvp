@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { members } from '../../data/members'
+import { projectText } from '../../data/project-text'
 import { projects } from '../../data/projects'
 import { articles } from '../../data/articles'
 import { articleText } from '../../data/article-text'
@@ -31,19 +32,23 @@ export function useTeam(): Member[] {
 }
 
 export function useProjects(): Project[] {
-  const { t } = useI18n()
+  const { locale, t } = useI18n()
+  const english = locale === 'en'
   return useMemo(
     () =>
-      projects.map((project): Project => ({
-        id: project.id,
-        title: t.content.projects[project.id]?.title ?? project.title,
-        summary: t.content.projects[project.id]?.summary ?? project.summary,
-        technologies: [...project.tags],
-        image: project.image?.src,
-        cover: 'board',
-        href: `/projects/${encodeURIComponent(project.id)}`,
-      })),
-    [t],
+      projects.map((project): Project => {
+        const localized = projectText(project, english)
+        return {
+          id: project.id,
+          title: t.content.projects[project.id]?.title ?? localized.title,
+          summary: t.content.projects[project.id]?.summary ?? localized.summary,
+          technologies: [...project.tags],
+          image: project.image?.src,
+          cover: 'board',
+          href: `/projects/${encodeURIComponent(project.id)}`,
+        }
+      }),
+    [english, t],
   )
 }
 

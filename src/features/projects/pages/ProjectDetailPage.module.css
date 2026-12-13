@@ -1194,6 +1194,167 @@
   color: var(--fg-muted);
 }
 
+@media (max-width: 767px) {
+  .sidebarCard {
+    padding: 0.65rem 0.8rem;
+  }
+
+  .sidebarHeading {
+    margin-block-end: 0.45rem;
+    padding-block-end: 0.35rem;
+  }
+
+  .sidebarNavList {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.4rem;
+    padding-block-end: 0.15rem;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+
+  .sidebarNavList::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebarNavList > li {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+
+  .sidebarNavLink {
+    white-space: nowrap;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--line);
+    background-color: var(--surface-raised);
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .heroBand {
+    padding-block: 0.95rem 1.45rem;
+  }
+
+  .backLink {
+    margin-block-end: 0.5rem;
+  }
+
+  .heroSplit {
+    gap: 1.2rem;
+  }
+
+  .heroCopy {
+    gap: 1rem;
+  }
+
+  .title {
+    font-size: clamp(1.58rem, 1.15rem + 1.8vw, 2rem);
+  }
+
+  :global(html[lang='fa']) .title {
+    font-size: clamp(1.48rem, 1.1rem + 1.6vw, 1.9rem);
+  }
+
+  .summary {
+    margin-block-start: 0.6rem;
+    font-size: 0.92rem;
+    line-height: 1.72;
+  }
+
+  .heroFooter {
+    gap: 0.95rem;
+    padding-block-start: 0.9rem;
+  }
+
+  .heroSpecRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 0.85rem;
+  }
+
+  .actionsRow {
+    width: 100%;
+    gap: 0.55rem;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    flex: 1 1 9.5rem;
+    padding-inline: 0.9rem;
+    font-size: 0.84rem;
+  }
+
+  .viewportChrome {
+    padding: 0.45rem 0.75rem;
+  }
+
+  .viewportMedia {
+    aspect-ratio: 16 / 9.2;
+  }
+
+  .viewportInspectCue {
+    min-height: 2.35rem;
+    padding-inline: 0.65rem;
+    font-size: 0.72rem;
+  }
+
+  .caseBand {
+    padding-block: 1.3rem 2.2rem;
+  }
+
+  .dossierShell {
+    gap: 1.15rem;
+  }
+
+  .dossierMain {
+    gap: 1.15rem;
+  }
+
+  .dossierSection {
+    padding: 1.05rem 0.95rem;
+    border-radius: 0.85rem;
+  }
+
+  .sectionHeader {
+    margin-block-end: 0.95rem;
+    padding-block-end: 0.7rem;
+  }
+
+  .matrixCell,
+  .featureCard,
+  .implRow,
+  .creatorCard {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .stackSpecRow,
+  .metadataRow {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .metadataExtLink {
+    max-width: 100%;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .relatedBand {
+    padding-block: 1.4rem 2.4rem;
+  }
+
+  .relatedHeader {
+    margin-block-end: 1rem;
+  }
+
+  .relatedGrid {
+    gap: 1rem;
+  }
+
+  .lightboxBackdrop {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .backLink,
   .backIcon,

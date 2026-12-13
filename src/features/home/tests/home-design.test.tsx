@@ -10,6 +10,7 @@ import { articles } from '../../../shared/data/articles'
 import { memberText } from '../../../shared/data/member-text'
 import { members } from '../../../shared/data/members'
 import { projects } from '../../../shared/data/projects'
+import { projectText } from '../../../shared/data/project-text'
 import { HeroSection } from '../components/HeroSection'
 import { TeamPreview } from '../components/TeamPreview'
 import { ProjectsShowcase } from '../components/ProjectsShowcase'
@@ -371,9 +372,10 @@ describe('Package A visual integration', () => {
     expect(projectsSection?.textContent).not.toContain('Development stages')
 
     const firstProject = projects[0]
-    expect(projectsSection?.textContent).toContain(firstProject.title)
-    expect(projectsSection?.textContent).toContain(firstProject.summary)
-    for (const learning of firstProject.learnings) {
+    const firstProjectEn = projectText(firstProject, true)
+    expect(projectsSection?.textContent).toContain(firstProjectEn.title)
+    expect(projectsSection?.textContent).toContain(firstProjectEn.summary)
+    for (const learning of firstProjectEn.learnings) {
       expect(projectsSection?.textContent).not.toContain(learning)
     }
     for (const tag of firstProject.tags.slice(0, 4)) {
@@ -392,8 +394,27 @@ describe('Package A visual integration', () => {
     const expectedLiveCount = projects.slice(0, 6).filter((p) => Boolean(p.links.live)).length
     expect(screen.getAllByRole('link', { name: /Open live demo of/i })).toHaveLength(expectedLiveCount)
 
-    expect(projectsSection?.textContent).not.toContain(firstProject.problem)
-    expect(projectsSection?.textContent).not.toContain(firstProject.solution)
+    const featuredCards = Array.from(container.querySelectorAll('#projects article'))
+    for (const card of featuredCards) {
+      const actionsBar = card.querySelector('[data-has-live]')
+      expect(actionsBar).not.toBeNull()
+      const hasLive = actionsBar?.getAttribute('data-has-live') === 'true'
+      const links = Array.from(actionsBar?.querySelectorAll('a') ?? [])
+      if (hasLive) {
+        expect(links[0]?.getAttribute('aria-label')).toMatch(/Open live demo of/i)
+        expect(links[1]?.getAttribute('href')).toMatch(/^\/projects\//)
+      } else {
+        expect(links[0]?.getAttribute('href')).toMatch(/^\/projects\//)
+        expect(card.querySelector('a[aria-label*="Open live demo"]')).toBeNull()
+      }
+      if (actionsBar?.getAttribute('data-has-repo') === 'true') {
+        const repoLink = links.at(-1)
+        expect(repoLink?.getAttribute('aria-label')).toMatch(/^Source:/i)
+      }
+    }
+
+    expect(projectsSection?.textContent).not.toContain(firstProjectEn.problem)
+    expect(projectsSection?.textContent).not.toContain(firstProjectEn.solution)
     expect(projectsSection?.textContent).not.toContain('Problem Statement')
     expect(projectsSection?.textContent).not.toContain('Problem Solving')
     expect(projectsSection?.textContent).not.toContain('Problem Review')

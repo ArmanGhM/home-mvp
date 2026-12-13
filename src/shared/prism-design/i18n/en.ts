@@ -1,3 +1,4 @@
+import { englishProjects } from '../../data/project-text'
 import type { Dictionary } from './types'
 
 export const en: Dictionary = {
@@ -234,7 +235,7 @@ export const en: Dictionary = {
         bio: 'Responsible for the Blog feature, Docker and CI workflows, deployment, and Lighthouse coordination.',
       },
     },
-    projects: {},
+    projects: englishProjects,
     articles: {},
     slides: {
       'slide-arman': {

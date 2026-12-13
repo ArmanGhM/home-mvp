@@ -464,6 +464,46 @@
   background-color: var(--accent-soft);
 }
 
+@media (max-width: 767px) {
+  .actionBtn {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+@media (max-width: 599px) {
+  .viewportBar {
+    padding: 0.38rem 0.72rem;
+  }
+
+  .mediaBox {
+    aspect-ratio: 16 / 8.8;
+  }
+
+  .specimen {
+    padding: 0.8rem 0.85rem;
+  }
+
+  .body {
+    padding: 0.85rem 0.9rem;
+    gap: 0.62rem;
+  }
+
+  .title {
+    font-size: 0.98rem;
+  }
+
+  .footer {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-block-start: 0.6rem;
+  }
+
+  .memberLink {
+    min-height: 2.25rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card,
   .card::after,

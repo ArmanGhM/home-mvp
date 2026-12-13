@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { routes } from './routes'
 import { members } from '../../shared/data/members'
 import { projects } from '../../shared/data/projects'
+import { projectText } from '../../shared/data/project-text'
 import { articles } from '../../shared/data/articles'
 import { articleText } from '../../shared/data/article-text'
 import { dictionaries } from '../../shared/prism-design/i18n'
@@ -152,7 +153,7 @@ describe('SiteLayout with the production route tree', () => {
     if (!project) throw new Error('Expected a canonical project')
     clickLink(current.main, `/projects/${encodeURIComponent(project.id)}`)
     await waitFor(() => expect(router.state.location.pathname).toBe(`/projects/${encodeURIComponent(project.id)}`))
-    expect(sharedChrome(container).main.querySelector('h1')?.textContent).toBe(project.title)
+    expect(sharedChrome(container).main.querySelector('h1')?.textContent).toBe(projectText(project, true).title)
   })
 
   it('keeps BlogShell as a reading surface on the blog list and detail', async () => {

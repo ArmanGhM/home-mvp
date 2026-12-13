@@ -6,6 +6,8 @@ import { ProjectSpecimenMotif } from '../../../shared/components/ProjectSpecimen
 import { memberText } from '../../../shared/data/member-text'
 import { members } from '../../../shared/data/members'
 import { getProjectDossier } from '../../../shared/data/project-details'
+import { resolveProjectLinks } from '../../../shared/data/project-links'
+import { projectText } from '../../../shared/data/project-text'
 import { findProject, relatedProjects } from '../../../shared/data/selectors'
 import { contributionForMember } from '../../../shared/data/team-contributions'
 import { ArrowUpRightIcon, CheckIcon, ChevronLeftIcon, CloseIcon, CodeIcon, CompassIcon, GithubIcon, LayersIcon, UsersIcon } from '../../../shared/prism-design/components/icons/index'
@@ -129,15 +131,6 @@ const detailCopy = {
   },
 } as const
 
-function formatHost(url?: string): string | null {
-  if (!url) return null
-  try {
-    return new URL(url).hostname
-  } catch {
-    return null
-  }
-}
-
 function ExpandIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
@@ -150,13 +143,14 @@ export function ProjectDetailView({ project }: { project: Project }) {
   const { locale, t } = useI18n()
   const english = locale === 'en'
   const copy = detailCopy[locale]
+  const fallbackLocalized = projectText(project, english)
   const localized = t.content.projects[project.id]
-  const title = localized?.title ?? project.title
-  const summary = localized?.summary ?? project.summary
+  const title = localized?.title ?? fallbackLocalized.title
+  const summary = localized?.summary ?? fallbackLocalized.summary
+  const imageAlt = fallbackLocalized.alt
   const dossier = getProjectDossier(project)
   const creators = members.filter((member) => project.memberIds.includes(member.id))
-  const liveHost = formatHost(project.links.live)
-  const repoHost = formatHost(project.links.repository)
+  const { liveUrl, repoUrl, liveHost, repoHost } = resolveProjectLinks(project.links)
   const related = relatedProjects(project, 3)
   const heroUid = useId().replace(/:/g, '')
   const lightboxTitleId = useId()
@@ -269,17 +263,17 @@ export function ProjectDetailView({ project }: { project: Project }) {
                   )}
                 </dl>
 
-                {(project.links.live || project.links.repository) && (
+                {(liveUrl || repoUrl) && (
                   <div className={styles.actionsRow}>
-                    {project.links.live && (
-                      <a href={project.links.live} target="_blank" rel="noopener noreferrer" className={styles.primaryAction}>
+                    {liveUrl && (
+                      <a href={liveUrl} target="_blank" rel="noopener noreferrer" className={styles.primaryAction}>
                         <span>{copy.liveDemo}</span>
                         <ArrowUpRightIcon size={15} className={styles.externalIcon} />
                       </a>
                     )}
 
-                    {project.links.repository && (
-                      <a href={project.links.repository} target="_blank" rel="noopener noreferrer" className={project.links.live ? styles.secondaryAction : styles.primaryAction}>
+                    {repoUrl && (
+                      <a href={repoUrl} target="_blank" rel="noopener noreferrer" className={liveUrl ? styles.secondaryAction : styles.primaryAction}>
                         <GithubIcon size={15} />
                         <span>{copy.sourceCode}</span>
                       </a>
@@ -312,7 +306,7 @@ export function ProjectDetailView({ project }: { project: Project }) {
                     >
                       <img
                         src={project.image.src}
-                        alt={project.image.alt}
+                        alt={imageAlt}
                         width={1200}
                         height={750}
                         loading="eager"
@@ -632,9 +626,9 @@ export function ProjectDetailView({ project }: { project: Project }) {
                     <div className={styles.metadataRow}>
                       <dt className={styles.metadataKey}>{copy.metaLive}</dt>
                       <dd className={styles.metadataVal}>
-                        {project.links.live ? (
-                          <a href={project.links.live} target="_blank" rel="noopener noreferrer" dir="ltr" className={styles.metadataExtLink}>
-                            <span>{project.links.live}</span>
+                        {liveUrl ? (
+                          <a href={liveUrl} target="_blank" rel="noopener noreferrer" dir="ltr" className={styles.metadataExtLink}>
+                            <span>{liveUrl}</span>
                             <ArrowUpRightIcon size={14} className={styles.externalIcon} />
                           </a>
                         ) : (
@@ -645,9 +639,9 @@ export function ProjectDetailView({ project }: { project: Project }) {
                     <div className={styles.metadataRow}>
                       <dt className={styles.metadataKey}>{copy.metaRepo}</dt>
                       <dd className={styles.metadataVal}>
-                        {project.links.repository ? (
-                          <a href={project.links.repository} target="_blank" rel="noopener noreferrer" dir="ltr" className={styles.metadataExtLink}>
-                            <span>{project.links.repository}</span>
+                        {repoUrl ? (
+                          <a href={repoUrl} target="_blank" rel="noopener noreferrer" dir="ltr" className={styles.metadataExtLink}>
+                            <span>{repoUrl}</span>
                             <ArrowUpRightIcon size={14} className={styles.externalIcon} />
                           </a>
                         ) : (
@@ -721,7 +715,7 @@ export function ProjectDetailView({ project }: { project: Project }) {
               </button>
             </div>
             <div className={styles.lightboxImageWrap}>
-              <img src={project.image.src} alt={project.image.alt} className={styles.lightboxImage} />
+              <img src={project.image.src} alt={imageAlt} className={styles.lightboxImage} />
             </div>
             <p className={styles.lightboxCaption}>{dossier.visualPresentation.caption[locale]}</p>
           </div>

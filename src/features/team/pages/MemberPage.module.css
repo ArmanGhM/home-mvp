@@ -926,6 +926,40 @@
   }
 }
 
+@media (max-width: 479px) {
+  .topBar {
+    margin-bottom: 12px;
+  }
+
+  .masthead {
+    padding: 0.95rem;
+    gap: 16px;
+  }
+
+  .mastheadLead {
+    gap: 12px;
+  }
+
+  .dossierGrid,
+  .primaryCol,
+  .secondaryCol {
+    gap: 16px;
+  }
+
+  .section {
+    padding: 0.95rem;
+    border-radius: 14px;
+  }
+
+  .projectCard {
+    padding: 12px;
+  }
+
+  .navCard {
+    padding: 12px 14px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .backLink,
   .backIcon,

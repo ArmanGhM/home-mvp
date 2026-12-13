@@ -1,5 +1,7 @@
 import { Fragment } from 'react'
 import { Link } from 'react-router'
+import { resolveProjectLinks } from '../data/project-links'
+import { projectText } from '../data/project-text'
 import { ArrowUpRightIcon, GithubIcon, LayersIcon } from '../prism-design/components/icons'
 import { useI18n } from '../prism-design/hooks/useI18n'
 import { formatNumber } from '../prism-design/i18n'
@@ -9,15 +11,6 @@ import styles from './ProjectCard.module.css'
 
 const MAX_VISIBLE_TAGS = 4
 
-function formatHost(url?: string): string | null {
-  if (!url) return null
-  try {
-    return new URL(url).hostname
-  } catch {
-    return null
-  }
-}
-
 interface ExtendedProjectCardProps extends ProjectCardProps {
   variant?: 'standard' | 'featured'
   priorityImage?: boolean
@@ -26,10 +19,12 @@ interface ExtendedProjectCardProps extends ProjectCardProps {
 export function ProjectCard({ project, members, variant = 'standard', priorityImage = false }: ExtendedProjectCardProps) {
   const { locale, t } = useI18n()
   const english = locale === 'en'
+  const fallbackLocalized = projectText(project, english)
   const localized = t.content.projects[project.id]
-  const title = localized?.title ?? project.title
-  const summary = localized?.summary ?? project.summary
-  const liveHost = formatHost(project.links.live)
+  const title = localized?.title ?? fallbackLocalized.title
+  const summary = localized?.summary ?? fallbackLocalized.summary
+  const imageAlt = fallbackLocalized.alt
+  const { liveUrl, repoUrl, liveHost } = resolveProjectLinks(project.links)
   const visibleTags = project.tags.slice(0, variant === 'featured' ? 5 : MAX_VISIBLE_TAGS)
   const hiddenTagCount = Math.max(0, project.tags.length - visibleTags.length)
   const projectPath = `/projects/${encodeURIComponent(project.id)}`
@@ -52,7 +47,7 @@ export function ProjectCard({ project, members, variant = 'standard', priorityIm
           {project.image ? (
             <img
               src={project.image.src}
-              alt={project.image.alt}
+              alt={imageAlt}
               width={1200}
               height={750}
               loading={priorityImage ? 'eager' : 'lazy'}
@@ -95,7 +90,7 @@ export function ProjectCard({ project, members, variant = 'standard', priorityIm
       <div className={styles.body}>
         <div className={styles.headerGroup}>
           <div className={styles.kickerRow}>
-            <span className={styles.kickerAccent}>{project.links.live ? (english ? 'Live App' : 'نسخه آنلاین') : english ? 'Repository' : 'مخزن کد'}</span>
+            <span className={styles.kickerAccent}>{liveUrl ? (english ? 'Live App' : 'نسخه آنلاین') : english ? 'Repository' : 'مخزن کد'}</span>
             <span aria-hidden="true">·</span>
             <span dir="ltr" className={styles.kickerSlug}>
               {project.id}
@@ -166,11 +161,11 @@ export function ProjectCard({ project, members, variant = 'standard', priorityIm
             <span />
           )}
 
-          {(project.links.live || project.links.repository) && (
+          {(liveUrl || repoUrl) && (
             <div className={styles.actions}>
-              {project.links.live && (
+              {liveUrl && (
                 <a
-                  href={project.links.live}
+                  href={liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={english ? `Live demo: ${title}` : `مشاهده نسخه آنلاین: ${title}`}
@@ -180,9 +175,9 @@ export function ProjectCard({ project, members, variant = 'standard', priorityIm
                   <ArrowUpRightIcon size={15} />
                 </a>
               )}
-              {project.links.repository && (
+              {repoUrl && (
                 <a
-                  href={project.links.repository}
+                  href={repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={english ? `GitHub repository: ${title}` : `مخزن گیت‌هاب: ${title}`}

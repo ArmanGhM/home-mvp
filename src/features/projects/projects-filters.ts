@@ -1,15 +1,20 @@
+import { englishProjects } from '../../shared/data/project-text'
 import type { Project } from '../../shared/types/content'
 
-export function searchProjects<T extends Pick<Project, 'title' | 'summary'>>(
+export function searchProjects<T extends Pick<Project, 'title' | 'summary'> & { id?: string }>(
   projects: readonly T[],
   query: string,
 ): readonly T[] {
   if (query) {
     const formatted_query = query.toLowerCase().trim()
+    if (!formatted_query) return projects
     projects = projects.filter((project) => {
+      const en = project.id ? englishProjects[project.id] : undefined
       return (
         project.title.toLowerCase().includes(formatted_query) ||
-        project.summary.toLowerCase().includes(formatted_query)
+        project.summary.toLowerCase().includes(formatted_query) ||
+        (en?.title.toLowerCase().includes(formatted_query) ?? false) ||
+        (en?.summary.toLowerCase().includes(formatted_query) ?? false)
       )
     })
   }

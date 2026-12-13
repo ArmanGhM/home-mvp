@@ -1,10 +1,11 @@
 import { Fragment, useEffect, useRef, type CSSProperties } from 'react'
 import { LazyMotion, MotionConfig } from 'motion/react'
 import * as m from 'motion/react-m'
+import { resolveProjectLinks } from '../../../shared/data/project-links'
 import { projects as canonicalProjects } from '../../../shared/data/projects'
 import { ProjectSpecimenMotif } from '../../../shared/components/ProjectSpecimenMotif'
 import { useCarousel } from '../../../shared/prism-design/components/carousel/useCarousel'
-import { ArrowUpRightIcon, ChevronLeftIcon, ChevronRightIcon, GithubIcon, LayersIcon } from '../../../shared/prism-design/components/icons/index'
+import { ArrowRightIcon, ArrowUpRightIcon, ChevronLeftIcon, ChevronRightIcon, GithubIcon, LayersIcon } from '../../../shared/prism-design/components/icons/index'
 import { Avatar } from '../../../shared/prism-design/components/media/Avatar'
 import { CoverImage } from '../../../shared/prism-design/components/media/CoverImage'
 import { Button } from '../../../shared/prism-design/components/ui/Button'
@@ -26,25 +27,6 @@ import sectionStyles from './ProjectsShowcase.module.css'
 
 const MAX_HOME_PROJECTS = 6
 const MAX_VISIBLE_HOME_TAGS = 4
-
-function isValidHttpUrl(url?: string): url is string {
-  if (!url) return false
-  try {
-    const parsed = new URL(url)
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:'
-  } catch {
-    return false
-  }
-}
-
-function formatHost(url?: string): string | null {
-  if (!isValidHttpUrl(url)) return null
-  try {
-    return new URL(url).hostname
-  } catch {
-    return null
-  }
-}
 
 function splitHeadingAccent(title: string): [lead: string, accent: string] {
   const idx = title.lastIndexOf(' ')
@@ -188,9 +170,7 @@ export function ProjectsShowcase() {
                   {projects.map((project, idx) => {
                     const meta = canonicalProjects.find((p) => p.id === project.id)
                     const contributors = meta ? team.filter((member) => meta.memberIds.includes(member.id)) : []
-                    const liveUrl = isValidHttpUrl(meta?.links.live) ? meta.links.live : undefined
-                    const repoUrl = isValidHttpUrl(meta?.links.repository) ? meta.links.repository : undefined
-                    const liveHost = formatHost(liveUrl)
+                    const { liveUrl, repoUrl, liveHost } = resolveProjectLinks(meta?.links)
                     const visibleTags = project.technologies.slice(0, MAX_VISIBLE_HOME_TAGS)
                     const hiddenTagCount = Math.max(0, project.technologies.length - visibleTags.length)
                     const resolvedCover = project.image ? { src: project.image } : resolveImage('projects', project.id)
@@ -332,27 +312,35 @@ export function ProjectsShowcase() {
                                 </div>
                               ) : null}
 
-                              <div className={sectionStyles.actionsRow}>
-                                <Button to={project.href} variant="secondary" size="sm" withArrow className={sectionStyles.detailActionBtn}>
-                                  {copy.exploreAction}
-                                </Button>
-
+                              <div className={sectionStyles.actionsRow} data-has-live={liveUrl ? 'true' : 'false'} data-has-repo={repoUrl ? 'true' : 'false'}>
                                 {liveUrl ? (
-                                  <m.a
-                                    href={liveUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label={fmt(copy.visitLiveAria, { title: project.title })}
-                                    whileHover={{ y: -1.5 }}
-                                    whileTap={{ scale: 0.975 }}
-                                    transition={{ duration: 0.16, ease: PRISM_EASE }}
-                                    className={sectionStyles.liveDemoBtn}
-                                  >
-                                    <LiveSignalIcon />
-                                    <span>{copy.visitLive}</span>
-                                    <ArrowUpRightIcon size={13} className="shrink-0 rtl:-scale-x-100" />
-                                  </m.a>
-                                ) : null}
+                                  <>
+                                    <m.a
+                                      href={liveUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      aria-label={fmt(copy.visitLiveAria, { title: project.title })}
+                                      whileHover={{ y: -1.5 }}
+                                      whileTap={{ scale: 0.975 }}
+                                      transition={{ duration: 0.16, ease: PRISM_EASE }}
+                                      className={sectionStyles.liveDemoBtn}
+                                    >
+                                      <LiveSignalIcon />
+                                      <span>{copy.visitLive}</span>
+                                      <ArrowUpRightIcon size={12} className="shrink-0 rtl:-scale-x-100" />
+                                    </m.a>
+
+                                    <SmartLink href={project.href} className={sectionStyles.detailInlineLink}>
+                                      <span>{copy.exploreAction}</span>
+                                      <ArrowRightIcon size={14} className={sectionStyles.detailLinkArrow} />
+                                    </SmartLink>
+                                  </>
+                                ) : (
+                                  <SmartLink href={project.href} className={sectionStyles.detailPrimaryLink}>
+                                    <span>{copy.exploreAction}</span>
+                                    <ArrowRightIcon size={14} className={sectionStyles.detailLinkArrow} />
+                                  </SmartLink>
+                                )}
 
                                 {repoUrl ? (
                                   <m.a
@@ -364,7 +352,7 @@ export function ProjectsShowcase() {
                                     whileHover={{ y: -1 }}
                                     whileTap={{ scale: 0.96 }}
                                     transition={{ duration: 0.16, ease: PRISM_EASE }}
-                                    className={sectionStyles.repoIconBtn}
+                                    className={sectionStyles.repoIconLink}
                                   >
                                     <GithubIcon size={15} />
                                   </m.a>
