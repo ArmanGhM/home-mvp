@@ -4,6 +4,13 @@ export function articleText(article: Article, english: boolean) {
   return english && article.english ? { ...article, ...article.english } : article
 }
 
+export function articleCoverAlt(article: Article, english: boolean): string {
+  const text = articleText(article, english)
+  return english
+    ? `Editorial cover illustration for ${text.title}`
+    : `تصویر مفهومی مقاله «${text.title}»`
+}
+
 export function articleReadingMinutes(article: Article, english: boolean): number {
   const text = articleText(article, english)
   const words = [

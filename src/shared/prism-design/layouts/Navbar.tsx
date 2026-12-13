@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
+
+const useIsomorphicLayoutEffect = typeof document !== 'undefined' ? useLayoutEffect : useEffect
 import { Link, useLocation } from 'react-router'
 import { Logo } from '../components/brand/Logo'
 import { ArrowDownIcon, CloseIcon, MenuIcon } from '../components/icons/index'
@@ -46,7 +48,7 @@ export function Navbar() {
     setOpenKey(null)
   }, [])
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const measure = () => {
       const listEl = navListRef.current
       const activeEl = activeTo ? linkRefs.current.get(activeTo) : undefined

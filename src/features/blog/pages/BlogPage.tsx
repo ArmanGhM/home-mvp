@@ -309,15 +309,6 @@ export function BlogPage() {
     <LazyMotion features={motionFeatures}>
       <MotionConfig reducedMotion="user">
         <section aria-labelledby="page-title" className={styles.blogPage}>
-          <meta
-            name="description"
-            content={
-              english
-                ? 'Read the PRISM4 team journal: experiences, ideas and practical articles about web development, React and interface design.'
-                : 'وبلاگ تیم PRISM4؛ تجربه ها، ایده ها و مقاله های کاربردی درباره توسعه وب، ری اکت و طراحی رابط کاربری.'
-            }
-          />
-
           <header className={styles.intro}>
             <div className={styles.introText}>
               <p className={styles.eyebrow}>

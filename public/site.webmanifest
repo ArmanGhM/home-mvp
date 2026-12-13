@@ -1,0 +1,17 @@
+{
+  "name": "PRISM4",
+  "short_name": "PRISM4",
+  "description": "PRISM4 — Frontend engineering & digital product capstone by Arman Gholamali, Armin Panahi, Sam Ghorbani, and Amirhossein Feizi.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#ff6a00",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

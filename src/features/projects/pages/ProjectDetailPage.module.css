@@ -1103,6 +1103,74 @@
   width: 100%;
 }
 
+.relatedArticlesBlock {
+  margin-block-start: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+  padding-block-start: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+  border-block-start: 1px solid var(--line);
+}
+
+.relatedArticlesGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+}
+
+@media (min-width: 720px) {
+  .relatedArticlesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.relatedArticleCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 1.15rem 1.25rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  box-shadow: var(--card-shadow);
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.relatedArticleCard:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.relatedArticleMeta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.relatedArticleTitle {
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.48;
+  color: var(--fg);
+}
+
+.relatedArticleSummary {
+  flex: 1;
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--fg-muted);
+}
+
+.relatedArticleTags {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--fg-subtle);
+}
+
 /* ============================================================================
  * Lightbox Inspection Modal
  * ============================================================================ */
@@ -1364,12 +1432,14 @@
   .viewportImage,
   .sidebarNavLink,
   .techFilterLink,
-  .creatorNameLink {
+  .creatorNameLink,
+  .relatedArticleCard {
     transition: none;
   }
 
   .primaryAction:hover,
-  .viewportImageButton:hover .viewportImage {
+  .viewportImageButton:hover .viewportImage,
+  .relatedArticleCard:hover {
     transform: none;
   }
 }

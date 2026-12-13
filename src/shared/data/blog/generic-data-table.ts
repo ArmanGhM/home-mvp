@@ -7,7 +7,8 @@ export const genericDataTableArticle: Article = {
   authorId: 'arman-gholamali',
   publishedAt: '2026-12-10',
   title: 'جدولی که تایپ داده‌هایش را خودش می‌فهمد',
-  summary: 'Generic Components؛ ساخت جدول قابل استفاده مجدد با ستون‌های type-safe.',
+  summary:
+    'طراحی جدول داده عمومی در React و TypeScript با Generic و Mapped Types برای اتصال خودکار نوع هر ستون به داده‌ها و کشف خطای فیلدها هنگام کامپایل.',
   tags: ['React', 'TypeScript'],
   paragraphs: [
     'کپی کردن جدول برای هر مدل داده باعث تکرار کد و خطاهای پنهان هنگام تغییر نام فیلدها می‌شود. Generic به جای any انعطاف‌پذیری را همراه با ایمنی نوع فراهم می‌کند.',
@@ -18,7 +19,8 @@ export const genericDataTableArticle: Article = {
   ],
   english: {
     title: 'A table that understands its data types',
-    summary: 'Build a reusable generic table with type-safe columns.',
+    summary:
+      'Design a reusable generic React DataTable using TypeScript mapped types so column renderers infer exact row field types safely at compile time.',
     tags: ['React', 'TypeScript'],
     paragraphs: [
       'Copying a table for every data model creates duplication and hidden bugs when fields are renamed. Generics provide flexibility without giving up type safety as any would.',

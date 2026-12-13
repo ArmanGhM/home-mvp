@@ -339,7 +339,7 @@ export function TeamPreview() {
                     </div>
 
                     {/* Canonical MemberCard preserved verbatim inside .canonical-member-card */}
-                    <div className="canonical-member-card h-full flex-1" lang="fa" dir="rtl">
+                    <div className="canonical-member-card h-full flex-1" lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'}>
                       <MemberCard member={member} />
                     </div>
                   </Reveal>

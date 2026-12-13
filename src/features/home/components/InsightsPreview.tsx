@@ -174,6 +174,7 @@ export function InsightsPreview() {
                           <CoverImage
                             src={item.image ? { src: item.image } : resolveImage('articles', item.id)}
                             variant={item.cover}
+                            alt={locale === 'en' ? `Editorial illustration for ${item.title}` : `تصویر مفهومی مقاله «${item.title}»`}
                             loading="lazy"
                             sizes={
                               count === 4

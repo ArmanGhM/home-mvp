@@ -8,7 +8,7 @@ export const refreshingArticleLinksArticle: Article = {
   publishedAt: '2026-12-06',
   title: 'چرا مقاله با کلیک باز می شود اما با رفرش ۴۰۴ می دهد؟',
   summary:
-    'یک آدرس مقاله را از سه راه باز می کنیم تا بفهمیم خطا از میزبان است یا از مسیریاب برنامه.',
+    'بررسی علت خطای ۴۰۴ هنگام رفرش آدرس مقاله در برنامه‌های React SPA و تشخیص تفاوت خطای تنظیمات میزبان از خطای مسیریاب داخلی برنامه با سه تست عملی.',
   tags: ['React', 'مسیریابی'],
   paragraphs: [
     'فرض کنید در فهرست بلاگ روی یک عنوان می زنید و مقاله را می خوانید. بعد لینک همان مقاله را برای دوستتان می فرستید و او به صفحه خطا می رسد. آدرس را دوباره مقایسه می کنید؛ حتی یک حرفش هم فرق ندارد. تفاوت در این است که وقتی شما روی کارت زدید، برنامه از قبل در مرورگرتان باز بود.',
@@ -19,7 +19,7 @@ export const refreshingArticleLinksArticle: Article = {
   english: {
     title: 'Why does an article open on click but return 404 on refresh?',
     summary:
-      'Three checks help distinguish a hosting error from an article the application cannot find.',
+      'Diagnose why a React SPA article opens on click but returns 404 on page refresh using three Network checks distinguishing host fallback from routing.',
     tags: ['React', 'Routing'],
     paragraphs: [
       'Suppose you open an article from the blog list, read it and send its address to a friend. Your friend gets an error. You compare the two addresses character by character and they match. One detail differs: when you clicked the card, the application was already running in your browser.',

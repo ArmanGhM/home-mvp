@@ -2,6 +2,7 @@ import { Fragment, useEffect, useRef, type CSSProperties } from 'react'
 import { LazyMotion, MotionConfig } from 'motion/react'
 import * as m from 'motion/react-m'
 import { resolveProjectLinks } from '../../../shared/data/project-links'
+import { projectText } from '../../../shared/data/project-text'
 import { projects as canonicalProjects } from '../../../shared/data/projects'
 import { ProjectSpecimenMotif } from '../../../shared/components/ProjectSpecimenMotif'
 import { useCarousel } from '../../../shared/prism-design/components/carousel/useCarousel'
@@ -218,6 +219,7 @@ export function ProjectsShowcase() {
                                 <CoverImage
                                   src={resolvedCover}
                                   variant={project.cover}
+                                  alt={meta ? projectText(meta, locale === 'en').alt : project.title}
                                   loading="lazy"
                                   sizes={
                                     count === 1

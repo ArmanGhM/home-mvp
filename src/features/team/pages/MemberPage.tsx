@@ -50,10 +50,10 @@ export function MemberPage() {
   const articleCount = fmt.format(memberArticles.length)
   const projectCount = fmt.format(memberProjects.length)
 
+  const englishName = memberText(member, true).name
+
   return (
     <article className={styles.page} aria-labelledby="page-title" lang={lang} dir={english ? 'ltr' : 'rtl'}>
-      <meta name="description" content={localized.bio} />
-
       <div aria-hidden="true" className={styles.backdrop}>
         <svg viewBox="0 0 1440 320" fill="none" preserveAspectRatio="none" className={styles.prismLines}>
           <path d="M1160 12 1380 270H940Z" className={styles.prismFacet} />
@@ -125,6 +125,11 @@ export function MemberPage() {
                 <h1 id="page-title" className={styles.name} tabIndex={-1} data-document-title={`${localized.name} | PRISM4`}>
                   {localized.name}
                 </h1>
+                {!english && (
+                  <p className={styles.latinName} lang="en" dir="ltr">
+                    {englishName}
+                  </p>
+                )}
 
                 <p className={styles.role}>{localized.role}</p>
                 <p className={styles.bio}>{localized.bio}</p>

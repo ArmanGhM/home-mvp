@@ -3,7 +3,7 @@ import { Outlet, useLocation } from 'react-router'
 import { LazyMotion, MotionConfig } from 'motion/react'
 import * as m from 'motion/react-m'
 import { BlogShell } from './BlogShell'
-import { useEnglish } from './language'
+import { SeoHead } from '../seo/SeoHead'
 import motionFeatures from '../prism-design/animations/motionFeatures'
 import { PRISM_DURATION, PRISM_EASE } from '../prism-design/animations/presets'
 import { DesignProviders } from '../prism-design/layouts/DesignProviders'
@@ -16,13 +16,7 @@ import '../prism-design/styles/prism.css'
 
 function SiteMain({ className }: { className?: string }) {
   const { pathname, hash, key } = useLocation()
-  const english = useEnglish()
   const mainRef = useRef<HTMLElement>(null)
-
-  useEffect(() => {
-    const heading = mainRef.current?.querySelector<HTMLHeadingElement>('h1')
-    document.title = heading?.dataset.documentTitle ?? (heading ? heading.textContent + ' | PRISM4' : 'PRISM4')
-  }, [pathname, english])
 
   useEffect(() => {
     if (!hash) return
@@ -80,6 +74,7 @@ function SiteChrome() {
 
   return (
     <div className="prism-layout" data-design-page={home || blog || projectsRoute || teamRoute} data-theme={theme}>
+      <SeoHead />
       <div className="prism-design">
         <Navbar />
       </div>

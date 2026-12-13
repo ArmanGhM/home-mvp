@@ -7,7 +7,8 @@ export const typeSafeRouterArticle: Article = {
   authorId: 'arman-gholamali',
   publishedAt: '2026-12-10',
   title: 'روتری که غلط املایی را قبل از اجرا می‌گیرد',
-  summary: 'استخراج پارامترهای مسیر با Template Literal Types.',
+  summary:
+    'ساخت روتر امن در تایپ‌اسکریپت با Template Literal Types و infer برای استخراج پارامترهای مسیر و جلوگیری از خطای املایی لینک‌ها پیش از اجرا.',
   tags: ['React', 'TypeScript'],
   paragraphs: [
     'یک حرف اشتباه در آدرس /usrs/42 می‌تواند کاربر را به صفحه ۴۰۴ بفرستد. TypeScript می‌تواند مسیرهای نامعتبر را پیش از اجرا تشخیص دهد.',
@@ -18,7 +19,8 @@ export const typeSafeRouterArticle: Article = {
   ],
   english: {
     title: 'A router that catches typos before runtime',
-    summary: 'Extract route parameters with template literal types.',
+    summary:
+      'Use TypeScript template literal types and infer to extract URL route parameters at compile time and catch broken links or typos before runtime.',
     tags: ['React', 'TypeScript'],
     paragraphs: [
       'A typo such as /usrs/42 can send a reader to a 404 page. TypeScript can catch invalid route patterns before runtime.',

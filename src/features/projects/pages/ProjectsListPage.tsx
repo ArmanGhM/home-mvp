@@ -276,15 +276,6 @@ export function ProjectsPage() {
     <LazyMotion features={motionFeatures}>
       <MotionConfig reducedMotion="user">
         <section className={styles.page} aria-labelledby="page-title" lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'}>
-          <meta
-            name="description"
-            content={
-              english
-                ? 'Browse all 32 PRISM4 web, full-stack, desktop, interactive graphics, and algorithmic projects with live demos, source code, and URL-backed filters.'
-                : 'مرور کامل ۳۲ پروژه وب، فول استک، گرافیک سه بعدی و مهندسی نرم افزار اعضای PRISM4 با دموهای آنلاین، کد منبع و فیلترهای قابل اشتراک گذاری.'
-            }
-          />
-
           {/* BAND 1: Full-Bleed Asymmetric Studio Hero — Bold Angular PRISM4 Geometry */}
           <header className={styles.heroBand}>
             <div aria-hidden="true" className={styles.heroDiagonalWash} />

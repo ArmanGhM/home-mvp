@@ -3,12 +3,13 @@ import { Link, useParams } from 'react-router'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
 import { ProjectCard } from '../../../shared/components/ProjectCard'
 import { ProjectSpecimenMotif } from '../../../shared/components/ProjectSpecimenMotif'
+import { articleReadingMinutes, articleText } from '../../../shared/data/article-text'
 import { memberText } from '../../../shared/data/member-text'
 import { members } from '../../../shared/data/members'
 import { getProjectDossier } from '../../../shared/data/project-details'
 import { resolveProjectLinks } from '../../../shared/data/project-links'
 import { projectText } from '../../../shared/data/project-text'
-import { findProject, relatedProjects } from '../../../shared/data/selectors'
+import { findProject, relatedArticlesForProject, relatedProjects } from '../../../shared/data/selectors'
 import { contributionForMember } from '../../../shared/data/team-contributions'
 import { ArrowUpRightIcon, CheckIcon, ChevronLeftIcon, CloseIcon, CodeIcon, CompassIcon, GithubIcon, LayersIcon, UsersIcon } from '../../../shared/prism-design/components/icons/index'
 import { Avatar } from '../../../shared/prism-design/components/media/Avatar'
@@ -73,6 +74,8 @@ const detailCopy = {
     sourceTransparencyTitle: 'شفافیت داده‌ها و موارد ثبت‌نشده',
     relatedHeading: 'پروژه‌های مرتبط',
     viewAllProjects: 'مشاهده همه پروژه‌ها',
+    relatedArticlesHeading: 'مقاله‌های فنی مرتبط در وبلاگ PRISM4',
+    viewAllArticles: 'مشاهده همه مقاله‌ها',
   },
   en: {
     backToProjects: 'Back to projects',
@@ -128,6 +131,8 @@ const detailCopy = {
     sourceTransparencyTitle: 'Recorded Scope & Missing Source Artifacts',
     relatedHeading: 'Related projects',
     viewAllProjects: 'View all projects',
+    relatedArticlesHeading: 'Related engineering articles',
+    viewAllArticles: 'View all articles',
   },
 } as const
 
@@ -152,6 +157,7 @@ export function ProjectDetailView({ project }: { project: Project }) {
   const creators = members.filter((member) => project.memberIds.includes(member.id))
   const { liveUrl, repoUrl, liveHost, repoHost } = resolveProjectLinks(project.links)
   const related = relatedProjects(project, 3)
+  const relatedArticles = relatedArticlesForProject(project, 2)
   const heroUid = useId().replace(/:/g, '')
   const lightboxTitleId = useId()
 
@@ -199,8 +205,6 @@ export function ProjectDetailView({ project }: { project: Project }) {
 
   return (
     <article className={styles.page} aria-labelledby="page-title" lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'}>
-      <meta name="description" content={summary} />
-
       {/* BAND 1: Case-Study Hero & Visual Presentation */}
       <header className={styles.heroBand}>
         <div aria-hidden="true" className={styles.heroGridPattern} />
@@ -666,27 +670,66 @@ export function ProjectDetailView({ project }: { project: Project }) {
         </div>
       </div>
 
-      {/* BAND 3: Related Projects Shelf */}
-      {related.length > 0 && (
-        <section className={styles.relatedBand} aria-labelledby="related-projects-heading">
+      {/* BAND 3: Related Projects & Technical Articles Shelf */}
+      {(related.length > 0 || relatedArticles.length > 0) && (
+        <section className={styles.relatedBand} aria-labelledby={related.length > 0 ? 'related-projects-heading' : 'related-articles-heading'}>
           <div className={`${styles.relatedInner} prism-container`}>
-            <Reveal kind="fadeUp">
-              <div className={styles.relatedHeader}>
-                <h2 id="related-projects-heading" className={styles.relatedTitle}>
-                  {copy.relatedHeading}
-                </h2>
-                <Link to="/projects" className={styles.relatedAllLink}>
-                  {copy.viewAllProjects}
-                </Link>
-              </div>
-              <ul className={styles.relatedGrid}>
-                {related.map((item) => (
-                  <li key={item.id} className={styles.relatedItem}>
-                    <ProjectCard project={item} members={members.filter((m) => item.memberIds.includes(m.id))} />
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+            {related.length > 0 && (
+              <Reveal kind="fadeUp">
+                <div className={styles.relatedHeader}>
+                  <h2 id="related-projects-heading" className={styles.relatedTitle}>
+                    {copy.relatedHeading}
+                  </h2>
+                  <Link to="/projects" className={styles.relatedAllLink}>
+                    {copy.viewAllProjects}
+                  </Link>
+                </div>
+                <ul className={styles.relatedGrid}>
+                  {related.map((item) => (
+                    <li key={item.id} className={styles.relatedItem}>
+                      <ProjectCard project={item} members={members.filter((m) => item.memberIds.includes(m.id))} />
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            )}
+
+            {relatedArticles.length > 0 && (
+              <Reveal kind="fadeUp">
+                <div className={styles.relatedArticlesBlock}>
+                  <div className={styles.relatedHeader}>
+                    <h2 id="related-articles-heading" className={styles.relatedTitle}>
+                      {copy.relatedArticlesHeading}
+                    </h2>
+                    <Link to="/blog" className={styles.relatedAllLink}>
+                      {copy.viewAllArticles}
+                    </Link>
+                  </div>
+                  <ul className={styles.relatedArticlesGrid}>
+                    {relatedArticles.map((article) => {
+                      const localizedArticle = articleText(article, english)
+                      const author = members.find((m) => m.id === article.authorId)
+                      const authorName = author ? memberText(author, english).name : 'PRISM4'
+                      const readMins = formatNumber(articleReadingMinutes(article, english), locale)
+                      return (
+                        <li key={article.slug} className={styles.relatedItem}>
+                          <Link to={`/blog/${encodeURIComponent(article.slug)}`} className={styles.relatedArticleCard}>
+                            <div className={styles.relatedArticleMeta}>
+                              <span>{authorName}</span>
+                              <span aria-hidden="true">·</span>
+                              <span>{english ? `${readMins} min read` : `${readMins} دقیقه مطالعه`}</span>
+                            </div>
+                            <h3 className={styles.relatedArticleTitle}>{localizedArticle.title}</h3>
+                            <p className={styles.relatedArticleSummary}>{localizedArticle.summary}</p>
+                            <span className={styles.relatedArticleTags}>{localizedArticle.tags.slice(0, 3).join(' · ')}</span>
+                          </Link>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              </Reveal>
+            )}
           </div>
         </section>
       )}

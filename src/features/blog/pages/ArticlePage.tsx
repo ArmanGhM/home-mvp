@@ -7,7 +7,8 @@ import { NotFoundPage } from '../../../shared/components/NotFoundPage'
 import { articleText } from '../../../shared/data/article-text'
 import { memberText } from '../../../shared/data/member-text'
 import { members } from '../../../shared/data/members'
-import { adjacentArticles, findArticle, suggestedArticles } from '../../../shared/data/selectors'
+import { projectText } from '../../../shared/data/project-text'
+import { adjacentArticles, findArticle, relatedProjectsForArticle, suggestedArticles } from '../../../shared/data/selectors'
 import { useEnglish } from '../../../shared/layouts/language'
 import { Reveal } from '../../../shared/prism-design/components/ui/Reveal'
 import { useTheme } from '../../../shared/prism-design/hooks/useTheme'
@@ -37,6 +38,7 @@ export function ArticlePage() {
   const text = articleText(article, english)
   const localizedAuthor = memberText(author, english)
   const suggestions = suggestedArticles(article).slice(0, 3)
+  const linkedProjects = relatedProjectsForArticle(article, 3)
   const { previous, next } = adjacentArticles(article)
   const copied = copiedSlug === article.slug
 
@@ -99,8 +101,6 @@ export function ArticlePage() {
       </div>
 
       <article className={styles.story} aria-labelledby="page-title">
-        <meta name="description" content={text.summary} />
-
         {/* Full-Width Integrated Editorial Hero */}
         <header className={styles.storyHero}>
           <div className={styles.storyHeroCopy}>
@@ -267,6 +267,41 @@ export function ArticlePage() {
               <span />
             )}
           </nav>
+        </Reveal>
+      )}
+
+      {linkedProjects.length > 0 && (
+        <Reveal kind="fadeUp">
+          <section className={styles.relatedProjectsSection} aria-labelledby="related-projects">
+            <div className={styles.relatedProjectsHeader}>
+              <h2 id="related-projects" className={styles.relatedHeading}>
+                {english ? 'Related PRISM4 builds' : 'پروژه‌های مرتبط PRISM4'}
+              </h2>
+              <Link to="/projects" className={styles.relatedAllLink}>
+                {english ? 'All 32 projects' : 'مشاهده همه پروژه‌ها'}
+              </Link>
+            </div>
+            <ul className={styles.relatedProjectsGrid}>
+              {linkedProjects.map((project) => {
+                const localizedProject = projectText(project, english)
+                return (
+                  <li key={project.id} className={styles.relatedProjectItem}>
+                    <Link to={`/projects/${encodeURIComponent(project.id)}`} className={styles.relatedProjectCard}>
+                      <span className={styles.relatedProjectTags} dir="ltr">
+                        {project.tags.slice(0, 3).join(' · ')}
+                      </span>
+                      <h3 className={styles.relatedProjectTitle}>{localizedProject.title}</h3>
+                      <p className={styles.relatedProjectSummary}>{localizedProject.summary}</p>
+                      <span className={styles.relatedProjectCue}>
+                        <span>{english ? 'Inspect project dossier' : 'بررسی پرونده پروژه'}</span>
+                        <span aria-hidden="true">{english ? '→' : '←'}</span>
+                      </span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
         </Reveal>
       )}
 

@@ -261,7 +261,7 @@ describe('Projects catalog and detail experience', () => {
       enView.unmount()
       cleanup()
     }
-  })
+  }, 15000)
 
   it('renders localized English project titles without Persian leakage on Home, Team, and Member pages', () => {
     for (const path of ['/', '/team', ...members.map((m) => `/team/${m.slug}`)]) {

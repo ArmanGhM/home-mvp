@@ -253,9 +253,9 @@ function CodePlaygroundRunner({ example, english, theme }: CodePlaygroundProps) 
             <div className={styles.titleGroup}>
               <div className={styles.titleRow}>
                 <span className={styles.badge}>{example.language === 'html' ? 'HTML / CSS / JS' : 'JavaScript'}</span>
-                <h3 id={`${playgroundId}-title`} className={styles.title}>
+                <h2 id={`${playgroundId}-title`} className={styles.title}>
                   {title}
-                </h3>
+                </h2>
               </div>
               {description && <p className={styles.description}>{description}</p>}
             </div>

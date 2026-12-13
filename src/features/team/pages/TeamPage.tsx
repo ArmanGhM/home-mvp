@@ -64,15 +64,6 @@ export function TeamPage() {
 
   return (
     <div className={styles.page} lang={lang} dir={english ? 'ltr' : 'rtl'}>
-      <meta
-        name="description"
-        content={
-          english
-            ? 'Meet the four PRISM4 frontend engineers—explore verified package ownership, project contributions, published articles, skills, and downloadable PDF resumes.'
-            : 'با چهار مهندس فرانت‌اند تیم PRISM4 آشنا شوید؛ بررسی مالکیت پکیج‌ها، مشارکت واقعی در پروژه‌ها، مقاله‌های منتشرشده، مهارت‌ها و رزومه PDF هر عضو.'
-        }
-      />
-
       {/* Band 1: Full-width Studio Group Hero — Geometric & Human-Centered Composition */}
       <section className={styles.heroBand} aria-labelledby="page-title">
         <div aria-hidden="true" className={styles.heroBackdrop}>

@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import defaultCover from '../../assets/articles/related.svg'
-import { articleText } from '../data/article-text'
+import { articleCoverAlt, articleText } from '../data/article-text'
 import { useEnglish } from '../layouts/language'
 import { ArticleByline } from './ArticleByline'
 import type { ArticleCardProps } from './card-contracts'
@@ -9,12 +9,21 @@ import styles from './ArticleCard.module.css'
 export function ArticleCard({ article, author, featured = false, priorityCover = false }: ArticleCardProps & { featured?: boolean; priorityCover?: boolean }) {
   const english = useEnglish()
   const text = articleText(article, english)
+  const coverAlt = articleCoverAlt(article, english)
 
   return (
     <article className={featured ? `${styles.card} ${styles.cardFeatured}` : styles.card} lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'}>
       <Link className={styles.mainLink} to={`/blog/${encodeURIComponent(article.slug)}`}>
         <div className={styles.cover}>
-          <img src={article.cover || defaultCover} alt="" width={640} height={360} loading={priorityCover ? 'eager' : 'lazy'} fetchPriority={priorityCover ? 'high' : undefined} decoding="async" />
+          <img
+            src={article.cover || defaultCover}
+            alt={coverAlt}
+            width={640}
+            height={360}
+            loading={priorityCover ? 'eager' : 'lazy'}
+            fetchPriority={priorityCover ? 'high' : undefined}
+            decoding="async"
+          />
           <span className={styles.readAction} aria-hidden="true">
             <span className={styles.arrow}>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" focusable="false">

@@ -1,4 +1,6 @@
-import { useCallback, useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
+
+const useIsomorphicLayoutEffect = typeof document !== 'undefined' ? useLayoutEffect : useEffect
 import { LanguageContext } from '../../layouts/language'
 import { readPreference, writePreference } from '../../layouts/preferences'
 import { dictionaries, directionOf, type Locale } from '../i18n'
@@ -21,7 +23,7 @@ export function DesignProviders({ children }: { children: ReactNode }) {
   }, [])
   const toggleTheme = useCallback(() => setTheme(theme === 'dark' ? 'light' : 'dark'), [theme, setTheme])
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const root = document.documentElement
     root.lang = locale
     root.dir = directionOf(locale)

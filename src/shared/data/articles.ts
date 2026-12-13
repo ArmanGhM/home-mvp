@@ -28,7 +28,7 @@ export const articles: readonly Article[] = [
     english: {
       title: 'What should readers see after an article?',
       summary:
-        'PRISM4 suggests another post using shared tags and author IDs. What happens when no topics overlap?',
+        'How PRISM4 selects related blog posts automatically using shared topic tags and author IDs, including fallback behavior when topics do not overlap.',
       tags: ['React', 'Data modeling'],
       paragraphs: [
         'A reader has just reached the end of a post. Maintaining a hand-picked list under every article would mean editing older pages whenever a new one appears. Instead, the blog selects suggestions from the shared collection when the page is opened.',

@@ -276,6 +276,15 @@
   outline: none;
 }
 
+.latinName {
+  margin: 2px 0 0;
+  color: var(--fg-subtle);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: start;
+}
+
 .role {
   margin: 4px 0 0;
   color: var(--fg-muted);

@@ -55,6 +55,97 @@ export function adjacentArticles(current: Article): {
   }
 }
 
+const TOPIC_BUCKETS: ReadonlyArray<readonly string[]> = [
+  ['react'],
+  ['typescript'],
+  ['مسیریابی', 'routing', 'react router', 'tanstack router'],
+  ['performance', 'عملکرد', 'lighthouse', 'vite'],
+  ['git', 'github actions'],
+  [
+    'تجربه کاربری',
+    'user experience',
+    'دسترس پذیری',
+    'accessibility',
+    'توسعه فرانت اند',
+    'frontend development',
+    'css',
+    'tailwind css',
+  ],
+  [
+    'احراز هویت',
+    'توسعه وب',
+    'امنیت وب',
+    'authentication',
+    'web development',
+    'web security',
+    'django',
+    'fastapi',
+    'python',
+    'restful api',
+  ],
+  [
+    'مهندسی نرم افزار',
+    'software engineering',
+    'حل مسئله',
+    'problem solving',
+    'یادگیری برنامه نویسی',
+    'learning to code',
+  ],
+]
+
+function extractTopicBuckets(rawTags: readonly string[]): Set<number | string> {
+  const tokens = new Set<number | string>()
+  for (const raw of rawTags) {
+    const normalized = raw.trim().toLowerCase()
+    if (!normalized) continue
+    tokens.add(normalized)
+    TOPIC_BUCKETS.forEach((bucket, bucketIndex) => {
+      if (bucket.includes(normalized)) {
+        tokens.add(bucketIndex)
+      }
+    })
+  }
+  return tokens
+}
+
+export function relatedProjectsForArticle(article: Article, limit = 3): readonly Project[] {
+  const articleTokens = extractTopicBuckets([...article.tags, ...(article.english?.tags ?? [])])
+
+  return projects
+    .map((project, index) => {
+      const projectTokens = extractTopicBuckets(project.tags)
+      let overlap = 0
+      for (const token of projectTokens) {
+        if (articleTokens.has(token)) overlap += 1
+      }
+      const authorMatch = project.memberIds.includes(article.authorId) ? 2 : 0
+      return { project, score: overlap * 3 + authorMatch, index }
+    })
+    .filter((entry) => entry.score > 0)
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .slice(0, limit)
+    .map((entry) => entry.project)
+}
+
+export function relatedArticlesForProject(project: Project, limit = 2): readonly Article[] {
+  const projectTokens = extractTopicBuckets(project.tags)
+
+  return articles
+    .map((article, index) => {
+      const articleTokens = extractTopicBuckets([...article.tags, ...(article.english?.tags ?? [])])
+      let overlap = 0
+      for (const token of articleTokens) {
+        if (projectTokens.has(token)) overlap += 1
+      }
+      const authorMatch = project.memberIds.includes(article.authorId) ? 2 : 0
+      return { article, score: overlap * 3 + authorMatch, index }
+    })
+    .filter((entry) => entry.score > 0)
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .slice(0, limit)
+    .map((entry) => entry.article)
+}
+
 export function adjacentMembers(current: Member): {
   previous: Member | undefined
   next: Member | undefined

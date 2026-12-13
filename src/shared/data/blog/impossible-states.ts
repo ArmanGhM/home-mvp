@@ -7,7 +7,8 @@ export const impossibleStatesArticle: Article = {
   authorId: 'arman-gholamali',
   publishedAt: '2026-12-10',
   title: 'حالت‌های غیرممکن را غیرممکن کن',
-  summary: 'Discriminated Unions؛ حذف وضعیت‌های ناسازگار رابط کاربری با TypeScript.',
+  summary:
+    'چگونه با Discriminated Unions و exhaustive checking در تایپ‌اسکریپت و ری‌اکت وضعیت‌های ناسازگار loading و error را در زمان کامپایل حذف کنیم.',
   tags: ['React', 'TypeScript'],
   paragraphs: [
     'سه state مستقل برای loading، error و data هشت ترکیب ممکن ایجاد می‌کنند؛ در مدل ساده دریافت داده فقط چهار حالت معنا دارد. نمایش هم‌زمان اسپینر و خطا نمونه‌ای از وضعیت ناسازگار است.',
@@ -18,7 +19,8 @@ export const impossibleStatesArticle: Article = {
   ],
   english: {
     title: 'Make impossible states unrepresentable',
-    summary: 'Use discriminated unions to eliminate inconsistent UI states.',
+    summary:
+      'Learn how TypeScript discriminated unions and exhaustive never checks eliminate impossible loading and error UI states in React applications.',
     tags: ['React', 'TypeScript'],
     paragraphs: [
       'Three independent states for loading, error and data allow eight combinations. In a simple fetching model only four are meaningful. A spinner appearing alongside an error is an example of an inconsistent state.',
