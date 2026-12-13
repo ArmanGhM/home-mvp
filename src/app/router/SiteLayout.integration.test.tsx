@@ -142,6 +142,8 @@ describe('SiteLayout with the production route tree', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/projects'))
     const current = sharedChrome(container)
     expect(current.header).toBe(header)
+    expect(current.main.querySelectorAll('article')).toHaveLength(6)
+    fireEvent.click(within(current.main).getByRole('button', { name: /Show all 32 projects/ }))
     for (const project of projects) {
       expect(current.main.querySelector(`a[href="/projects/${encodeURIComponent(project.id)}"]`)).not.toBeNull()
     }
@@ -161,9 +163,14 @@ describe('SiteLayout with the production route tree', () => {
     expect(blog?.contains(header)).toBe(false)
     expect(blog?.contains(footer)).toBe(false)
     expect(blog?.querySelector('nav[aria-label="Main"], nav[aria-label="Mobile bottom navigation"]')).toBeNull()
-    for (const item of articles) {
+    for (const item of articles.slice(0, 6)) {
       expect(main.querySelector(`a[href="/blog/${encodeURIComponent(item.slug)}"]`)).not.toBeNull()
     }
+    fireEvent.click(within(main).getByRole('button', { name: 'Page 2' }))
+    for (const item of articles.slice(6)) {
+      expect(main.querySelector(`a[href="/blog/${encodeURIComponent(item.slug)}"]`)).not.toBeNull()
+    }
+    fireEvent.click(within(main).getByRole('button', { name: 'Page 1' }))
     const href = `/blog/${encodeURIComponent(article.slug)}`
     clickLink(main, href)
     await waitFor(() => expect(router.state.location.pathname).toBe(href))
@@ -256,7 +263,7 @@ describe('SiteLayout with the production route tree', () => {
     })
     current = sharedChrome(container)
     expect(current.main.classList.contains('prism-projects-main')).toBe(true)
-    expect(current.main.querySelectorAll('.prism-container').length).toBe(3)
+    expect(current.main.querySelectorAll('.prism-container').length).toBe(4)
 
     const firstProject = projects[0]
     await act(async () => {

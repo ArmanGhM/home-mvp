@@ -48,13 +48,20 @@ describe('Team directory and member profile pages', () => {
     const faView = renderTeamRoute('/team', 'fa')
     const faMain = screen.getByRole('main')
     expect(faMain.querySelector('h1')?.textContent).toContain('توسعه دهندگان')
-    const faHeroImg = faMain.querySelector<HTMLImageElement>('picture img')
+    const faHeroImgs = faMain.querySelectorAll<HTMLImageElement>('[data-testid="team-hero-stage"] img')
+    expect(faHeroImgs).toHaveLength(1)
+    const faHeroImg = faHeroImgs[0] ?? null
     expect(faHeroImg).not.toBeNull()
     expect(faHeroImg?.getAttribute('loading')).toBe('eager')
     expect(faHeroImg?.getAttribute('fetchpriority')).toBe('high')
+    const uniqueAvatars = new Set(members.map((member) => member.avatar?.src).filter(Boolean))
+    expect(uniqueAvatars.size).toBe(members.length)
     for (const member of members) {
       expect(faMain.textContent).toContain(member.name)
       expect(faMain.querySelector(`a[href="/team/${encodeURIComponent(member.slug)}"]`)).not.toBeNull()
+      const cardImgs = Array.from(faMain.querySelectorAll<HTMLImageElement>('#team-members article img')).filter((img) => img.getAttribute('alt') === member.avatar?.alt)
+      expect(cardImgs).toHaveLength(1)
+      expect(cardImgs[0]?.getAttribute('src')).toBe(member.avatar?.src)
     }
     faView.unmount()
 

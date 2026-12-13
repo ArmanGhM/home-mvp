@@ -165,4 +165,43 @@ export const authenticationBasicsArticle: Article = {
     },
     { title: 'RFC 7519: JSON Web Token', url: 'https://www.rfc-editor.org/rfc/rfc7519.html' },
   ],
+  playgrounds: [
+    {
+      id: 'jwt-and-cookie-check',
+      language: 'javascript',
+      title: 'آزمایش خواندن بخش Payload در JWT و ویژگی های کوکی',
+      englishTitle: 'Inspecting Signed JWT Claims & Cookie Flags',
+      description:
+        'ببینید چرا امضای JWT داده را مخفی نمی کند و پرچم های HttpOnly و Secure چه محدودیتی دارند.',
+      englishDescription:
+        'Decode a Base64Url JWT payload without a secret key and test browser cookie sending rules.',
+      previewMode: 'console',
+      initialCode: `// Signed JWT (JWS) payload is Base64Url-encoded, NOT encrypted:
+const sampleJwt =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.' +
+  'eyJzdWIiOiJ1c2VyXzQyIiwicm9sZSI6ImVkaXRvciIsImV4cCI6MTkwMDAwMDAwMH0.' +
+  'signature_checked_on_server'
+
+function decodePayload(token) {
+  const [, payloadPart] = token.split('.')
+  const base64 = payloadPart.replace(/-/g, '+').replace(/_/g, '/')
+  return JSON.parse(atob(base64))
+}
+
+console.log('Readable without secret:', decodePayload(sampleJwt))
+
+function checkCookieRules(cookie, request) {
+  return {
+    sentOverNetwork: !cookie.secure || request.protocol === 'https:',
+    readableByDocumentCookie: !cookie.httpOnly,
+    blockedCrossSitePost: cookie.sameSite === 'Strict' && request.crossSite,
+  }
+}
+
+console.log(
+  'Auth cookie policy:',
+  checkCookieRules({ secure: true, httpOnly: true, sameSite: 'Lax' }, { protocol: 'https:', crossSite: false })
+)`,
+    },
+  ],
 }

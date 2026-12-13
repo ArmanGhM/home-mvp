@@ -164,6 +164,8 @@ export interface Dictionary {
     explore: string
     sections: string
     contactTitle: string
+    connectForm: string
+    connectRepo: string
     backToTop: string
     rights: string
     credit: string

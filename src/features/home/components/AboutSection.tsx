@@ -167,12 +167,12 @@ export function AboutSection() {
                 <li key={pillar.code} className="min-w-0">
                   <Reveal delay={i * 75} kind="prismRise" className="min-w-0">
                     <div
-                      className="border-line-strong/80 bg-surface/75 dark:bg-surface/65 relative border-y border-e border-s-2 px-4 py-3.5 transition-colors hover:bg-surface sm:px-4.5 sm:py-4"
+                      className="border-line-strong/80 bg-surface/75 dark:bg-surface/65 relative border-y border-e border-s-2 px-4 py-3.5 transition-[background-color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-surface motion-reduce:transition-none motion-reduce:transform-none sm:px-4.5 sm:py-4"
                       style={{ borderInlineStartColor: accent }}
                     >
                       <span aria-hidden="true" className="border-accent/55 pointer-events-none absolute top-0 end-0 size-2.5 border-e border-t" />
                       <div className="flex items-start gap-3">
-                        <span aria-hidden="true" className="border-line-strong bg-surface-raised text-accent-text mt-0.5 grid size-8 shrink-0 place-items-center rounded-sm border">
+                        <span aria-hidden="true" className="border-line-strong bg-surface-raised text-accent-text mt-0.5 grid size-8 shrink-0 place-items-center rounded-sm border transition-transform duration-200 group-hover:scale-105">
                           <Icon size={15} />
                         </span>
                         <div className="min-w-0">
@@ -203,16 +203,18 @@ export function AboutSection() {
                   <stop offset="1" stopColor="var(--prism-gold)" stopOpacity="0.62" />
                 </linearGradient>
               </defs>
-              <path d="M128 136 L0 56" stroke={`url(#${beamGradId})`} strokeWidth="1.25" />
-              <path d="M128 136 L0 216" stroke={`url(#${beamGradId})`} strokeWidth="1.25" />
-              <path d="M128 136 L256 56" stroke={`url(#${beamGradId})`} strokeWidth="1.25" />
-              <path d="M128 136 L256 216" stroke={`url(#${beamGradId})`} strokeWidth="1.25" />
+              <g className="prism-beam-pulse">
+                <path d="M128 136 L0 56" stroke={`url(#${beamGradId})`} strokeWidth="1.25" />
+                <path d="M128 136 L0 216" stroke={`url(#${beamGradId})`} strokeWidth="1.25" />
+                <path d="M128 136 L256 56" stroke={`url(#${beamGradId})`} strokeWidth="1.25" />
+                <path d="M128 136 L256 216" stroke={`url(#${beamGradId})`} strokeWidth="1.25" />
+              </g>
               <polygon points="128,36 212,200 44,200" stroke="var(--accent)" strokeOpacity="0.26" strokeWidth="1" />
               <polygon points="128,234 196,102 60,102" stroke="var(--prism-secondary)" strokeOpacity="0.22" strokeWidth="0.9" />
               <circle cx="128" cy="136" r="52" stroke="var(--line-strong)" strokeWidth="1" strokeDasharray="3 4" />
             </svg>
 
-            <div className="border-accent/55 bg-surface relative z-10 flex flex-col items-center gap-1 rounded-sm border px-4 py-3 shadow-[var(--card-shadow)]">
+            <div className="border-accent/55 bg-surface relative z-10 flex flex-col items-center gap-1 rounded-sm border px-4 py-3 shadow-[var(--card-shadow)] transition-transform duration-300 hover:scale-[1.03] motion-reduce:transform-none">
               <PrismMark size={22} />
               <span dir="ltr" className="text-fg text-[11px] font-bold tracking-widest">
                 PRISM<span className={styles.gradientTextAccent}>4</span>
@@ -229,7 +231,7 @@ export function AboutSection() {
                 <li key={pillar.code} className="min-w-0">
                   <Reveal delay={(i + 2) * 75} kind="prismRise" className="min-w-0">
                     <div
-                      className="border-line-strong/80 bg-surface/75 dark:bg-surface/65 relative border-y border-s border-e-2 px-4 py-3.5 transition-colors hover:bg-surface sm:px-4.5 sm:py-4"
+                      className="border-line-strong/80 bg-surface/75 dark:bg-surface/65 relative border-y border-s border-e-2 px-4 py-3.5 transition-[background-color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-surface motion-reduce:transition-none motion-reduce:transform-none sm:px-4.5 sm:py-4"
                       style={{ borderInlineEndColor: accent }}
                     >
                       <span aria-hidden="true" className="border-accent/55 pointer-events-none absolute top-0 start-0 size-2.5 border-s border-t" />

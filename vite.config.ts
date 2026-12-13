@@ -16,6 +16,10 @@ function prismPreloadPlugin(): Plugin {
         for (const fileName of Object.keys(bundle)) {
           if (/assets\/arman-gholamali-.*\.webp$/.test(fileName)) {
             tags.push(`<link rel="preload" as="image" href="/${fileName}" fetchpriority="high" />`)
+          } else if (
+            /assets\/(armin-panahi|sam-ghorbani|amirhossein-feizi)-.*\.webp$/.test(fileName)
+          ) {
+            tags.push(`<link rel="prefetch" as="image" href="/${fileName}" />`)
           } else if (/assets\/geist-latin-wght-normal-.*\.woff2$/.test(fileName)) {
             tags.push(
               `<link rel="preload" as="font" type="font/woff2" href="/${fileName}" crossorigin />`,
@@ -57,6 +61,16 @@ export default defineConfig({
               name: 'motion',
               test: /node_modules[\\/](motion|framer-motion)[\\/]/,
               priority: 15,
+            },
+            {
+              name: 'icons',
+              test: /node_modules[\\/]lucide-react[\\/]/,
+              priority: 12,
+            },
+            {
+              name: 'blog-content',
+              test: /src[\\/]shared[\\/]data[\\/]blog[\\/]/,
+              priority: 10,
             },
           ],
         },

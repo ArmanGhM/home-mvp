@@ -89,7 +89,79 @@ export const SectionBackdrop = memo(function SectionBackdrop({ variant }: { vari
     case 'footer':
       return (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none">
-          <span className="prism-seam absolute inset-x-0 top-0 h-px opacity-85" />
+          <span className="prism-seam absolute inset-x-0 top-0 h-px opacity-90" />
+
+          {/* Desktop & Tablet PRISM4 Geometric Architecture */}
+          <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" fill="none" className="absolute inset-0 hidden size-full md:block">
+            <defs>
+              <linearGradient id="ft-tri-orange" x1="0.1" y1="0" x2="0.9" y2="1">
+                <stop offset="0" stopColor="#ff5a00" stopOpacity="0.28" />
+                <stop offset="0.52" stopColor="#ff8a1f" stopOpacity="0.14" />
+                <stop offset="1" stopColor="#ffb000" stopOpacity="0.03" />
+              </linearGradient>
+              <linearGradient id="ft-tri-amber" x1="0.85" y1="0" x2="0.1" y2="1">
+                <stop offset="0" stopColor="#ffb000" stopOpacity="0.24" />
+                <stop offset="0.58" stopColor="#ff6a16" stopOpacity="0.11" />
+                <stop offset="1" stopColor="#ff5a00" stopOpacity="0.02" />
+              </linearGradient>
+              <linearGradient id="ft-rect-glass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#ff7a1a" stopOpacity="0.16" />
+                <stop offset="1" stopColor="#ffb000" stopOpacity="0.02" />
+              </linearGradient>
+              <linearGradient id="ft-stroke-warm" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#ff6a16" stopOpacity="0.58" />
+                <stop offset="0.55" stopColor="#ffb000" stopOpacity="0.38" />
+                <stop offset="1" stopColor="#ff5a00" stopOpacity="0.12" />
+              </linearGradient>
+            </defs>
+
+            {/* Bottom-start large cropped filled + outlined interlocking PRISM4 triangles */}
+            <polygon points="-120,540 285,95 495,540" fill="url(#ft-tri-orange)" stroke="url(#ft-stroke-warm)" strokeWidth="1.25" />
+            <g className="prism-ambient-float">
+              <polygon points="-25,540 265,205 425,540" stroke="#ffb000" strokeOpacity="0.34" strokeWidth="1" />
+              <line x1="285" y1="95" x2="195" y2="540" stroke="#ff7a1a" strokeOpacity="0.24" strokeWidth="0.9" />
+            </g>
+
+            {/* Top-end inverted partially cropped prism wedge */}
+            <polygon points="1030,-40 1510,-40 1285,390" fill="url(#ft-tri-amber)" stroke="url(#ft-stroke-warm)" strokeWidth="1.2" />
+            <g className="prism-ambient-float-reverse">
+              <polygon points="940,485 1170,185 1410,485" stroke="#ff6a16" strokeOpacity="0.36" strokeWidth="1.15" />
+              <polygon points="1035,445 1170,265 1305,445" stroke="#ffb000" strokeOpacity="0.22" strokeWidth="0.9" />
+            </g>
+
+            {/* Refined angled architectural rectangles & diagonal beams */}
+            <g className="prism-ambient-float">
+              <rect x="545" y="32" width="128" height="128" rx="6" transform="rotate(28 609 96)" fill="url(#ft-rect-glass)" stroke="url(#ft-stroke-warm)" strokeWidth="0.95" />
+              <rect x="772" y="310" width="88" height="88" rx="4" transform="rotate(-24 816 354)" stroke="#ffb000" strokeOpacity="0.26" strokeWidth="0.95" />
+              <polygon points="640,425 715,295 790,425" stroke="url(#ft-stroke-warm)" strokeOpacity="0.45" strokeWidth="1" />
+            </g>
+            <line x1="360" y1="540" x2="960" y2="-20" stroke="url(#ft-stroke-warm)" strokeOpacity="0.26" strokeWidth="1" />
+            <line x1="590" y1="540" x2="1190" y2="-20" stroke="#ffb000" strokeOpacity="0.18" strokeWidth="0.85" />
+          </svg>
+
+          {/* Mobile PRISM4 Geometric Composition (< 768px) */}
+          <svg viewBox="0 0 430 560" preserveAspectRatio="xMidYMid slice" fill="none" className="absolute inset-0 size-full md:hidden">
+            <defs>
+              <linearGradient id="ft-mob-orange" x1="0.1" y1="0" x2="0.9" y2="1">
+                <stop offset="0" stopColor="#ff5a00" stopOpacity="0.28" />
+                <stop offset="1" stopColor="#ffb000" stopOpacity="0.04" />
+              </linearGradient>
+              <linearGradient id="ft-mob-amber" x1="0.8" y1="0" x2="0.1" y2="1">
+                <stop offset="0" stopColor="#ffb000" stopOpacity="0.24" />
+                <stop offset="1" stopColor="#ff6a16" stopOpacity="0.03" />
+              </linearGradient>
+              <linearGradient id="ft-mob-stroke" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#ff6a16" stopOpacity="0.54" />
+                <stop offset="1" stopColor="#ffb000" stopOpacity="0.18" />
+              </linearGradient>
+            </defs>
+
+            <polygon points="235,-24 468,-24 382,225" fill="url(#ft-mob-amber)" stroke="url(#ft-mob-stroke)" strokeWidth="1.15" />
+            <polygon points="-48,585 138,340 272,585" fill="url(#ft-mob-orange)" stroke="url(#ft-mob-stroke)" strokeWidth="1.15" />
+            <polygon points="275,550 385,392 465,550" stroke="#ffb000" strokeOpacity="0.32" strokeWidth="1" />
+            <rect x="298" y="264" width="54" height="54" rx="4" transform="rotate(32 325 291)" stroke="#ff7a1a" strokeOpacity="0.28" strokeWidth="0.95" />
+            <line x1="-20" y1="410" x2="450" y2="120" stroke="url(#ft-mob-stroke)" strokeOpacity="0.24" strokeWidth="0.9" />
+          </svg>
         </div>
       )
   }

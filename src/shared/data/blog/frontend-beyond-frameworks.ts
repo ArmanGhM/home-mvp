@@ -140,4 +140,35 @@ export const frontendBeyondFrameworksArticle: Article = {
       },
     ],
   },
+  playgrounds: [
+    {
+      id: 'responsive-wrapping-card',
+      language: 'html',
+      title: 'آزمایش چیدمان واکنش گرا و دسترس پذیری فوتر کارت',
+      englishTitle: 'Responsive Metadata Wrapping & Contrast Sandbox',
+      description:
+        'عرض یا استایل flex-wrap را تغییر دهید تا ببینید چطور فوتر کارت بدون بیرون زدگی می شکند.',
+      englishDescription:
+        'Toggle flex-wrap or resize the sample card width to observe clean wrapping vs overflow.',
+      previewMode: 'preview+console',
+      initialCode: `<style>
+  .card { max-width: 310px; padding: 14px; border-radius: 12px; border: 1px solid #d4d4d8; font-family: system-ui, sans-serif; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 10px; font-size: 13px; color: #52525b; }
+  .tag { padding: 2px 8px; border-radius: 6px; background: #ffedd5; color: #9a3412; font-weight: 700; }
+</style>
+<article class="card">
+  <strong>Responsive Card Footer</strong>
+  <div class="meta">
+    <span>Armin Panahi</span>
+    <span aria-hidden="true">·</span>
+    <time>2026-12-05</time>
+    <span class="tag">Accessibility</span>
+  </div>
+</article>
+<script>
+  const card = document.querySelector('.card')
+  console.log('Card rendered cleanly; overflowX =', card.scrollWidth > card.clientWidth)
+</script>`,
+    },
+  ],
 }

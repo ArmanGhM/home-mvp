@@ -58,4 +58,39 @@ function TypedLink<P extends RoutePath>(props: { to: P; params: ExtractParams<P>
 // Error: missing postId
 // <TypedLink to="/users/:id/posts/:postId" params={{ id: "7" }} />`,
   },
+  playgrounds: [
+    {
+      id: 'typed-route-builder',
+      language: 'javascript',
+      title: 'آزمایش سازنده مسیر و تشخیص پارامتر جاافتاده',
+      englishTitle: 'Interactive Route Builder & Param Validator',
+      description:
+        'مسیرها و پارامترها را تغییر دهید و خروجی آدرس ساخته شده و خطاهای پارامتر را ببینید.',
+      englishDescription:
+        'Test route parameter substitution, URL encoding, and runtime missing-param checks.',
+      previewMode: 'console',
+      initialCode: `const ROUTES = ['/about', '/users/:id', '/users/:id/posts/:postId']
+
+function buildSafeUrl(pattern, params) {
+  if (!ROUTES.includes(pattern)) {
+    throw new Error('Unknown route pattern: ' + pattern)
+  }
+  return pattern.replace(/:(\\w+)/g, (_, key) => {
+    if (!(key in params) || String(params[key]).trim() === '') {
+      throw new Error('Missing required param "' + key + '" for ' + pattern)
+    }
+    return encodeURIComponent(String(params[key]))
+  })
+}
+
+console.log('Valid user post:', buildSafeUrl('/users/:id/posts/:postId', { id: 7, postId: 'react router' }))
+console.log('Static page    :', buildSafeUrl('/about', {}))
+
+try {
+  buildSafeUrl('/users/:id/posts/:postId', { id: 7 })
+} catch (err) {
+  console.warn('Caught typo/missing param:', err.message)
+}`,
+    },
+  ],
 }

@@ -1,7 +1,3 @@
-import amirhosseinFeiziThumbnail from '../../assets/team/thumbnails/amirhossein-feizi.webp'
-import samQorbaniThumbnail from '../../assets/team/thumbnails/sam-ghorbani.webp'
-import arminPanahiThumbnail from '../../assets/team/thumbnails/armin-panahi.webp'
-import armanQolamaliThumbnail from '../../assets/team/thumbnails/arman-gholamali.webp'
 import type { Member } from '../types/content'
 import armanQolamaliPhoto from '../../assets/team/arman-gholamali.webp'
 import arminPanahiPhoto from '../../assets/team/armin-panahi.webp'
@@ -17,7 +13,7 @@ export const members: readonly Member[] = [
     projectRole: 'صفحه اصلی و طراحی رابط کاربری',
     avatar: {
       src: armanQolamaliPhoto,
-      thumbnail: armanQolamaliThumbnail,
+      thumbnail: armanQolamaliPhoto,
       alt: 'تصویر آرمان غلامعلی',
     },
     role: 'توسعه دهنده فرانت اند | متخصص React.js',
@@ -71,7 +67,7 @@ export const members: readonly Member[] = [
     resumePdf: 'resumes/armin-panahi.pdf',
     name: 'آرمین پناهی',
     projectRole: 'لیدر تیم، صفحه اعضا و رزومه',
-    avatar: { src: arminPanahiPhoto, thumbnail: arminPanahiThumbnail, alt: 'تصویر آرمین پناهی' },
+    avatar: { src: arminPanahiPhoto, thumbnail: arminPanahiPhoto, alt: 'تصویر آرمین پناهی' },
     role: 'مهندس نرم افزار | توسعه دهنده فرانت اند',
     bio: 'مهندس نرم افزار و توسعه دهنده وب با تمرکز بر توسعه برنامه های وب مدرن، مقیاس پذیر و بهینه. علاقه مند به معماری نرم افزار، کدنویسی تمیز، تجربه کاربری، توسعه متن باز و تولید محتوای آموزشی.',
     skills: [
@@ -138,7 +134,7 @@ export const members: readonly Member[] = [
     resumePdf: 'resumes/sam-ghorbani.pdf',
     name: 'سام قربانی',
     projectRole: 'پروژه ها، جستجو و تست',
-    avatar: { src: samQorbaniPhoto, thumbnail: samQorbaniThumbnail, alt: 'تصویر سام قربانی' },
+    avatar: { src: samQorbaniPhoto, thumbnail: samQorbaniPhoto, alt: 'تصویر سام قربانی' },
     role: 'مهندس نرم افزار | توسعه دهنده فول استک',
     bio: 'دانشجوی کارشناسی علوم کامپیوتر دانشگاه صنعتی امیرکبیر و توسعه دهنده نرم افزار در پارک علم و فناوری امیرکبیر. فعال در توسعه وب با تمرکز بر فرانت اند، دارای تجربه توسعه سمت سرور و علاقه مند به داده کاوی و یادگیری ماشین.',
     skills: [
@@ -224,7 +220,7 @@ export const members: readonly Member[] = [
     projectRole: 'وبلاگ و استقرار پروژه',
     avatar: {
       src: amirhosseinFeiziPhoto,
-      thumbnail: amirhosseinFeiziThumbnail,
+      thumbnail: amirhosseinFeiziPhoto,
       alt: 'تصویر امیرحسین فیضی',
     },
     role: 'مهندس نرم افزار | توسعه دهنده فرانت اند',

@@ -255,11 +255,12 @@ html[dir='rtl'] .header-glass-scrolled {
   position: absolute;
   inset: 0;
   background-image: var(--header-progress-fill);
-  clip-path: inset(0 calc((1 - var(--scroll-progress, 0)) * 100%) 0 0);
-  will-change: clip-path;
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  will-change: transform;
 }
 [dir='rtl'] .prism-progress-fill {
-  clip-path: inset(0 0 0 calc((1 - var(--scroll-progress, 0)) * 100%));
+  transform-origin: right center;
 }
 
 .btn-prism-sheen {
@@ -297,6 +298,67 @@ html[dir='rtl'] .header-glass-scrolled {
 }
 .prism-orbit-slow {
   animation: prism-orbit 46s linear infinite;
+}
+
+@keyframes prism-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes prism-float-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+@keyframes prism-beam-pulse {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.prism-ambient-float {
+  animation: prism-float-slow 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.prism-ambient-float-reverse {
+  animation: prism-float-reverse 17s ease-in-out infinite;
+  will-change: transform;
+}
+
+.prism-beam-pulse {
+  animation: prism-beam-pulse 7s ease-in-out infinite;
+}
+
+[data-perf='lite'] :is(.prism-orbit-slow, .prism-ambient-float, .prism-ambient-float-reverse, .prism-beam-pulse),
+[data-perf='balanced'] :is(.prism-ambient-float, .prism-ambient-float-reverse) {
+  animation: none;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prism-orbit-slow,
+  .prism-ambient-float,
+  .prism-ambient-float-reverse,
+  .prism-beam-pulse,
+  .btn-prism-sheen::after {
+    animation: none;
+    transition: none;
+  }
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -585,10 +647,10 @@ html[dir='rtl'] .header-glass-scrolled {
 
 .prism-reveal {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 6px, 0);
   transition:
-    opacity 520ms var(--ease-out-expo) var(--reveal-delay, 0ms),
-    transform 520ms var(--ease-out-expo) var(--reveal-delay, 0ms);
+    opacity 140ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+    transform 140ms var(--ease-out-expo) var(--reveal-delay, 0ms);
 }
 
 .prism-reveal[data-reveal='fadeIn'] {
@@ -597,7 +659,7 @@ html[dir='rtl'] .header-glass-scrolled {
 
 .prism-reveal[data-reveal='scaleIn'],
 .prism-reveal[data-reveal='prismRise'] {
-  transform: translate3d(0, 22px, 0) scale(0.975);
+  transform: translate3d(0, 8px, 0) scale(0.992);
 }
 
 .prism-reveal[data-revealed='true'] {

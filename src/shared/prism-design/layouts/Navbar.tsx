@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type MouseEvent } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import { Link, useLocation } from 'react-router'
 import { Logo } from '../components/brand/Logo'
 import { ArrowDownIcon, CloseIcon, MenuIcon } from '../components/icons/index'
@@ -14,8 +14,15 @@ import { formatNumber } from '../i18n/index'
 import { cn } from '../utils/cn'
 import { TabletMenu } from './TabletMenu'
 
+interface IndicatorState {
+  x: number
+  width: number
+  visible: boolean
+  animate: boolean
+}
+
 export function Navbar() {
-  const { t, locale } = useI18n()
+  const { t, locale, dir } = useI18n()
   const scrolled = useScrolled(16)
   const reducedMotion = usePrefersReducedMotion()
   const { pathname, hash } = useLocation()
@@ -27,6 +34,10 @@ export function Navbar() {
   const [openKey, setOpenKey] = useState<string | null>(null)
   const menuOpen = openKey === locationKey
 
+  const navListRef = useRef<HTMLUListElement>(null)
+  const linkRefs = useRef(new Map<string, HTMLAnchorElement>())
+  const [indicator, setIndicator] = useState<IndicatorState>({ x: 0, width: 0, visible: false, animate: false })
+
   const toggleMenu = useCallback(() => {
     setOpenKey((prev) => (prev === locationKey ? null : locationKey))
   }, [locationKey])
@@ -34,6 +45,46 @@ export function Navbar() {
   const closeMenu = useCallback(() => {
     setOpenKey(null)
   }, [])
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const listEl = navListRef.current
+      const activeEl = activeTo ? linkRefs.current.get(activeTo) : undefined
+      if (!listEl || !activeEl) {
+        setIndicator((prev) => (prev.visible ? { ...prev, visible: false } : prev))
+        return
+      }
+
+      const listRect = listEl.getBoundingClientRect()
+      const itemRect = activeEl.getBoundingClientRect()
+      if (listRect.width <= 0 || itemRect.width <= 0) {
+        return
+      }
+
+      const inset = 12
+      const x = itemRect.left - listRect.left + inset
+      const width = Math.max(12, itemRect.width - inset * 2)
+
+      setIndicator((prev) => ({ x, width, visible: true, animate: prev.visible && !reducedMotion }))
+    }
+
+    measure()
+    if (typeof window === 'undefined') return
+    const listEl = navListRef.current
+    if (!listEl) return
+
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
+    ro?.observe(listEl)
+    window.addEventListener('resize', measure, { passive: true })
+
+    const fonts = typeof document !== 'undefined' ? document.fonts : undefined
+    fonts?.ready.then(measure).catch(() => {})
+
+    return () => {
+      ro?.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [activeTo, reducedMotion, locale, dir])
 
   const handleSkipToMain = useCallback(
     (event: MouseEvent<HTMLAnchorElement>) => {
@@ -99,7 +150,18 @@ export function Navbar() {
         </div>
 
         <nav aria-label={t.a11y.mainNav} className="relative z-10 hidden h-full items-center lg:flex lg:justify-self-center">
-          <ul className="flex items-center gap-1.5 xl:gap-2">
+          <ul ref={navListRef} className="relative flex items-center gap-1.5 xl:gap-2">
+            {indicator.visible ? (
+              <li
+                aria-hidden="true"
+                style={{
+                  transform: `translate3d(${indicator.x}px, 0, 0) scaleX(${indicator.width})`,
+                  transitionProperty: indicator.animate ? 'transform, opacity' : 'none',
+                }}
+                className="pointer-events-none absolute bottom-1 left-0 h-[2px] w-px origin-left rounded-full bg-[image:var(--header-nav-underline)] duration-300 ease-[var(--ease-out-expo)] will-change-transform motion-reduce:transition-none"
+              />
+            ) : null}
+
             {visibleNavItems.map((item, i) => {
               const active = item.to === activeTo
               const navNumber = formatNumber(i + 1, locale, 2)
@@ -107,6 +169,10 @@ export function Navbar() {
               return (
                 <li key={item.to}>
                   <Link
+                    ref={(el) => {
+                      if (el) linkRefs.current.set(item.to, el)
+                      else linkRefs.current.delete(item.to)
+                    }}
                     to={item.to}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
@@ -124,7 +190,7 @@ export function Navbar() {
                       {navNumber}
                     </span>
                     <span>{t.nav[item.id]}</span>
-                    {active ? <span aria-hidden="true" className="nav-underline-active absolute inset-x-3 bottom-1 h-[2px] rounded-full bg-[image:var(--header-nav-underline)]" /> : null}
+                    {active && !indicator.visible ? <span aria-hidden="true" className="nav-underline-active absolute inset-x-3 bottom-1 h-[2px] rounded-full bg-[image:var(--header-nav-underline)]" /> : null}
                   </Link>
                 </li>
               )

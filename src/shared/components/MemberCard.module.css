@@ -11,10 +11,9 @@
   transition:
     border-color 220ms ease,
     box-shadow 220ms ease,
-    transform 220ms ease;
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.card:hover,
 .card:focus-within {
   border-color: var(--accent, var(--color-accent));
   box-shadow:
@@ -22,37 +21,83 @@
     0 18px 40px -22px rgb(255 106 0 / 35%);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    border-color: var(--accent, var(--color-accent));
+    transform: translateY(-3px);
+    box-shadow:
+      var(--card-shadow, none),
+      0 18px 40px -22px rgb(255 106 0 / 35%);
+  }
+}
+
 .portrait {
   position: relative;
   display: block;
-  aspect-ratio: 1.11;
+  aspect-ratio: 5 / 5.5;
   overflow: hidden;
+  padding-top: 0.65rem;
   color: #ffffff;
-  background: #0a1110;
+  background:
+    radial-gradient(circle 154px at 50% 42%, rgb(251 191 36 / 0.28), transparent 72%),
+    radial-gradient(ellipse 92% 65% at 50% 100%, rgb(233 99 32 / 0.2), transparent 76%),
+    linear-gradient(160deg, #f8efe2 0%, #ecdecb 100%);
+}
+
+:global(.dark) .portrait {
+  background:
+    radial-gradient(circle 154px at 50% 42%, rgb(251 191 36 / 0.24), transparent 72%),
+    radial-gradient(ellipse 92% 65% at 50% 100%, rgb(255 110 24 / 0.26), transparent 76%),
+    linear-gradient(160deg, #1b1512 0%, #0e1018 100%);
+}
+
+.portrait::before {
+  content: '';
+  position: absolute;
+  inset: 7% 8% 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(255 110 20 / 0.36) 0%, rgb(251 191 36 / 0.2) 54%, transparent 100%),
+    linear-gradient(135deg, rgb(255 160 56 / 0.22), transparent 65%);
+  clip-path: polygon(50% 4%, 94% 98%, 6% 98%);
+  transition:
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms ease;
 }
 
 .portrait::after {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: 58% 0 0;
+  z-index: 1;
   pointer-events: none;
-  background: linear-gradient(0deg, rgb(0 0 0 / 68%), transparent 64%);
-  transition: background 220ms ease;
+  background: linear-gradient(
+    0deg,
+    rgb(12 10 8 / 62%) 0%,
+    rgb(12 10 8 / 18%) 56%,
+    transparent 100%
+  );
+  transition: opacity 220ms ease;
 }
 
-.card:hover .portrait::after,
-.card:focus-within .portrait::after {
-  background:
-    linear-gradient(0deg, rgb(36 16 0 / 72%), transparent 70%),
-    linear-gradient(230deg, rgb(255 106 0 / 24%), transparent 65%);
+:global(.dark) .portrait::after {
+  background: linear-gradient(0deg, rgb(8 9 14 / 76%) 0%, rgb(8 9 14 / 26%) 56%, transparent 100%);
+}
+
+.card:hover .portrait::before,
+.card:focus-within .portrait::before {
+  transform: scale(1.03);
 }
 
 .avatar {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 26%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 12px 18px rgb(0 0 0 / 0.26));
   transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 

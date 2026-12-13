@@ -2,10 +2,12 @@ import { Fragment, useId } from 'react'
 import { Link, useParams } from 'react-router'
 import { NotFoundPage } from '../../../shared/components/NotFoundPage'
 import { ProjectCard } from '../../../shared/components/ProjectCard'
+import { ProjectSpecimenMotif } from '../../../shared/components/ProjectSpecimenMotif'
 import { members } from '../../../shared/data/members'
 import { findProject, relatedProjects } from '../../../shared/data/selectors'
 import { ArrowUpRightIcon, ChevronLeftIcon, GithubIcon, LayersIcon } from '../../../shared/prism-design/components/icons/index'
 import { Avatar } from '../../../shared/prism-design/components/media/Avatar'
+import { Reveal } from '../../../shared/prism-design/components/ui/Reveal'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 import { formatNumber } from '../../../shared/prism-design/i18n/index'
 import type { Project } from '../../../shared/types/content'
@@ -15,8 +17,6 @@ const detailCopy = {
   fa: {
     backToProjects: 'بازگشت به پروژه‌ها',
     category: 'نمونه‌کار',
-    milestonesEyebrow: 'PROCESS',
-    milestonesHeading: 'مراحل توسعه',
     creatorEyebrow: 'TEAM',
     creatorLabel: 'سازندگان',
     stackEyebrow: 'STACK',
@@ -30,8 +30,6 @@ const detailCopy = {
   en: {
     backToProjects: 'Back to projects',
     category: 'Selected Work',
-    milestonesEyebrow: 'PROCESS',
-    milestonesHeading: 'Development stages',
     creatorEyebrow: 'TEAM',
     creatorLabel: 'Contributors',
     stackEyebrow: 'STACK',
@@ -81,7 +79,9 @@ export function ProjectDetailView({ project }: { project: Project }) {
             </linearGradient>
           </defs>
           <path d="M1140 -20 1410 470H870Z" fill={`url(#${heroUid}-plane)`} className={styles.vectorWarm} />
-          <path d="M84 480 220 246 356 480Z" className={styles.vectorBlue} />
+          <g className="prism-ambient-float">
+            <path d="M84 480 220 246 356 480Z" className={styles.vectorBlue} />
+          </g>
           <line x1="0" y1="430" x2="1440" y2="120" className={styles.vectorRule} />
         </svg>
 
@@ -153,10 +153,21 @@ export function ProjectDetailView({ project }: { project: Project }) {
 
               <div className={styles.viewportMedia}>
                 {project.image ? (
-                  <img src={project.image.src} alt={project.image.alt} width={1200} height={750} loading="eager" fetchPriority="high" referrerPolicy="no-referrer" className={styles.viewportImage} />
+                  <img
+                    src={project.image.src}
+                    alt={project.image.alt}
+                    width={1200}
+                    height={750}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className={styles.viewportImage}
+                  />
                 ) : (
                   <div className={styles.specimen}>
                     <div className={styles.specimenGrid} />
+                    <ProjectSpecimenMotif project={project} />
                     <div className={styles.specimenTop}>
                       <span className={styles.specimenMark}>
                         <span aria-hidden="true" className={styles.categoryDiamond} />
@@ -187,30 +198,11 @@ export function ProjectDetailView({ project }: { project: Project }) {
         </div>
       </header>
 
-      {/* BAND 2: Full-Width Case Study & Technical Dossier */}
+      {/* BAND 2: Full-Width Technical Stack & Contributors Dossier */}
       <div className={styles.caseBand}>
         <div className={`${styles.caseInner} prism-container`}>
-          <div className={styles.bodyGrid}>
-            {project.learnings.length > 0 && (
-              <section className={styles.milestonesPanel} aria-labelledby="project-development-stages">
-                <span className={styles.panelEyebrow}>{copy.milestonesEyebrow}</span>
-                <h2 id="project-development-stages" className={styles.sectionHeading}>
-                  {copy.milestonesHeading}
-                </h2>
-                <ol className={styles.milestonesList}>
-                  {project.learnings.map((stage, index) => (
-                    <li key={stage} className={styles.milestoneItem}>
-                      <span className={styles.milestoneNumeral}>{formatNumber(index + 1, locale, 2)}</span>
-                      <span dir="auto" className={styles.milestoneText}>
-                        {stage}
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            )}
-
-            <aside className={styles.sidebarStack} aria-label={english ? 'Project contributors and technologies' : 'اطلاعات تکمیلی پروژه'}>
+          <Reveal kind="fadeUp">
+            <div className={styles.bodyGrid}>
               {creators.length > 0 && (
                 <section className={styles.panel} aria-labelledby="project-creators-heading">
                   <span className={styles.panelEyebrow}>{copy.creatorEyebrow}</span>
@@ -225,11 +217,7 @@ export function ProjectDetailView({ project }: { project: Project }) {
                       return (
                         <li key={creator.id} className={styles.creatorCard}>
                           <Link to={`/team/${encodeURIComponent(creator.slug)}`} className={styles.creatorLink}>
-                            {avatarSrc ? (
-                              <img src={avatarSrc} alt="" width={40} height={40} loading="lazy" decoding="async" className={styles.creatorAvatar} />
-                            ) : (
-                              <Avatar name={creatorName} size={40} />
-                            )}
+                            {avatarSrc ? <img src={avatarSrc} alt="" width={40} height={40} loading="lazy" decoding="async" className={styles.creatorAvatar} /> : <Avatar name={creatorName} size={40} />}
                             <span className={styles.creatorInfo}>
                               <span className={styles.creatorName}>{creatorName}</span>
                               <span className={styles.creatorRole}>{creatorRole}</span>
@@ -262,8 +250,8 @@ export function ProjectDetailView({ project }: { project: Project }) {
                   </ul>
                 </section>
               )}
-            </aside>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </div>
 
@@ -271,21 +259,23 @@ export function ProjectDetailView({ project }: { project: Project }) {
       {related.length > 0 && (
         <section className={styles.relatedBand} aria-labelledby="related-projects-heading">
           <div className={`${styles.relatedInner} prism-container`}>
-            <div className={styles.relatedHeader}>
-              <h2 id="related-projects-heading" className={styles.relatedTitle}>
-                {copy.relatedHeading}
-              </h2>
-              <Link to="/projects" className={styles.relatedAllLink}>
-                {copy.viewAllProjects}
-              </Link>
-            </div>
-            <ul className={styles.relatedGrid}>
-              {related.map((item) => (
-                <li key={item.id} className={styles.relatedItem}>
-                  <ProjectCard project={item} members={members.filter((m) => item.memberIds.includes(m.id))} />
-                </li>
-              ))}
-            </ul>
+            <Reveal kind="fadeUp">
+              <div className={styles.relatedHeader}>
+                <h2 id="related-projects-heading" className={styles.relatedTitle}>
+                  {copy.relatedHeading}
+                </h2>
+                <Link to="/projects" className={styles.relatedAllLink}>
+                  {copy.viewAllProjects}
+                </Link>
+              </div>
+              <ul className={styles.relatedGrid}>
+                {related.map((item) => (
+                  <li key={item.id} className={styles.relatedItem}>
+                    <ProjectCard project={item} members={members.filter((m) => item.memberIds.includes(m.id))} />
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </section>
       )}

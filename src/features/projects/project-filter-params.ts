@@ -1,4 +1,8 @@
-export function updateFilterParam(params: URLSearchParams, key: 'q' | 'member', value: string) {
+export function updateFilterParam(
+  params: URLSearchParams,
+  key: 'q' | 'member' | 'type',
+  value: string,
+) {
   const nextParams = new URLSearchParams(params)
   if (value === '') nextParams.delete(key)
   else nextParams.set(key, value)

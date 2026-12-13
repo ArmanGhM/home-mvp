@@ -45,7 +45,7 @@ afterEach(() => {
 })
 
 describe('ProjectDetailPage', () => {
-  it('displays all Sam Market project details, numbered development stages, creator link, tags, and live/repo links while omitting problem/solution/review sections', () => {
+  it('displays all Sam Market project details, creator link, tags, and live/repo links while omitting development stages and problem/solution/review sections', () => {
     const samMarket = projects[0]
     const creator = members.find((m) => m.id === samMarket.memberIds[0])
     expect(samMarket).toBeDefined()
@@ -58,10 +58,10 @@ describe('ProjectDetailPage', () => {
     expect(main.textContent).toContain('نمونه‌کار')
     expect(main.textContent).toContain(samMarket.summary)
 
-    for (const [index, stage] of samMarket.learnings.entries()) {
-      const numeral = new Intl.NumberFormat('fa-IR', { minimumIntegerDigits: 2 }).format(index + 1)
-      expect(main.textContent).toContain(numeral)
-      expect(main.textContent).toContain(stage)
+    expect(main.textContent).not.toContain('مراحل توسعه')
+    expect(main.querySelector('#project-development-stages')).toBeNull()
+    for (const stage of samMarket.learnings) {
+      expect(main.textContent).not.toContain(stage)
     }
 
     expect(main.textContent).toContain(creator!.name)
@@ -86,7 +86,7 @@ describe('ProjectDetailPage', () => {
     expect(container.querySelector('a[href="/projects"]')).not.toBeNull()
   })
 
-  it('renders another project record dynamically without hardcoding Sam Market data', () => {
+  it('renders another project record dynamically with bespoke specimen artwork and without development stages', () => {
     window.localStorage.setItem('prism4-lang', 'en')
     const customProject: Project = {
       id: 'prism-telemetry',
@@ -114,10 +114,10 @@ describe('ProjectDetailPage', () => {
     expect(container.querySelector('h1')?.textContent).toBe('PRISM Telemetry Console')
     expect(container.textContent).toContain('Selected Work')
     expect(container.textContent).toContain(customProject.summary)
-    expect(container.textContent).toContain('01')
-    expect(container.textContent).toContain('Configured event ingestion pipeline')
-    expect(container.textContent).toContain('02')
-    expect(container.textContent).toContain('Built real-time metrics filtering')
+    expect(container.textContent).not.toContain('Development stages')
+    expect(container.textContent).not.toContain('Configured event ingestion pipeline')
+    expect(container.textContent).not.toContain('Built real-time metrics filtering')
+    expect(container.querySelector('svg')).not.toBeNull()
     expect(container.textContent).toContain('Armin Panahi')
     expect(container.querySelector('a[href="/team/armin-panahi"]')).not.toBeNull()
     expect(container.textContent).toContain('TypeScript')

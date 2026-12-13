@@ -34,7 +34,7 @@ export function MemberCard({ member }: MemberCardProps) {
     <article className={styles.card} lang={english ? 'en' : 'fa'} dir={english ? 'ltr' : 'rtl'}>
       <Link className={styles.portrait} to={profilePath} aria-label={english ? `View ${localized.name}'s profile` : `مشاهده رزومه ${localized.name}`}>
         {member.avatar ? (
-          <img className={styles.avatar} src={member.avatar.src} alt={english ? `Portrait of ${localized.name}` : member.avatar.alt} width={640} height={640} loading="lazy" decoding="async" />
+          <img className={styles.avatar} src={member.avatar.src} alt={english ? `Portrait of ${localized.name}` : member.avatar.alt} width={600} height={720} loading="lazy" decoding="async" />
         ) : (
           <span className={styles.placeholder} aria-hidden="true">
             {localized.name

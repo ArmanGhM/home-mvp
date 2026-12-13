@@ -76,4 +76,44 @@ const columns: Column<User>[] = [
 ]
 <DataTable rows={users} columns={columns} />`,
   },
+  playgrounds: [
+    {
+      id: 'generic-table-preview',
+      language: 'html',
+      title: 'اجرای زنده جدول ستون محور با داده های نمونه',
+      englishTitle: 'Live Generic Column Renderer Preview',
+      description:
+        'ستون جدید اضافه کنید یا تابع render را تغییر دهید تا جدول در پیش نمایش به روز شود.',
+      englishDescription:
+        'Modify the column definitions or row data and press Run Code to render a live styled table and inspect console output.',
+      previewMode: 'preview+console',
+      initialCode: `<style>
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #d4d4d8; }
+  th { font-weight: 700; color: #ea580c; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: #ffedd5; color: #9a3412; }
+</style>
+<div id="table-root"></div>
+<script>
+  const users = [
+    { id: 1, name: 'Arman', age: 22, active: true },
+    { id: 2, name: 'Armin', age: 23, active: true },
+    { id: 3, name: 'Sam', age: 21, active: false },
+  ]
+  const columns = [
+    { key: 'name', header: 'Member' },
+    { key: 'age', header: 'Age', render: (v) => v + ' years' },
+    { key: 'active', header: 'Status', render: (v) => '<span class="pill">' + (v ? 'Online' : 'Offline') + '</span>' },
+  ]
+
+  const head = columns.map((c) => '<th>' + c.header + '</th>').join('')
+  const body = users.map((row) =>
+    '<tr>' + columns.map((c) => '<td>' + (c.render ? c.render(row[c.key], row) : row[c.key]) + '</td>').join('') + '</tr>'
+  ).join('')
+
+  document.getElementById('table-root').innerHTML = '<table><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table>'
+  console.log('Rendered rows:', users.length, 'Columns:', columns.map((c) => c.key))
+</script>`,
+    },
+  ],
 }

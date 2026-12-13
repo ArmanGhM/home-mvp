@@ -4,9 +4,10 @@ import { ArrowUpRightIcon, GithubIcon, LayersIcon } from '../prism-design/compon
 import { useI18n } from '../prism-design/hooks/useI18n'
 import { formatNumber } from '../prism-design/i18n'
 import type { ProjectCardProps } from './card-contracts'
+import { ProjectSpecimenMotif } from './ProjectSpecimenMotif'
 import styles from './ProjectCard.module.css'
 
-const MAX_VISIBLE_TAGS = 5
+const MAX_VISIBLE_TAGS = 4
 
 function formatHost(url?: string): string | null {
   if (!url) return null
@@ -19,16 +20,17 @@ function formatHost(url?: string): string | null {
 
 interface ExtendedProjectCardProps extends ProjectCardProps {
   variant?: 'standard' | 'featured'
+  priorityImage?: boolean
 }
 
-export function ProjectCard({ project, members, variant = 'standard' }: ExtendedProjectCardProps) {
+export function ProjectCard({ project, members, variant = 'standard', priorityImage = false }: ExtendedProjectCardProps) {
   const { locale, t } = useI18n()
   const english = locale === 'en'
   const localized = t.content.projects[project.id]
   const title = localized?.title ?? project.title
   const summary = localized?.summary ?? project.summary
   const liveHost = formatHost(project.links.live)
-  const visibleTags = project.tags.slice(0, variant === 'featured' ? 6 : MAX_VISIBLE_TAGS)
+  const visibleTags = project.tags.slice(0, variant === 'featured' ? 5 : MAX_VISIBLE_TAGS)
   const hiddenTagCount = Math.max(0, project.tags.length - visibleTags.length)
   const projectPath = `/projects/${encodeURIComponent(project.id)}`
   const isFeatured = variant === 'featured'
@@ -48,10 +50,21 @@ export function ProjectCard({ project, members, variant = 'standard' }: Extended
 
         <div className={styles.mediaBox}>
           {project.image ? (
-            <img src={project.image.src} alt={project.image.alt} width={1200} height={750} loading="lazy" decoding="async" referrerPolicy="no-referrer" className={styles.image} />
+            <img
+              src={project.image.src}
+              alt={project.image.alt}
+              width={1200}
+              height={750}
+              loading={priorityImage ? 'eager' : 'lazy'}
+              fetchPriority={priorityImage ? 'high' : undefined}
+              decoding="async"
+              referrerPolicy="no-referrer"
+              className={styles.image}
+            />
           ) : (
             <div className={styles.specimen}>
               <div className={styles.specimenGrid} />
+              <ProjectSpecimenMotif project={project} />
               <div className={styles.specimenHeader}>
                 <span className={styles.specimenBrand}>
                   <span className={styles.specimenDiamond} />
@@ -66,7 +79,7 @@ export function ProjectCard({ project, members, variant = 'standard' }: Extended
                   {title}
                 </span>
                 <div className={styles.specimenStack} dir="ltr">
-                  {project.tags.slice(0, 4).map((tag, idx) => (
+                  {project.tags.slice(0, 3).map((tag, idx) => (
                     <Fragment key={tag}>
                       {idx > 0 ? <span aria-hidden="true">·</span> : null}
                       <span>{tag}</span>
@@ -84,7 +97,9 @@ export function ProjectCard({ project, members, variant = 'standard' }: Extended
           <div className={styles.kickerRow}>
             <span className={styles.kickerAccent}>{project.links.live ? (english ? 'Live App' : 'نسخه آنلاین') : english ? 'Repository' : 'مخزن کد'}</span>
             <span aria-hidden="true">·</span>
-            <span dir="ltr">{project.id}</span>
+            <span dir="ltr" className={styles.kickerSlug}>
+              {project.id}
+            </span>
           </div>
 
           <h2 className={styles.title} dir="auto">
@@ -96,17 +111,6 @@ export function ProjectCard({ project, members, variant = 'standard' }: Extended
           <p className={styles.summary} dir="auto">
             {summary}
           </p>
-
-          {isFeatured && project.learnings.length > 0 && (
-            <ol className={styles.learningsPreview}>
-              {project.learnings.slice(0, 2).map((stage, idx) => (
-                <li key={stage} className={styles.learningLine}>
-                  <span className={styles.learningNum}>{formatNumber(idx + 1, locale, 2)}</span>
-                  <span dir="auto">{stage}</span>
-                </li>
-              ))}
-            </ol>
-          )}
 
           {project.tags.length > 0 && (
             <ul className={styles.tagsRow} aria-label={t.a11y.technologies}>
@@ -146,13 +150,13 @@ export function ProjectCard({ project, members, variant = 'standard' }: Extended
                   <li key={member.id}>
                     <Link to={`/team/${encodeURIComponent(member.slug)}`} className={styles.memberLink}>
                       {avatarSrc ? (
-                        <img src={avatarSrc} alt="" width={26} height={26} loading="lazy" decoding="async" className={styles.avatar} />
+                        <img src={avatarSrc} alt="" width={24} height={24} loading="lazy" decoding="async" className={styles.avatar} />
                       ) : (
                         <span aria-hidden="true" className={styles.avatarFallback}>
                           {displayName.slice(0, 1)}
                         </span>
                       )}
-                      <span>{displayName}</span>
+                      <span className={styles.memberName}>{displayName}</span>
                     </Link>
                   </li>
                 )

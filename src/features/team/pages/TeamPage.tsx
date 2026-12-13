@@ -1,7 +1,7 @@
 import { useId, useState, type KeyboardEvent } from 'react'
 import { Link } from 'react-router'
-import teamHeroDesktop from '../../../assets/team/prism4-team-hero.webp'
-import teamHeroMobile from '../../../assets/team/prism4-team-hero-mobile.webp'
+import { LazyMotion, MotionConfig } from 'motion/react'
+import * as m from 'motion/react-m'
 import { MemberCard } from '../../../shared/components/MemberCard'
 import { articleText } from '../../../shared/data/article-text'
 import { memberText } from '../../../shared/data/member-text'
@@ -9,6 +9,11 @@ import { members } from '../../../shared/data/members'
 import { articlesForMember, projectsForMember } from '../../../shared/data/selectors'
 import { contributionForMember, teamOverviewFacts } from '../../../shared/data/team-contributions'
 import { useEnglish } from '../../../shared/layouts/language'
+import teamGroupHeroMobile from '../../../assets/team/prism4-team-hero-mobile.webp'
+import teamGroupHeroDesktop from '../../../assets/team/prism4-team-hero.webp'
+import motionFeatures from '../../../shared/prism-design/animations/motionFeatures'
+import { PRISM_DURATION, PRISM_EASE } from '../../../shared/prism-design/animations/presets'
+import { Reveal } from '../../../shared/prism-design/components/ui/Reveal'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 import styles from './TeamPage.module.css'
 
@@ -68,13 +73,40 @@ export function TeamPage() {
         }
       />
 
-      {/* Band 1: Full-width Studio Group Hero */}
+      {/* Band 1: Full-width Studio Group Hero — Geometric & Human-Centered Composition */}
       <section className={styles.heroBand} aria-labelledby="page-title">
         <div aria-hidden="true" className={styles.heroBackdrop}>
-          <svg viewBox="0 0 1440 520" fill="none" preserveAspectRatio="none" className={styles.prismLines}>
-            <path d="M1110 24 1390 420H830Z" className={styles.prismFacet} />
-            <path d="M1110 86 1315 390H905Z" className={styles.prismFacetInner} />
-            <circle cx="195" cy="128" r="165" className={styles.prismOrbit} strokeDasharray="4 8" />
+          <svg viewBox="0 0 1440 620" fill="none" preserveAspectRatio="xMidYMid slice" className={styles.prismLines}>
+            <defs>
+              <linearGradient id={`${panelId}-tri-warm`} x1="0.15" y1="0" x2="0.85" y2="1">
+                <stop offset="0" stopColor="#ff6a14" stopOpacity="0.18" />
+                <stop offset="0.65" stopColor="#f59a48" stopOpacity="0.06" />
+                <stop offset="1" stopColor="#ff6a14" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id={`${panelId}-tri-cool`} x1="0.8" y1="0" x2="0.2" y2="1">
+                <stop offset="0" stopColor="#3b82f6" stopOpacity="0.12" />
+                <stop offset="1" stopColor="#3b82f6" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id={`${panelId}-edge`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#ff944d" stopOpacity="0.45" />
+                <stop offset="0.6" stopColor="#f59a48" stopOpacity="0.18" />
+                <stop offset="1" stopColor="#3b82f6" stopOpacity="0.16" />
+              </linearGradient>
+            </defs>
+
+            {/* Primary PRISM4 Apex & Facet Layers behind portrait group */}
+            <path d="M1040 -40 1420 580H660Z" fill={`url(#${panelId}-tri-warm)`} />
+            <path d="M1040 -40 1420 580H660Z" className={styles.prismFacet} />
+            <g className="prism-ambient-float">
+              <path d="M1040 48 1330 535H750Z" className={styles.prismFacetInner} />
+              <path d="M1190 40 1455 470H925Z" fill={`url(#${panelId}-tri-cool)`} className={styles.prismCoolFacet} />
+            </g>
+
+            {/* Subtle Human-Scale Studio Arc & Editorial Crosshairs */}
+            <circle cx="1040" cy="310" r="245" className={styles.prismOrbit} strokeDasharray="5 9" />
+            <path d="M148 530 278 304 408 530Z" className={styles.prismFacetInner} />
+            <line x1="0" y1="530" x2="1440" y2="530" className={styles.prismDatum} />
+            <line x1="640" y1="0" x2="1180" y2="620" stroke={`url(#${panelId}-edge)`} strokeWidth="0.9" />
           </svg>
         </div>
 
@@ -144,24 +176,36 @@ export function TeamPage() {
             </div>
 
             <figure className={styles.heroVisual}>
-              <div className={styles.heroMediaFrame}>
-                <picture>
-                  <source media="(max-width: 639px)" srcSet={teamHeroMobile} width={860} height={840} />
-                  <img
-                    className={styles.heroImage}
-                    src={teamHeroDesktop}
-                    alt={
-                      english
-                        ? 'Composite studio group portrait of the four PRISM4 engineers: Arman Gholamali, Armin Panahi, Sam Ghorbani, and Amirhossein Feizi.'
-                        : 'تصویر گروهی استودیویی چهار عضو تیم PRISM4: آرمان غلامعلی، آرمین پناهی، سام قربانی و امیرحسین فیضی.'
-                    }
-                    width={1440}
-                    height={760}
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                  />
-                </picture>
+              <div className={styles.heroStage} data-testid="team-hero-stage">
+                <span aria-hidden="true" className={styles.heroStageApex} />
+                <span aria-hidden="true" className={styles.heroStageGlowWarm} />
+                <span aria-hidden="true" className={styles.heroStageGlowCool} />
+                <svg viewBox="0 0 688 384" fill="none" aria-hidden="true" className={styles.heroStageFrameSvg}>
+                  <path d="M344 10 662 368H26Z" stroke="var(--accent)" strokeOpacity="0.34" strokeWidth="1.15" />
+                  <path d="M344 54 590 352H98Z" stroke="#f59a48" strokeOpacity="0.24" strokeWidth="0.95" />
+                  <line x1="16" y1="368" x2="672" y2="368" stroke="var(--accent)" strokeOpacity="0.45" strokeWidth="1" />
+                </svg>
+
+                <div className={styles.heroGroupFrame}>
+                  <picture className={styles.heroGroupPicture}>
+                    <source media="(max-width: 639px)" srcSet={teamGroupHeroMobile} />
+                    <img
+                      src={teamGroupHeroDesktop}
+                      alt={
+                        english
+                          ? 'PRISM4 engineering team studio portrait: Arman Gholamali, Armin Panahi, Sam Ghorbani, and Amirhossein Feizi in coordinated amber studio attire'
+                          : 'پرتره گروهی اعضای تیم مهندسی PRISM4 در استودیو: آرمان غلامعلی، آرمین پناهی، سام قربانی و امیرحسین فیضی'
+                      }
+                      width={1376}
+                      height={768}
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                      className={styles.heroGroupImg}
+                    />
+                  </picture>
+                  <span aria-hidden="true" className={styles.heroGroupScrim} />
+                </div>
               </div>
 
               <figcaption className={styles.heroCaptionRail} dir="ltr">
@@ -229,7 +273,7 @@ export function TeamPage() {
                     className={isSelected ? `${styles.selectorTab} ${styles.selectorTabActive}` : styles.selectorTab}
                   >
                     <span className={styles.tabAvatarWrap}>
-                      {member.avatar ? <img src={member.avatar.thumbnail ?? member.avatar.src} alt="" width={48} height={48} loading="lazy" decoding="async" className={styles.tabAvatar} /> : null}
+                      {member.avatar ? <img src={member.avatar.src} alt="" width={600} height={720} loading="eager" decoding="async" className={styles.tabAvatar} /> : null}
                       <span className={styles.tabPkgCode}>{contrib?.packageCode}</span>
                     </span>
                     <span className={styles.tabMeta}>
@@ -241,19 +285,32 @@ export function TeamPage() {
               })}
             </div>
 
-            <div id={panelId} role="tabpanel" aria-labelledby={`team-tab-${activeMember.id}`} className={styles.dossierPanel}>
+            <LazyMotion features={motionFeatures}>
+              <MotionConfig reducedMotion="user">
+                <m.div
+                  key={activeMember.id}
+                  id={panelId}
+                  role="tabpanel"
+                  aria-labelledby={`team-tab-${activeMember.id}`}
+                  initial={{ opacity: 0.72, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: PRISM_DURATION.fast, ease: PRISM_EASE }}
+                  className={styles.dossierPanel}
+                >
               <div className={styles.dossierIdentity}>
                 <div className={styles.dossierHeader}>
                   {activeMember.avatar ? (
-                    <img
-                      src={activeMember.avatar.src}
-                      alt={english ? `Portrait of ${activeLocalized.name}` : activeMember.avatar.alt}
-                      width={160}
-                      height={160}
-                      loading="lazy"
-                      decoding="async"
-                      className={styles.dossierPortrait}
-                    />
+                    <div className={styles.dossierPortraitWrap}>
+                      <img
+                        src={activeMember.avatar.src}
+                        alt={english ? `Portrait of ${activeLocalized.name}` : activeMember.avatar.alt}
+                        width={600}
+                        height={720}
+                        loading="eager"
+                        decoding="async"
+                        className={styles.dossierPortrait}
+                      />
+                    </div>
                   ) : null}
                   <div className={styles.dossierTitles}>
                     <p className={styles.packageLabel}>
@@ -393,31 +450,35 @@ export function TeamPage() {
                   </ul>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
+            </m.div>
+          </MotionConfig>
+        </LazyMotion>
+      </div>
+    </section>
       )}
 
       {/* Band 3: Full-Width Canonical Team Directory (preserves #team-members article contract) */}
       <section className={styles.directoryBand} aria-labelledby="directory-heading">
         <div className={styles.bandInner}>
-          <header className={styles.directoryHeader}>
-            <div>
-              <p className={styles.eyebrow}>
-                <span aria-hidden="true" className={styles.eyebrowDiamond} />
-                <span aria-hidden="true" className={styles.eyebrowRule} />
-                <span>{english ? 'Full Member Profiles' : 'معرفی و پروفایل اعضا'}</span>
+          <Reveal kind="fadeUp">
+            <header className={styles.directoryHeader}>
+              <div>
+                <p className={styles.eyebrow}>
+                  <span aria-hidden="true" className={styles.eyebrowDiamond} />
+                  <span aria-hidden="true" className={styles.eyebrowRule} />
+                  <span>{english ? 'Full Member Profiles' : 'معرفی و پروفایل اعضا'}</span>
+                </p>
+                <h2 id="directory-heading" className={styles.sectionTitle}>
+                  {english ? 'Explore all four member resumes' : 'پروفایل کامل و رزومه چهار عضو'}
+                </h2>
+              </div>
+              <p className={styles.sectionLead}>
+                {english
+                  ? 'Open any member card below to inspect their complete timeline, projects, articles, and downloadable PDF resume.'
+                  : 'روی کارت هر عضو کلیک کنید تا سوابق کاری، تحصیلات، پروژه ها، مقالات و فایل رزومه او را ببینید.'}
               </p>
-              <h2 id="directory-heading" className={styles.sectionTitle}>
-                {english ? 'Explore all four member resumes' : 'پروفایل کامل و رزومه چهار عضو'}
-              </h2>
-            </div>
-            <p className={styles.sectionLead}>
-              {english
-                ? 'Open any member card below to inspect their complete timeline, projects, articles, and downloadable PDF resume.'
-                : 'روی کارت هر عضو کلیک کنید تا سوابق کاری، تحصیلات، پروژه ها، مقالات و فایل رزومه او را ببینید.'}
-            </p>
-          </header>
+            </header>
+          </Reveal>
 
           {members.length > 0 ? (
             <ul id="team-members" className={styles.grid} aria-label={english ? 'PRISM4 team members' : 'اعضای تیم PRISM4'}>

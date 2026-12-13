@@ -30,7 +30,7 @@ function getSharedObserver(): IntersectionObserver | null {
           }
         }
       },
-      { threshold: 0.06, rootMargin: '60px 0px' },
+      { threshold: 0.01, rootMargin: '900px 0px' },
     )
   }
   return sharedObserver
@@ -46,6 +46,10 @@ export function Reveal({ kind = 'fadeUp', delay = 0, className, children }: Reve
     const node = ref.current
     const observer = getSharedObserver()
     if (!node || !observer) {
+      setRevealed(true)
+      return
+    }
+    if (node.getBoundingClientRect().top <= window.innerHeight + 900) {
       setRevealed(true)
       return
     }

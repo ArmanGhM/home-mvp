@@ -42,36 +42,79 @@ afterEach(() => {
 })
 
 describe('Blog listing and article detail pages', () => {
-  it('renders all 9 articles by default and supports search, topic filtering, and filter reset', () => {
+  it('renders paginated articles (6 per page) by default and supports explicit search submit, author filtering, topic filtering, pagination controls, and reset', () => {
     renderBlogRoute('/blog', 'en')
     const main = screen.getByRole('main')
 
     expect(articles).toHaveLength(9)
-    expect(main.querySelectorAll('article')).toHaveLength(9)
+    expect(main.querySelectorAll('article')).toHaveLength(6)
 
+    const page1Btn = screen.getByRole('button', { name: 'Page 1' })
+    const page2Btn = screen.getByRole('button', { name: 'Page 2' })
+    expect(page1Btn.getAttribute('aria-current')).toBe('page')
+
+    fireEvent.click(page2Btn)
+    expect(main.querySelectorAll('article')).toHaveLength(3)
+    expect(screen.getByRole('button', { name: 'Page 2' }).getAttribute('aria-current')).toBe('page')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Previous' }))
+    expect(main.querySelectorAll('article')).toHaveLength(6)
+
+    // Typing alone must NOT trigger live filtering until form submit / Search click
     const searchInput = screen.getByPlaceholderText('Search titles, topics, or authors…')
     fireEvent.change(searchInput, { target: { value: 'Lighthouse' } })
+    expect(main.querySelectorAll('article')).toHaveLength(6)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Search' }))
     expect(main.querySelectorAll('article')).toHaveLength(1)
     expect(main.textContent).toContain('Did the blog get faster, or did the Lighthouse score change?')
 
     fireEvent.change(searchInput, { target: { value: 'zzzz-nonexistent-query' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Search' }))
     expect(main.querySelectorAll('article')).toHaveLength(0)
+
     const resetButton = screen.getByRole('button', { name: 'Reset filters' })
     fireEvent.click(resetButton)
-    expect(main.querySelectorAll('article')).toHaveLength(9)
+    expect(main.querySelectorAll('article')).toHaveLength(6)
+
+    // Custom accessible author filter
+    const authorTrigger = screen.getByLabelText('Filter by author')
+    fireEvent.click(authorTrigger)
+    fireEvent.click(screen.getByRole('option', { name: /Armin Panahi/ }))
+    const authorCards = main.querySelectorAll('article')
+    expect(authorCards.length).toBeGreaterThan(0)
+    expect(authorCards.length).toBeLessThan(6)
+    fireEvent.click(authorTrigger)
+    fireEvent.click(screen.getByRole('option', { name: /All authors/ }))
+    expect(main.querySelectorAll('article')).toHaveLength(6)
 
     const tagButton = screen.getByRole('button', { name: 'TypeScript' })
     fireEvent.click(tagButton)
     const filteredCards = main.querySelectorAll('article')
     expect(filteredCards.length).toBeGreaterThan(0)
-    expect(filteredCards.length).toBeLessThan(9)
+    expect(filteredCards.length).toBeLessThan(6)
+
+    // Mobile filter drawer applies author & tag filters cleanly and displays removable mobile applied chips
+    fireEvent.click(screen.getByRole('button', { name: /Filters/ }))
+    const dialog = document.getElementById('mobile-blog-filter-dialog')
+    expect(dialog).not.toBeNull()
+    const arminSheetBtn = Array.from(dialog?.querySelectorAll('button') ?? []).find((btn) => btn.textContent?.includes('Armin Panahi'))
+    expect(arminSheetBtn).toBeDefined()
+    if (arminSheetBtn) fireEvent.click(arminSheetBtn)
+    fireEvent.click(screen.getByRole('button', { name: 'Apply Filters' }))
+    expect(document.getElementById('mobile-blog-filter-dialog')).toBeNull()
+
+    const removeAuthorChip = screen.getByRole('button', { name: /Remove author filter Armin Panahi/ })
+    fireEvent.click(removeAuthorChip)
+    expect(screen.queryByRole('button', { name: /Remove author filter Armin Panahi/ })).toBeNull()
   })
 
-  it('renders every migrated article detail page with full sections, code example, sources, and bilingual content', () => {
+  it('renders every migrated article detail page with full sections, code example, interactive playgrounds, sources, and bilingual content', () => {
     for (const article of articles) {
       const faView = renderBlogRoute(`/blog/${encodeURIComponent(article.slug)}`, 'fa')
       const faMain = screen.getByRole('main')
       expect(faMain.querySelector('h1')?.textContent).toBe(article.title)
+      expect(faMain.querySelector('[class*="storyBody"]')).not.toBeNull()
       for (const paragraph of article.paragraphs) {
         expect(faMain.textContent).toContain(paragraph)
       }
@@ -84,6 +127,9 @@ describe('Blog listing and article detail pages', () => {
       if (article.codeExample) {
         expect(faMain.querySelector('pre code')?.textContent).toBe(article.codeExample.code)
       }
+      if (article.playgrounds && article.playgrounds.length > 0) {
+        expect(screen.getAllByRole('button', { name: 'اجرای کد' })).toHaveLength(article.playgrounds.length)
+      }
       for (const source of article.sources ?? []) {
         expect(faMain.querySelector(`a[href="${source.url}"]`)).not.toBeNull()
       }
@@ -95,6 +141,9 @@ describe('Blog listing and article detail pages', () => {
       const localized = articleText(article, true)
       expect(enMain.querySelector('h1')?.textContent).toBe(localized.title)
       expect(enMain.textContent).toContain(localized.summary)
+      if (article.playgrounds && article.playgrounds.length > 0) {
+        expect(screen.getAllByRole('button', { name: 'Run Code' })).toHaveLength(article.playgrounds.length)
+      }
       enView.unmount()
       cleanup()
     }

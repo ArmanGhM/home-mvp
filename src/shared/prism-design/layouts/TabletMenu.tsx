@@ -37,7 +37,7 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
         aria-hidden="true"
         onClick={onClose}
         className={cn(
-          'bg-canvas/70 fixed inset-0 z-0 transition-opacity duration-200',
+          'bg-canvas/70 fixed inset-0 z-0 transition-opacity duration-200 motion-reduce:transition-none',
           open ? 'pointer-events-auto visible opacity-100 backdrop-blur-[6px]' : 'pointer-events-none invisible opacity-0',
         )}
       />
@@ -47,7 +47,7 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
         ref={panelRef}
         aria-hidden={!open}
         className={cn(
-          'pointer-events-none absolute inset-x-[var(--spacing-gutter)] top-full z-10 origin-top pt-3 transition-[opacity,transform,visibility] duration-250 ease-[var(--ease-out-expo)] will-change-transform',
+          'pointer-events-none absolute inset-x-[var(--spacing-gutter)] top-full z-10 origin-top pt-3 transition-[opacity,transform,visibility] duration-250 ease-[var(--ease-out-expo)] will-change-transform motion-reduce:transition-none motion-reduce:transform-none',
           open ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible -translate-y-2.5 scale-[0.985] opacity-0',
         )}
       >
@@ -61,7 +61,10 @@ export function TabletMenu({ open, activeTo, onClose }: TabletMenuProps) {
                   <li
                     key={item.to}
                     style={{ transitionDelay: open ? `${30 + i * 30}ms` : '0ms' }}
-                    className={cn('transition-[opacity,transform] duration-250 ease-[var(--ease-out-expo)] active:scale-[0.98]', open ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0')}
+                    className={cn(
+                      'transition-[opacity,transform] duration-250 ease-[var(--ease-out-expo)] active:scale-[0.98] motion-reduce:transition-none motion-reduce:transform-none',
+                      open ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0',
+                    )}
                   >
                     <Link
                       to={item.to}

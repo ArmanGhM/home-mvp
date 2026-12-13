@@ -15,7 +15,7 @@ import styles from '../pages/Home.module.css'
 const GALLERY_OFFSETS = ['lg:mt-0', 'lg:mt-3.5', 'lg:-mt-1', 'lg:mt-4'] as const
 
 export function TeamPreview() {
-  const { t, locale } = useI18n()
+  const { t, locale, dir } = useI18n()
   const copy = homeCopy[locale]
   const team = members
   const [activeSlide, setActiveSlide] = useState(0)
@@ -48,7 +48,7 @@ export function TeamPreview() {
   }, [])
 
   return (
-    <Section id="team" labelledBy="team-title" className="cv-auto isolate overflow-x-clip">
+    <Section id="team" labelledBy="team-title" className="isolate overflow-x-clip">
       <SectionBackdrop variant="team" />
       <div aria-hidden="true" className={styles.teamAtmosphere} />
 
@@ -81,31 +81,40 @@ export function TeamPreview() {
 
       {/* Mobile quick-jump member selector rail */}
       {team.length > 1 ? (
-        <div role="group" aria-label={t.team.title} className="mb-3.5 grid grid-cols-4 gap-1 sm:hidden">
-          {team.map((member, i) => {
-            const active = activeSlide === i
-            const firstName = member.name.split(' ')[0] ?? member.name
-            return (
-              <button
-                key={member.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => jumpToMember(i)}
-                className={cn(
-                  'relative flex min-h-11 flex-col items-start justify-center overflow-hidden rounded-sm border px-1.5 py-1.5 text-start transition-colors',
-                  active
-                    ? 'border-accent/70 text-fg shadow-card bg-[linear-gradient(135deg,rgb(233_99_32/0.12),rgb(245_154_72/0.07),var(--surface))] dark:bg-[linear-gradient(135deg,rgb(255_118_40/0.16),rgb(255_170_84/0.09),var(--surface))]'
-                    : 'border-line/70 bg-surface/55 text-fg-muted hover:text-fg',
-                )}
-              >
-                <span className={cn(styles.indexNumeral, 'text-[11px]')}>{formatNumber(i + 1, locale, 2)}</span>
-                <span className="mt-0.5 w-full truncate text-[11px] font-semibold">{firstName}</span>
-                {active ? (
-                  <span aria-hidden="true" className="nav-underline-active absolute inset-x-1 bottom-0 h-0.5 bg-[linear-gradient(90deg,var(--accent),var(--prism-secondary)_55%,var(--prism-gold))]" />
-                ) : null}
-              </button>
-            )
-          })}
+        <div role="group" aria-label={t.team.title} className="relative mb-3.5 sm:hidden">
+          <div className="grid grid-cols-4 gap-1">
+            {team.map((member, i) => {
+              const active = activeSlide === i
+              const firstName = member.name.split(' ')[0] ?? member.name
+              return (
+                <button
+                  key={member.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => jumpToMember(i)}
+                  className={cn(
+                    'relative flex min-h-11 flex-col items-start justify-center overflow-hidden rounded-sm border px-1.5 py-1.5 text-start transition-[border-color,color,transform] duration-200 active:scale-[0.97]',
+                    active
+                      ? 'border-accent/70 text-fg shadow-card bg-[linear-gradient(135deg,rgb(233_99_32/0.12),rgb(245_154_72/0.07),var(--surface))] dark:bg-[linear-gradient(135deg,rgb(255_118_40/0.16),rgb(255_170_84/0.09),var(--surface))]'
+                      : 'border-line/70 bg-surface/55 text-fg-muted hover:text-fg',
+                  )}
+                >
+                  <span className={cn(styles.indexNumeral, 'text-[11px]')}>{formatNumber(i + 1, locale, 2)}</span>
+                  <span className="mt-0.5 w-full truncate text-[11px] font-semibold">{firstName}</span>
+                </button>
+              )
+            })}
+          </div>
+          <span
+            aria-hidden="true"
+            style={{
+              width: `${100 / team.length}%`,
+              transform: `translate3d(${activeSlide * 100 * (dir === 'rtl' ? -1 : 1)}%, 0, 0)`,
+            }}
+            className="pointer-events-none absolute inset-inline-start-0 bottom-0 px-1 transition-transform duration-300 ease-[var(--ease-out-expo)] will-change-transform motion-reduce:transition-none"
+          >
+            <span className="block h-0.5 w-full rounded-full bg-[linear-gradient(90deg,var(--accent),var(--prism-secondary)_55%,var(--prism-gold))]" />
+          </span>
         </div>
       ) : null}
 
@@ -131,7 +140,7 @@ export function TeamPreview() {
                 }}
                 className={cn('min-w-0 max-sm:w-[min(80vw,18.25rem)] max-sm:shrink-0 max-sm:snap-start', GALLERY_OFFSETS[i] ?? '')}
               >
-                <Reveal delay={i * 75} kind="prismRise" className="flex h-full min-w-0 flex-col">
+                <Reveal kind="prismRise" className="flex h-full min-w-0 flex-col">
                   {/* Editorial Specimen Header Bar */}
                   <div className="border-line/85 mb-2 flex items-center justify-between gap-2 border-b pb-1.5">
                     <div className="flex items-center gap-2">

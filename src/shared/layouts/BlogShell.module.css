@@ -8,24 +8,16 @@
   --color-link: var(--accent-text, #ff7d2a);
   --color-border: var(--line, rgb(255 255 255 / 0.1));
   --glass: var(--surface, #101016);
+  position: relative;
+  isolation: isolate;
   color: var(--color-text);
   min-width: 0;
   flex: 1 0 auto;
+  overflow-x: clip;
   font-family: var(--font-body);
   background:
-    radial-gradient(
-      ellipse 72% 32rem at 20% 0%,
-      var(--section-glow-warm, rgb(255 90 0 / 0.16)),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 56% 28rem at 85% 4%,
-      var(--section-glow-cool, rgb(107 124 255 / 0.12)),
-      transparent 72%
-    ),
-    linear-gradient(var(--grid-line, rgb(255 255 255 / 0.04)) 1px, transparent 1px) 0 0 / 64px 64px,
-    linear-gradient(90deg, var(--grid-line, rgb(255 255 255 / 0.04)) 1px, transparent 1px) 0 0 /
-      64px 64px,
+    radial-gradient(ellipse 68% 28rem at 84% 2%, rgb(255 106 20 / 0.15), transparent 72%),
+    radial-gradient(ellipse 52% 24rem at 12% 18%, rgb(245 154 72 / 0.1), transparent 72%),
     var(--color-background);
 }
 
@@ -39,6 +31,81 @@
   --color-link: var(--accent-text, #b84400);
   --color-border: var(--line, rgb(17 17 21 / 0.1));
   --glass: var(--surface, #ffffff);
+  background:
+    radial-gradient(ellipse 68% 28rem at 84% 2%, rgb(233 99 32 / 0.1), transparent 72%),
+    radial-gradient(ellipse 52% 24rem at 12% 18%, rgb(245 154 72 / 0.08), transparent 72%),
+    var(--color-background);
+}
+
+.editorialBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 98%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 98%);
+}
+
+.editorialSvg {
+  width: 100%;
+  min-height: 48rem;
+  height: auto;
+  display: block;
+  opacity: 0.78;
+}
+
+.shell[dir='rtl'] .editorialSvg {
+  transform: scaleX(-1);
+}
+
+.editorialRule {
+  stroke: var(--line-strong, rgb(255 255 255 / 0.14));
+  stroke-opacity: 0.45;
+  stroke-width: 0.85;
+}
+
+.editorialRuleSubtle {
+  stroke: var(--line, rgb(255 255 255 / 0.08));
+  stroke-opacity: 0.55;
+  stroke-width: 0.75;
+  stroke-dasharray: 4 6;
+}
+
+.editorialPlateWarm {
+  stroke: var(--accent, #ff6a14);
+  stroke-opacity: 0.22;
+  stroke-width: 0.9;
+}
+
+.editorialPlateHairline {
+  stroke: #f59a48;
+  stroke-opacity: 0.18;
+  stroke-width: 0.85;
+}
+
+.editorialPlateCool {
+  stroke: rgb(59 130 246 / 0.2);
+  stroke-width: 0.9;
+}
+
+.editorialArc {
+  stroke: var(--line-strong, rgb(255 255 255 / 0.16));
+  stroke-opacity: 0.52;
+  stroke-width: 0.85;
+}
+
+.editorialCrosshair {
+  stroke: var(--accent, #ff6a14);
+  stroke-opacity: 0.48;
+  stroke-width: 1.1;
+}
+
+@media (max-width: 767px) {
+  .editorialRuleSubtle,
+  .editorialPlateHairline {
+    display: none;
+  }
 }
 
 .shell main {
@@ -46,7 +113,7 @@
   max-width: var(--container-page, 90rem);
   margin-inline: auto;
   padding-inline: var(--spacing-gutter, 1rem);
-  padding-block: clamp(1.5rem, 4vw, 3.75rem) clamp(3rem, 5vw, 5rem);
+  padding-block: clamp(1.5rem, 3.5vw, 3.25rem) clamp(3rem, 5vw, 5rem);
   box-sizing: border-box;
 }
 

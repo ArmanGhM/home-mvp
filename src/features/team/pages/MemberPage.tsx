@@ -6,6 +6,7 @@ import { localizeExperiences, memberText } from '../../../shared/data/member-tex
 import { adjacentMembers, articlesForMember, findMember, projectsForMember } from '../../../shared/data/selectors'
 import { contributionForMember } from '../../../shared/data/team-contributions'
 import { useEnglish } from '../../../shared/layouts/language'
+import { Reveal } from '../../../shared/prism-design/components/ui/Reveal'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 import styles from './MemberPage.module.css'
 
@@ -55,7 +56,9 @@ export function MemberPage() {
 
       <div aria-hidden="true" className={styles.backdrop}>
         <svg viewBox="0 0 1440 360" fill="none" preserveAspectRatio="none" className={styles.prismLines}>
-          <path d="M1140 16 1380 310H900Z" className={styles.prismFacet} />
+          <g className="prism-ambient-float">
+            <path d="M1140 16 1380 310H900Z" className={styles.prismFacet} />
+          </g>
         </svg>
       </div>
 
@@ -97,8 +100,8 @@ export function MemberPage() {
                       className={styles.portrait}
                       src={member.avatar.src}
                       alt={english ? `Portrait of ${localized.name}` : member.avatar.alt}
-                      width={640}
-                      height={640}
+                      width={600}
+                      height={720}
                       loading="eager"
                       fetchPriority="high"
                       decoding="async"
@@ -262,69 +265,75 @@ export function MemberPage() {
             )}
 
             {experience.length > 0 && (
-              <section className={styles.section} aria-labelledby="member-experience">
-                <h2 id="member-experience" className={styles.sectionTitle}>
-                  <span aria-hidden="true" className={styles.sectionMarker} />
-                  <span>{english ? 'Experience' : 'سوابق کاری'}</span>
-                </h2>
-                <ol className={styles.timeline}>
-                  {experience.map((item, idx) => {
-                    const range = formatDateRange(item.startDate, item.endDate, english)
-                    return (
-                      <li key={`${item.title}-${item.organization}-${idx}`} className={styles.timelineItem}>
-                        <span aria-hidden="true" className={styles.timelineNode} />
-                        <div className={styles.timelineHeader}>
-                          <h3 className={styles.timelineTitle}>{item.title}</h3>
-                          {range && <span className={styles.timelineDate}>{range}</span>}
-                        </div>
-                        <p className={styles.timelineOrg}>{item.organization}</p>
-                        {item.description && <p className={styles.timelineDesc}>{item.description}</p>}
-                      </li>
-                    )
-                  })}
-                </ol>
-              </section>
+              <Reveal kind="fadeUp">
+                <section className={styles.section} aria-labelledby="member-experience">
+                  <h2 id="member-experience" className={styles.sectionTitle}>
+                    <span aria-hidden="true" className={styles.sectionMarker} />
+                    <span>{english ? 'Experience' : 'سوابق کاری'}</span>
+                  </h2>
+                  <ol className={styles.timeline}>
+                    {experience.map((item, idx) => {
+                      const range = formatDateRange(item.startDate, item.endDate, english)
+                      return (
+                        <li key={`${item.title}-${item.organization}-${idx}`} className={styles.timelineItem}>
+                          <span aria-hidden="true" className={styles.timelineNode} />
+                          <div className={styles.timelineHeader}>
+                            <h3 className={styles.timelineTitle}>{item.title}</h3>
+                            {range && <span className={styles.timelineDate}>{range}</span>}
+                          </div>
+                          <p className={styles.timelineOrg}>{item.organization}</p>
+                          {item.description && <p className={styles.timelineDesc}>{item.description}</p>}
+                        </li>
+                      )
+                    })}
+                  </ol>
+                </section>
+              </Reveal>
             )}
 
             {education.length > 0 && (
-              <section className={styles.section} aria-labelledby="member-education">
-                <h2 id="member-education" className={styles.sectionTitle}>
-                  <span aria-hidden="true" className={styles.sectionMarker} />
-                  <span>{english ? 'Education' : 'تحصیلات'}</span>
-                </h2>
-                <ol className={styles.timeline}>
-                  {education.map((item, idx) => {
-                    const range = formatDateRange(item.startDate, item.endDate, english)
-                    return (
-                      <li key={`${item.title}-${item.organization}-${idx}`} className={styles.timelineItem}>
-                        <span aria-hidden="true" className={styles.timelineNode} />
-                        <div className={styles.timelineHeader}>
-                          <h3 className={styles.timelineTitle}>{item.title}</h3>
-                          {range && <span className={styles.timelineDate}>{range}</span>}
-                        </div>
-                        <p className={styles.timelineOrg}>{item.organization}</p>
-                        {item.description && <p className={styles.timelineDesc}>{item.description}</p>}
-                      </li>
-                    )
-                  })}
-                </ol>
-              </section>
+              <Reveal kind="fadeUp">
+                <section className={styles.section} aria-labelledby="member-education">
+                  <h2 id="member-education" className={styles.sectionTitle}>
+                    <span aria-hidden="true" className={styles.sectionMarker} />
+                    <span>{english ? 'Education' : 'تحصیلات'}</span>
+                  </h2>
+                  <ol className={styles.timeline}>
+                    {education.map((item, idx) => {
+                      const range = formatDateRange(item.startDate, item.endDate, english)
+                      return (
+                        <li key={`${item.title}-${item.organization}-${idx}`} className={styles.timelineItem}>
+                          <span aria-hidden="true" className={styles.timelineNode} />
+                          <div className={styles.timelineHeader}>
+                            <h3 className={styles.timelineTitle}>{item.title}</h3>
+                            {range && <span className={styles.timelineDate}>{range}</span>}
+                          </div>
+                          <p className={styles.timelineOrg}>{item.organization}</p>
+                          {item.description && <p className={styles.timelineDesc}>{item.description}</p>}
+                        </li>
+                      )
+                    })}
+                  </ol>
+                </section>
+              </Reveal>
             )}
 
             {member.skills.length > 0 && (
-              <section className={styles.section} aria-labelledby="member-skills">
-                <h2 id="member-skills" className={styles.sectionTitle}>
-                  <span aria-hidden="true" className={styles.sectionMarker} />
-                  <span>{english ? 'Skills & Technologies' : 'مهارت‌ها و فناوری‌ها'}</span>
-                </h2>
-                <ul className={styles.skillsList}>
-                  {member.skills.map((skill) => (
-                    <li key={skill} dir="ltr" className={styles.skillItem}>
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </section>
+              <Reveal kind="fadeUp">
+                <section className={styles.section} aria-labelledby="member-skills">
+                  <h2 id="member-skills" className={styles.sectionTitle}>
+                    <span aria-hidden="true" className={styles.sectionMarker} />
+                    <span>{english ? 'Skills & Technologies' : 'مهارت‌ها و فناوری‌ها'}</span>
+                  </h2>
+                  <ul className={styles.skillsList}>
+                    {member.skills.map((skill) => (
+                      <li key={skill} dir="ltr" className={styles.skillItem}>
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </Reveal>
             )}
 
             {memberProjects.length > 0 && (
@@ -394,37 +403,39 @@ export function MemberPage() {
         </div>
 
         {(previous || next) && (
-          <nav className={styles.memberNav} aria-label={english ? 'Other team members' : 'سایر اعضای تیم'}>
-            {previous && prevLocalized ? (
-              <Link to={`/team/${encodeURIComponent(previous.slug)}`} className={styles.navCard}>
-                <span className={styles.navLabel}>
-                  <span aria-hidden="true">{english ? '←' : '→'}</span>
-                  <span>{english ? 'Previous member' : 'عضو قبلی'}</span>
-                </span>
-                <span className={styles.navIdentity}>
-                  {previous.avatar && <img src={previous.avatar.thumbnail ?? previous.avatar.src} alt="" width={36} height={36} loading="lazy" decoding="async" />}
-                  <span className={styles.navName}>{prevLocalized.name}</span>
-                </span>
-              </Link>
-            ) : (
-              <span />
-            )}
+          <Reveal kind="fadeUp">
+            <nav className={styles.memberNav} aria-label={english ? 'Other team members' : 'سایر اعضای تیم'}>
+              {previous && prevLocalized ? (
+                <Link to={`/team/${encodeURIComponent(previous.slug)}`} className={styles.navCard}>
+                  <span className={styles.navLabel}>
+                    <span aria-hidden="true">{english ? '←' : '→'}</span>
+                    <span>{english ? 'Previous member' : 'عضو قبلی'}</span>
+                  </span>
+                  <span className={styles.navIdentity}>
+                    {previous.avatar && <img src={previous.avatar.thumbnail ?? previous.avatar.src} alt="" width={36} height={36} loading="lazy" decoding="async" />}
+                    <span className={styles.navName}>{prevLocalized.name}</span>
+                  </span>
+                </Link>
+              ) : (
+                <span />
+              )}
 
-            {next && nextLocalized ? (
-              <Link to={`/team/${encodeURIComponent(next.slug)}`} className={`${styles.navCard} ${styles.navCardEnd}`}>
-                <span className={styles.navLabel}>
-                  <span>{english ? 'Next member' : 'عضو بعدی'}</span>
-                  <span aria-hidden="true">{english ? '→' : '←'}</span>
-                </span>
-                <span className={styles.navIdentity}>
-                  {next.avatar && <img src={next.avatar.thumbnail ?? next.avatar.src} alt="" width={36} height={36} loading="lazy" decoding="async" />}
-                  <span className={styles.navName}>{nextLocalized.name}</span>
-                </span>
-              </Link>
-            ) : (
-              <span />
-            )}
-          </nav>
+              {next && nextLocalized ? (
+                <Link to={`/team/${encodeURIComponent(next.slug)}`} className={`${styles.navCard} ${styles.navCardEnd}`}>
+                  <span className={styles.navLabel}>
+                    <span>{english ? 'Next member' : 'عضو بعدی'}</span>
+                    <span aria-hidden="true">{english ? '→' : '←'}</span>
+                  </span>
+                  <span className={styles.navIdentity}>
+                    {next.avatar && <img src={next.avatar.thumbnail ?? next.avatar.src} alt="" width={36} height={36} loading="lazy" decoding="async" />}
+                    <span className={styles.navName}>{nextLocalized.name}</span>
+                  </span>
+                </Link>
+              ) : (
+                <span />
+              )}
+            </nav>
+          </Reveal>
         )}
       </div>
     </article>

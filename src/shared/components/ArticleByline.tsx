@@ -17,13 +17,19 @@ const englishDate = new Intl.DateTimeFormat('en', {
   timeZone: 'UTC',
 })
 
-export function ArticleByline({ article, author, firstTagOnly = false, showReadingTime = true }: ArticleCardProps & { firstTagOnly?: boolean; showReadingTime?: boolean }) {
+export function ArticleByline({
+  article,
+  author,
+  firstTagOnly = false,
+  showReadingTime = true,
+  hideTags = false,
+}: ArticleCardProps & { firstTagOnly?: boolean; showReadingTime?: boolean; hideTags?: boolean }) {
   const english = useEnglish()
   const text = articleText(article, english)
   const localizedAuthor = memberText(author, english)
   const minutes = articleReadingMinutes(article, english)
   const formattedMinutes = new Intl.NumberFormat(english ? 'en-US' : 'fa-IR').format(minutes)
-  const tags = firstTagOnly ? text.tags.slice(0, 1) : text.tags
+  const tags = hideTags ? [] : firstTagOnly ? text.tags.slice(0, 1) : text.tags
 
   return (
     <div className={styles.byline}>

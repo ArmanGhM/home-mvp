@@ -428,23 +428,14 @@
 .bodyGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1.5rem, 1.15rem + 1.5vw, 2.75rem);
-  align-items: start;
+  gap: clamp(1.25rem, 1rem + 1.25vw, 2rem);
+  align-items: stretch;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 860px) {
   .bodyGrid {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   }
-}
-
-.milestonesPanel {
-  min-width: 0;
-  padding: clamp(1.25rem, 1rem + 1vw, 2rem);
-  border-radius: 1rem;
-  border: 1px solid var(--line);
-  background-color: var(--surface);
-  box-shadow: var(--card-shadow);
 }
 
 .panelEyebrow {
@@ -464,52 +455,11 @@
   margin-block-end: 1.2rem;
 }
 
-.milestonesList {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  max-width: 52rem;
-}
-
-.milestoneItem {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 1rem 1.15rem;
-  border-radius: 0.7rem;
-  border: 1px solid var(--line);
-  background-color: var(--surface-raised);
-}
-
-.milestoneNumeral {
-  font-size: 1rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent-text);
-}
-
-.milestoneText {
-  font-size: 0.96rem;
-  line-height: 1.78;
-  color: var(--fg);
-  overflow-wrap: anywhere;
-}
-
-:global(html[lang='fa']) .milestoneText {
-  line-height: 1.92;
-}
-
-/* Sidebar Stack */
-.sidebarStack {
-  display: flex;
-  flex-direction: column;
-  gap: 1.35rem;
-  min-width: 0;
-}
-
 .panel {
-  padding: clamp(1.2rem, 0.95rem + 0.8vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(1.25rem, 1rem + 0.9vw, 1.85rem);
   border-radius: 1rem;
   border: 1px solid var(--line);
   background-color: var(--surface);

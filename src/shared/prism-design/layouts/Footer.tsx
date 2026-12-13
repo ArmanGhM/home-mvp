@@ -4,6 +4,7 @@ import { ArrowRightIcon, ArrowUpIcon, MailIcon, SocialIcon } from '../components
 import { Button } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
 import { IconButton } from '../components/ui/IconButton'
+import { Reveal } from '../components/ui/Reveal'
 import { SectionBackdrop } from '../components/ui/SectionBackdrop'
 import { fmt, formatYear } from '../i18n/index'
 import { siteConfig } from '../data/site'
@@ -37,76 +38,85 @@ export function Footer() {
       <SectionBackdrop variant="footer" />
 
       <Container className="relative pt-10 pb-[calc(6.75rem+env(safe-area-inset-bottom))] md:pt-12 md:pb-11 lg:pt-14">
-        <div className={styles.topBand}>
-          <div className={styles.topBandLead}>
-            <p className={styles.studioEyebrow}>
-              <span aria-hidden="true" className="border-accent/60 bg-accent/25 size-1.5 shrink-0 rotate-45 border" />
-              <span aria-hidden="true" className="h-px w-6 shrink-0 bg-[linear-gradient(90deg,#ff5a00,#ffb000)] rtl:bg-[linear-gradient(270deg,#ff5a00,#ffb000)]" />
-              <span>{t.hero.visualLabels.studio}</span>
-            </p>
-            <h2 className={styles.ctaTitle}>{t.footer.ctaTitle}</h2>
-            <p className={styles.ctaDescription}>{t.footer.ctaDescription}</p>
+        <Reveal kind="fadeUp">
+          <div className={styles.topBand}>
+            <div className={styles.topBandLead}>
+              <p className={styles.studioEyebrow}>
+                <span aria-hidden="true" className="border-accent/60 bg-accent/25 size-1.5 shrink-0 rotate-45 border" />
+                <span aria-hidden="true" className="h-px w-6 shrink-0 bg-[linear-gradient(90deg,#ff5a00,#ffb000)] rtl:bg-[linear-gradient(270deg,#ff5a00,#ffb000)]" />
+                <span>{t.hero.visualLabels.studio}</span>
+              </p>
+              <h2 className={styles.ctaTitle}>{t.footer.ctaTitle}</h2>
+              <p className={styles.ctaDescription}>{t.footer.ctaDescription}</p>
+            </div>
+            <div className="shrink-0">
+              <Button to="/#contact" size="md" withArrow className="max-md:w-full">
+                {t.footer.ctaAction}
+              </Button>
+            </div>
           </div>
-          <div className="shrink-0">
-            <Button to="/#contact" size="md" withArrow className="max-md:w-full">
-              {t.footer.ctaAction}
-            </Button>
-          </div>
-        </div>
+        </Reveal>
 
-        <div className={styles.columnsGrid}>
-          <div className={styles.brandCol}>
-            <Logo />
-            <p className={styles.tagline}>{t.footer.tagline}</p>
-            <p className={styles.visionLine}>{t.hero.visualLabels.vision}</p>
+        <Reveal kind="fadeUp" delay={45}>
+          <div className={styles.columnsGrid}>
+            <div className={styles.brandCol}>
+              <Logo />
+              <p className={styles.tagline}>{t.footer.tagline}</p>
+              <p className={styles.visionLine}>{t.hero.visualLabels.vision}</p>
 
-            {siteConfig.socials.length > 0 ? (
-              <ul className={styles.socialList} aria-label={t.a11y.socialLinks}>
-                {siteConfig.socials.map((social) => (
-                  <li key={social.platform}>
-                    <IconButton href={social.href} label={social.label} variant="outline">
-                      <SocialIcon platform={social.platform} size={17} />
-                    </IconButton>
+              {siteConfig.socials.length > 0 ? (
+                <ul className={styles.socialList} aria-label={t.a11y.socialLinks}>
+                  {siteConfig.socials.map((social) => (
+                    <li key={social.platform}>
+                      <IconButton href={social.href} label={social.label} variant="outline">
+                        <SocialIcon platform={social.platform} size={17} />
+                      </IconButton>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+
+            <nav aria-label={t.a11y.footerNav} className={styles.navCol}>
+              <h3 className={styles.colHeading}>{t.footer.sections}</h3>
+              <ul className={styles.navList}>
+                {sectionLinks.map((link) => (
+                  <li key={link.to}>
+                    <Link to={link.to} className={styles.navLink}>
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
-            ) : null}
-          </div>
+            </nav>
 
-          <nav aria-label={t.a11y.footerNav} className={styles.navCol}>
-            <h3 className={styles.colHeading}>{t.footer.sections}</h3>
-            <ul className={styles.navList}>
-              {sectionLinks.map((link) => (
-                <li key={link.to}>
-                  <Link to={link.to} className={styles.navLink}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className={styles.contactCol}>
-            <h3 className={styles.colHeading}>{t.footer.contactTitle}</h3>
-            {siteConfig.email ? (
-              <ul className="mt-4 grid gap-3.5 text-sm">
-                <li className="min-w-0">
-                  <a href={`mailto:${siteConfig.email}`} dir="ltr" className={styles.emailLink}>
-                    <span className={styles.emailBadge}>
+            <div className={styles.contactCol}>
+              <h3 className={styles.colHeading}>{t.footer.contactTitle}</h3>
+              <ul className={styles.channelList}>
+                <li>
+                  <Link to="/#contact" className={styles.channelLink}>
+                    <span className={styles.channelBadge}>
                       <MailIcon size={16} />
                     </span>
-                    <span className="truncate font-medium">{siteConfig.email}</span>
+                    <span>{t.footer.connectForm}</span>
+                  </Link>
+                </li>
+                <li>
+                  <a href="https://github.com/armin-panahi/PRISM4" target="_blank" rel="noopener noreferrer" className={styles.channelLink}>
+                    <span className={styles.channelBadge}>
+                      <SocialIcon platform="github" size={16} />
+                    </span>
+                    <span>{t.footer.connectRepo}</span>
                   </a>
                 </li>
               </ul>
-            ) : null}
-            <p className={styles.contactNote}>{t.contact.supportingNote}</p>
-            <Link to="/team" className={styles.teamLink}>
-              <span>{t.team.viewAll}</span>
-              <ArrowRightIcon size={14} className="rtl:-scale-x-100" />
-            </Link>
+              <Link to="/team" className={styles.teamLink}>
+                <span>{t.team.viewAll}</span>
+                <ArrowRightIcon size={14} className="rtl:-scale-x-100" />
+              </Link>
+            </div>
           </div>
-        </div>
+        </Reveal>
 
         <div className={styles.bottomBar}>
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center sm:justify-start sm:text-start">

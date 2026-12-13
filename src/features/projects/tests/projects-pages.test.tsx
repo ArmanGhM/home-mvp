@@ -69,13 +69,13 @@ describe('Projects catalog and detail experience', () => {
     expect(projects.filter((p) => Boolean(p.links.live))).toHaveLength(15)
   })
 
-  it('renders all 32 projects in a full-width shell on /projects and supports search, member filtering, expandable tag drawer, theme artwork, and reset in FA and EN', () => {
+  it('renders 6 projects initially in a full-width shell on /projects, supports loading all 32 projects, category/member/tag/search filtering across all 32, theme artwork, and reset in FA and EN', () => {
     const { container, router } = renderRoute('/projects', 'fa')
     const main = screen.getByRole('main')
     expect(main.classList.contains('prism-projects-main')).toBe(true)
     expect(main.classList.contains('container')).toBe(false)
     expect(main.querySelector('h1')?.textContent).toContain('پروژه‌های تیم ما')
-    expect(main.querySelectorAll('article')).toHaveLength(32)
+    expect(main.querySelectorAll('article')).toHaveLength(6)
 
     // Theme-aware bespoke PRISM4 hero artwork swaps between dark and light assets
     const initialHeroImg = main.querySelector<HTMLImageElement>('header img')
@@ -83,25 +83,70 @@ describe('Projects catalog and detail experience', () => {
     fireEvent.click(screen.getByRole('button', { name: /تغییر به تم روشن/ }))
     expect(main.querySelector<HTMLImageElement>('header img')?.getAttribute('src')).toContain('prism-hero-light')
 
-    // Filter by member button
+    // Stepwise load more appends 6 projects (6 -> 12), then Load All shows 32
+    fireEvent.click(screen.getByRole('button', { name: /نمایش ۶ پروژه بیشتر/ }))
+    expect(main.querySelectorAll('article')).toHaveLength(12)
+
+    fireEvent.click(screen.getByRole('button', { name: /نمایش همه ۳۲ پروژه/ }))
+    expect(main.querySelectorAll('article')).toHaveLength(32)
+
+    // Filter by category type (Live Apps)
+    fireEvent.click(screen.getByRole('button', { name: /آنلاین/ }))
+    expect(router.state.location.search).toContain('type=live')
+    expect(main.querySelectorAll('article')).toHaveLength(15)
+    fireEvent.click(screen.getByRole('button', { name: /همه$/ }))
+
+    // Bespoke accessible #member-filter dropdown (replaces native select)
+    const memberTrigger = document.getElementById('member-filter') as HTMLButtonElement | null
+    expect(memberTrigger).not.toBeNull()
+    expect(memberTrigger?.tagName).toBe('BUTTON')
+    fireEvent.click(memberTrigger!)
+    expect(screen.getByRole('listbox')).toBeDefined()
+    fireEvent.click(screen.getByRole('option', { name: /آرمان غلامعلی/ }))
+    expect(router.state.location.search).toContain('member=arman-gholamali')
+    expect(main.querySelectorAll('article')).toHaveLength(5)
+
+    // Keyboard Escape closes #member-filter menu and switching back to all members restores results
+    fireEvent.keyDown(memberTrigger!, { key: 'ArrowDown' })
+    expect(screen.getByRole('listbox')).toBeDefined()
+    fireEvent.keyDown(memberTrigger!, { key: 'Escape' })
+    expect(screen.queryByRole('listbox')).toBeNull()
+
+    fireEvent.click(memberTrigger!)
+    fireEvent.click(screen.getByRole('option', { name: /همه اعضا/ }))
+    expect(router.state.location.search).not.toContain('member=')
+
+    // Quick member pill & clear all
     const armanBtn = screen.getByRole('button', { name: /آرمان غلامعلی/ })
     fireEvent.click(armanBtn)
     expect(router.state.location.search).toContain('member=arman-gholamali')
     expect(main.querySelectorAll('article').length).toBe(5)
 
-    // Clear member and search by query
+    // Mobile filter bottom sheet applies draft member filter and renders removable applied strip
+    const mobileTriggers = screen.getAllByRole('button', { name: /فیلترها/ })
+    fireEvent.click(mobileTriggers[0])
+    const sheet = document.getElementById('mobile-projects-filter-dialog')
+    expect(sheet).not.toBeNull()
+    const samChip = Array.from(sheet?.querySelectorAll('button') ?? []).find((btn) => btn.textContent?.includes('سام قربانی'))
+    expect(samChip).toBeDefined()
+    if (samChip) fireEvent.click(samChip)
+    fireEvent.click(screen.getByRole('button', { name: 'اعمال فیلترها' }))
+    expect(document.getElementById('mobile-projects-filter-dialog')).toBeNull()
+    expect(router.state.location.search).toContain('member=sam-ghorbani')
+
+    // Clear member and search by query across all 32 projects
     fireEvent.click(screen.getByRole('button', { name: /همه اعضا/ }))
     const searchInput = screen.getByLabelText('جستجو')
     fireEvent.change(searchInput, { target: { value: 'Skip List' } })
     expect(main.querySelectorAll('article')).toHaveLength(1)
     expect(main.textContent).toContain('Skip List Data Structure Implementation')
 
-    // Reset all filters restores full catalog
+    // Reset all filters restores initial 6-project display
     const resetButtons = screen.getAllByRole('button', { name: /پاک کردن/ })
     fireEvent.click(resetButtons[0])
-    expect(main.querySelectorAll('article')).toHaveLength(32)
+    expect(main.querySelectorAll('article')).toHaveLength(6)
 
-    // Expandable technology drawer toggles and filters by tag
+    // Expandable technology drawer toggles and filters by tag across all 32 projects
     const techToggle = screen.getByRole('button', { name: /فناوری‌ها/ })
     expect(techToggle.getAttribute('aria-expanded')).toBe('false')
     fireEvent.click(techToggle)
@@ -125,7 +170,7 @@ describe('Projects catalog and detail experience', () => {
     expect(enView.router.state.location.search).toBe('?tag=Three.js')
   })
 
-  it('renders every migrated project detail page with stages, creators, stack filter links, and related projects', () => {
+  it('renders every migrated project detail page with creators, stack filter links, and related projects while omitting development stages', () => {
     for (const project of projects) {
       const { unmount } = renderRoute(`/projects/${encodeURIComponent(project.id)}`, 'fa')
       const main = screen.getByRole('main')
@@ -134,9 +179,9 @@ describe('Projects catalog and detail experience', () => {
       expect(main.querySelector('h1')?.textContent).toBe(project.title)
       expect(main.textContent).toContain(project.summary)
 
-      for (const stage of project.learnings) {
-        expect(main.textContent).toContain(stage)
-      }
+      expect(main.textContent).not.toContain('مراحل توسعه')
+      expect(main.textContent).not.toContain('Development stages')
+      expect(main.querySelector('#project-development-stages')).toBeNull()
       for (const memberId of project.memberIds) {
         const member = members.find((m) => m.id === memberId)
         expect(member).toBeDefined()

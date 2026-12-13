@@ -7,6 +7,7 @@ import { DesignProviders } from '../../../shared/prism-design/layouts/DesignProv
 import { Navbar } from '../../../shared/prism-design/layouts/Navbar'
 import { Footer } from '../../../shared/prism-design/layouts/Footer'
 import { articles } from '../../../shared/data/articles'
+import { memberText } from '../../../shared/data/member-text'
 import { members } from '../../../shared/data/members'
 import { projects } from '../../../shared/data/projects'
 import { HeroSection } from '../components/HeroSection'
@@ -68,8 +69,9 @@ describe('Package A visual integration', () => {
     const footerHeadings = Array.from(footer?.querySelectorAll('h3') ?? [], (heading) => heading.textContent)
     expect(footerHeadings).not.toContain('Explore')
     expect(footerHeadings).not.toContain('پیمایش')
-    expect(footerHeadings).toEqual(['On this page', 'Contact'])
+    expect(footerHeadings).toEqual(['On this page', 'Connect with PRISM4'])
     expect(footer?.querySelector('a[href="/#contact"]')).not.toBeNull()
+    expect(footer?.querySelector('a[href="https://github.com/armin-panahi/PRISM4"]')).not.toBeNull()
     expect(container.querySelectorAll('header')).toHaveLength(1)
     expect(container.querySelectorAll('footer')).toHaveLength(1)
   })
@@ -208,7 +210,7 @@ describe('Package A visual integration', () => {
     for (const member of members) {
       expect(container.querySelector(`a[href="/team/${encodeURIComponent(member.slug)}"]`)).not.toBeNull()
     }
-    for (const project of projects.slice(0, 4)) {
+    for (const project of projects.slice(0, 6)) {
       expect(container.querySelector(`a[href="/projects/${encodeURIComponent(project.id)}"]`)).not.toBeNull()
     }
   })
@@ -228,6 +230,14 @@ describe('Package A visual integration', () => {
     expect(container.querySelector('a[href="/team"]')).not.toBeNull()
     expect(container.querySelector('a[href="/#contact"]')).toBeNull()
     expect(container.querySelectorAll('img[loading="eager"][fetchpriority="high"]')).toHaveLength(1)
+
+    const heroPortraits = Array.from(hero?.querySelectorAll('img') ?? []).map((img) => img.getAttribute('src'))
+    expect(heroPortraits).toHaveLength(members.length)
+    expect(new Set(heroPortraits).size).toBe(members.length)
+    for (const member of members) {
+      const enName = memberText(member, true).name
+      expect(hero?.querySelector(`img[alt="${enName}"]`)?.getAttribute('src')).toBeTruthy()
+    }
 
     expect(screen.queryByRole('group', { name: 'PRISM4 team members' })).toBeNull()
 
@@ -259,7 +269,7 @@ describe('Package A visual integration', () => {
     expect(faHero?.querySelector('dl')).toBeNull()
   })
 
-  it('caps Home insights at most 4 articles, renders the 3 About principles + 4 scopes, and omits Team on GitHub from ContactSection', async () => {
+  it('caps Home insights at most 4 articles, renders the 3 About principles + 4 scopes, omits Team on GitHub, and mounts ContactForm immediately without a placeholder', async () => {
     const { AboutSection } = await import('../components/AboutSection')
     const { ContactSection } = await import('../components/ContactSection')
 
@@ -292,6 +302,8 @@ describe('Package A visual integration', () => {
     const contact = container.querySelector('#contact')
     expect(contact?.textContent).not.toContain('Team on GitHub')
     expect(contact?.textContent).toContain('Direct inquiry routing')
+    expect(screen.getByRole('form', { name: 'PRISM4 contact form' })).toBeDefined()
+    expect(screen.getByRole('button', { name: 'Send Message' })).toBeDefined()
   })
 
   it('renders equal-weight Projects and Insights cards with preserved project details, omits problem/solution/review blocks, and enables mobile carousel on small viewports', () => {
@@ -308,20 +320,21 @@ describe('Package A visual integration', () => {
     const projectsSection = container.querySelector('#projects')
     const projectCards = container.querySelectorAll('#projects article')
     expect(projectCards.length).toBeGreaterThan(0)
-    expect(projectCards.length).toBeLessThanOrEqual(5)
+    expect(projectCards.length).toBeLessThanOrEqual(6)
     expect(projectsSection?.querySelector('a[href="/projects"]')).not.toBeNull()
     expect(projectsSection?.textContent).not.toContain('Featured Case Study')
+    expect(projectsSection?.textContent).not.toContain('Development stages')
 
     const firstProject = projects[0]
     expect(projectsSection?.textContent).toContain(firstProject.title)
     expect(projectsSection?.textContent).toContain(firstProject.summary)
-    for (const [idx, learning] of firstProject.learnings.entries()) {
-      expect(projectsSection?.textContent).toContain(String(idx + 1).padStart(2, '0'))
-      expect(projectsSection?.textContent).toContain(learning)
+    for (const learning of firstProject.learnings) {
+      expect(projectsSection?.textContent).not.toContain(learning)
     }
-    for (const tag of firstProject.tags) {
+    for (const tag of firstProject.tags.slice(0, 4)) {
       expect(projectsSection?.textContent).toContain(tag)
     }
+    expect(projectsSection?.textContent).toContain(`+${firstProject.tags.length - 4}`)
     expect(projectsSection?.querySelector('a[href="/team/sam-ghorbani"]')).not.toBeNull()
     expect(projectsSection?.querySelector(`a[href="/projects/${encodeURIComponent(firstProject.id)}"]`)).not.toBeNull()
     if (firstProject.links.live) {
@@ -330,6 +343,9 @@ describe('Package A visual integration', () => {
     if (firstProject.links.repository) {
       expect(projectsSection?.querySelector(`a[href="${firstProject.links.repository}"]`)).not.toBeNull()
     }
+
+    const expectedLiveCount = projects.slice(0, 6).filter((p) => Boolean(p.links.live)).length
+    expect(screen.getAllByRole('link', { name: /Open live demo of/i })).toHaveLength(expectedLiveCount)
 
     expect(projectsSection?.textContent).not.toContain(firstProject.problem)
     expect(projectsSection?.textContent).not.toContain(firstProject.solution)
@@ -342,8 +358,11 @@ describe('Package A visual integration', () => {
     const slides = insightRegion?.querySelectorAll('[aria-roledescription="slide"]')
     const insightCards = container.querySelectorAll('#insights article')
     expect(slides?.length).toBe(insightCards.length)
+    expect(insightCards.length).toBe(Math.min(articles.length, 4))
     expect(container.querySelector('#insights')?.textContent).not.toContain('Lead Essay')
     expect(container.querySelector('#insights a[href="/blog"]')).not.toBeNull()
+    expect(container.querySelector('#insights')?.textContent).toContain('Make impossible states unrepresentable')
+    expect(container.querySelector('#insights')?.textContent).toContain('Arman Gholamali')
   })
 
   it('renders ProjectsShowcase and InsightsPreview cleanly with preserved details in Persian RTL mode', () => {
@@ -359,21 +378,24 @@ describe('Package A visual integration', () => {
     const firstProject = projects[0]
     expect(projectsSection?.querySelector('a[href="/projects"]')).not.toBeNull()
     expect(projectsSection?.textContent).toContain('نمونه‌کار')
+    expect(projectsSection?.textContent).toContain('پروژه')
+    expect(projectsSection?.textContent).not.toContain('مراحل توسعه')
     expect(projectsSection?.textContent).toContain(firstProject.title)
     expect(projectsSection?.textContent).toContain(firstProject.summary)
-    for (const [idx, learning] of firstProject.learnings.entries()) {
-      const persianNum = new Intl.NumberFormat('fa-IR', { minimumIntegerDigits: 2 }).format(idx + 1)
-      expect(projectsSection?.textContent).toContain(persianNum)
-      expect(projectsSection?.textContent).toContain(learning)
+    for (const learning of firstProject.learnings) {
+      expect(projectsSection?.textContent).not.toContain(learning)
     }
+    const expectedLiveCount = projects.slice(0, 6).filter((p) => Boolean(p.links.live)).length
+    expect(screen.getAllByRole('link', { name: /باز کردن نسخه آنلاین/i })).toHaveLength(expectedLiveCount)
     expect(projectsSection?.textContent).not.toContain(firstProject.problem)
     expect(projectsSection?.textContent).not.toContain(firstProject.solution)
     expect(projectsSection?.textContent).not.toContain('شرح مسئله')
     expect(projectsSection?.textContent).not.toContain('حل مسئله')
     expect(projectsSection?.textContent).not.toContain('مرور مسئله')
     expect(container.querySelector('#insights a[href="/blog"]')).not.toBeNull()
-    expect(container.querySelectorAll('#projects article').length).toBeLessThanOrEqual(5)
-    expect(container.querySelectorAll('#insights article').length).toBeLessThanOrEqual(4)
+    expect(container.querySelectorAll('#projects article').length).toBeLessThanOrEqual(6)
+    expect(container.querySelectorAll('#insights article').length).toBe(Math.min(articles.length, 4))
+    expect(container.querySelector('#insights')?.textContent).toContain(articles[0].title)
   })
 
   it('switches between Dark Prismatic and Warm Stone Light themes on HomePage while keeping single eager hero LCP image', async () => {

@@ -88,32 +88,36 @@ function DesktopGeometry({ uid }: { uid: string }) {
         <rect x="44" y="534" width="128" height="4" rx="1" fill={`url(#${uid}-d-blue)`} />
       </svg>
 
-      {/* Lightweight GPU Counter-Parallax Prism Wireframes (Desktop High-Tier Pointer Only) */}
-      <svg
-        viewBox="0 0 1440 780"
-        preserveAspectRatio="xMidYMid slice"
-        fill="none"
-        aria-hidden="true"
-        focusable="false"
-        style={{ '--k': '9px' } as CSSProperties}
-        className="px-layer absolute inset-0 size-full"
-      >
-        <path d="M1068 18 1442 686H694Z" stroke="#ff944d" strokeOpacity="0.2" strokeWidth="0.85" />
-        <path d="M1068 318 1214 578H922Z" stroke="#ffaa54" strokeOpacity="0.24" strokeWidth="0.8" />
-        <line x1="654" y1="68" x2="1068" y2="44" stroke="#ff8533" strokeOpacity="0.2" strokeWidth="0.75" />
-      </svg>
-      <svg
-        viewBox="0 0 1440 780"
-        preserveAspectRatio="xMidYMid slice"
-        fill="none"
-        aria-hidden="true"
-        focusable="false"
-        style={{ '--k': '-6px' } as CSSProperties}
-        className="px-layer absolute inset-0 size-full"
-      >
-        <path d="M158 742 280 524H36Z" stroke="#60a5fa" strokeOpacity="0.2" strokeWidth="0.8" />
-        <rect x="546" y="120" width="120" height="120" rx="1" stroke="#ff8533" strokeOpacity="0.16" strokeWidth="0.75" />
-      </svg>
+      {/* Lightweight GPU Counter-Parallax & Restrained Ambient Drift (Desktop High-Tier Only) */}
+      <div className="prism-ambient-float absolute inset-0 size-full">
+        <svg
+          viewBox="0 0 1440 780"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+          style={{ '--k': '9px' } as CSSProperties}
+          className="px-layer absolute inset-0 size-full"
+        >
+          <path d="M1068 18 1442 686H694Z" stroke="#ff944d" strokeOpacity="0.2" strokeWidth="0.85" />
+          <path d="M1068 318 1214 578H922Z" stroke="#ffaa54" strokeOpacity="0.24" strokeWidth="0.8" />
+          <line x1="654" y1="68" x2="1068" y2="44" stroke="#ff8533" strokeOpacity="0.2" strokeWidth="0.75" />
+        </svg>
+      </div>
+      <div className="prism-ambient-float-reverse absolute inset-0 size-full">
+        <svg
+          viewBox="0 0 1440 780"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+          style={{ '--k': '-6px' } as CSSProperties}
+          className="px-layer absolute inset-0 size-full"
+        >
+          <path d="M158 742 280 524H36Z" stroke="#60a5fa" strokeOpacity="0.2" strokeWidth="0.8" />
+          <rect x="546" y="120" width="120" height="120" rx="1" stroke="#ff8533" strokeOpacity="0.16" strokeWidth="0.75" />
+        </svg>
+      </div>
     </div>
   )
 }

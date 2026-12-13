@@ -1,4 +1,8 @@
 import { useCallback, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { AnimatePresence, LazyMotion, MotionConfig } from 'motion/react'
+import * as m from 'motion/react-m'
+import motionFeatures from '../../../shared/prism-design/animations/motionFeatures'
+import { PRISM_DURATION, PRISM_EASE } from '../../../shared/prism-design/animations/presets'
 import { Button } from '../../../shared/prism-design/components/ui/Button'
 import { useI18n } from '../../../shared/prism-design/hooks/useI18n'
 import { fmt, formatNumber } from '../../../shared/prism-design/i18n/index'
@@ -36,11 +40,21 @@ function Field({ id, label, meta, error, children }: { id: string; label: string
         {meta ? <span className={styles.charCount}>{meta}</span> : null}
       </div>
       {children}
-      {error ? (
-        <p id={`${id}-error`} className={styles.fieldError}>
-          {error}
-        </p>
-      ) : null}
+      <AnimatePresence initial={false}>
+        {error ? (
+          <m.p
+            key="error"
+            id={`${id}-error`}
+            className={styles.fieldError}
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -3 }}
+            transition={{ duration: PRISM_DURATION.micro, ease: PRISM_EASE }}
+          >
+            {error}
+          </m.p>
+        ) : null}
+      </AnimatePresence>
     </div>
   )
 }
@@ -180,7 +194,9 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
   })
 
   return (
-    <form action={FORMSPREE_ENDPOINT} method="POST" noValidate onSubmit={handleSubmit} aria-label={f.label} aria-busy={status === 'sending'} className={styles.form}>
+    <LazyMotion features={motionFeatures}>
+      <MotionConfig reducedMotion="user">
+        <form action={FORMSPREE_ENDPOINT} method="POST" noValidate onSubmit={handleSubmit} aria-label={f.label} aria-busy={status === 'sending'} className={styles.form}>
       <div className={styles.rowTwo}>
         <Field id="name" label={f.name} error={fieldError('name')}>
           <input
@@ -286,5 +302,7 @@ export default function ContactForm({ onSubmit }: { onSubmit?: (values: ContactV
         />
       </output>
     </form>
+      </MotionConfig>
+    </LazyMotion>
   )
 }

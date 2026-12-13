@@ -34,4 +34,41 @@ export const refreshingArticleLinksArticle: Article = {
       url: 'https://reactrouter.com/how-to/spa',
     },
   ],
+  playgrounds: [
+    {
+      id: 'spa-refresh-diagnostics',
+      language: 'javascript',
+      title: 'شبیه ساز پاسخ سرور و مسیریاب در رفرش آدرس',
+      englishTitle: 'SPA Host Fallback vs Router 404 Simulator',
+      description:
+        'مسیرهای واقعی، مقاله ناموجود و فایل تصویری گمشده را آزمایش کنید تا رفتار درست سرور و SPA را ببینید.',
+      englishDescription:
+        'Test valid article routes, missing slugs, and missing static assets against static-host rewrite rules.',
+      previewMode: 'console',
+      initialCode: `const articleSlugs = new Set(['impossible-states', 'refreshing-article-links'])
+
+function simulateServerAndRouter(pathname, hostHasSpaFallback) {
+  const isStaticAsset = /\\.(svg|png|webp|css|js)$/.test(pathname)
+  if (isStaticAsset) {
+    return hostHasSpaFallback === 'too-broad'
+      ? { httpStatus: 200, source: 'Host mistake: served index.html instead of 404 asset!' }
+      : { httpStatus: 404, source: 'Host static 404 (correct for missing image)' }
+  }
+
+  if (hostHasSpaFallback === false) {
+    return { httpStatus: 404, source: 'Host 404 before React Router started' }
+  }
+
+  const slug = pathname.replace('/blog/', '')
+  return articleSlugs.has(slug)
+    ? { httpStatus: 200, source: 'SPA rendered article: ' + slug }
+    : { httpStatus: 200, source: 'SPA rendered in-app NotFoundPage for unknown slug: ' + slug }
+}
+
+console.log('Without fallback:', simulateServerAndRouter('/blog/impossible-states', false))
+console.log('With fallback   :', simulateServerAndRouter('/blog/impossible-states', true))
+console.log('Unknown slug    :', simulateServerAndRouter('/blog/unknown-post', true))
+console.log('Missing image   :', simulateServerAndRouter('/assets/missing.webp', true))`,
+    },
+  ],
 }

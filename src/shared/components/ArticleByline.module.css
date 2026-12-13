@@ -27,7 +27,7 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
-  min-height: 36px;
+  min-height: 30px;
   color: var(--fg, var(--color-text));
   font-weight: 600;
   text-decoration: none;
@@ -47,7 +47,9 @@
   width: 26px;
   height: 26px;
   object-fit: cover;
-  border: 1px solid var(--line-strong, currentColor);
+  object-position: center 14%;
+  border: 1px solid color-mix(in srgb, var(--accent, #ff5a00) 35%, var(--line-strong, currentColor));
+  background: radial-gradient(circle at 50% 35%, rgb(251 191 36 / 0.22), rgb(255 118 40 / 0.12));
   padding: 0;
   border-radius: 50%;
 }

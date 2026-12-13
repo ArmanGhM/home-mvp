@@ -59,4 +59,58 @@ function UserCard({ state }: { state: FetchState<User> }) {
   }
 }`,
   },
+  playgrounds: [
+    {
+      id: 'impossible-states-sim',
+      language: 'javascript',
+      title: 'شبیه ساز انتقال حالت ها بدون ترکیب نامعتبر',
+      englishTitle: 'Interactive UI State Machine Simulator',
+      description:
+        'مقادیر زیر را تغییر دهید یا حالت تازه اضافه کنید تا ببینید چگونه switch تمام حالت ها را کنترل می کند.',
+      englishDescription:
+        'Edit the transitions or trigger an unknown status to verify how the reducer prevents impossible loading + error combinations.',
+      previewMode: 'console',
+      initialCode: `function reduceFetch(state, event) {
+  switch (event.type) {
+    case 'FETCH_START':
+      return { status: 'loading' }
+    case 'FETCH_SUCCESS':
+      return { status: 'success', data: event.data }
+    case 'FETCH_ERROR':
+      return { status: 'error', message: event.message }
+    case 'RESET':
+      return { status: 'idle' }
+    default:
+      throw new Error('Unhandled event: ' + event.type)
+  }
+}
+
+function renderState(state) {
+  switch (state.status) {
+    case 'idle':
+      return 'Idle: waiting for user action'
+    case 'loading':
+      return 'Loading: spinner visible (error cannot exist here)'
+    case 'success':
+      return 'Success: welcome ' + state.data.name
+    case 'error':
+      return 'Error: ' + state.message
+    default:
+      throw new Error('Impossible status: ' + state.status)
+  }
+}
+
+let current = { status: 'idle' }
+console.log('Initial ->', renderState(current))
+
+current = reduceFetch(current, { type: 'FETCH_START' })
+console.log('Step 1  ->', renderState(current))
+
+current = reduceFetch(current, { type: 'FETCH_SUCCESS', data: { name: 'Arman' } })
+console.log('Step 2  ->', renderState(current))
+
+current = reduceFetch(current, { type: 'FETCH_ERROR', message: 'Network timeout' })
+console.log('Step 3  ->', renderState(current))`,
+    },
+  ],
 }

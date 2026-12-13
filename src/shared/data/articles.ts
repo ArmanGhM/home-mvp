@@ -50,5 +50,37 @@ export const articles: readonly Article[] = [
       'دو حالت در یک بلاگ کوچک مهم است. اگر نوشتهٔ دیگری داریم ولی برچسب و نویسندهٔ آن متفاوت است، باز هم راهی برای ادامهٔ خواندن می‌گذاریم. به همین دلیل عنوان بخش «برای مطالعهٔ بیشتر» است. اگر تنها یک مقاله منتشر شده باشد، کل بخش پنهان می‌ماند تا خواننده با یک عنوان خالی روبه‌رو نشود.',
       'برای بررسی این تصمیم، صفحه با دادهٔ موقت رندر شد. یک بار فقط مقالهٔ فعلی وجود داشت و بار دیگر نوشته‌هایی با برچسب یا نویسندهٔ مشترک اضافه شدند. بررسی آدرس لینک‌ها نشان داد که خواننده به نوشتهٔ دیگر هدایت می‌شود. جدا بودن تابع انتخاب از صفحه کمک می‌کند بعداً معیار پیشنهاد را تغییر بدهیم و همان لینک‌ها را در رابط کاربری نگه داریم.',
     ],
+    playgrounds: [
+      {
+        id: 'related-articles-ranker',
+        language: 'javascript',
+        title: 'آزمایش الگوریتم پیشنهاد مقاله های مرتبط',
+        englishTitle: 'Interactive Related-Article Suggestion Ranker',
+        description:
+          'برچسب ها یا مقاله فعلی را تغییر دهید و ببینید کدام مقاله ها در مطالعه بیشتر انتخاب می شوند.',
+        englishDescription:
+          'Edit the current slug or shared tags to watch how related articles are filtered and prioritized.',
+        previewMode: 'console',
+        initialCode: `const catalog = [
+  { slug: 'impossible-states', authorId: 'arman', tags: ['React', 'TypeScript'] },
+  { slug: 'type-safe-router', authorId: 'arman', tags: ['React', 'TypeScript'] },
+  { slug: 'reading-lighthouse', authorId: 'amirhossein', tags: ['Lighthouse'] },
+  { slug: 'suggesting-related-articles', authorId: 'amirhossein', tags: ['React', 'Data modeling'] },
+]
+
+function suggestRelated(currentSlug, items) {
+  const current = items.find((item) => item.slug === currentSlug)
+  if (!current) return []
+  const candidates = items.filter((item) => item.slug !== current.slug)
+  const matching = candidates.filter(
+    (item) => item.authorId === current.authorId || item.tags.some((tag) => current.tags.includes(tag))
+  )
+  return matching.length > 0 ? matching : candidates
+}
+
+console.log('Suggestions for suggesting-related-articles:', suggestRelated('suggesting-related-articles', catalog).map((a) => a.slug))
+console.log('Suggestions for reading-lighthouse         :', suggestRelated('reading-lighthouse', catalog).map((a) => a.slug))`,
+      },
+    ],
   },
 ]

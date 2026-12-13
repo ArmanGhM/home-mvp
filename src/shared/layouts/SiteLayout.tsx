@@ -1,7 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router'
+import { LazyMotion, MotionConfig } from 'motion/react'
+import * as m from 'motion/react-m'
 import { BlogShell } from './BlogShell'
 import { useEnglish } from './language'
+import motionFeatures from '../prism-design/animations/motionFeatures'
+import { PRISM_DURATION, PRISM_EASE } from '../prism-design/animations/presets'
 import { DesignProviders } from '../prism-design/layouts/DesignProviders'
 import { Navbar } from '../prism-design/layouts/Navbar'
 import { Footer } from '../prism-design/layouts/Footer'
@@ -54,7 +58,13 @@ function SiteMain({ className }: { className?: string }) {
 
   return (
     <main className={className} id="main-content" ref={mainRef} tabIndex={-1}>
-      <Outlet />
+      <LazyMotion features={motionFeatures}>
+        <MotionConfig reducedMotion="user">
+          <m.div key={pathname} initial={{ opacity: 0.94, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: PRISM_DURATION.fast, ease: PRISM_EASE }}>
+            <Outlet />
+          </m.div>
+        </MotionConfig>
+      </LazyMotion>
     </main>
   )
 }

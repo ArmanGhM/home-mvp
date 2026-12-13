@@ -40,4 +40,35 @@ export const readingLighthouseArticle: Article = {
       url: 'https://developer.chrome.com/docs/lighthouse/performance/performance-scoring',
     },
   ],
+  playgrounds: [
+    {
+      id: 'lighthouse-median-calc',
+      language: 'javascript',
+      title: 'محاسبه میانه امتیازهای Lighthouse و مقایسه کاهش حجم',
+      englishTitle: 'Lighthouse Median & Payload Savings Calculator',
+      description:
+        'اعداد اجراهای آزمایشی خود را وارد کنید تا میانه و درصد کاهش حجم HTML محاسبه شود.',
+      englishDescription:
+        'Plug in multiple mobile Lighthouse runs and HTML byte measurements to inspect medians rather than cherry-picked peaks.',
+      previewMode: 'console',
+      initialCode: `function median(values) {
+  const sorted = [...values].sort((a, b) => a - b)
+  const mid = Math.floor(sorted.length / 2)
+  return sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid]
+}
+
+const beforeRuns = [70, 74, 67]
+const afterRuns = [86, 75, 91]
+const followUpRuns = [72, 86, 70]
+
+console.log('Before median   :', median(beforeRuns))
+console.log('After median    :', median(afterRuns))
+console.log('Follow-up median:', median(followUpRuns))
+
+const htmlBefore = 47266
+const htmlAfter = 26699
+const reductionPct = (((htmlBefore - htmlAfter) / htmlBefore) * 100).toFixed(1)
+console.log('HTML size reduction:', reductionPct + '% saved (' + (htmlBefore - htmlAfter) + ' bytes)')`,
+    },
+  ],
 }

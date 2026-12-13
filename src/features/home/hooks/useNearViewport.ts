@@ -15,7 +15,7 @@ export function useNearViewport(ref: RefObject<HTMLElement | null>) {
           loadNow()
         }
       },
-      { rootMargin: '600px 0px' },
+      { rootMargin: '1100px 0px' },
     )
     observer.observe(target)
     return () => observer.disconnect()

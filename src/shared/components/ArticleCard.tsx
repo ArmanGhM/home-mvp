@@ -17,7 +17,7 @@ export function ArticleCard({ article, author, featured = false, priorityCover =
           <img src={article.cover || defaultCover} alt="" width={640} height={360} loading={priorityCover ? 'eager' : 'lazy'} fetchPriority={priorityCover ? 'high' : undefined} decoding="async" />
           <span className={styles.readAction} aria-hidden="true">
             <span className={styles.arrow}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" focusable="false">
                 <path d={english ? 'M7 17 17 7M7 7h10v10' : 'M17 17 7 7M7 17V7h10'} />
               </svg>
             </span>
@@ -43,7 +43,7 @@ export function ArticleCard({ article, author, featured = false, priorityCover =
       </Link>
 
       <footer className={styles.meta}>
-        <ArticleByline article={article} author={author} firstTagOnly showReadingTime />
+        <ArticleByline article={article} author={author} hideTags showReadingTime />
       </footer>
     </article>
   )

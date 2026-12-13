@@ -24,55 +24,55 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  /* Mobile (< 768px): Clean, readable orange-led base with restrained blue depth */
+  /* Mobile (< 768px): Clean, warm orange-amber studio depth without heavy clutter */
   background-image:
     radial-gradient(
-      ellipse 92% 46% at 50% 0%,
-      rgb(233 99 32 / 0.14),
-      rgb(245 154 72 / 0.06) 54%,
-      transparent 78%
+      ellipse 94% 52% at 80% 4%,
+      rgb(255 90 0 / 0.16),
+      rgb(255 176 0 / 0.08) 48%,
+      transparent 76%
     ),
-    radial-gradient(ellipse 72% 42% at 15% 100%, rgb(37 99 235 / 0.05), transparent 74%),
-    linear-gradient(180deg, #f3ede4 0%, #ede7dc 58%, #e8e1d5 100%);
+    radial-gradient(ellipse 84% 48% at 14% 96%, rgb(255 138 36 / 0.14), transparent 72%),
+    linear-gradient(164deg, #f5efe6 0%, #eee5d7 56%, #e7dccb 100%);
 }
 
 :global(.dark) .footerAtmosphere {
   background-image:
     radial-gradient(
-      ellipse 92% 46% at 50% 0%,
-      rgb(255 118 40 / 0.2),
-      rgb(233 99 32 / 0.08) 54%,
-      transparent 78%
+      ellipse 94% 52% at 80% 4%,
+      rgb(255 106 22 / 0.24),
+      rgb(255 176 0 / 0.09) 48%,
+      transparent 76%
     ),
-    radial-gradient(ellipse 72% 42% at 15% 100%, rgb(59 130 246 / 0.09), transparent 74%),
-    linear-gradient(180deg, #100d0c 0%, #090a0f 56%, #07080d 100%);
+    radial-gradient(ellipse 84% 48% at 14% 96%, rgb(233 99 32 / 0.17), transparent 72%),
+    linear-gradient(164deg, #130e0b 0%, #0b0c12 56%, #07080d 100%);
 }
 
 @media (min-width: 768px) {
   .footerAtmosphere {
     background-image:
       radial-gradient(
-        ellipse 68% 48% at 22% 0%,
-        rgb(233 99 32 / 0.16),
-        rgb(245 154 72 / 0.07) 52%,
-        transparent 76%
+        ellipse 66% 52% at 16% 0%,
+        rgb(255 90 0 / 0.18),
+        rgb(255 176 0 / 0.08) 50%,
+        transparent 75%
       ),
-      radial-gradient(ellipse 52% 48% at 86% 88%, rgb(233 99 32 / 0.1), transparent 72%),
-      radial-gradient(ellipse 46% 44% at 12% 90%, rgb(37 99 235 / 0.06), transparent 72%),
-      linear-gradient(168deg, #f4eee5 0%, #ede7dc 56%, #e7e0d4 100%);
+      radial-gradient(ellipse 56% 54% at 88% 82%, rgb(255 154 44 / 0.16), transparent 70%),
+      linear-gradient(132deg, rgb(255 176 0 / 0.06) 0%, transparent 48%, rgb(255 90 0 / 0.05) 100%),
+      linear-gradient(168deg, #f6f0e7 0%, #efe6d8 54%, #e7dccb 100%);
   }
 
   :global(.dark) .footerAtmosphere {
     background-image:
       radial-gradient(
-        ellipse 68% 48% at 22% 0%,
-        rgb(255 118 40 / 0.22),
-        rgb(233 99 32 / 0.09) 52%,
-        transparent 76%
+        ellipse 66% 52% at 16% 0%,
+        rgb(255 106 22 / 0.26),
+        rgb(255 176 0 / 0.11) 50%,
+        transparent 75%
       ),
-      radial-gradient(ellipse 52% 48% at 86% 88%, rgb(255 138 66 / 0.12), transparent 72%),
-      radial-gradient(ellipse 46% 44% at 12% 90%, rgb(59 130 246 / 0.105), transparent 72%),
-      linear-gradient(168deg, #110d0b 0%, #090a10 56%, #07080d 100%);
+      radial-gradient(ellipse 56% 54% at 88% 82%, rgb(255 138 36 / 0.19), transparent 70%),
+      linear-gradient(132deg, rgb(255 176 0 / 0.05) 0%, transparent 48%, rgb(255 90 0 / 0.06) 100%),
+      linear-gradient(168deg, #150e0b 0%, #0b0c12 54%, #07080d 100%);
   }
 }
 
@@ -80,27 +80,27 @@
   .footerAtmosphere {
     background-image:
       radial-gradient(
-        ellipse 56% 52% at 18% 0%,
-        rgb(233 99 32 / 0.17),
-        rgb(245 154 72 / 0.08) 50%,
+        ellipse 58% 54% at 14% 0%,
+        rgb(255 90 0 / 0.2),
+        rgb(255 176 0 / 0.09) 48%,
         transparent 74%
       ),
-      radial-gradient(ellipse 48% 52% at 84% 86%, rgb(233 99 32 / 0.11), transparent 72%),
-      radial-gradient(ellipse 44% 46% at 10% 90%, rgb(37 99 235 / 0.065), transparent 72%),
-      linear-gradient(162deg, #f5efe6 0%, #ede6db 54%, #e7dfd3 100%);
+      radial-gradient(ellipse 50% 56% at 86% 84%, rgb(255 162 56 / 0.17), transparent 70%),
+      radial-gradient(ellipse 38% 40% at 52% 48%, rgb(255 176 0 / 0.06), transparent 70%),
+      linear-gradient(162deg, #f6f0e7 0%, #eee5d7 52%, #e6dbca 100%);
   }
 
   :global(.dark) .footerAtmosphere {
     background-image:
       radial-gradient(
-        ellipse 56% 52% at 18% 0%,
-        rgb(255 118 40 / 0.24),
-        rgb(233 99 32 / 0.1) 50%,
+        ellipse 58% 54% at 14% 0%,
+        rgb(255 106 22 / 0.28),
+        rgb(255 176 0 / 0.11) 48%,
         transparent 74%
       ),
-      radial-gradient(ellipse 48% 52% at 84% 86%, rgb(255 138 66 / 0.13), transparent 72%),
-      radial-gradient(ellipse 44% 46% at 10% 90%, rgb(59 130 246 / 0.11), transparent 72%),
-      linear-gradient(162deg, #120e0c 0%, #090a10 54%, #07080d 100%);
+      radial-gradient(ellipse 50% 56% at 86% 84%, rgb(255 148 48 / 0.2), transparent 70%),
+      radial-gradient(ellipse 38% 40% at 52% 48%, rgb(255 176 0 / 0.05), transparent 70%),
+      linear-gradient(162deg, #160f0b 0%, #0b0c12 52%, #07080d 100%);
   }
 }
 
@@ -317,7 +317,13 @@
   transform: translateX(-3px);
 }
 
-.emailLink {
+.channelList {
+  margin-block-start: 0.85rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.channelLink {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
@@ -330,44 +336,40 @@
 }
 
 @media (min-width: 768px) {
-  .emailLink {
-    min-height: 2.25rem;
+  .channelLink {
+    min-height: 2.45rem;
   }
 }
 
-.emailLink:hover {
+.channelLink:hover {
   color: var(--accent-text);
 }
 
-.emailBadge {
+.channelBadge {
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.35rem;
+  height: 2.35rem;
   flex-shrink: 0;
   border-radius: 9999px;
-  border: 1px solid var(--line-strong);
-  background-color: rgb(255 255 255 / 0.52);
+  border: 1px solid rgb(233 99 32 / 0.28);
+  background-color: rgb(255 255 255 / 0.65);
   color: var(--accent-text);
   transition:
     border-color 180ms ease,
-    background-color 180ms ease;
+    background-color 180ms ease,
+    transform 180ms ease;
 }
 
-:global(.dark) .emailBadge {
-  background-color: rgb(255 255 255 / 0.04);
+:global(.dark) .channelBadge {
+  border-color: rgb(255 138 66 / 0.28);
+  background-color: rgb(255 255 255 / 0.05);
 }
 
-.emailLink:hover .emailBadge {
+.channelLink:hover .channelBadge {
   border-color: var(--accent);
   background-color: var(--accent-soft);
-}
-
-.contactNote {
-  margin-block-start: 0.8rem;
-  font-size: 0.8125rem;
-  line-height: 1.72;
-  color: var(--fg-muted);
+  transform: translateY(-1px);
 }
 
 .teamLink {
@@ -455,8 +457,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .navLink,
-  .emailLink,
-  .emailBadge,
+  .channelLink,
+  .channelBadge,
   .teamLink,
   .backToTopBtn {
     transition: none;
@@ -464,6 +466,7 @@
 
   .navLink:hover,
   :global([dir='rtl']) .navLink:hover,
+  .channelLink:hover .channelBadge,
   .backToTopBtn:active {
     transform: none;
   }

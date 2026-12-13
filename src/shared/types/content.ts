@@ -38,6 +38,17 @@ export interface ArticleSection {
   paragraphs: readonly string[]
 }
 
+export interface InteractiveCodeExample {
+  id: string
+  language: 'javascript' | 'html'
+  title: string
+  englishTitle?: string
+  description?: string
+  englishDescription?: string
+  initialCode: string
+  previewMode?: 'console' | 'preview+console'
+}
+
 export interface Article {
   /** Decorative cover artwork; the adjacent title provides its context. */
   cover?: string
@@ -55,4 +66,5 @@ export interface Article {
   sources?: readonly { title: string; url: string }[]
   sections?: readonly ArticleSection[]
   codeExample?: { caption: string; code: string }
+  playgrounds?: readonly InteractiveCodeExample[]
 }
